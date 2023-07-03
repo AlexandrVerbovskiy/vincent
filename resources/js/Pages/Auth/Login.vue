@@ -16,6 +16,17 @@ defineProps({
     },
 });
 
+const icons = {
+    google: {
+        icon: 'mdi-google',
+        route: 'login.google',
+    },
+    facebook: {
+        icon: 'mdi-facebook',
+        route: 'facebook.login',
+    },
+};
+
 const form = useForm({
     email: '',
     password: '',
@@ -90,5 +101,17 @@ const submit = () => {
                 </PrimaryButton>
             </div>
         </form>
+
+        <div class="social-sing-in-links">
+            <v-btn
+                v-for="item in icons"
+                :key="item.icon"
+                class="mx-4"
+                :icon="item.icon"
+                variant="text"
+                :href="route(item.route)"
+            ></v-btn>
+        </div>
+
     </GuestLayout>
 </template>

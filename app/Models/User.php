@@ -10,6 +10,13 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    const ROLE_USER = 1;
+    const ROLE_ADMIN = 2;
+    const ROLE_TRADER = 3;
+    const ROLE_DOCUMENT_MANAGER = 4;
+    const ROLE_FOREX_MANAGER = 5;
+    const ROLE_ACCOUNTER = 6;
+
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
@@ -22,6 +29,9 @@ class User extends Authenticatable
         'last_name',
         'email',
         'password',
+        'role_id',
+        'google_id',
+        'facebook_id',
     ];
 
     /**

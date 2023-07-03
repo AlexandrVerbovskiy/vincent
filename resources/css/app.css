@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.social-sing-in-links{
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+
