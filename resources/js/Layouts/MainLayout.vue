@@ -58,6 +58,7 @@ defineProps({
                                 class="btn-link text-decoration-none menu-link"
                             >Login</Link>
 
+
                             <Link
                                 v-if="canRegister"
                                 :href="route('register')"
