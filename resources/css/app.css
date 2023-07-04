@@ -3,8 +3,23 @@
 @tailwind utilities;
 
 .social-sing-in-links{
-    margin-top: 14px;
     display: flex;
     justify-content: center;
 }
 
+.main-h{
+    height: calc(100vh - 50px);
+}
+
+.header-icon{
+    font-size: 30px;
+}
+.img-logo{
+    width: 100px !important;
+    height: 40px !important;
+}
+
+.menu-link{
+    color: white !important;
+    margin-left: 9px!important;
+}

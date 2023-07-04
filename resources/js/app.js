@@ -1,5 +1,7 @@
 import './bootstrap';
 import '../css/app.css';
+import '../css/nifty/bootstrap.min.css';
+import '../css/nifty/nifty.min.css';
 
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';

@@ -1,0 +1,107 @@
+<script setup>
+import InputError from '@/Components/InputError.vue';
+import {Head, Link, router, useForm} from '@inertiajs/vue3';
+import MainLayout from "@/Layouts/MainLayout.vue";
+
+defineProps({
+    canResetPassword: {
+        type: Boolean,
+    },
+    canLogin: {
+        type: Boolean,
+    },
+    canRegister: {
+        type: Boolean,
+    }
+});
+
+const form = useForm({
+    first_name: '',
+    last_name: '',
+    email: '',
+    password: '',
+    password_confirmation: '',
+});
+
+const icons = {
+    google: {
+        icon: 'mdi-google',
+        route: 'login.google',
+    },
+    facebook: {
+        icon: 'mdi-facebook',
+        route: 'facebook.login',
+    },
+};
+
+const submit = () => {
+    form.post(route('register'), {
+        onFinish: () => form.reset('password', 'password_confirmation'),
+    });
+};
+</script>
+
+<template>
+    <MainLayout
+        :can-login="canLogin"
+        :can-register="canRegister"
+    >
+        <Head title="Register" />
+
+        <div class="text-center">
+            <h1 class="h3">Create a New Account</h1>
+            <p>Come join the Nifty community! Let's set up your account.</p>
+        </div>
+
+        <form @submit.prevent="submit">
+            <div class="w-md-400px d-inline-flex row g-3 mb-4">
+                <div class="col-sm-6">
+                    <input  v-model="form.first_name" type="text" class="form-control" placeholder="First name" aria-label="First name" autofocus="">
+                    <InputError class="mt-2" :message="form.errors.first_name" />
+                </div>
+                <div class="col-sm-6">
+                    <input v-model="form.last_name" type="text" class="form-control" placeholder="Last name" aria-label="Last name">
+                    <InputError class="mt-2" :message="form.errors.last_name" />
+                </div>
+                <div class="col-12">
+                    <input v-model="form.email" type="email" class="form-control" placeholder="Email" aria-label="Email">
+                    <InputError class="mt-2" :message="form.errors.email" />
+                </div>
+                <div class="col-sm-6">
+                    <input v-model="form.password" type="password" class="form-control" placeholder="Password" aria-label="Password">
+                    <InputError class="mt-2" :message="form.errors.password" />
+                </div>
+                <div class="col-sm-6">
+                    <input v-model="form.password_confirmation" type="password" class="form-control" placeholder="Confirm Password" aria-label="Confirm Password">
+                    <InputError class="mt-2" :message="form.errors.password_confirmation" />
+                </div>
+            </div>
+
+            <div class="d-grid mt-5">
+                <button class="btn btn-primary btn-lg" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">Register</button>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                Already have an account ?
+
+                <Link :href="route('login')" class="btn-link text-decoration-none" > Sign In </Link>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between border-top mt-3">
+                <h5 class="m-0">Sign Up with</h5>
+
+                <!-- Social media buttons -->
+                <div class="social-sing-in-links">
+                    <v-btn
+                        v-for="item in icons"
+                        :key="item.icon"
+                        :icon="item.icon"
+                        variant="text"
+                        :href="route(item.route)"
+                    ></v-btn>
+                </div>
+            </div>
+
+        </form>
+    </MainLayout>
+</template>

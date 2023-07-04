@@ -20,8 +20,10 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('Auth/Login', [
+        return Inertia::render('Auth/LoginNifty', [
             'canResetPassword' => Route::has('password.request'),
+            'canLogin' => Route::has('login'),
+            'canRegister' => Route::has('register'),
             'status' => session('status'),
         ]);
     }
