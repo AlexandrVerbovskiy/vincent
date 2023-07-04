@@ -12,7 +12,7 @@ export default defineConfig({
                 'resources/js/nifty/nifty.min.js',
                 'resources/js/nifty/chart.min.js',
                 'resources/js/nifty/demo-purpose-only.min.js',
-                'resources/js/nifty/bootstrap.min.js',
+                'resources/js/nifty/bootstrap.min.js'
             ],
             refresh: true,
         }),
