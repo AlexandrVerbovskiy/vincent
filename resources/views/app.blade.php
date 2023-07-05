@@ -16,7 +16,6 @@
         'resources/js/app.js',
         'resources/js/nifty/tags.min.js',
         'resources/js/nifty/popper.min.js',
-        'resources/js/nifty/nifty.min.js',
         'resources/js/nifty/chart.min.js',
         'resources/js/nifty/demo-purpose-only.min.js',
         'resources/js/nifty/bootstrap.min.js',

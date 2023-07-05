@@ -11,7 +11,7 @@ import DropdownLink from "@/Components/DropdownLink.vue";
         aria-label="User dropdown"
         aria-expanded="false"
     >
-        <i class="mdi mdi-account"></i>
+        <i style="font-size: 32px" class="mdi mdi-account"></i>
     </button>
 
     <!-- User dropdown menu -->
