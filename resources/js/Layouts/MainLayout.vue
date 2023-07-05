@@ -13,17 +13,6 @@ defineProps({
         type: Boolean,
     },
 });
-
-onMounted(() => {
-
-    const plugin = document.createElement("script");
-    plugin.setAttribute(
-        "src",
-        "/js/nifty.js"
-    );
-    plugin.async = true;
-    document.head.appendChild(plugin);
-});
 </script>
 
 <template>

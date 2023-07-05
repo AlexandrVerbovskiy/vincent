@@ -12,15 +12,7 @@
 
     <!-- Scripts -->
     @routes
-    @vite([
-        'resources/js/app.js',
-        'resources/js/nifty/tags.min.js',
-        'resources/js/nifty/popper.min.js',
-        'resources/js/nifty/chart.min.js',
-        'resources/js/nifty/demo-purpose-only.min.js',
-        'resources/js/nifty/bootstrap.min.js',
-        "resources/js/Pages/{$page['component']}.vue"
-    ])
+    @vite(['resources/js/app.js',"resources/js/Pages/{$page['component']}.vue"])
     @inertiaHead
 </head>
 <body class="font-sans antialiased">

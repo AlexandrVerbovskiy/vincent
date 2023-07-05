@@ -1,4 +1,4 @@
-
+const test = 'test';
 // Common selectors.
 const body                      = document.body;
 const root                      = document.getElementById("root");
