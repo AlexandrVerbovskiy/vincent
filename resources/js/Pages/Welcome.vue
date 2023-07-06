@@ -41,6 +41,7 @@ console.log(page.props.auth.user_approved)
                 <Link :href="route('home')">Ok</Link>
             </div>
 
+
             <div v-else-if="!$page.props.auth.user.email_verified_at" style="font-size: 55px">
                 <p>Your email is not verified yet</p>
             </div>
