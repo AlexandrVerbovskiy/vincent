@@ -15,6 +15,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'smtp'),
 
+    'app' => env('APP_MAIL'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

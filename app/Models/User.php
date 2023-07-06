@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     const ROLE_USER = 1;
     const ROLE_ADMIN = 2;
@@ -32,6 +32,7 @@ class User extends Authenticatable
         'role_id',
         'google_id',
         'facebook_id',
+        'token_approve'
     ];
 
     /**

@@ -5,15 +5,6 @@ import Checkbox from "@/Components/Checkbox.vue";
 import MainLayout from "@/Layouts/MainLayout.vue";
 
 defineProps({
-    canResetPassword: {
-        type: Boolean,
-    },
-    canLogin: {
-        type: Boolean,
-    },
-    canRegister: {
-        type: Boolean,
-    },
     status: {
         type: String,
     },
@@ -46,20 +37,17 @@ const submit = () => {
 <template>
     <Head title="Create a New Account"/>
 
-    <MainLayout
-        :can-login="canLogin"
-        :can-register="canRegister"
-    >
+    <MainLayout>
         <div
             class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg"
         >
-            <div v-if="status" class="mb-4 font-medium text-sm text-green-600">
-                {{ status }}
-            </div>
-
             <div class="text-center">
                 <h1 class="h3">Account Login</h1>
                 <p>Sign In to your account</p>
+            </div>
+
+            <div v-if="status" class="mb-4 font-medium text-sm text-red-600">
+                {{ status }}
             </div>
 
             <form @submit.prevent="submit">
@@ -88,7 +76,7 @@ const submit = () => {
             </form>
 
             <div class="d-flex justify-content-between mt-4">
-                <Link v-if="canResetPassword" :href="route('password.request')"> Forgot
+                <Link v-if="$page.props.ability.canResetPassword" :href="route('password.request')"> Forgot
                     password ? </Link>
 
                 <Link :href="route('register')"> Create a new account </Link>

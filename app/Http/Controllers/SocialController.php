@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\Registered;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -15,6 +17,7 @@ class SocialController extends Controller
     {
         return Socialite::driver('google')->redirect();
     }
+
     public function redirectToFacebook()
     {
         return Socialite::driver('facebook')->redirect();
@@ -44,8 +47,13 @@ class SocialController extends Controller
                 'last_name' => $lastName,
                 'email' => $googleData->user['email'],
                 'google_id' => $googleData->id,
-                'password' => bcrypt(Str::random(32))
+                'password' => bcrypt(Str::random(32)),
+                'token_approve' => Hash::make($googleData->user['email']),
             ]);
+
+        if ($user->wasRecentlyCreated) {
+            event(new Registered($user));
+        }
 
         Auth::login($user);
 
@@ -67,8 +75,13 @@ class SocialController extends Controller
                 'last_name' => $lastName,
                 'email' => $googleData->user['email'],
                 'google_id' => $googleData->id,
-                'password' => bcrypt(Str::random(32))
+                'password' => bcrypt(Str::random(32)),
+                'token_approve' => Hash::make($googleData->user['email']),
             ]);
+
+        if ($user->wasRecentlyCreated) {
+            event(new Registered($user));
+        }
 
         Auth::login($user);
 

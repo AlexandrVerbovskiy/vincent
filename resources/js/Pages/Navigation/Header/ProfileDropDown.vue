@@ -1,5 +1,6 @@
 <script setup>
 import DropdownLink from "@/Components/DropdownLink.vue";
+import LogoutButton from "@/Components/Buttons/LogoutButton.vue";
 
 </script>
 
@@ -71,9 +72,8 @@ import DropdownLink from "@/Components/DropdownLink.vue";
                     <a href="#" class="list-group-item list-group-item-action mt-auto">
                         <i class="demo-pli-computer-secure fs-5 me-2"></i> Lock screen
                     </a>
-                    <DropdownLink :href="route('logout')" method="post" as="button" class="list-group-item list-group-item-action">
-                        <i class="demo-pli-unlock fs-5 me-2"></i> Logout
-                    </DropdownLink>
+
+                    <LogoutButton/>
                 </div>
 
             </div>
