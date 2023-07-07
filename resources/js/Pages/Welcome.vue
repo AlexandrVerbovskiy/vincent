@@ -29,10 +29,10 @@ const page = usePage();
 
     <MainLayout>
         <div v-if="$page.props.auth.user_approved">
-            <div style="font-size: 55px" v-if="status">
+            <div class="status-msg" v-if="status">
                 {{ status }}
                 <br>
-                <Link :href="route('home')">Ok</Link>
+                <Link :href="route('home')" class="btn btn-primary" style="width: 75px">Ok</Link>
             </div>
         </div>
 
@@ -40,12 +40,13 @@ const page = usePage();
             <div style="" v-if="status" class="status-msg">
                 {{ status }}
                 <br>
-                <Link :href="route('home')">Ok</Link>
+                <Link :href="route('home')" class="btn btn-primary" style="width: 75px">Ok</Link>
             </div>
 
-            <div v-else style="font-size: 55px">
+            <div v-else class="status-msg">
                 <p>Your Account is not approved admins yet</p>
             </div>
+
         </div>
     </MainLayout>
 </template>
