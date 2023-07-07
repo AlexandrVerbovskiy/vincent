@@ -34,6 +34,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'facebook_id',
         'token_approve',
         'token_email',
+        'email_verified_at',
     ];
 
     /**

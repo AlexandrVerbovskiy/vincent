@@ -58,3 +58,9 @@ a {
 .show {
     visibility: visible;
 }
+
+.status-msg{
+    font-size: 55px;
+    display: flex;
+    flex-direction: column;
+}

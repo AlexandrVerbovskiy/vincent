@@ -37,15 +37,10 @@ const page = usePage();
         </div>
 
         <div v-else-if="$page.props.auth.user || user">
-            <div style="font-size: 55px" v-if="status">
+            <div style="" v-if="status" class="status-msg">
                 {{ status }}
                 <br>
                 <Link :href="route('home')">Ok</Link>
-            </div>
-
-
-            <div v-else-if="!$page.props.auth.user.email_verified_at" style="font-size: 55px">
-                <p>Your email is not verified yet</p>
             </div>
 
             <div v-else style="font-size: 55px">
