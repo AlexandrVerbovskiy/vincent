@@ -14,12 +14,14 @@ defineProps({
     status:{
         type: String
     },
-
+    user:{
+        type: Object
+    }
 });
 
 const page = usePage();
 
-console.log(page.props.auth.user_approved)
+// console.log(page.props.auth.user_approved)
 </script>
 
 <template>
@@ -34,7 +36,7 @@ console.log(page.props.auth.user_approved)
             </div>
         </div>
 
-        <div v-else-if="$page.props.auth.user">
+        <div v-else-if="$page.props.auth.user || user">
             <div style="font-size: 55px" v-if="status">
                 {{ status }}
                 <br>

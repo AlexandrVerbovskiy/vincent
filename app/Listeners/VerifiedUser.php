@@ -2,13 +2,11 @@
 
 namespace App\Listeners;
 
-use App\Mail\ConfirmationUserRegisterMail;
+use App\Jobs\Mail\SendMailJob;
+use App\Mail\UserRegisterConfirmation;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Support\Facades\Mail;
 
-class LogVerifiedUser
+class VerifiedUser
 {
     /**
      * Create the event listener.
@@ -27,6 +25,6 @@ class LogVerifiedUser
         $token = $user->token_approve;
         $link = config('app.url') . "users/approve?token=$token";
 
-        Mail::to(config('mail.app'))->send(new ConfirmationUserRegisterMail($link));
+        SendMailJob::dispatch(new UserRegisterConfirmation($user, $link));
     }
 }

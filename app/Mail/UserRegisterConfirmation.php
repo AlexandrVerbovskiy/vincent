@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -9,16 +10,20 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class ConfirmationUserEmailMail extends Mailable
+class UserRegisterConfirmation extends Mailable
 {
     use Queueable, SerializesModels;
+
+    private string $url;
+    private User $user;
 
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct(User $user,string $url)
     {
-        //
+        $this->url = $url;
+        $this->user = $user;
     }
 
     /**
@@ -27,7 +32,7 @@ class ConfirmationUserEmailMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirmation User Email Mail',
+            subject: 'New User Register',
         );
     }
 
@@ -37,7 +42,11 @@ class ConfirmationUserEmailMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            markdown: 'emails.user.register.confirmation',
+            with: [
+                'user' => $this->user,
+                'url' =>  $this->url,
+            ]
         );
     }
 

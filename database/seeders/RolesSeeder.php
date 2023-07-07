@@ -9,12 +9,19 @@ use Illuminate\Database\Seeder;
 class RolesSeeder extends Seeder
 {
     protected $roles = [
-        'User',
-        'Admin',
-        'Trader',
-        'Document manager',
-        'Forex manager',
-        'Accounter'
+        ## MANAGEMENT
+        'Director',
+        'Account Manager',
+        'Financial Controller/Forex Manager',
+        'General Manager',
+
+        ## PURCHASE & SALE
+        'Sales Rep',
+        'Purchase Rep',
+
+        ## DOCUMENTATION
+        'Document Manager',
+        'Operation Team',
     ];
 
     /**

@@ -31,6 +31,14 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request)
     {
+        $user = User::where('email',$request->email)->first();
+
+        if ($user && !$user->email_verified_at){
+            return Inertia::render('Auth/LoginNifty', [
+                'status' => 'Email is not confirmed please check your inbox'
+            ]);
+        }
+
         $request->authenticate();
 
         $request->session()->regenerate();

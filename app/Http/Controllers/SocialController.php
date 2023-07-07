@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\Registered;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use Carbon\Carbon;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -46,13 +47,14 @@ class SocialController extends Controller
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'email' => $googleData->user['email'],
+                'email_verified_at' => Carbon::now(),
                 'google_id' => $googleData->id,
                 'password' => bcrypt(Str::random(32)),
                 'token_approve' => Hash::make($googleData->user['email']),
             ]);
 
         if ($user->wasRecentlyCreated) {
-            event(new Registered($user));
+            event(new Verified($user));
         }
 
         Auth::login($user);
@@ -74,13 +76,14 @@ class SocialController extends Controller
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'email' => $googleData->user['email'],
+                'email_verified_at' => Carbon::now(),
                 'google_id' => $googleData->id,
                 'password' => bcrypt(Str::random(32)),
                 'token_approve' => Hash::make($googleData->user['email']),
             ]);
 
         if ($user->wasRecentlyCreated) {
-            event(new Registered($user));
+            event(new Verified($user));
         }
 
         Auth::login($user);

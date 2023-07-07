@@ -9,18 +9,18 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class ConfirmationUserRegisterMail extends Mailable
+class UserEmailConfirmation extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private string $link;
+    private string $url;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(string $link)
+    public function __construct(string $url)
     {
-        $this->link = $link;
+        $this->url = $url;
     }
 
     /**
@@ -29,7 +29,7 @@ class ConfirmationUserRegisterMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirmation User Register Mail',
+            subject: 'Verify Email Address',
         );
     }
 
@@ -39,10 +39,10 @@ class ConfirmationUserRegisterMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.confirmation-user-register',
+            markdown: 'emails.user.email.confirmation',
             with: [
-                'link' => $this->link,
-            ],
+                'url' => $this->url,
+            ]
         );
     }
 

@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\Registered;
 use App\Http\Requests\User\ApproveRequest;
+use App\Http\Requests\User\EmailApproveRequest;
 use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class UserController extends Controller
@@ -18,6 +23,22 @@ class UserController extends Controller
 
         return Inertia::render('Welcome', [
             'status' => 'User has been approved',
+        ]);
+    }
+
+    public function emailApprove(EmailApproveRequest $request)
+    {
+        $user = User::where('token_email' ,$request->input('token'))->firstOrFail();
+        $user->token_email = null;
+        $user->email_verified_at = Carbon::now();;
+        $user->save();
+
+        auth()->login($user);
+        event(new Verified($user));
+
+        return Inertia::render('Welcome', [
+            'status' => 'Your mail has been confirmed',
+            'user' => $request->user(),
         ]);
     }
 }

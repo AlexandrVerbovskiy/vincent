@@ -1,15 +1,27 @@
 <script setup>
 import InputError from '@/Components/InputError.vue';
-import {Head, Link, router, useForm} from '@inertiajs/vue3';
+import {Head, Link, router, useForm, usePage} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
+import {onMounted} from "vue";
 
 defineProps({
     status: {
         type: String,
+    },
+    roles: {
+        type: Object,
     }
 });
 
+
+const { props } = usePage();
+
+onMounted(() => {
+    console.log(props.roles);
+});
+
 const form = useForm({
+    role_id: '',
     first_name: '',
     last_name: '',
     email: '',
@@ -22,10 +34,10 @@ const icons = {
         icon: 'mdi-google',
         route: 'login.google',
     },
-    facebook: {
-        icon: 'mdi-facebook',
-        route: 'facebook.login',
-    },
+    // facebook: {
+    //     icon: 'mdi-facebook',
+    //     route: 'facebook.login',
+    // },
 };
 
 const submit = () => {
@@ -33,6 +45,7 @@ const submit = () => {
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 };
+
 </script>
 
 <template>
@@ -76,6 +89,16 @@ const submit = () => {
                         <input v-model="form.password_confirmation" type="password" class="form-control"
                                placeholder="Confirm Password" aria-label="Confirm Password">
                         <InputError class="mt-2" :message="form.errors.password_confirmation"/>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-floating mb-3">
+                            <select v-model="form.role_id" class="form-select" id="floatingSelect" aria-label="Floating label select example">
+<!--                                <option value="" selected > none </option>-->
+                                <option v-for="role in roles" :value="role.id" >{{ role.title }}</option>
+                            </select>
+                            <label for="floatingSelect">Choose your role</label>
+                        </div>
                     </div>
                 </div>
 

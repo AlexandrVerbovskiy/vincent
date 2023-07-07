@@ -32,7 +32,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'role_id',
         'google_id',
         'facebook_id',
-        'token_approve'
+        'token_approve',
+        'token_email',
     ];
 
     /**
@@ -54,4 +55,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
 }

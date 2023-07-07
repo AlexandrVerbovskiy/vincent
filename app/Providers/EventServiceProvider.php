@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Events\Registered;
 use App\Listeners\SendConfirmationUserEmail;
-use App\Listeners\LogVerifiedUser;
+use App\Listeners\VerifiedUser;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
@@ -20,7 +20,7 @@ class EventServiceProvider extends ServiceProvider
             SendConfirmationUserEmail::class,
         ],
         Verified::class => [
-            LogVerifiedUser::class,
+            VerifiedUser::class,
         ],
     ];
 

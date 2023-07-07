@@ -3,7 +3,9 @@
 namespace App\Listeners;
 
 use App\Events\Registered;
+use App\Jobs\Mail\SendMailJob;
 use App\Mail\ConfirmationUserRegisterMail;
+use App\Mail\UserEmailConfirmation;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Mail;
@@ -24,9 +26,9 @@ class SendConfirmationUserEmail
     public function handle(Registered $event): void
     {
         $user = $event->user;
-        $token = $user->token_approve;
-        $link = config('app.url') . "users/approve?token=$token";
+        $token = $user->token_email;
+        $link = config('app.url') . "users/email/approve?token=$token";
 
-        Mail::to(config('mail.app'))->send(new ConfirmationUserRegisterMail($link));
+        SendMailJob::dispatch(new UserEmailConfirmation($link));
     }
 }
