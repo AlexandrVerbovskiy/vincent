@@ -25,6 +25,14 @@ class UserController extends Controller
             'status' => 'User has been approved',
         ]);
     }
+    public function adminApprove(User $user)
+    {
+        $user->token_approve = null;
+        $user->approved = true;
+        $user->save();
+
+        return redirect('/admins/panel/users');
+    }
 
     public function emailApprove(EmailApproveRequest $request)
     {
@@ -41,4 +49,13 @@ class UserController extends Controller
             'user' => $request->user(),
         ]);
     }
+
+    public function delete(User $user)
+    {
+        $user->delete();
+
+        return redirect('/admins/panel/users');
+    }
+
+
 }

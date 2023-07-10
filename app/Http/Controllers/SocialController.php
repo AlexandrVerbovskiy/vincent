@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\Mail\SendMailJob;
+use App\Mail\SendPassword;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Carbon\Carbon;
@@ -19,11 +21,6 @@ class SocialController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function redirectToFacebook()
-    {
-        return Socialite::driver('facebook')->redirect();
-    }
-
     public function handleGoogleCallback(Request $request)
     {
         $googleData = Socialite::driver('google')->user();
@@ -35,11 +32,13 @@ class SocialController extends Controller
             $firstName = $googleData->user['given_name'];
         }
 
-        if ($googleData->user['family_name'] !== null) {
+        if (array_key_exists('family_name',$googleData->user) && $googleData->user['family_name'] !== null) {
             $lastName = $googleData->user['family_name'];
         }
 
-        $user = User::updateOrCreate(
+        $password = Str::random(32);
+
+        $user = User::firstOrCreate(
             [
                 'email' => $googleData->user['email'],
             ],
@@ -49,41 +48,16 @@ class SocialController extends Controller
                 'email' => $googleData->user['email'],
                 'email_verified_at' => Carbon::now(),
                 'google_id' => $googleData->id,
-                'password' => bcrypt(Str::random(32)),
+                'password' => bcrypt($password),
                 'token_approve' => Hash::make($googleData->user['email']),
             ]);
 
         if ($user->wasRecentlyCreated) {
             event(new Verified($user));
-        }
-
-        Auth::login($user);
-
-        return redirect(RouteServiceProvider::HOME);
-    }
-
-    public function handleFacebookCallback(Request $request)
-    {
-        $facebookData = Socialite::driver('facebook')->user();
-
-        dd($facebookData);
-
-        $user = User::updateOrCreate(
-            [
-                'email' => $googleData->user['email'],
-            ],
-            [
-                'first_name' => $firstName,
-                'last_name' => $lastName,
-                'email' => $googleData->user['email'],
-                'email_verified_at' => Carbon::now(),
-                'google_id' => $googleData->id,
-                'password' => bcrypt(Str::random(32)),
-                'token_approve' => Hash::make($googleData->user['email']),
-            ]);
-
-        if ($user->wasRecentlyCreated) {
-            event(new Verified($user));
+            SendMailJob::dispatch(new SendPassword($user, $password));
+        } else {
+            $user->first_name = $firstName;
+            $user->last_name = $lastName;
         }
 
         Auth::login($user);

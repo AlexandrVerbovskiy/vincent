@@ -12,7 +12,10 @@ class ApproveRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->role_id === User::ROLE_ADMIN;
+        return $this->user()->role_id === User::ROLE_DIRECTOR ||
+            $this->user()->role_id === User::ROLE_ACCOUNT_MANAGER ||
+            $this->user()->role_id === User::ROLE_FINANCIAL_CONTROLLER_FOREX_MANAGER ||
+            $this->user()->role_id === User::ROLE_GENERAL_MANAGER;
     }
 
     /**

@@ -10,6 +10,9 @@ defineProps({
     },
     img:{
         type: String,
+    },
+    icon:{
+        type: String
     }
 });
 </script>
@@ -23,7 +26,7 @@ defineProps({
 
         <ul class="mininav-content nav collapse" style="">
             <li v-for="tab in tabs" class="nav-item">
-                <Link :href="tab.link" class="nav-link">{{ tab.title }}</Link>
+                <Link :href="tab.link" class="nav-link"><span :class="tab.icon" ></span> {{ tab.title }}</Link>
             </li>
         </ul>
     </li>

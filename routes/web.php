@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
@@ -26,7 +27,7 @@ Route::get('/', function () {
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-})->name('home');
+})->name('home')->middleware('approved');
 
 Route::get('/test', function () {
 
@@ -42,13 +43,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/users/approve', [UserController::class, 'approve'])->name('user.approve');
+    Route::delete('/users/delete/{user}', [UserController::class, 'delete'])->name('user.delete');
+    Route::put('/users/approve/{user}', [UserController::class, 'adminApprove'])->name('user.admin.approve');
+
+    Route::get('/admins/panel',[AdminController::class,'index'])->name('admin.index');
+    Route::get('/admins/panel/users',[AdminController::class,'getUsers'])->name('admin.users');
 });
 
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCallback']);
-
-Route::get('/auth/facebook', [SocialController::class, 'redirectToFacebook'])->name('facebook.login');
-Route::get('/auth/facebook/callback', [SocialController::class, 'handleFacebookCallback']);
-
 
 require __DIR__.'/auth.php';

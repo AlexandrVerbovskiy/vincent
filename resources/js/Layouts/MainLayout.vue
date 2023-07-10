@@ -53,7 +53,7 @@ defineProps({
                     <!-- Content Header - Right Side: -->
                     <div class="header__content-end">
                         <div v-if="$page.props.auth.user" class="dropdown">
-                            <ProfileDropDown></ProfileDropDown>
+                            <ProfileDropDown/>
                         </div>
 
                         <div v-else style="font-size: 17px">

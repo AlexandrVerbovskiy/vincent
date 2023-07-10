@@ -37,6 +37,7 @@ class HandleInertiaRequests extends Middleware
                 'user_approved' => $request->user() ? $request->user()->approved : 0,
             ],
             'ability' => [
+                'isAdmin' => $request->user() ? $request->user()->isAdmin() : false,
                 'canLogin' => Route::has('login'),
                 'canRegister' => Route::has('register'),
                 'canResetPassword' => Route::has('password.request'),

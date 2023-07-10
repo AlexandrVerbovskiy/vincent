@@ -10,12 +10,19 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    const ROLE_USER = 1;
-    const ROLE_ADMIN = 2;
-    const ROLE_TRADER = 3;
-    const ROLE_DOCUMENT_MANAGER = 4;
-    const ROLE_FOREX_MANAGER = 5;
-    const ROLE_ACCOUNTER = 6;
+    ##admins MANAGEMENT
+    const ROLE_DIRECTOR = 1;
+    const ROLE_ACCOUNT_MANAGER = 2;
+    const ROLE_FINANCIAL_CONTROLLER_FOREX_MANAGER = 3;
+    const ROLE_GENERAL_MANAGER = 4;
+
+    ##PURCHASE & SALE
+    const ROLE_SALES_REP = 5;
+    const ROLE_PURCHASE_REP = 6;
+
+    ##DOCUMENTATION
+    const ROLE_DOCUMENT_MANAGER = 7;
+    const ROLE_OPERATION_TEAM = 8;
 
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -60,5 +67,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function role()
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function isAdmin()
+    {
+        return
+            $this->role_id == self::ROLE_DIRECTOR ||
+            $this->role_id == self::ROLE_ACCOUNT_MANAGER ||
+            $this->role_id == self::ROLE_FINANCIAL_CONTROLLER_FOREX_MANAGER ||
+            $this->role_id == self::ROLE_GENERAL_MANAGER;
     }
 }
