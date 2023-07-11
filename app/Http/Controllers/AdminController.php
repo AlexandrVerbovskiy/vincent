@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Admin\CreateUserRequest;
 use App\Http\Requests\Admin\IndexRequest;
+use App\Jobs\Mail\SendMailJob;
+use App\Mail\SendPassword;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 
 class AdminController extends Controller
@@ -13,6 +18,7 @@ class AdminController extends Controller
     {
         return Inertia::render('Admin/AdminPanel',[
             'users' => User::with('role')->get(),
+            'roles' => Role::all(),
         ]);
     }
 
@@ -20,6 +26,24 @@ class AdminController extends Controller
     {
         return Inertia::render('Admin/Tables/UsersTable',[
             'users' => User::with('role')->get(),
+            'roles' => Role::all(),
         ]);
+    }
+
+    public function createUser(CreateUserRequest $request)
+    {
+        $user = User::create([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'email' => $request->email,
+            'role_id' => $request->role_id,
+            'password' => Hash::make($request->password),
+            'approved' => true,
+        ]);
+
+        if ($user){
+            SendMailJob::dispatch(new SendPassword($user, $request->password));
+            return redirect()->back()->with('message', 'user has been created');
+        }
     }
 }

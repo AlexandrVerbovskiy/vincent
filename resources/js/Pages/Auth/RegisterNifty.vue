@@ -34,10 +34,6 @@ const icons = {
         icon: 'mdi-google',
         route: 'login.google',
     },
-    // facebook: {
-    //     icon: 'mdi-facebook',
-    //     route: 'facebook.login',
-    // },
 };
 
 const submit = () => {

@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+*{
+    font-size: 14px;
+}
+
 .social-sing-in-links {
     display: flex;
     justify-content: center;
@@ -124,5 +128,58 @@ span.header.direction-left {
     display: flex;
 }
 
+.cell-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.direction-left:nth-child(5){
+    width: 20%;
+}
+
+.vue3-easy-data-table__footer{
+    padding: 28px 0;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 40px;
+}
+
+.vue3-easy-data-table__main{
+    height: 644px;
+    overflow: scroll;
+}
+
+.header-text{
+    font-size: 18px;
+}
 
 /*end - table*/
+
+.flesh-note{
+    position: absolute !important;
+    border-radius: 5px;
+    top: 40%;
+    z-index: 2;
+    height: 200px !important;
+    width: 30%;
+    left: 50%;
+    transform: translate(-50%, 10px);
+}
+.flesh-note p{
+   font-size: 25px;
+}
+
+.header-table{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-create-user{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 18px;
+    margin-top: 12px;
+}

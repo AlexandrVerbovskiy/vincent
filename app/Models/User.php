@@ -42,6 +42,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'token_approve',
         'token_email',
         'email_verified_at',
+        'approved'
     ];
 
     /**

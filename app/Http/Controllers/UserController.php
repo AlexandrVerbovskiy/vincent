@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Events\Registered;
 use App\Http\Requests\User\ApproveRequest;
 use App\Http\Requests\User\EmailApproveRequest;
+use App\Http\Requests\User\RoleUpdateRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Verified;
@@ -31,7 +32,7 @@ class UserController extends Controller
         $user->approved = true;
         $user->save();
 
-        return redirect('/admins/panel/users');
+        return redirect()->back()->with('message', 'user has been approved');
     }
 
     public function emailApprove(EmailApproveRequest $request)
@@ -54,7 +55,15 @@ class UserController extends Controller
     {
         $user->delete();
 
-        return redirect('/admins/panel/users');
+        return redirect()->back()->with('message', 'user has been deleted');
+    }
+
+    public function roleUpdate(Request $request, User $user)
+    {
+        $user->role_id = $request->role_id;
+        $user->save();
+
+        return redirect()->back()->with('message', 'role has been updated');
     }
 
 

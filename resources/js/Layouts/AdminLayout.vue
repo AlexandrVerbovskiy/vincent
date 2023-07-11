@@ -5,6 +5,7 @@ import HeaderNavLink from "@/Components/Nifty/Links/HeaderNavLink.vue";
 import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
 import {Head, Link} from '@inertiajs/vue3';
 import AdminNavigationMenu from "@/Pages/Navigation/AdminNavigationMenu.vue";
+import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
 defineProps({
 
@@ -12,6 +13,8 @@ defineProps({
 </script>
 
 <template>
+    <FleshMessage></FleshMessage>
+
     <div id="root" class="root hd--expanded mn--min">
         <header class="header">
             <div class="header__inner">
