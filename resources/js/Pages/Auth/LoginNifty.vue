@@ -39,7 +39,7 @@ const submit = () => {
         >
             <div class="text-center">
                 <h1 class="h3">Account Login</h1>
-                <p>Sign In to your account</p>
+                <p>ADA (Auswaste Digital Assistant)</p>
             </div>
 
             <div v-if="status" class="mb-4 font-medium text-sm text-red-600">

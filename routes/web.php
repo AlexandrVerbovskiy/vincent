@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
 use App\Mail\UserEmailConfirmation;
+use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -30,7 +31,7 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-
+    dd(User::with('role')->get()->toArray());
 });
 
 Route::get('/dashboard', function () {

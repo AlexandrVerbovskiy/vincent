@@ -40,7 +40,9 @@ defineProps({
                         <div>
                             <div><b>First Name:</b> {{ user.first_name}}</div>
                             <div><b>Last Name:</b> {{user.last_name}}</div>
-                            <div><b>Email:</b> {{ user.email }}</div>
+                            <div><b>Email:</b> {{ user.email }}</div><br>
+
+                            <div><b>Chosen role:</b> {{ user.role.title }}</div>
 
                             <Alert v-if="!$page.props.auth.user_approved" :text="`Awaiting confirmation from admin`" class="mt-5" style="width: 50%"/>
                         </div>

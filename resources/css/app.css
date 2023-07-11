@@ -59,7 +59,7 @@ a {
     visibility: visible;
 }
 
-.status-msg{
+.status-msg {
     font-size: 16px;
     margin-top: 18px;
     margin-bottom: auto;
@@ -69,12 +69,12 @@ a {
     color: whitesmoke !important;
 }
 
-.profile-container{
+.profile-container {
     width: 80%;
     height: 70vh;
 }
 
-.profile-header{
+.profile-header {
     align-self: self-start;
     padding-left: 195px;
     margin-top: 30px;
@@ -82,16 +82,16 @@ a {
     font-size: 40px;
 }
 
-.profile-tabs{
+.profile-tabs {
     width: 15%;
 }
 
-.profile-content{
+.profile-content {
     width: 85%;
     height: 70vh;
 }
 
-.form-message{
+.form-message {
     margin: 15px 0 0;
     height: 40px !important;
     display: flex;
@@ -100,7 +100,7 @@ a {
     justify-content: center;
 }
 
-.reset-password-save{
+.reset-password-save {
     width: 50%;
     display: flex;
     flex-direction: column;
@@ -109,8 +109,20 @@ a {
     justify-content: center;
 }
 
-.reset-password-footer{
+.reset-password-footer {
     display: flex;
     align-items: center;
     flex-direction: column;
 }
+
+
+/*table*/
+span.header.direction-left {
+    background-color: white;
+    color: black;
+    font-size: 14px;
+    display: flex;
+}
+
+
+/*end - table*/

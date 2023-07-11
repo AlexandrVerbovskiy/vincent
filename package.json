@@ -20,6 +20,7 @@
     },
     "dependencies": {
         "@mdi/font": "^7.2.96",
+        "vue3-easy-data-table": "^1.5.47",
         "vuetify": "^3.3.6"
     }
 }

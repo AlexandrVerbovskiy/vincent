@@ -12,14 +12,14 @@ class AdminController extends Controller
     public function index(IndexRequest $request)
     {
         return Inertia::render('Admin/AdminPanel',[
-            'users' => User::all(),
+            'users' => User::with('role')->get(),
         ]);
     }
 
     public function getUsers(IndexRequest $request)
     {
         return Inertia::render('Admin/Tables/UsersTable',[
-            'users' => User::all(),
+            'users' => User::with('role')->get(),
         ]);
     }
 }
