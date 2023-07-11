@@ -8,6 +8,7 @@ use App\Jobs\Mail\SendMailJob;
 use App\Mail\SendPassword;
 use App\Models\Role;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
@@ -39,6 +40,7 @@ class AdminController extends Controller
             'role_id' => $request->role_id,
             'password' => Hash::make($request->password),
             'approved' => true,
+            'email_verified_at' => Carbon::now(),
         ]);
 
         if ($user){
