@@ -26,7 +26,7 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'approved' => false,
             'role_id' => rand(1,8),
-            'password' => Hash::make('password'), // password
+            'password' => Hash::make('123123123'), // password
             'remember_token' => Str::random(10),
         ];
     }
