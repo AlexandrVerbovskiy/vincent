@@ -16,10 +16,6 @@ defineProps({
 
 const { props } = usePage();
 
-onMounted(() => {
-    console.log(props.roles);
-});
-
 const form = useForm({
     role_id: '',
     first_name: '',
@@ -42,6 +38,9 @@ const submit = () => {
     });
 };
 
+onMounted(() => {
+
+});
 </script>
 
 <template>

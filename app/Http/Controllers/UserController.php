@@ -58,7 +58,7 @@ class UserController extends Controller
         return redirect()->back()->with('message', 'user has been deleted');
     }
 
-    public function roleUpdate(Request $request, User $user)
+    public function chooseRole(Request $request, User $user)
     {
         $user->role_id = $request->role_id;
         $user->save();

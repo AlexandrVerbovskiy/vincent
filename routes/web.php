@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
@@ -44,14 +45,20 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/users/approve', [UserController::class, 'approve'])->name('user.approve');
+    Route::get('/users/choose/role', [UserController::class, 'chooseRole'])->name('user.choose.role');
     Route::delete('/users/delete/{user}', [UserController::class, 'delete'])->name('user.delete');
     Route::put('/users/approve/{user}', [UserController::class, 'adminApprove'])->name('user.admin.approve');
-    Route::put('/users/role/update/{user}', [UserController::class, 'roleUpdate'])->name('user.role.update');
 
+
+    Route::put('/users/role/update/{user}', [AdminController::class, 'userRoleUpdate'])->name('user.role.update');
     Route::get('/admins/panel',[AdminController::class,'index'])->name('admin.index');
     Route::get('/admins/panel/users',[AdminController::class,'getUsers'])->name('admin.users');
 
     Route::post('/admins/create/user',[AdminController::class,'createUser'])->name('admin.create.user');
+
+    Route::post('/social/select/role/{user}', [SocialController::class, 'selectRole'])->name('social.select.role');
+
+    Route::post('/mails/users/invitation', [MailController::class, 'sendInvitationForUsers'])->name('mail.users.invitation');
 });
 
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');

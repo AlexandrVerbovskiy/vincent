@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\Mail\MailToUserJob;
 use App\Jobs\Mail\SendMailJob;
 use App\Mail\SendPassword;
+use App\Models\Role;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Verified;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 use Laravel\Socialite\Facades\Socialite;
 
 class SocialController extends Controller
@@ -32,7 +36,7 @@ class SocialController extends Controller
             $firstName = $googleData->user['given_name'];
         }
 
-        if (array_key_exists('family_name',$googleData->user) && $googleData->user['family_name'] !== null) {
+        if (array_key_exists('family_name', $googleData->user) && $googleData->user['family_name'] !== null) {
             $lastName = $googleData->user['family_name'];
         }
 
@@ -53,8 +57,13 @@ class SocialController extends Controller
             ]);
 
         if ($user->wasRecentlyCreated) {
-            event(new Verified($user));
-            SendMailJob::dispatch(new SendPassword($user, $password));
+            Auth::login($user);
+            MailToUserJob::dispatch(new SendPassword($user, $password));
+
+            return Inertia::render('Auth/ChooseRole', [
+                'roles' => Role::all(),
+                'user' => $user,
+            ]);
         } else {
             $user->first_name = $firstName;
             $user->last_name = $lastName;
@@ -63,6 +72,16 @@ class SocialController extends Controller
         Auth::login($user);
 
         return redirect(RouteServiceProvider::HOME);
+    }
+
+    public function selectRole(Request $request, User $user)
+    {
+        $user->role_id = $request->input('role_id');
+        $user->save();
+
+        event(new Verified($user));
+
+        return redirect()->route('profile.edit');
     }
 
 }

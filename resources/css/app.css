@@ -183,3 +183,30 @@ span.header.direction-left {
     margin-left: 18px;
     margin-top: 12px;
 }
+
+.table-searcher{
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: white;
+}
+
+.form-select input:focus{
+    box-shadow: none;
+}
+
+.v-autocomplete__selection span {
+    border-radius: 0.4375rem;
+    padding: 0.35em 0.65em;
+    background-color: var(--bs-comp-active-bg);
+    color: var(--bs-comp-active-color);
+    font-weight: 400;
+    line-height: 1;
+    height: auto;
+}
+
+.v-field__input input:focus{
+    box-shadow: none;
+}
+

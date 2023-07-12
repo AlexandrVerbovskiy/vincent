@@ -26,7 +26,7 @@ class AdminController extends Controller
     public function getUsers(IndexRequest $request)
     {
         return Inertia::render('Admin/Tables/UsersTable',[
-            'users' => User::with('role')->get(),
+            'users' => User::with('role')->orderBy('created_at', 'desc')->get(),
             'roles' => Role::all(),
         ]);
     }
@@ -47,5 +47,13 @@ class AdminController extends Controller
             SendMailJob::dispatch(new SendPassword($user, $request->password));
             return redirect()->back()->with('message', 'user has been created');
         }
+    }
+
+    public function userRoleUpdate(Request $request, User $user)
+    {
+        $user->role_id = $request->role_id;
+        $user->save();
+
+        return redirect()->back()->with('message', 'role has been updated');
     }
 }
