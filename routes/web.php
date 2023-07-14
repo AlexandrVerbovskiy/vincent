@@ -47,7 +47,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/approve', [UserController::class, 'approve'])->name('user.approve');
     Route::get('/users/choose/role', [UserController::class, 'chooseRole'])->name('user.choose.role');
     Route::delete('/users/delete/{user}', [UserController::class, 'delete'])->name('user.delete');
-    Route::put('/users/approve/{user}', [UserController::class, 'adminApprove'])->name('user.admin.approve');
+    Route::put('/users/approve/{user}', [UserController::class, 'userActivation'])->name('user.admin.approve');
+    Route::put('/users/not-approve/{user}', [UserController::class, 'userDeactivation'])->name('user.admin.not.approve');
 
 
     Route::put('/users/role/update/{user}', [AdminController::class, 'userRoleUpdate'])->name('user.role.update');

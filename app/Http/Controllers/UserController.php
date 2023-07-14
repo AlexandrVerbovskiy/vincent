@@ -26,13 +26,21 @@ class UserController extends Controller
             'status' => 'User has been approved',
         ]);
     }
-    public function adminApprove(User $user)
+    public function userActivation(User $user)
     {
         $user->token_approve = null;
         $user->approved = true;
         $user->save();
 
-        return redirect()->back()->with('message', 'user has been approved');
+        return redirect()->back()->with('message', 'user status has been changed to active');
+    }
+
+    public function userDeactivation(User $user)
+    {
+        $user->approved = false;
+        $user->save();
+
+        return redirect()->back()->with('message', 'user status has been changed to not active');
     }
 
     public function emailApprove(EmailApproveRequest $request)

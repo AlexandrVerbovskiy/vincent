@@ -1,5 +1,11 @@
 <script setup>
-import { inject } from 'vue';
+import {inject, onMounted} from 'vue';
+
+const props = defineProps({
+    selectedUsers: {
+        type: Object,
+    }
+})
 
 const handleSendMails = inject('sendMails');
 

@@ -19,12 +19,12 @@ defineProps({
 
 <template>
     <li class="nav-item has-sub">
-        <a href="#" class="mininav-toggle nav-link collapsed">
+        <a href="#" class="mininav-toggle nav-link">
             <span style="font-size: 25px" :class="img"></span>
             <span style="font-size: 16px" class="nav-label ms-1">{{ title }}</span>
         </a>
 
-        <ul class="mininav-content nav collapse" style="">
+        <ul class="mininav-content nav collapse show" style="">
             <li v-for="tab in tabs" class="nav-item">
                 <Link :href="tab.link" class="nav-link"><span :class="tab.icon" ></span> {{ tab.title }}</Link>
             </li>

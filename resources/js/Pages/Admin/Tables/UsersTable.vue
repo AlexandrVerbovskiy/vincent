@@ -7,7 +7,6 @@ import ScrollableSelect from "@/Components/Modal/ScrollableRoleSelect.vue";
 import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
 import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
 import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
-import PrimaryButton from "@/Components/PrimaryButton.vue";
 
 const props = defineProps({
     users: {
@@ -19,12 +18,13 @@ const props = defineProps({
 });
 
 const itemsSelected = ref([]);
+const isItemsSelectedEmpty = ref(true);
 
-var form = useForm({
+let form = useForm({
     id: 1,
 });
 
-var selectedUser = useForm({
+let selectedUser = useForm({
     users: {},
 });
 
@@ -34,7 +34,7 @@ const headers = [
     {text: "Last Name", value: "last_name", sortable: true},
     {text: "Email", value: "email"},
     {text: "Role", value: "role.title", sortable: true},
-    {text: "Approve", value: "approved", sortable: true},
+    {text: "Active", value: "approved", sortable: true},
     {text: "Delete", value: "delete"},
 ];
 
@@ -60,8 +60,10 @@ function destroy(id) {
     }
 }
 
-function approve(id) {
-    if (confirm("Are you sure you want to Approve")) {
+function approve(id, isActive) {
+    if (isActive === 1){
+        form.put(route('user.admin.not.approve', {id}));
+    }else {
         form.put(route('user.admin.approve', {id}));
     }
 }
@@ -82,6 +84,14 @@ const handleSendMails = () => {
     });
 };
 
+watch(() => itemsSelected.value < 1, (newValue) => {
+    if (!newValue){
+        isItemsSelectedEmpty.value = false;
+    }else {
+        isItemsSelectedEmpty.value = true;
+    }
+});
+
 provide('sendMails', handleSendMails);
 </script>
 
@@ -90,8 +100,7 @@ provide('sendMails', handleSendMails);
 
     <AdminLayout>
         <HeaderTable :title="`users`">
-            <SendMailsButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing"
-                             @sendMails="handleSendMails"></SendMailsButton>
+            <SendMailsButton :disabled="isItemsSelectedEmpty"  @sendMails="handleSendMails"></SendMailsButton>
             <CreateNewUserModal :roles="roles"/>
         </HeaderTable>
 
@@ -128,8 +137,8 @@ provide('sendMails', handleSendMails);
                 buttons-pagination
                 :headers="headers"
                 :items="users"
-                :rows-per-page="15"
-                :rows-items="[15,30,45]"
+                :rows-per-page="10"
+                :rows-items="[10,20,30,40,50]"
                 :search-field="searchField"
                 :search-value="searchValue"
             >
@@ -146,22 +155,7 @@ provide('sendMails', handleSendMails);
                 </template>
 
                 <template #item-approved="item">
-                    <button
-                        v-if="!item.approved"
-                        style="width: 85px;padding: 5px;"
-                        class="btn btn-info"
-                        @click="approve(item.id)"
-                    >
-                        Approve
-                    </button>
-                    <button
-                        v-else
-                        class="btn btn-success"
-                        style="width: 85px;padding: 5px;"
-                        disabled
-                    >
-                        Approved
-                    </button>
+                    <v-switch hide-details @change="approve(item.id,item.approved)" :model-value="item.approved === 1" color="success"></v-switch>
                 </template>
 
                 <template #item-delete="item">
