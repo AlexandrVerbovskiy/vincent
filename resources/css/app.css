@@ -175,6 +175,7 @@ span.header.direction-left {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
 }
 
 .modal-create-user{
@@ -184,19 +185,33 @@ span.header.direction-left {
     margin-top: 12px;
 }
 
+
+/* search bar */
 .table-searcher{
     display: flex;
     align-content: center;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     background-color: white;
+    height: 75px;
 }
 
-.form-select input:focus{
-    box-shadow: none;
+.my-autocomplete {
+
 }
 
-.v-autocomplete__selection span {
+.my-autocomplete .v-input__control {
+    width: 520px;
+}
+
+.my-autocomplete .v-field__input {
+    padding: 0 0 0 7px;
+    display: flex;
+    align-content: center;
+    background: white;
+}
+
+.my-autocomplete .v-autocomplete__selection span {
     border-radius: 0.4375rem;
     padding: 0.35em 0.65em;
     background-color: var(--bs-comp-active-bg);
@@ -206,7 +221,30 @@ span.header.direction-left {
     height: auto;
 }
 
-.v-field__input input:focus{
+.my-autocomplete .v-field__input input:focus{
     box-shadow: none;
 }
 
+.custom-table{
+    padding: 17px;
+    width: 100%;
+}
+
+
+/* autocomplete input select */
+.nifty-autocomplete .v-input__control .v-field {
+    height: 37.59px;
+    display: flex;
+    align-items: center;
+}
+
+.v-input__control .v-field__field .v-field__input input {
+   box-shadow: none;
+}
+
+/* end */
+
+.customize-table {
+    --easy-table-header-font-size: 14px;
+    --easy-table-header-height: 10%;
+}

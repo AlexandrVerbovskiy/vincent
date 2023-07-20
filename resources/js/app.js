@@ -7,7 +7,6 @@ import '../css/nifty/bootstrap.css';
 import '../css/nifty/demo-icons.css';
 import '../css/nifty/demo-settings.css';
 import '../css/nifty/nifty.css';
-import '../css/nifty/tagin.css';
 import '../css/nifty/bootstrap5-tags.min.css';
 
 import {createApp, h} from 'vue';

@@ -177,9 +177,8 @@ onMounted(() => {
         };
 
 
-        el._mainnav.target.toggler = el;
-        el._mainnav.target.addEventListener( "show.bs.collapse", bsCollapseShow );
-        el._mainnav.target.addEventListener( "shown.bs.collapse", bsCollapseShow );
+
+
     }
 
 
@@ -261,29 +260,31 @@ onMounted(() => {
                 miniNavToggler.addEventListener( "click", toggleContent );
                 [ "mouseenter", "touchend"].forEach( evt => miniNavToggler.removeEventListener( evt, toggleContent ));
 
-                if( miniNavToggler._mainnav.target.popper != null ) {
-                    miniNavToggler._mainnav.target.popper.setOptions({
-                        scroll: false,
-                        resize: false
-                    });
-                    miniNavToggler._mainnav.target.popper.destroy();
-                }
+                // if( miniNavToggler._mainnav.target.popper != null ) {
+                //     miniNavToggler._mainnav.target.popper.setOptions({
+                //         scroll: false,
+                //         resize: false
+                //     });
+                //     miniNavToggler._mainnav.target.popper.destroy();
+                // }
 
-                miniNavToggler._mainnav.target.addEventListener( "hide.bs.collapse", bsCollapseHide );
+                // miniNavToggler._mainnav.target.addEventListener( "hide.bs.collapse", bsCollapseHide );
 
             } else {
 
                 // Hide all submenus
                 miniNavContentsCollapse.map( async sm => sm.hide() );
 
+                if (miniNavToggler._mainnav.target){
+                    miniNavToggler._mainnav.target.popper = Popper.createPopper( miniNavToggler, miniNavToggler._mainnav.target, popperOptions);
+                    miniNavToggler.removeEventListener( "click", toggleContent );
+                    [ "mouseenter", "touchend"].forEach( evt => miniNavToggler.addEventListener( evt, toggleContent ));
 
-                miniNavToggler._mainnav.target.popper = Popper.createPopper( miniNavToggler, miniNavToggler._mainnav.target, popperOptions);
-                miniNavToggler.removeEventListener( "click", toggleContent );
-                [ "mouseenter", "touchend"].forEach( evt => miniNavToggler.addEventListener( evt, toggleContent ));
 
+                    // Hide all submenus when clicked outside of the main menu.
+                    miniNavToggler._mainnav.target.removeEventListener( "hide.bs.collapse", bsCollapseHide );
+                }
 
-                // Hide all submenus when clicked outside of the main menu.
-                miniNavToggler._mainnav.target.removeEventListener( "hide.bs.collapse", bsCollapseHide );
             }
         });
     };

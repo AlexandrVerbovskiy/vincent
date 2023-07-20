@@ -38,15 +38,13 @@ const headers = [
     {text: "Delete", value: "delete"},
 ];
 
-const searchItems = [
-    {name: 'id'},
-    {name: 'first_name'},
-    {name: 'last_name'},
-    {name: 'email'},
-    {name: 'role'},
-];
-
-const searchField = ref([]);
+const searchField = ref([
+    'id',
+    'first_name',
+    'last_name',
+    'email',
+    'role',
+]);
 
 const searchValue = ref("");
 
@@ -104,32 +102,10 @@ provide('sendMails', handleSendMails);
             <CreateNewUserModal :roles="roles"/>
         </HeaderTable>
 
-        <div style="padding: 17px">
+        <div class="custom-table">
             <div class="table-searcher">
-                <div>
-                    <v-autocomplete
-                        hide-details
-                        v-model="searchField"
-                        :disabled="isUpdating"
-                        :items="searchItems"
-                        chips
-                        closable-chips
-                        color="blue-grey-lighten-2"
-                        item-title="name"
-                        item-value="name"
-                        multiple
-                    >
-                        <template v-slot:item="{ props, item }">
-                            <v-list-item
-                                v-bind="props"
-                                :title="item?.raw?.name"
-                            ></v-list-item>
-                        </template>
-                    </v-autocomplete>
-                </div>
-                <div>
-                    <span>search value: </span>
-                    <input type="text" v-model="searchValue">
+                <div class="form-group">
+                    <input style="width: 250px; margin-left: 24px;" type="text" v-model="searchValue" placeholder="Search in table..." class="form-control" autocomplete="off">
                 </div>
             </div>
             <Vue3EasyDataTable

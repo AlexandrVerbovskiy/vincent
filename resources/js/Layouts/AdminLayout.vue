@@ -68,7 +68,7 @@ defineProps({
         <nav v-if="$page.props.auth.user_approved" id="mainnav-container" class="mainnav">
             <div class="mainnav__inner">
 
-                <AdminNavigationMenu/>
+                <AdminNavigationMenu />
                 <!-- Bottom navigation menu -->
 <!--                <div class="mainnav__bottom-content border-top pb-2">-->
 <!--                    <ul id="mainnav" class="mainnav__menu nav flex-column">-->
