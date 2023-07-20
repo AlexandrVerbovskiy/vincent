@@ -13,6 +13,7 @@ use App\Models\Parties\Party;
 use App\Models\Street;
 use Inertia\Inertia;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Dompdf\Dompdf;
 
 class PartyController extends Controller
 {
@@ -51,10 +52,16 @@ class PartyController extends Controller
 //        $models = Party::with('city', 'country', 'street')->limit(100)->get();
         $models = DB::table('parties_template')->get();
 
-//        dd($models);
+        $html = view('pdf.test', compact('models'))->render();
 
-        $pdf = PDF::loadView('pdf.test', compact('models'))->setPaper('A4', 'landscape');;
+        $dompdf = new Dompdf();
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+        $dompdf->stream();
 
-        return $pdf->download('your_model_data.pdf');
+//        dd($models)
+
+//        $pdf = PDF::loadView('pdf.test', compact('models'))->setPaper('A4', 'landscape');
     }
 }

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Street;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -15,5 +16,14 @@ class DatabaseSeeder extends Seeder
     {
 //        User::factory()->count(50)->create();
         $this->call(RolesSeeder::class);
+        $this->call(UsersTableSeeder::class);
+
+        exec('app:fill-db-countries-and-cities');
+
+        $this->call(StreetsSeeder::class);
+        $this->call(PartySeeder::class);
+
+
+
     }
 }
