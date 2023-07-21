@@ -6,6 +6,7 @@ use App\Http\Requests\Admin\CreateUserRequest;
 use App\Http\Requests\Admin\IndexRequest;
 use App\Jobs\Mail\SendMailJob;
 use App\Mail\SendPassword;
+use App\Models\Country;
 use App\Models\Role;
 use App\Models\User;
 use Carbon\Carbon;
@@ -18,16 +19,36 @@ class AdminController extends Controller
     public function index(IndexRequest $request)
     {
         return Inertia::render('Admin/AdminPanel',[
-            'users' => User::with('role')->get(),
             'roles' => Role::all(),
         ]);
     }
 
+    public function get(Request $request)
+    {
+        $page = $request->input('page');
+        $limit = $request->input('rowsPerPage');
+        $sortBy =  $request->input('sortBy');
+        $sortType =  $request->input('sortType');
+        $searchValue = $request->input('searchValue');
+
+        $query = User::with('role');
+
+        if ($searchValue){
+            foreach ($searchValue as $key => $value) {
+                $query->where($key, 'like', '%' . $value . '%');
+            }
+        }
+
+        $parties = $query->orderBy($sortBy, $sortType)->paginate($limit, ['*'], 'page', $page);
+
+        return response()->json($parties);
+    }
+
     public function getUsers(IndexRequest $request)
     {
-        return Inertia::render('Admin/Tables/UsersTable',[
-            'users' => User::with('role')->orderBy('created_at', 'desc')->get(),
+        return Inertia::render('Admin/Tables/UsersTableTest',[
             'roles' => Role::all(),
+            'countries' => Country::all(),
         ]);
     }
 

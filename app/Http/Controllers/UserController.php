@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\Registered;
+use App\Exports\UserExport;
 use App\Http\Requests\User\ApproveRequest;
 use App\Http\Requests\User\EmailApproveRequest;
-use App\Http\Requests\User\RoleUpdateRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
@@ -74,5 +73,13 @@ class UserController extends Controller
         return redirect()->back()->with('message', 'role has been updated');
     }
 
+    public function exportUserToExel(Request $request)
+    {
+        $sortType = $request->input('sortType');
+        $sortBy= $request->input('sortBy');
 
+        $fileName = 'party_' . now() .'.xlsx';
+
+        return Excel::download(new UserExport($sortType,$sortBy), $fileName);
+    }
 }

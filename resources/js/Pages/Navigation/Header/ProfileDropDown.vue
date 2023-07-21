@@ -42,7 +42,7 @@ onMounted(() => {
                         <i class="demo-pli-male fs-5 me-2"></i> Profile
                     </Link>
 
-                    <Link v-if="page.props.ability.isAdmin" class="list-group-item list-group-item-action" :href="route('admin.users')">
+                    <Link v-if="page.props.ability.isAdmin" class="list-group-item list-group-item-action" :href="route('admin.index')">
                         <i class="mdi mdi-security fs-5 me-2"></i> Admin Panel
                     </Link>
 

@@ -1,23 +1,15 @@
 <?php
 
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use App\Mail\UserEmailConfirmation;
-use App\Models\City;
-use App\Models\Country;
 use App\Models\Parties\Party;
-use App\Models\User;
-use GuzzleHttp\Client;
 use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -38,7 +30,33 @@ Route::get('/', function () {
     ]);
 })->name('home')->middleware('approved');
 
-Route::get('/test', [PartyController::class, 'exportPartyExel']);
+Route::get('/test', function () {
+
+    $searchValue = [
+        'parties_template.name' => 'nep',
+        'cities.name' => 'nep',
+        'countries.name' => 'nep',
+    ];
+
+    $query = Party::join('countries', 'countries.id', '=', 'parties_template.country_id')
+        ->join('cities', 'cities.id', '=', 'parties_template.city_id')
+        ->join('streets', 'streets.id', '=', 'parties_template.street_id')
+        ->select('parties_template.*', 'countries.name as country_name','cities.name as city_name','streets.name as street_name');
+
+    if ($searchValue){
+        foreach ($searchValue as $key => $value) {
+            $query->where($key, 'like', '%' . $value . '%');
+        }
+    }
+
+    $parties = $query->orderBy('name', 'asc')->paginate(15, ['*'], 'page', 1);
+
+    dd($parties);
+});
+
+Route::get('/test2', function (Request $request) {
+    dd($request->input());
+});
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -56,6 +74,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/users/not-approve/{user}', [UserController::class, 'userDeactivation'])->name('user.admin.not.approve');
     Route::put('/users/role/update/{user}', [AdminController::class, 'userRoleUpdate'])->name('user.role.update');
 
+    Route::post('/users/get', [AdminController::class, 'get'])->name('users.get');
     Route::get('/admins/panel', [AdminController::class, 'index'])->name('admin.index');
     Route::get('/admins/panel/users', [AdminController::class, 'getUsers'])->name('admin.users');
     Route::post('/admins/create/user', [AdminController::class, 'createUser'])->name('admin.create.user');
@@ -66,9 +85,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/party', [PartyController::class, 'index'])->name('party.index');
     Route::post('/party', [PartyController::class, 'store'])->name('party.store');
+    Route::post('/party/get', [PartyController::class, 'get'])->name('party.get');
 
-    Route::get('/party/export/excel',[PartyController::class,'exportPartyExel'])->name('export.party.excel');
-    Route::get('/party/export/pdf',[PartyController::class,'exportPartyPdf'])->name('export.party.pdf');
+    Route::get('/party/export/excel', [PartyController::class, 'exportPartyExel'])->name('export.party.excel');
+    Route::get('/user/export/excel', [UserController::class, 'exportUserToExel'])->name('export.user.excel');
 });
 
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');

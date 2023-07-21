@@ -101,7 +101,7 @@ defineProps({
         </nav>
         <nav v-else ></nav>
 
-        <div class="">
+        <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 sm:justify-center">
             <slot/>
         </div>
     </div>

@@ -15,7 +15,7 @@ class PartyExport implements FromCollection, WithHeadings, WithMapping
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function __construct(string $sortType, string $sortBy)
+    public function __construct(string $sortType = 'asc', string $sortBy = 'Name')
     {
         $this->sortBy = $sortBy;
         $this->sortType = $sortType;
@@ -23,17 +23,12 @@ class PartyExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        if ($this->sortType && $this->sortBy){
-            if ($this->sortType == 'desc') {
-                $collection = Party::with('city', 'country', 'street')->get()->sortByDesc($this->sortBy);
-            }else{
-                $collection = Party::with('city', 'country', 'street')->get()->sortBy($this->sortBy);
-            }
-        }else{
-            $collection = Party::with('city', 'country', 'street')->get();
-        }
-
-        return $collection;
+        return Party::join('countries', 'countries.id', '=', 'parties_template.country_id')
+            ->join('cities', 'cities.id', '=', 'parties_template.city_id')
+            ->join('streets', 'streets.id', '=', 'parties_template.street_id')
+            ->select('parties_template.*', 'countries.name as country_name','cities.name as city_name','streets.name as street_name')
+            ->orderBy($this->sortBy, $this->sortType)
+            ->get();
     }
 
     public function headings(): array
@@ -47,9 +42,9 @@ class PartyExport implements FromCollection, WithHeadings, WithMapping
         return [
             $model->code,
             $model->name,
-            $model->city->name,
-            $model->country->name,
-            $model->street->name,
+            $model->city_name,
+            $model->country_name,
+            $model->street_name,
             $model->email,
             $model->phone,
             $model->fax,

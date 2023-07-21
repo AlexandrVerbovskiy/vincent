@@ -2,16 +2,9 @@
 import MainLayout from "@/Layouts/MainLayout.vue";
 import PartyTable from "@/Pages/Tabs/Tables/PartyTable.vue";
 import {Head} from "@inertiajs/vue3";
-import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
-import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
-import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
-import AdminLayout from "@/Layouts/AdminLayout.vue";
+import PartyTableTest from "@/Pages/Tabs/Tables/PartyTableTest.vue";
 
 defineProps({
-    parties:{
-        type: Object,
-        required: true,
-    },
     countries:{
         type: Object,
         required: true,
@@ -23,7 +16,7 @@ defineProps({
     <Head title="Party"/>
 
     <MainLayout>
-        <PartyTable :countries="countries" :parties="parties"></PartyTable>
+        <PartyTable :countries="countries"></PartyTable>
     </MainLayout>
 </template>
 

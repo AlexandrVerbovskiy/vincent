@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Parties;
 
 use App\Exports\PartyExport;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Party\StoreRequest;
@@ -12,17 +11,38 @@ use App\Models\Country;
 use App\Models\Parties\Party;
 use App\Models\Street;
 use Inertia\Inertia;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Dompdf\Dompdf;
 
 class PartyController extends Controller
 {
     public function index()
     {
         return Inertia::render('Tabs/Parties/Party', [
-            'parties' => Party::with('country', 'city', 'street')->get(),
             'countries' => Country::all()->toArray(),
         ]);
+    }
+
+    public function get(Request $request)
+    {
+        $page = $request->input('page');
+        $limit = $request->input('rowsPerPage');
+        $sortBy =  $request->input('sortBy');
+        $sortType =  $request->input('sortType');
+        $searchValue = $request->input('searchValue');
+
+        $query = Party::join('countries', 'countries.id', '=', 'parties_template.country_id')
+            ->join('cities', 'cities.id', '=', 'parties_template.city_id')
+            ->join('streets', 'streets.id', '=', 'parties_template.street_id')
+            ->select('parties_template.*', 'countries.name as country_name','cities.name as city_name','streets.name as street_name');
+
+        if ($searchValue){
+            foreach ($searchValue as $key => $value) {
+                $query->where($key, 'like', '%' . $value . '%');
+            }
+        }
+
+        $parties = $query->orderBy($sortBy, $sortType)->paginate($limit, ['*'], 'page', $page);
+
+        return response()->json($parties);
     }
 
     public function store(StoreRequest $request)
@@ -46,22 +66,5 @@ class PartyController extends Controller
         $fileName = 'party_' . now() .'.xlsx';
 
         return Excel::download(new PartyExport($sortType,$sortBy), $fileName);
-    }
-    public function exportPartyPdf(Request $request)
-    {
-//        $models = Party::with('city', 'country', 'street')->limit(100)->get();
-        $models = DB::table('parties_template')->get();
-
-        $html = view('pdf.test', compact('models'))->render();
-
-        $dompdf = new Dompdf();
-        $dompdf->loadHtml($html);
-        $dompdf->setPaper('A4', 'landscape');
-        $dompdf->render();
-        $dompdf->stream();
-
-//        dd($models)
-
-//        $pdf = PDF::loadView('pdf.test', compact('models'))->setPaper('A4', 'landscape');
     }
 }

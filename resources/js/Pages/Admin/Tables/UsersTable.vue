@@ -1,32 +1,22 @@
 <script setup>
 import {Head, Link, useForm} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
-import Vue3EasyDataTable from "vue3-easy-data-table";
-import {onMounted, provide, ref, watch} from "vue";
 import ScrollableSelect from "@/Components/Modal/ScrollableRoleSelect.vue";
-import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
+import TableComponent from "@/Components/Table/TableComponent.vue";
+import {inject, provide, ref} from "vue";
+import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/CreateNewPartyModal.vue";
 import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
-import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
 
 const props = defineProps({
-    users: {
-        type: Object,
-    },
     roles: {
         type: Object,
+    },
+    countries: {
+        type: Object,
+        required: true,
     }
 });
-
-const itemsSelected = ref([]);
-const isItemsSelectedEmpty = ref(true);
-
-let form = useForm({
-    id: 1,
-});
-
-let selectedUser = useForm({
-    users: {},
-});
+const updateFromServer = ref(null);
 
 const headers = [
     {text: "ID", value: "id"},
@@ -37,31 +27,46 @@ const headers = [
     {text: "Active", value: "approved", sortable: true},
     {text: "Delete", value: "delete"},
 ];
+const searchItems = [
+    {name: 'ID', value: 'id'},
+    {name: 'First Name', value: 'first_name'},
+    {name: 'Last Name', value: 'last_name'},
+    {name: 'Email', value: 'email'},
+    {name: 'Role', value: 'role'},
+];
+const routes = {
+    get: 'users.get',
+    export: '/user/export/excel',
+};
+const customTableSlots = [
+    'item-role.title',
+    'item-approved',
+    'item-delete',
+];
 
-const searchField = ref([
-    'id',
-    'first_name',
-    'last_name',
-    'email',
-    'role',
-]);
+let form = useForm({
+    id: 1,
+});
 
-const searchValue = ref("");
-
-const isUpdating = ref(false);
-
-let timeout = null;
+let selectedUser = useForm({
+    users: {},
+});
 
 function destroy(id) {
     if (confirm("Are you sure you want to Delete")) {
-        form.delete(route('user.delete', {id}));
+        form.delete(route('user.delete', {id}), {
+            onSuccess: () => {
+                console.log('deleted')
+                handleUpdateFromServer();
+            }
+        })
     }
 }
 
 function approve(id, isActive) {
-    if (isActive === 1){
+    if (isActive === 1) {
         form.put(route('user.admin.not.approve', {id}));
-    }else {
+    } else {
         form.put(route('user.admin.approve', {id}));
     }
 }
@@ -82,68 +87,55 @@ const handleSendMails = () => {
     });
 };
 
-watch(() => itemsSelected.value < 1, (newValue) => {
-    if (!newValue){
-        isItemsSelectedEmpty.value = false;
-    }else {
-        isItemsSelectedEmpty.value = true;
-    }
-});
+function handleUpdateFromServer() {
+    updateFromServer.value = true;
+}
 
-provide('sendMails', handleSendMails);
+provide('updateFromServer', updateFromServer);
 </script>
 
 <template>
     <Head title="Users"/>
 
     <AdminLayout>
-        <HeaderTable :title="`users`">
-            <SendMailsButton :disabled="isItemsSelectedEmpty"  @sendMails="handleSendMails"></SendMailsButton>
-            <CreateNewUserModal :roles="roles"/>
-        </HeaderTable>
+        <TableComponent
+            :table-title="`users`"
+            :handleUpdateFromServer="handleUpdateFromServer"
+            :headers="headers"
+            :custom-slots="customTableSlots"
+            :routes="routes"
+            :search-items="searchItems"
+            :countries="countries"
+        >
+            <template #header-table>
+                <CreateNewUserModal :roles="roles"/>
+            </template>
 
-        <div class="custom-table">
-            <div class="table-searcher">
-                <div class="form-group">
-                    <input style="width: 250px; margin-left: 24px;" type="text" v-model="searchValue" placeholder="Search in table..." class="form-control" autocomplete="off">
-                </div>
-            </div>
-            <Vue3EasyDataTable
-                v-model:items-selected="itemsSelected"
-                buttons-pagination
-                :headers="headers"
-                :items="users"
-                :rows-per-page="10"
-                :rows-items="[10,20,30,40,50]"
-                :search-field="searchField"
-                :search-value="searchValue"
-            >
-                <template #item-role.title="item">
-                    <div style="gap: 15px" class="cell-content">
-                        <div style="width: 230px;">
-                            <div v-if="item.role">{{ item.role.title }}</div>
-                            <div v-else>------</div>
-                        </div>
-                        <div>
-                            <ScrollableSelect :user_id="item.id" :user_role="item.role" :roles="roles"/>
-                        </div>
+            <template #item-role.title="item">
+                <div style="gap: 15px" class="cell-content">
+                    <div style="width: 230px;">
+                        <div v-if="item.item.role">{{ item.item.role.title }}</div>
+                        <div v-else>------</div>
                     </div>
-                </template>
+                    <div>
+                        <ScrollableSelect :user_id="item.item.id" :user_role="item.role" :roles="roles"/>
+                    </div>
+                </div>
+            </template>
 
-                <template #item-approved="item">
-                    <v-switch hide-details @change="approve(item.id,item.approved)" :model-value="item.approved === 1" color="success"></v-switch>
-                </template>
+            <template #item-approved="item">
+                <v-switch hide-details @change="approve(item.item.id,item.item.approved)"
+                          :model-value="item.item.approved === 1" color="success"></v-switch>
+            </template>
 
-                <template #item-delete="item">
-                    <button
-                        class="mdi mdi-trash-can-outline"
-                        style="font-size: 25px"
-                        @click="destroy(item.id)"
-                    >
-                    </button>
-
-                </template>
-            </Vue3EasyDataTable>
-        </div>
+            <template #item-delete="item">
+                <button
+                    class="mdi mdi-trash-can-outline"
+                    style="font-size: 25px"
+                    @click="destroy(item.item.id)"
+                >
+                </button>
+            </template>
+        </TableComponent>
     </AdminLayout>
 </template>
