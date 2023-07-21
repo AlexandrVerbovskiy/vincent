@@ -12,6 +12,6 @@ class PartySeeder extends Seeder
      */
     public function run(): void
     {
-        Party::factory(50)->create();
+        Party::factory(500)->create();
     }
 }
