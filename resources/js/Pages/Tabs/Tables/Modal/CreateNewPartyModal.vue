@@ -165,6 +165,7 @@ watchEffect(() => {
 
                     </div>
                 </v-card-text>
+
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <button class="btn btn-primary btn-lg" :class="{ 'opacity-25': form.processing }"

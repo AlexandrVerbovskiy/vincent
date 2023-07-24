@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Parties;
 
 use App\Exports\PartyExport;
+use App\Http\Requests\Party\DeleteRequest;
+use App\Http\Requests\Party\UpdateRequest;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Controllers\Controller;
@@ -36,7 +38,7 @@ class PartyController extends Controller
 
         if ($searchValue){
             foreach ($searchValue as $key => $value) {
-                $query->where($key, 'like', '%' . $value . '%');
+                $query->where($key, 'like', "%$value%");
             }
         }
 
@@ -66,5 +68,26 @@ class PartyController extends Controller
         $fileName = 'party_' . now() .'.xlsx';
 
         return Excel::download(new PartyExport($sortType,$sortBy), $fileName);
+    }
+
+    public function delete(DeleteRequest $request, Party $party)
+    {
+        $party->delete();
+
+        return redirect()->back()->with('message', 'party has been deleted');
+    }
+
+    public function update(UpdateRequest $request, Party $party, Street $street)
+    {
+        $street = $street->firstOrCreate([
+            'name' => $request->validated('street'),
+        ]);
+
+        $data = $request->validated();
+        $data['street_id'] = $street->id;
+
+        $party->update($data);
+
+        return redirect()->back()->with('message', 'party has been updated');
     }
 }

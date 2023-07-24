@@ -100,7 +100,6 @@ provide('updateFromServer', updateFromServer);
     <AdminLayout>
         <TableComponent
             :table-title="`users`"
-            :handleUpdateFromServer="handleUpdateFromServer"
             :headers="headers"
             :custom-slots="customTableSlots"
             :routes="routes"

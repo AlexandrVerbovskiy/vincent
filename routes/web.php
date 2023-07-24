@@ -84,6 +84,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/mails/users/invitation', [MailController::class, 'sendInvitationForUsers'])->name('mail.users.invitation');
 
     Route::get('/party', [PartyController::class, 'index'])->name('party.index');
+    Route::put('/party/update/{party}', [PartyController::class, 'update'])->name('party.update');
+    Route::delete('/party/{party}', [PartyController::class, 'delete'])->name('party.delete');
     Route::post('/party', [PartyController::class, 'store'])->name('party.store');
     Route::post('/party/get', [PartyController::class, 'get'])->name('party.get');
 

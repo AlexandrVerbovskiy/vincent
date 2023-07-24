@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
     {
 //        User::factory()->count(50)->create();
         $this->call(RolesSeeder::class);
-        $this->call(UsersTableSeeder::class);
+        $this->call(UsersSeeder::class);
 
         exec('app:fill-db-countries-and-cities');
 

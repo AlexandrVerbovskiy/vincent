@@ -3,9 +3,8 @@ import {Head, Link, useForm} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import ScrollableSelect from "@/Components/Modal/ScrollableRoleSelect.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
-import {inject, provide, ref} from "vue";
-import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/CreateNewPartyModal.vue";
 import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const props = defineProps({
     roles: {
@@ -16,7 +15,6 @@ const props = defineProps({
         required: true,
     }
 });
-const updateFromServer = ref(null);
 
 const headers = [
     {text: "ID", value: "id"},
@@ -44,24 +42,9 @@ const customTableSlots = [
     'item-delete',
 ];
 
-let form = useForm({
-    id: 1,
-});
-
 let selectedUser = useForm({
     users: {},
 });
-
-function destroy(id) {
-    if (confirm("Are you sure you want to Delete")) {
-        form.delete(route('user.delete', {id}), {
-            onSuccess: () => {
-                console.log('deleted')
-                handleUpdateFromServer();
-            }
-        })
-    }
-}
 
 function approve(id, isActive) {
     if (isActive === 1) {
@@ -86,12 +69,6 @@ const handleSendMails = () => {
         },
     });
 };
-
-function handleUpdateFromServer() {
-    updateFromServer.value = true;
-}
-
-provide('updateFromServer', updateFromServer);
 </script>
 
 <template>
@@ -100,7 +77,6 @@ provide('updateFromServer', updateFromServer);
     <AdminLayout>
         <TableComponent
             :table-title="`users`"
-            :handleUpdateFromServer="handleUpdateFromServer"
             :headers="headers"
             :custom-slots="customTableSlots"
             :routes="routes"
@@ -118,23 +94,28 @@ provide('updateFromServer', updateFromServer);
                         <div v-else>------</div>
                     </div>
                     <div>
-                        <ScrollableSelect :user_id="item.item.id" :user_role="item.role" :roles="roles"/>
+                        <ScrollableSelect
+                            :user_id="item.item.id"
+                            :user_role="item.role"
+                            :roles="roles"
+                        />
                     </div>
                 </div>
             </template>
 
             <template #item-approved="item">
-                <v-switch hide-details @change="approve(item.item.id,item.item.approved)"
-                          :model-value="item.item.approved === 1" color="success"></v-switch>
+                <v-switch
+                    hide-details
+                    @change="approve(item.item.id,item.item.approved)"
+                    :model-value="item.item.approved === 1" color="success"
+                ></v-switch>
             </template>
 
             <template #item-delete="item">
-                <button
-                    class="mdi mdi-trash-can-outline"
-                    style="font-size: 25px"
-                    @click="destroy(item.item.id)"
-                >
-                </button>
+                <DeleteButton
+                    :path="`user.delete`"
+                    :id="item.item.id"
+                ></DeleteButton>
             </template>
         </TableComponent>
     </AdminLayout>

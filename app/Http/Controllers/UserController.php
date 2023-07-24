@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Exports\UserExport;
+use App\Http\Requests\User\ActivateRequest;
 use App\Http\Requests\User\ApproveRequest;
+use App\Http\Requests\User\DeactivateRequest;
 use App\Http\Requests\User\EmailApproveRequest;
 use App\Models\User;
 use Carbon\Carbon;
@@ -25,7 +27,7 @@ class UserController extends Controller
             'status' => 'User has been approved',
         ]);
     }
-    public function userActivation(User $user)
+    public function userActivation(ActivateRequest $request,User $user)
     {
         $user->token_approve = null;
         $user->approved = true;
@@ -34,7 +36,7 @@ class UserController extends Controller
         return redirect()->back()->with('message', 'user status has been changed to active');
     }
 
-    public function userDeactivation(User $user)
+    public function userDeactivation(DeactivateRequest $request, User $user)
     {
         $user->approved = false;
         $user->save();

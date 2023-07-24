@@ -1,10 +1,8 @@
 <script setup>
-import {Head, Link, useForm} from '@inertiajs/vue3';
 import Vue3EasyDataTable from "vue3-easy-data-table";
 import {computed, inject, onMounted, provide, ref, watch} from "vue";
 import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
-import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/CreateNewPartyModal.vue";
-import TableSearcher from "@/Pages/Tabs/Tables/TableSearcher.vue";
+import TableSearcher from "@/Pages/Tabs/Tables/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
 
 const props = defineProps({
@@ -36,7 +34,7 @@ const props = defineProps({
     }
 
 });
-const updateFromServer = inject('updateFromServer');
+const updated = ref(null);
 
 const timer = ref(false);
 const loading = ref(false);
@@ -45,7 +43,6 @@ const searchField = ref({});
 const searchValue = ref('');
 const items = ref([]);
 
-const sortOptions = ref([]);
 const serverItemsLength = ref(0);
 const serverOptions = ref({
     page: 1,
@@ -56,6 +53,13 @@ const serverOptions = ref({
 });
 
 const loadFromServer = async () => {
+
+    if (searchValue.value.length < 1) {
+        serverOptions.value.searchValue = {};
+    }else {
+        updateServerOptions();
+    }
+
     loading.value = true;
 
     try {
@@ -69,17 +73,7 @@ const loadFromServer = async () => {
     loading.value = false;
 };
 const onSearchValueUpdated = (newValue) => {
-    serverOptions.value.searchValue = newValue;
-
-    let arrayFields = Object.values(searchField.value);
-
-    let formattedObject = arrayFields.reduce((obj, key) => {
-        let parts = key.split(".");
-        obj[key] = serverOptions.value.searchValue || parts[0] + "." + serverOptions.value.searchValue;
-        return obj;
-    }, {});
-
-    serverOptions.value.searchValue = formattedObject
+    searchValue.value = newValue;
 
     if (timer.value) {
         clearTimeout(timer.value)
@@ -88,7 +82,17 @@ const onSearchValueUpdated = (newValue) => {
     timer.value = setTimeout(loadFromServer, 2000)
 };
 const onSearchFieldUpdated = (newValue) => {
-    searchField.value = newValue;
+
+    if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
+        searchField.value = newValue;
+        loadFromServer();
+    }else {
+        searchField.value = newValue;
+    }
+
+    if (newValue.length < 1) {
+        searchValue.value = '';
+    }
 };
 const handleExportExcel = () => {
     let url = `${props.routes.export}?sortType=${serverOptions.value.sortType}&sortBy=${serverOptions.value.sortBy}`;
@@ -119,12 +123,14 @@ const handleExportExcel = () => {
         });
 };
 
-watch(updateFromServer, (value) => {
-    if (value) {
-        loadFromServer();
-    }
-    updateFromServer.value = false;
-});
+const updateServerOptions = () => {
+    let arrayFields = Object.values(searchField.value);
+
+    serverOptions.value.searchValue = arrayFields.reduce((obj, key) => {
+        obj[key] = searchValue.value;
+        return obj;
+    }, {})
+}
 
 watch(serverOptions, (value) => {
     serverOptions.value = value;
@@ -135,10 +141,11 @@ watch(itemsSelected, (value) => {
     console.log(value)
 });
 
-provide('exportExcel', handleExportExcel);
-
 // initial load
 loadFromServer();
+
+provide('exportExcel', handleExportExcel);
+provide('loadFromServer', loadFromServer);
 </script>
 
 <template>

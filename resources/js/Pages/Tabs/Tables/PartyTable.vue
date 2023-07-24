@@ -3,6 +3,9 @@ import TableComponent from "@/Components/Table/TableComponent.vue";
 import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/CreateNewPartyModal.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide, ref} from "vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import UpdateParty from "@/Pages/Tabs/Tables/Modal/UpdateParty.vue";
+import UpdatePartyTest from "@/Pages/Tabs/Tables/Modal/UpdatePartyTest.vue";
 
 const props = defineProps({
     countries: {
@@ -21,17 +24,18 @@ const headers = [
     {text: "Phone", value: "phone", sortable: true, width: 140},
     {text: "Fax", value: "fax", width: 140},
     {text: "Sales Term", value: "sales_term", width: 120, sortable: true},
-    {text: "Other info", value: "other_information", width: 120},
+    {text: "Info", value: "other_information", width: 75},
     {text: "Notes", value: "internal_note", width: 75},
+    {text: "-/-", value: "operation", width: 75},
 ];
 const searchItems = [
-    {name: 'code', value: 'code'},
+    {name: 'code', value: 'parties_template.code'},
     {name: 'name', value: 'parties_template.name'},
     {name: 'city', value: 'cities.name'},
     {name: 'country', value: 'countries.name'},
     {name: 'street', value: 'streets.name'},
-    {name: 'email', value: 'email'},
-    {name: 'sales term', value: 'sales_term'},
+    {name: 'email', value: 'parties_template.email'},
+    {name: 'sales term', value: 'parties_template.sales_term'},
 ];
 const routes = {
     get: 'party.get',
@@ -40,14 +44,9 @@ const routes = {
 
 const customTableSlots = [
     'item-other_information',
-    'item-internal_note'
+    'item-internal_note',
+    'item-operation',
 ];
-
-function handleUpdateFromServer() {
-    updateFromServer.value = true;
-}
-
-provide('updateFromServer', updateFromServer);
 </script>
 
 <template>
@@ -55,7 +54,6 @@ provide('updateFromServer', updateFromServer);
 
     <TableComponent
         :table-title="`Party`"
-        :handleUpdateFromServer="handleUpdateFromServer"
         :custom-slots="customTableSlots"
         :routes="routes"
         :search-items="searchItems"
@@ -69,8 +67,14 @@ provide('updateFromServer', updateFromServer);
         <template #item-other_information="item">
             <div>--</div>
         </template>
+
         <template #item-internal_note="item">
             <div>--</div>
+        </template>
+
+        <template #item-operation="item">
+            <UpdateParty :item="item.item" :countries="countries"></UpdateParty>
+            <DeleteButton :path="`party.delete`" :id="item.item.id"></DeleteButton>
         </template>
     </TableComponent>
 </template>

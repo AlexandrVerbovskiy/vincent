@@ -1,6 +1,7 @@
 <script setup>
-import {ref, onMounted, defineProps} from 'vue';
+import {ref, onMounted, defineProps, inject} from 'vue';
 import {useForm} from "@inertiajs/vue3";
+const loadFromServer = inject("loadFromServer");
 
 const props = defineProps({
     roles: {
@@ -28,7 +29,11 @@ const form = useForm({
 function roleUpdate() {
     let id = props.user_id
     dialog.value = false
-    form.put(route('user.role.update', {id}));
+    form.put(route('user.role.update', {id}),{
+        onSuccess: () => {
+            loadFromServer();
+        }
+    });
 }
 
 onMounted(() => {

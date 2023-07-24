@@ -23,6 +23,10 @@ const updateSearchValue = (event) => {
 };
 
 const updateSearchField = (fields) => {
+    if (fields.length < 1){
+        searchValue.value = '';
+    }
+
     props.onUpdateSearchField(fields);
 };
 

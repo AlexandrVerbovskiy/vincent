@@ -23,6 +23,7 @@ const headers = [
     {text: "Sales Term", value: "sales_term", width: 120, sortable: true},
     {text: "Other info", value: "other_information", width: 120},
     {text: "Notes", value: "internal_note", width: 75},
+    { text: "Operation", value: "operation"},
 ];
 const searchItems = [
     {name: 'code', value: 'code'},
@@ -40,7 +41,8 @@ const routes = {
 
 const customTableSlots = [
     'item-other_information',
-    'item-internal_note'
+    'item-internal_note',
+    'header-operation',
 ];
 
 function handleUpdateFromServer() {
@@ -69,7 +71,12 @@ provide('updateFromServer', updateFromServer);
         <template #item-other_information="item">
             <div>--</div>
         </template>
+
         <template #item-internal_note="item">
+            <div>--</div>
+        </template>
+
+        <template #header-operation="item">
             <div>--</div>
         </template>
     </TableComponent>
