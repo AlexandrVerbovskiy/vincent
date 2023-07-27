@@ -53,7 +53,7 @@ class Buyer extends Model
             $query->havingRaw(implode(' OR ', $orConditions));
         }
 
-        dd($query->orderBy($options['sortBy'], $options['sortType'])->toSql());
+//        dd($query->orderBy($options['sortBy'], $options['sortType'])->toSql());
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }

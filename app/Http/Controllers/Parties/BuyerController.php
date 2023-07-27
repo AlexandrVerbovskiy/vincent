@@ -26,7 +26,7 @@ class BuyerController extends Controller
 
     public function get(SortRequest $request)
     {
-        $buyers = Buyer::getAllWithFilter($request->validated())->paginate($request->validated('rowsPerPage'),$request->validated('page'));
+        $buyers = Buyer::getAllWithFilter($request->validated())->paginate($request->validated('rowsPerPage'),$columns = ['*'],$request->validated('page'));
 
         return response()->json($buyers);
     }
