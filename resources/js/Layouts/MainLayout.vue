@@ -4,32 +4,26 @@ import BrandLink from "@/Components/Nifty/Links/BrandLink.vue";
 import HeaderNavLink from "@/Components/Nifty/Links/HeaderNavLink.vue";
 import NavigationMenu from "@/Pages/Navigation/NavigationMenu.vue";
 import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
-import {Head, Link} from '@inertiajs/vue3';
-import LogoutButton from "@/Components/Buttons/LogoutButton.vue";
+import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
-import {ref} from "vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
 const EXPORT_PARTIES = [
     {
-        title: 'PARTY as template',
-        link: '/party',
-    },
-    {
         title: 'BUYER',
-        link: '/',
+        link: '/buyers',
     },
     {
         title: 'CONSIGNEES',
-        link: '/',
+        link: '/consignee',
     },
     {
         title: 'NOTIFY PARTIES',
-        link: '/',
+        link: '/notify-parties',
     },
     {
         title: 'EXPORTERS',
-        link: '/',
+        link: '/exporters',
     },
 ];
 
@@ -264,6 +258,7 @@ defineProps({});
         <nav v-else></nav>
 
         <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 sm:justify-center">
+<!--        <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 ">-->
             <slot/>
         </div>
     </div>

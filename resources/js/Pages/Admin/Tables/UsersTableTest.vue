@@ -4,7 +4,7 @@ import AdminLayout from "@/Layouts/AdminLayout.vue";
 import ScrollableSelect from "@/Components/Modal/ScrollableRoleSelect.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {inject, provide, ref} from "vue";
-import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/CreateNewPartyModal.vue";
+import CreateNewPartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreateNewPartyModal.vue";
 import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
 
 const props = defineProps({
@@ -56,7 +56,6 @@ function destroy(id) {
     if (confirm("Are you sure you want to Delete")) {
         form.delete(route('user.delete', {id}), {
             onSuccess: () => {
-                console.log('deleted')
                 handleUpdateFromServer();
             }
         })
@@ -104,7 +103,6 @@ provide('updateFromServer', updateFromServer);
             :custom-slots="customTableSlots"
             :routes="routes"
             :search-items="searchItems"
-            :countries="countries"
         >
             <template #header-table>
                 <CreateNewUserModal :roles="roles"/>

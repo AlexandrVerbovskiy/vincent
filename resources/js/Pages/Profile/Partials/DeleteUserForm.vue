@@ -1,10 +1,10 @@
 <script setup>
-import DangerButton from '@/Components/DangerButton.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import Modal from '@/Components/Modal.vue';
-import SecondaryButton from '@/Components/SecondaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
+import DangerButton from '@/Components/other/DangerButton.vue';
+import InputError from '@/Components/other/InputError.vue';
+import InputLabel from '@/Components/other/InputLabel.vue';
+import Modal from '@/Components/other/Modal.vue';
+import SecondaryButton from '@/Components/other/SecondaryButton.vue';
+import TextInput from '@/Components/other/TextInput.vue';
 import { useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
 

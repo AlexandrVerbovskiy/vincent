@@ -20,9 +20,6 @@ const submit = () => {
     form.post(route('social.select.role',{ user: props.user.id}));
 };
 
-onMounted(() => {
-    console.log(props.user); // вывод user в консоль
-});
 </script>
 
 <template>

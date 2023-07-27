@@ -1,6 +1,6 @@
 <script setup>
 import {onMounted, ref} from 'vue';
-import InputError from "@/Components/InputError.vue";
+import InputError from "@/Components/other/InputError.vue";
 import {Link, useForm, usePage} from "@inertiajs/vue3";
 
 defineProps({

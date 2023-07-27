@@ -10,10 +10,6 @@ const props = defineProps({
         type: String,
         required: true,
     },
-    countries: {
-        type: Object,
-        required: true,
-    },
     headers: {
         type: Array,
         required: true,
@@ -44,11 +40,12 @@ const searchValue = ref('');
 const items = ref([]);
 
 const serverItemsLength = ref(0);
+
 const serverOptions = ref({
     page: 1,
     rowsPerPage: 15,
     sortBy: 'id',
-    sortType: 'asc',
+    sortType: 'desc',
     searchValue: {}
 });
 
@@ -82,7 +79,6 @@ const onSearchValueUpdated = (newValue) => {
     timer.value = setTimeout(loadFromServer, 2000)
 };
 const onSearchFieldUpdated = (newValue) => {
-
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
         searchField.value = newValue;
         loadFromServer();
@@ -94,35 +90,6 @@ const onSearchFieldUpdated = (newValue) => {
         searchValue.value = '';
     }
 };
-const handleExportExcel = () => {
-    let url = `${props.routes.export}?sortType=${serverOptions.value.sortType}&sortBy=${serverOptions.value.sortBy}`;
-
-    axios.get(url, {
-        responseType: 'blob', // Указываем, что ожидаем ответ в виде Blob
-    })
-        .then(response => {
-            let fileName = props.tableTitle + Date.now() + '.xlsx';
-            // Создаем ссылку для скачивания файла
-            let downloadUrl = window.URL.createObjectURL(new Blob([response.data]));
-
-            // Создаем ссылку для скачивания
-            let link = document.createElement('a');
-            link.href = downloadUrl;
-
-            link.setAttribute('download', fileName); // Устанавливаем имя файла для скачивания
-            document.body.appendChild(link);
-
-            // Кликаем по ссылке для скачивания файла
-            link.click();
-
-            // Удаляем ссылку после скачивания
-            link.remove();
-        })
-        .catch(error => {
-            console.error('Ошибка при загрузке файла:', error.message);
-        });
-};
-
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
 
@@ -133,24 +100,34 @@ const updateServerOptions = () => {
 }
 
 watch(serverOptions, (value) => {
-    serverOptions.value = value;
+    if (value.sortBy && value.sortType){
+        serverOptions.value.sortBy = value.sortBy ;
+        serverOptions.value.sortType = value.sortType;
+    }else {
+        serverOptions.value.sortBy = 'id';
+        serverOptions.value.sortType = 'desc';
+    }
+
     loadFromServer();
 });
 
 watch(itemsSelected, (value) => {
-    console.log(value)
+    // console.log(value)
 });
 
 // initial load
 loadFromServer();
 
-provide('exportExcel', handleExportExcel);
 provide('loadFromServer', loadFromServer);
 </script>
 
 <template>
     <HeaderTable :title="tableTitle">
-        <ExportTableButton @exportExcel="handleExportExcel"></ExportTableButton>
+        <ExportTableButton
+            v-model:server-options="serverOptions"
+            :routes="routes"
+            :table-title="tableTitle"
+        />
         <slot name="header-table"></slot>
     </HeaderTable>
 

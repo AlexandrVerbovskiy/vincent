@@ -26,7 +26,7 @@ class StoreRequest extends FormRequest
             'name' => ['required','string'],
             'city_id' => ['required','numeric'],
             'country_id' => ['required','numeric'],
-            'street' => ['required','string'],
+            'street_names' => ['required','string'],
             'email' => ['email'],
             'phone' => ['string'],
             'fax' => ['string'],

@@ -1,5 +1,5 @@
 <script setup>
-import DropdownLink from "@/Components/DropdownLink.vue";
+import DropdownLink from "@/Components/other/DropdownLink.vue";
 
 </script>
 

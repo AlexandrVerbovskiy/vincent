@@ -1,9 +1,12 @@
 <script setup>
 import {inject, onMounted, ref, watch, watchEffect} from 'vue';
-import InputError from "@/Components/InputError.vue";
+import InputError from "@/Components/other/InputError.vue";
 import {Link, useForm, usePage} from "@inertiajs/vue3";
+import useCities from "@/Components/composables/cities.js";
 
 const loadFromServer = inject("loadFromServer");
+
+const {getCitiesByCountry} = useCities();
 
 const props = defineProps({
     countries: {
@@ -31,21 +34,6 @@ const submit = () => {
 };
 
 const firstRender = ref(true);
-
-const getCitiesByCountry = async () => {
-    try {
-        let response = await axios.get('/cities/', {params: {country_id: form.country_id}});
-        cities.value = response.data;
-
-        if (!firstRender.value) {
-            selectedCityID.value = '';
-        }
-
-        firstRender.value = false;
-    } catch (error) {
-
-    }
-};
 
 const open = () => {
     getCitiesByCountry();

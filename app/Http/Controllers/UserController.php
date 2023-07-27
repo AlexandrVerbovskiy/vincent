@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\UserExport;
+use App\Exports\Excel\UserExport;
 use App\Http\Requests\User\ActivateRequest;
 use App\Http\Requests\User\ApproveRequest;
 use App\Http\Requests\User\DeactivateRequest;

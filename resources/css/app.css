@@ -155,6 +155,22 @@ span.header.direction-left {
     font-size: 18px;
 }
 
+.header-buttons{
+    margin: 25px 25px 10px 0px;
+}
+
+.select-searcher{
+    min-width: 690px;
+}
+
+.select-searcher:focus{
+    color: #75868f;
+    background-color: #fff;
+    border-color: #25476a;
+    outline: 0;
+    box-shadow: inset 0 1px 2px rgba(55, 60, 67, 0.075), 0 0 0.75rem 0 rgba(0, 0, 0, 0.125);
+}
+
 /*end - table*/
 
 .flesh-note{
@@ -247,4 +263,18 @@ span.header.direction-left {
 .customize-table {
     --easy-table-header-font-size: 14px;
     --easy-table-header-height: 10%;
+}
+
+.info-modal-footer{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.info-modal-footer button{
+    color: white;
+}
+
+.info-modal-footer button:hover{
+    color: white;
 }

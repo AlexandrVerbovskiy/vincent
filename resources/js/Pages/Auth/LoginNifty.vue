@@ -1,7 +1,7 @@
 <script setup>
 import {Head, Link, useForm} from '@inertiajs/vue3';
-import InputError from "@/Components/InputError.vue";
-import Checkbox from "@/Components/Checkbox.vue";
+import InputError from "@/Components/other/InputError.vue";
+import Checkbox from "@/Components/other/Checkbox.vue";
 import MainLayout from "@/Layouts/MainLayout.vue";
 
 defineProps({

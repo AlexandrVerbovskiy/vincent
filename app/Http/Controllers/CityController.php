@@ -11,7 +11,6 @@ class CityController extends Controller
     {
         if ($request->input('country_id')){
             $cities = City::where('country_id',$request->input('country_id'))->get()->toArray();
-
             return response()->json($cities);
         }
     }

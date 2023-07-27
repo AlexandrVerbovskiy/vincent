@@ -1,11 +1,11 @@
 <script setup>
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
+import InputError from '@/Components/other/InputError.vue';
+import InputLabel from '@/Components/other/InputLabel.vue';
+import PrimaryButton from '@/Components/other/PrimaryButton.vue';
+import TextInput from '@/Components/other/TextInput.vue';
 import {useForm} from '@inertiajs/vue3';
 import {ref} from 'vue';
-import Checkbox from "@/Components/Checkbox.vue";
+import Checkbox from "@/Components/other/Checkbox.vue";
 
 const passwordInput = ref(null);
 const currentPasswordInput = ref(null);

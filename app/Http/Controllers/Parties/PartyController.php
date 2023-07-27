@@ -2,25 +2,22 @@
 
 namespace App\Http\Controllers\Parties;
 
-use App\Exports\PartyExport;
-use App\Http\Requests\Party\DeleteRequest;
-use App\Http\Requests\Party\UpdateRequest;
-use Illuminate\Http\Request;
-use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\Excel\PartyExport;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Party\DeleteRequest;
 use App\Http\Requests\Party\StoreRequest;
-use App\Models\Country;
+use App\Http\Requests\Party\UpdateRequest;
 use App\Models\Parties\Party;
 use App\Models\Street;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PartyController extends Controller
 {
     public function index()
     {
-        return Inertia::render('Tabs/Parties/Party', [
-            'countries' => Country::all()->toArray(),
-        ]);
+        return Inertia::render('Tabs/Parties/Party');
     }
 
     public function get(Request $request)
@@ -51,16 +48,16 @@ class PartyController extends Controller
     {
         $data = $request->validated();
 
-        $street = Street::firstOrCreate(['name' => $request->validated('street')]);
+        $street = Street::firstOrCreate(['name' => $request->validated('street_names')]);
 
         $data['street_id'] = $street->id;
 
         Party::create($data);
 
-        return redirect()->back()->with('message', 'Party has been created');
+        return redirect()->back()->with('message', __('party.created'));
     }
 
-    public function exportPartyExel(Request $request)
+    public function exportPartyExcel(Request $request)
     {
         $sortType = $request->input('sortType');
         $sortBy= $request->input('sortBy');
@@ -74,13 +71,13 @@ class PartyController extends Controller
     {
         $party->delete();
 
-        return redirect()->back()->with('message', 'party has been deleted');
+        return redirect()->back()->with('message', __('party.deleted'));
     }
 
     public function update(UpdateRequest $request, Party $party, Street $street)
     {
         $street = $street->firstOrCreate([
-            'name' => $request->validated('street'),
+            'name' => $request->validated('street_names'),
         ]);
 
         $data = $request->validated();
@@ -88,6 +85,6 @@ class PartyController extends Controller
 
         $party->update($data);
 
-        return redirect()->back()->with('message', 'party has been updated');
+        return redirect()->back()->with('message', __('party.updated'));
     }
 }

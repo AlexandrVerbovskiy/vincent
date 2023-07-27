@@ -1,5 +1,5 @@
 <script setup>
-import InputError from '@/Components/InputError.vue';
+import InputError from '@/Components/other/InputError.vue';
 import {Head, Link, router, useForm, usePage} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
 import {onMounted} from "vue";

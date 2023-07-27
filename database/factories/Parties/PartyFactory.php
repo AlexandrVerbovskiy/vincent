@@ -2,6 +2,8 @@
 
 namespace Database\Factories\Parties;
 
+use App\Models\City;
+use App\Models\Country;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -16,12 +18,15 @@ class PartyFactory extends Factory
      */
     public function definition(): array
     {
+        $country = Country::has('cities')->inRandomOrder()->first();
+
+        $city = City::where('country_id', $country->id)->inRandomOrder()->first();
+
         return [
             'code' => $this->faker->randomNumber(6),
             'name' => $this->faker->name,
-            'city_id' => rand(1,700),
-            'country_id' => rand(1,228),
-            'street_id' => rand(1,20),
+            'city_id' => $city->id,
+            'country_id' => $country->id,
             'email' => $this->faker->email,
             'phone' => $this->faker->phoneNumber,
             'fax' => $this->faker->phoneNumber,

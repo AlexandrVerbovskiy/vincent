@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Exports;
+namespace App\Exports\Excel;
 
-use App\Models\Parties\Party;
 use App\Models\User;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;

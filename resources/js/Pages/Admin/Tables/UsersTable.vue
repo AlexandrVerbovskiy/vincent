@@ -81,7 +81,6 @@ const handleSendMails = () => {
             :custom-slots="customTableSlots"
             :routes="routes"
             :search-items="searchItems"
-            :countries="countries"
         >
             <template #header-table>
                 <CreateNewUserModal :roles="roles"/>
