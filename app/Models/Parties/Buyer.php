@@ -41,7 +41,7 @@ class Buyer extends Model
                 'countries.name as country_name',
                 DB::raw('GROUP_CONCAT(streets.name) as street_names')
             )
-            ->groupBy('buyers.id','buyers.code');
+            ->groupBy('buyers.id','buyers.code','buyers.name');
 
         if (!empty($options['searchValue'])){
             $orConditions = [];
