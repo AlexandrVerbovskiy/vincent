@@ -286,4 +286,5 @@ span.header.direction-left {
 .mininav-toggle-custom{
     align-items: center;
     display: flex;
+    color: #75868f;
 }
