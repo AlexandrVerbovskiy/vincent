@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Admin\CreateUserRequest;
+use App\Http\Requests\Admin\GetUserRequest;
 use App\Http\Requests\Admin\IndexRequest;
+use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Jobs\Mail\SendMailJob;
 use App\Mail\SendPassword;
 use App\Models\Country;
@@ -12,41 +14,32 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class AdminController extends Controller
 {
     public function index(IndexRequest $request)
     {
-        return Inertia::render('Admin/AdminPanel',[
+        return Inertia::render('Admin/AdminPanel', [
             'roles' => Role::all(),
         ]);
     }
 
-    public function get(Request $request)
+    public function get(GetUserRequest $request)
     {
-        $page = $request->input('page');
-        $limit = $request->input('rowsPerPage');
-        $sortBy =  $request->input('sortBy');
-        $sortType =  $request->input('sortType');
-        $searchValue = $request->input('searchValue');
 
-        $query = User::with('role');
+        $limit  = $request->validated('rowsPerPage');
+        $page  = $request->validated('page');
 
-        if ($searchValue){
-            foreach ($searchValue as $key => $value) {
-                $query->where($key, 'like', '%' . $value . '%');
-            }
-        }
+        $users = User::getAllWithFilter($request->validated())->paginate($limit, ["*"], 'page', $page);
 
-        $parties = $query->orderBy($sortBy, $sortType)->paginate($limit, ['*'], 'page', $page);
-
-        return response()->json($parties);
+        return response()->json($users);
     }
 
     public function getUsers(IndexRequest $request)
     {
-        return Inertia::render('Admin/Tables/UsersTable',[
+        return Inertia::render('Admin/Tables/UsersTable', [
             'roles' => Role::all(),
             'countries' => Country::all(),
         ]);
@@ -64,10 +57,30 @@ class AdminController extends Controller
             'email_verified_at' => Carbon::now(),
         ]);
 
-        if ($user){
+        if ($user) {
             SendMailJob::dispatch(new SendPassword($user, $request->password));
-            return redirect()->back()->with('message', 'user has been created');
+            return redirect()->back()->with('message', __('user.create'));
         }
+    }
+
+    public function updateUser(UpdateUserRequest $request, User $user)
+    {
+        $validatedData = $request->validate([
+            'first_name' => ['string', 'max:255'],
+            'last_name' => ['string', 'max:255'],
+            'role_id' => ['integer'],
+            'email' => [
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users')->ignore($user->id),
+            ],
+        ]);
+
+        $user->update($validatedData);
+        $user->save();
+
+        return redirect()->back()->with('message', __('user.update'));
     }
 
     public function userRoleUpdate(Request $request, User $user)

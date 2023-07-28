@@ -9,26 +9,19 @@ use Maatwebsite\Excel\Concerns\WithMapping;
 
 class PartyExport implements FromCollection, WithHeadings, WithMapping
 {
-    private $sortBy;
-    private $sortType;
+    private array $sortOptions;
 
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function __construct(string $sortType = 'asc', string $sortBy = 'Name')
+    public function __construct(array $sortOptions)
     {
-        $this->sortBy = $sortBy;
-        $this->sortType = $sortType;
+        $this->sortOptions = $sortOptions;
     }
 
     public function collection()
     {
-        return Party::join('countries', 'countries.id', '=', 'parties_template.country_id')
-            ->join('cities', 'cities.id', '=', 'parties_template.city_id')
-            ->join('streets', 'streets.id', '=', 'parties_template.street_id')
-            ->select('parties_template.*', 'countries.name as country_name','cities.name as city_name','streets.name as street_name')
-            ->orderBy($this->sortBy, $this->sortType)
-            ->get();
+        return Party::getAllWithFilter($this->sortOptions)->get();
     }
 
     public function headings(): array
@@ -44,7 +37,7 @@ class PartyExport implements FromCollection, WithHeadings, WithMapping
             $model->name,
             $model->city_name,
             $model->country_name,
-            $model->street_name,
+            $model->street_names,
             $model->email,
             $model->phone,
             $model->fax,

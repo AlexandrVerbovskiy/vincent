@@ -1,10 +1,14 @@
 <script setup>
 import {Head, Link, useForm} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
-import ScrollableSelect from "@/Components/Modal/ScrollableRoleSelect.vue";
+import ScrollableSelect from "@/Pages/Admin/Modal/ScrollableRoleSelect.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
-import CreateNewUserModal from "@/Components/Modal/CreateNewUserModal.vue";
+import CreateNewUserModal from "@/Pages/Admin/Modal/CreateNewUserModal.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
+import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
+import {ref, watch} from "vue";
+import UpdateUserModal from "@/Pages/Admin/Modal/UpdateUserModal.vue";
 
 const props = defineProps({
     roles: {
@@ -23,8 +27,9 @@ const headers = [
     {text: "Email", value: "email"},
     {text: "Role", value: "role.title", sortable: true},
     {text: "Active", value: "approved", sortable: true},
-    {text: "Delete", value: "delete"},
+    {text: "--/--", value: "operation"},
 ];
+
 const searchItems = [
     {name: 'ID', value: 'id'},
     {name: 'First Name', value: 'first_name'},
@@ -32,43 +37,22 @@ const searchItems = [
     {name: 'Email', value: 'email'},
     {name: 'Role', value: 'role'},
 ];
+
 const routes = {
     get: 'users.get',
     export: '/user/export/excel',
 };
+
 const customTableSlots = [
-    'item-role.title',
     'item-approved',
-    'item-delete',
+    'item-operation',
 ];
 
-let selectedUser = useForm({
-    users: {},
-});
+const itemsSelected = ref([]);
 
-function approve(id, isActive) {
-    if (isActive === 1) {
-        form.put(route('user.admin.not.approve', {id}));
-    } else {
-        form.put(route('user.admin.approve', {id}));
-    }
+function handleItemsSelectedChange(newValue) {
+    itemsSelected.value = newValue;
 }
-
-const remove = (item) => {
-    const index = searchField.value.indexOf(item.name);
-    if (index >= 0) {
-        searchField.value.splice(index, 1);
-    }
-};
-const handleSendMails = () => {
-    selectedUser.users = itemsSelected['_rawValue']; // Update the value of `users`
-
-    selectedUser.post(route('mail.users.invitation'), {
-        onSuccess: () => {
-
-        },
-    });
-};
 </script>
 
 <template>
@@ -81,36 +65,19 @@ const handleSendMails = () => {
             :custom-slots="customTableSlots"
             :routes="routes"
             :search-items="searchItems"
+            :onItemsSelectedChange="handleItemsSelectedChange"
         >
             <template #header-table>
+                <SendMailsButton :selected-users="itemsSelected"></SendMailsButton>
                 <CreateNewUserModal :roles="roles"/>
             </template>
 
-            <template #item-role.title="item">
-                <div style="gap: 15px" class="cell-content">
-                    <div style="width: 230px;">
-                        <div v-if="item.item.role">{{ item.item.role.title }}</div>
-                        <div v-else>------</div>
-                    </div>
-                    <div>
-                        <ScrollableSelect
-                            :user_id="item.item.id"
-                            :user_role="item.role"
-                            :roles="roles"
-                        />
-                    </div>
-                </div>
-            </template>
-
             <template #item-approved="item">
-                <v-switch
-                    hide-details
-                    @change="approve(item.item.id,item.item.approved)"
-                    :model-value="item.item.approved === 1" color="success"
-                ></v-switch>
+                <ApproveButton :item="item.item"></ApproveButton>
             </template>
 
-            <template #item-delete="item">
+            <template #item-operation="item">
+                <UpdateUserModal :roles="roles" :item="item.item"> </UpdateUserModal>
                 <DeleteButton
                     :path="`user.delete`"
                     :id="item.item.id"

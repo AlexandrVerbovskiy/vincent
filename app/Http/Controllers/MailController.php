@@ -19,6 +19,6 @@ class MailController extends Controller
             MailToUserJob::dispatch(new InvitationForUserMail($user));
         }
 
-        return redirect()->back()->with('message','mails was sent');
+        return redirect()->back()->with('message',__('mails.sent'));
     }
 }

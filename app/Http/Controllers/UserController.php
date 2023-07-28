@@ -33,17 +33,15 @@ class UserController extends Controller
         $user->approved = true;
         $user->save();
 
-        return redirect()->back()->with('message', 'user status has been changed to active');
+        return redirect()->back()->with('message', __('user.status.active'));
     }
-
     public function userDeactivation(DeactivateRequest $request, User $user)
     {
         $user->approved = false;
         $user->save();
 
-        return redirect()->back()->with('message', 'user status has been changed to not active');
+        return redirect()->back()->with('message', __('user.status.not-active'));
     }
-
     public function emailApprove(EmailApproveRequest $request)
     {
         $user = User::where('token_email' ,$request->input('token'))->firstOrFail();
@@ -59,14 +57,12 @@ class UserController extends Controller
             'user' => $request->user(),
         ]);
     }
-
     public function delete(User $user)
     {
         $user->delete();
 
         return redirect()->back()->with('message', 'user has been deleted');
     }
-
     public function chooseRole(Request $request, User $user)
     {
         $user->role_id = $request->role_id;
@@ -74,7 +70,6 @@ class UserController extends Controller
 
         return redirect()->back()->with('message', 'role has been updated');
     }
-
     public function exportUserToExel(Request $request)
     {
         $sortType = $request->input('sortType');

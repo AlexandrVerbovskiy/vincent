@@ -70,6 +70,25 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(Role::class);
     }
 
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::with('role');
+
+        if ($options['searchValue']) {
+            foreach ($options['searchValue'] as $key => $value) {
+                if ($key === 'role'){
+                    $query->orWhereHas('role', function ($query) use ($value) {
+                        $query->where('title', 'like', '%' . $value . '%');
+                    });
+                }else{
+                    $query->orWhere($key, 'like', '%' . $value . '%');
+                }
+            }
+        }
+
+        return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
     public function isAdmin()
     {
         return

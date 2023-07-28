@@ -1,11 +1,14 @@
 <script setup>
 import Vue3EasyDataTable from "vue3-easy-data-table";
-import {computed, inject, onMounted, provide, ref, watch} from "vue";
+import {provide, ref, watch} from "vue";
 import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
 import TableSearcher from "@/Pages/Tabs/Tables/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
 
 const props = defineProps({
+    onItemsSelectedChange: {
+        type: Function,
+    },
     tableTitle: {
         type: String,
         required: true,
@@ -27,16 +30,18 @@ const props = defineProps({
     },
     updateFromServer: {
         type: Function,
-    }
+    },
+    checkbox: Boolean,
 
 });
 const updated = ref(null);
 
 const timer = ref(false);
 const loading = ref(false);
-const itemsSelected = ref([])
+const itemsSelected = ref([]);
 const searchField = ref({});
 const searchValue = ref('');
+const checkBoxes = ref([]);
 const items = ref([]);
 
 const serverItemsLength = ref(0);
@@ -46,15 +51,16 @@ const serverOptions = ref({
     rowsPerPage: 15,
     sortBy: 'id',
     sortType: 'desc',
-    searchValue: {}
+    searchValue: {},
+    checkBoxes:{},
 });
 
 const loadFromServer = async () => {
 
+    updateServerOptions();
+
     if (searchValue.value.length < 1) {
         serverOptions.value.searchValue = {};
-    }else {
-        updateServerOptions();
     }
 
     loading.value = true;
@@ -82,13 +88,17 @@ const onSearchFieldUpdated = (newValue) => {
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
         searchField.value = newValue;
         loadFromServer();
-    }else {
+    } else {
         searchField.value = newValue;
     }
 
     if (newValue.length < 1) {
         searchValue.value = '';
     }
+};
+const onUpdatedCheckboxes = (newValue) => {
+    checkBoxes.value = newValue;
+    loadFromServer();
 };
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
@@ -97,13 +107,18 @@ const updateServerOptions = () => {
         obj[key] = searchValue.value;
         return obj;
     }, {})
+    serverOptions.value.checkBoxes = checkBoxes.value;
+}
+
+const clearSelectedItems = () => {
+    itemsSelected.value = [];
 }
 
 watch(serverOptions, (value) => {
-    if (value.sortBy && value.sortType){
-        serverOptions.value.sortBy = value.sortBy ;
+    if (value.sortBy && value.sortType) {
+        serverOptions.value.sortBy = value.sortBy;
         serverOptions.value.sortType = value.sortType;
-    }else {
+    } else {
         serverOptions.value.sortBy = 'id';
         serverOptions.value.sortType = 'desc';
     }
@@ -112,16 +127,21 @@ watch(serverOptions, (value) => {
 });
 
 watch(itemsSelected, (value) => {
-    // console.log(value)
-});
+    if (props.onItemsSelectedChange){
+        props.onItemsSelectedChange(value);
+    }
+}, {immediate: true});
+
 
 // initial load
 loadFromServer();
 
 provide('loadFromServer', loadFromServer);
+provide('clearSelectedItems', clearSelectedItems);
 </script>
 
 <template>
+
     <HeaderTable :title="tableTitle">
         <ExportTableButton
             v-model:server-options="serverOptions"
@@ -133,9 +153,11 @@ provide('loadFromServer', loadFromServer);
 
     <div class="custom-table">
         <TableSearcher
+            :checkbox="checkbox"
             :search-items="searchItems"
             :on-update-search-field="onSearchFieldUpdated"
             :on-update-search-value="onSearchValueUpdated"
+            :on-update-checkboxes-value="onUpdatedCheckboxes"
         />
 
         <Vue3EasyDataTable

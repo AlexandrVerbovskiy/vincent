@@ -10,20 +10,8 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
 const EXPORT_PARTIES = [
     {
-        title: 'BUYER',
-        link: '/buyers',
-    },
-    {
-        title: 'CONSIGNEES',
-        link: '/consignee',
-    },
-    {
-        title: 'NOTIFY PARTIES',
-        link: '/notify-parties',
-    },
-    {
-        title: 'EXPORTERS',
-        link: '/exporters',
+        title: 'PARTY',
+        link: '/parties',
     },
 ];
 
@@ -189,13 +177,13 @@ defineProps({});
                     <NavigationMenu :title="`PARTIES`">
                         <MainNavigationTab
                             :title="`EXPORT PARTIES`"
-                            :tabs="EXPORT_PARTIES"
+                            :link="'/parties'"
                             :img="`mdi mdi-application-export`"
                         />
 
                         <MainNavigationTab
                             :title="`PARTNERS`"
-                            :tabs="PARTNERS"
+                            :link="'/'"
                             :img="`mdi mdi-handshake-outline`"
                         />
                     </NavigationMenu>

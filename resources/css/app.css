@@ -243,7 +243,7 @@ span.header.direction-left {
 
 .custom-table{
     padding: 17px;
-    width: 100%;
+    width: 1500px;
 }
 
 
@@ -277,4 +277,8 @@ span.header.direction-left {
 
 .info-modal-footer button:hover{
     color: white;
+}
+
+.type-select{
+    display: flex;
 }

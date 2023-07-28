@@ -5,86 +5,106 @@ namespace App\Http\Controllers\Parties;
 use App\Exports\Excel\PartyExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Party\DeleteRequest;
+use App\Http\Requests\Party\SortRequest;
 use App\Http\Requests\Party\StoreRequest;
 use App\Http\Requests\Party\UpdateRequest;
 use App\Models\Parties\Party;
 use App\Models\Street;
+use App\Models\Type;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 
 class PartyController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         return Inertia::render('Tabs/Parties/Party');
     }
 
-    public function get(Request $request)
+    public function get(SortRequest $request)
     {
-        $page = $request->input('page');
-        $limit = $request->input('rowsPerPage');
-        $sortBy =  $request->input('sortBy');
-        $sortType =  $request->input('sortType');
-        $searchValue = $request->input('searchValue');
-
-        $query = Party::join('countries', 'countries.id', '=', 'parties_template.country_id')
-            ->join('cities', 'cities.id', '=', 'parties_template.city_id')
-            ->join('streets', 'streets.id', '=', 'parties_template.street_id')
-            ->select('parties_template.*', 'countries.name as country_name','cities.name as city_name','streets.name as street_name');
-
-        if ($searchValue){
-            foreach ($searchValue as $key => $value) {
-                $query->where($key, 'like', "%$value%");
-            }
-        }
-
-        $parties = $query->orderBy($sortBy, $sortType)->paginate($limit, ['*'], 'page', $page);
+        $parties = Party::getAllWithFilter($request->validated())
+            ->paginate($request->validated('rowsPerPage'),$request->validated('page'));
 
         return response()->json($parties);
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(StoreRequest $request)
     {
-        $data = $request->validated();
-
         $street = Street::firstOrCreate(['name' => $request->validated('street_names')]);
 
-        $data['street_id'] = $street->id;
+        $party = Party::create($request->validated());
 
-        Party::create($data);
+        $party->streets()->attach($street->id);
 
         return redirect()->back()->with('message', __('party.created'));
     }
 
-    public function exportPartyExcel(Request $request)
+    /**
+     * Display the specified resource.
+     */
+    public function show(Party $party)
     {
-        $sortType = $request->input('sortType');
-        $sortBy= $request->input('sortBy');
-
-        $fileName = 'party_' . now() .'.xlsx';
-
-        return Excel::download(new PartyExport($sortType,$sortBy), $fileName);
+        //
     }
 
-    public function delete(DeleteRequest $request, Party $party)
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Party $party)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateRequest $request, Party $party, Street $street)
+    {
+        $streetNames = explode(',', $request->validated('street_names'));
+
+        // Создаем или находим улицы в базе данных
+        $streets = collect($streetNames)->map(function ($streetName) use ($street) {
+            return $street->firstOrCreate(['name' => $streetName]);
+        });
+
+        // Связываем покупателя с улицами
+        $party->streets()->sync($streets->pluck('id'));
+
+        $party->update($request->validated());
+
+        return redirect()->back()->with('message', __('party.updated'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function delete(DeleteRequest $request,Party $party)
     {
         $party->delete();
 
         return redirect()->back()->with('message', __('party.deleted'));
     }
 
-    public function update(UpdateRequest $request, Party $party, Street $street)
+    public function exportToExcel(Request $request)
     {
-        $street = $street->firstOrCreate([
-            'name' => $request->validated('street_names'),
-        ]);
+        $fileName = 'buyers_' . now() .'.xlsx';
 
-        $data = $request->validated();
-        $data['street_id'] = $street->id;
-
-        $party->update($data);
-
-        return redirect()->back()->with('message', __('party.updated'));
+        return Excel::download(new PartyExport($request->input()), $fileName);
     }
 }

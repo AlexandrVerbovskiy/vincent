@@ -69,39 +69,12 @@ defineProps({
             <div class="mainnav__inner">
 
                 <AdminNavigationMenu />
-                <!-- Bottom navigation menu -->
-<!--                <div class="mainnav__bottom-content border-top pb-2">-->
-<!--                    <ul id="mainnav" class="mainnav__menu nav flex-column">-->
-<!--                        <li class="nav-item has-sub">-->
-
-<!--                            <div class="nav-link mininav-toggle collapsed" aria-expanded="false">-->
-<!--                                <i class="demo-pli-unlock fs-5 me-2"></i>-->
-<!--                                <span class="nav-label ms-1">Logout</span>-->
-<!--                            </div>-->
-<!--                            <ul class="mininav-content nav flex-column collapse"-->
-<!--                                style="position: fixed; inset: 0px auto auto 0px; margin: 0px; transform: translate(50px, 381px);"-->
-<!--                                data-popper-placement="right-start">-->
-<!--                                <li class="nav-item">-->
-<!--                                    <a href="#" class="nav-link">This device only</a>-->
-<!--                                </li>-->
-<!--                                <li class="nav-item">-->
-<!--                                    <a href="#" class="nav-link">All Devices</a>-->
-<!--                                </li>-->
-<!--                                <li class="nav-item">-->
-<!--                                    <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Lock-->
-<!--                                        screen</a>-->
-<!--                                </li>-->
-<!--                            </ul>-->
-<!--                        </li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-                <!-- End - Bottom navigation menu -->
-
             </div>
         </nav>
         <nav v-else ></nav>
 
         <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 sm:justify-center">
+<!--        <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 ">-->
             <slot/>
         </div>
     </div>

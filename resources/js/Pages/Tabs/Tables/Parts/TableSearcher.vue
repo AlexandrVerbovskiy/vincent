@@ -1,5 +1,6 @@
 <script setup>
-import {ref, watch} from "vue";
+import {onMounted, ref, watch} from "vue";
+import useTypes from "@/Components/composables/types.js";
 
 const props = defineProps({
     searchItems: {
@@ -11,11 +12,18 @@ const props = defineProps({
     onUpdateSearchField: {
         type: Function,
     },
+    onUpdateCheckboxesValue: {
+        type: Function,
+    },
+    checkbox: Boolean,
 });
+
+const {types, getTypes} = useTypes();
 
 const isUpdating = ref(false);
 const searchValue = ref('');
 const searchField = ref([]);
+const checkBoxes = ref({});
 
 const updateSearchValue = (event) => {
     searchValue.value = event.target.value;
@@ -23,16 +31,28 @@ const updateSearchValue = (event) => {
 };
 
 const updateSearchField = (fields) => {
-    if (fields.length < 1){
+    if (fields.length < 1) {
         searchValue.value = '';
     }
 
     props.onUpdateSearchField(fields);
 };
 
+const updateCheckBoxes = () => {
+    props.onUpdateCheckboxesValue(checkBoxes.value); // Вызываем функцию переданную через пропс
+};
+
 watch(searchField, (newValue) => {
     updateSearchField(newValue);
 });
+
+watch(checkBoxes.value, (newValue) => {
+    updateCheckBoxes(newValue)
+});
+
+onMounted(() => {
+    getTypes();
+})
 </script>
 
 <template>
@@ -61,6 +81,16 @@ watch(searchField, (newValue) => {
                     ></v-list-item>
                 </template>
             </v-autocomplete>
+        </div>
+
+        <div class="type-select" v-if="checkbox">
+            <v-checkbox
+                v-for="type in types"
+                :key="type.id"
+                v-model="checkBoxes[type.title]"
+                :label="type.title"
+                hide-details
+            ></v-checkbox>
         </div>
 
         <div class="form-group">

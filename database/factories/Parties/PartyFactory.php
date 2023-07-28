@@ -4,6 +4,9 @@ namespace Database\Factories\Parties;
 
 use App\Models\City;
 use App\Models\Country;
+use App\Models\Parties\Party;
+use App\Models\Street;
+use App\Models\Type;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -34,5 +37,21 @@ class PartyFactory extends Factory
             'sales_term' => $this->faker->word,
             'internal_note' => $this->faker->text,
         ];
+    }
+
+    public function configure()
+    {
+        return $this->afterCreating(function (Party $party) {
+            $times = rand(1, 2);
+
+            $type = Type::inRandomOrder()->first();
+            $party->types()->attach($type);
+
+            for ($i = 1; $i <= $times; $i++) {
+                $numberOfStreets = rand(1, 26);
+                $streets = Street::find($numberOfStreets);
+                $party->streets()->attach($streets);
+            }
+        });
     }
 }

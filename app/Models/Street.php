@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Parties\Buyer;
+use App\Models\Parties\Party;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +20,6 @@ class Street extends Model
 
     public function buyers()
     {
-        return $this->belongsToMany(Buyer::class);
+        return $this->belongsToMany(Party::class);
     }
 }
