@@ -23,8 +23,6 @@ const page = usePage();
     <Head title="Admin Panel"/>
 
     <AdminLayout>
-        <StatusMessage class="status-msg" :status="status" :user="user" />
-
         <slot/>
     </AdminLayout>
 </template>

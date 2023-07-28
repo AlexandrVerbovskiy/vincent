@@ -30,7 +30,7 @@ defineProps({
         </ul>
     </li>
     <li v-else class="nav-item">
-        <Link :href="link" class="mininav-toggle nav-link">
+        <Link :href="link" class="nav-link mininav-toggle-custom">
             <span style="font-size: 25px" :class="img"></span>
             <span style="font-size: 16px" class="nav-label ms-1">{{ title }}</span>
         </Link>

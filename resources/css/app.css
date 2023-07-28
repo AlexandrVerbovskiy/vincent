@@ -282,3 +282,8 @@ span.header.direction-left {
 .type-select{
     display: flex;
 }
+
+.mininav-toggle-custom{
+    align-items: center;
+    display: flex;
+}

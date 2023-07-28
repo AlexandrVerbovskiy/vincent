@@ -219,7 +219,6 @@ onMounted(() => {
     var toggleContent = (e) => {
         if ( e.target._mainnav.target.classList.contains( "nav-label" ) && ( !isMiniNav || window.innerWidth < 992 ) ) return;
 
-
         var _this = e.target._mainnav;
         if( _this.islink ) e.preventDefault();
 
