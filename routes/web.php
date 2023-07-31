@@ -10,6 +10,7 @@ use App\Http\Controllers\SocialController;
 use App\Http\Controllers\TypeController;
 use App\Http\Controllers\UserController;
 use App\Models\City;
+use App\Models\Parties\Party;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,35 +35,34 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-
-    $options['searchValue'] = [
-        'city.name' => 'Hollow',
-        'country.name' => 'Hollow',
-        'streets.name' => 'Hollow',
-        'name' => 'Hollow',
-    ];
-
-    $query = \App\Models\Parties\Party::with('country','city','streets','types');
+    $query = Party::with('types', 'country', 'city', 'streets');
 
     if (!empty($options['searchValue'])) {
-        foreach ($options['searchValue'] as $type => $value) {
 
-            if (str_contains($type, ".")) {
-                $array = explode('.', $type);
-                echo $type . '<br>';
-                $query->orWhereHas($array[0], function ($query) use ($value, $array) {
-                    $query->where($array[1], 'like', '%' . $value . '%');
-                });
+        foreach ($options['searchValue'] as $column => $value) {
+            $query->orWhere($column,'LIKE',"%$value%");
+        }
+
+        if (!empty($options['checkBoxes'])) {
+            foreach ($options['checkBoxes'] as $column => $condition) {
+                if ($condition === true){
+                    $query->where("types.title",'LIKE',"%$column%");
+                }
             }
-
         }
     }
 
-    $query->leftJoin('streets', 'parties.street_id', '=', 'streets.id')
-        ->orderBy('streets.name', 'asc')
-        ->limit(20);
 
-    dd($query->get()->toArray());
+    $query->whereHas('country', function ($query) {
+        $query->where('name', 'LIKE', '%nepal%');
+    });
+
+//    $query->whereHas('types', function ($query) {
+//        $query->where('title', 'consignee');
+//    });
+
+
+    dd($query->paginate(5, ['*'], 'page', 1));
 });
 
 Route::get('/truncate', function (Request $request) {

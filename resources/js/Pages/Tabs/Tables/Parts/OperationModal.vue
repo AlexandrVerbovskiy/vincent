@@ -1,0 +1,63 @@
+<script setup>
+import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
+import NoteModal from "@/Pages/Tabs/Tables/Parts/NoteModal.vue";
+
+defineProps({
+    item: {
+        type: Object,
+        required: true,
+    }
+})
+</script>
+
+<template>
+    <div class="text-center">
+        <v-menu
+            open-on-hover
+            location="start"
+        >
+            <template v-slot:activator="{ props }">
+                <span
+                    style="font-size: 24px;"
+                    class="mdi mdi-dots-vertical hover-item"
+                    v-bind="props"
+                ></span>
+            </template>
+
+            <v-list>
+
+
+                <v-list-item>
+                   <div class="operation-item-container">
+                       <div class="operation-item">
+                           <div style="margin-right: 11px;">Other Information</div>
+                           <InfoModal :text="item.other_information"/>
+                       </div>
+
+                       <div class="operation-item">
+                           <div style="margin-right: 11px;">Internal Notes</div>
+                           <NoteModal :text="item.internal_note"/>
+                       </div>
+
+                       <div class="operation-item">
+                           <div style="margin-right: 11px;">Update</div>
+                           <UpdateParty :item="item"></UpdateParty>
+                       </div>
+
+                       <div class="operation-item">
+                           <div style="margin-right: 11px;">Delete</div>
+                           <DeleteButton :path="`party.delete`" :id="item.id"></DeleteButton>
+                       </div>
+
+                   </div>
+                </v-list-item>
+            </v-list>
+        </v-menu>
+    </div>
+</template>
+
+<style scoped>
+
+</style>

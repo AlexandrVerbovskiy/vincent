@@ -13,7 +13,7 @@ const props = defineProps({
 const button = ref({
     headerModal:'Update Party',
     styles:'font-size: 24px;',
-    classes:'mdi mdi-text-box-edit-outline',
+    classes:'mdi mdi-text-box-edit-outline hover-item',
 });
 
 const action = {

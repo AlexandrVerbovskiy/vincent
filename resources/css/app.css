@@ -243,7 +243,6 @@ span.header.direction-left {
 
 .custom-table{
     padding: 17px;
-    width: 1500px;
 }
 
 
@@ -287,4 +286,21 @@ span.header.direction-left {
     align-items: center;
     display: flex;
     color: #75868f;
+}
+
+.operation-item-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.operation-item{
+    margin-left: 3px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hover-item:hover{
+    opacity: 60%;
 }

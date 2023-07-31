@@ -13,6 +13,6 @@ export default function useTypes() {
 
     return {
         types,
-        getTypes
+        getTypes,
     }
 }

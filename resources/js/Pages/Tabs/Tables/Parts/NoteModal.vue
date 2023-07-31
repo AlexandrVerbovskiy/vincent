@@ -18,14 +18,21 @@ const dialog = ref(false);
                 <button
                     v-bind="props"
                     style="font-size: 24px;"
-                    class="mdi mdi-note-text-outline"
+                    class="mdi mdi-note-text-outline hover-item"
                 ></button>
             </template>
 
             <v-card class="p-2">
                 <v-card-title> Internal Note </v-card-title>
                 <v-card-text>
-                    {{ text }}
+                     <textarea
+                         readonly
+                         type="text"
+                         class="form-control min-h-180 h-180"
+                         placeholder="Other Information"
+                         aria-label="Other Information"
+                         style="min-height: 180px"
+                     >{{ text }}</textarea>
                 </v-card-text>
                 <v-card-actions
                     class="info-modal-footer"

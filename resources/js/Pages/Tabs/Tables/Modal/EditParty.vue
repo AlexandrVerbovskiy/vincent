@@ -5,11 +5,13 @@ import {Link, useForm, usePage} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
 import useCountries from "@/Components/composables/countries.js";
+import useTypes from "@/Components/composables/types.js";
 
 const loadFromServer = inject("loadFromServer");
 
 const {cities, getCitiesByCountry} = useCities();
 const {countries, getCountries} = useCountries();
+const {types, getTypes} = useTypes();
 
 const props = defineProps({
     item: {
@@ -55,6 +57,7 @@ const dialog = ref(false);
 
 const selectedCountryID = ref('');
 const selectedCityID = ref('');
+const selectedTypesID = ref([]);
 
 const form = useForm({
     code: '',
@@ -68,6 +71,7 @@ const form = useForm({
     other_information: '',
     sales_term: '',
     internal_note: '',
+    party_types_id: [],
 });
 
 const submit = () => {
@@ -101,6 +105,7 @@ const put = () => {
 
 const open = () => {
     getCountries();
+    getTypes();
 
     if (props.item.country_id) {
         getCitiesByCountry(props.item.country_id);
@@ -131,12 +136,17 @@ const prepareForm = () => {
 
     selectedCountryID.value = props.item.country_name;
     selectedCityID.value = props.item.city_name;
+    selectedTypesID.value = props.item.types;
 }
 
 watch(selectedCityID, (newValue) => {
     if (typeof newValue === "number") {
         form.city_id = newValue;
     }
+})
+
+watch(selectedTypesID, (newValue) => {
+    form.party_types_id = newValue;
 })
 
 watch(selectedCountryID, (newValue) => {
@@ -146,6 +156,10 @@ watch(selectedCountryID, (newValue) => {
         getCitiesByCountry(selectedCountryID.value);
     }
 })
+
+const prepareTypes = () => {
+    console.log(item.types);
+}
 </script>
 
 <template>
@@ -329,6 +343,29 @@ watch(selectedCountryID, (newValue) => {
                             ></textarea>
                             <InputError class="mt-2" :message="form.errors.internal_note"/>
                         </div>
+
+                        <div style="width: 570px;">
+                            <v-autocomplete
+                                class="nifty-autocomplete"
+                                v-model="selectedTypesID"
+                                label="Party type"
+                                :items="types"
+                                item-title="title"
+                                item-value="id"
+                                variant="outlined"
+                                multiple
+                                chips
+                                clearable
+                                hide-details
+                                hide-selected
+                                closable-chips
+                            ></v-autocomplete>
+                            <InputError
+                                class="mt-2"
+                                :message="form.errors.party_types_id"
+                            />
+                        </div>
+
 
                     </div>
                 </v-card-text>

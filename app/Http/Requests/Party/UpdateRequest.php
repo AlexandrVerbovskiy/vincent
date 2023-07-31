@@ -33,6 +33,7 @@ class UpdateRequest extends FormRequest
             'other_information' => ['string'],
             'sales_term' => ['string'],
             'internal_note' => ['string'],
+            'party_types_id'=> ['array','required'],
         ];
     }
 }

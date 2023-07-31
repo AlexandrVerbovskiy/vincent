@@ -5,7 +5,7 @@ import {ref} from "vue";
 const button = ref({
     title: 'Add New Party',
     headerModal:'Add New Party',
-    classes:'btn btn-primary hstack gap-2 align-self-center header-buttons'
+    classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });
 
 const action = {

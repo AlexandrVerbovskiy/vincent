@@ -1,11 +1,8 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
-import NoteModal from "@/Pages/Tabs/Tables/Parts/NoteModal.vue";
-import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import CreatePartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreatePartyModal.vue";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/OperationModal.vue";
 
 const headers = [
     {text: "Code", value: "code", sortable: true},
@@ -18,9 +15,7 @@ const headers = [
     {text: "Fax", value: "fax"},
     {text: "Sales Term", value: "sales_term", sortable: true},
     {text: "Party Type", value: "type_names", sortable: true},
-    {text: "Info", value: "other_information"},
-    {text: "Notes", value: "internal_note"},
-    {text: "-/-", value: "operation", width: 75},
+    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [
@@ -70,14 +65,6 @@ const separateTypes = (types) => {
             <CreatePartyModal/>
         </template>
 
-        <template #item-other_information="item">
-            <InfoModal :text="item.item.other_information"/>
-        </template>
-
-        <template #item-internal_note="item">
-            <NoteModal :text="item.item.internal_note"/>
-        </template>
-
         <template #item-street_names="item">
             <div v-for="street in separateStreets(item.item.street_names)">{{ street }}</div>
         </template>
@@ -87,8 +74,7 @@ const separateTypes = (types) => {
         </template>
 
         <template #item-operation="item">
-            <UpdateParty :item="item.item"></UpdateParty>
-            <DeleteButton :path="`party.delete`" :id="item.item.id"></DeleteButton>
+            <OperationModal :item="item.item"></OperationModal>
         </template>
     </TableComponent>
 </template>

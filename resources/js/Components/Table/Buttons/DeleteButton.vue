@@ -30,7 +30,7 @@ const destroy = (id) => {
 
 <template>
     <button
-        class="mdi mdi-trash-can-outline"
+        class="mdi mdi-trash-can-outline hover-item"
         style="font-size: 25px"
         @click="destroy(id)"
     >

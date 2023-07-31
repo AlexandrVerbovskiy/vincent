@@ -31,9 +31,9 @@ class Party extends Model
 
     public static function getAllWithFilter(array $options)
     {
-//        dd($options);
 
         $query = self::select('parties.*')
+            ->with('types')
             ->join('party_street', 'parties.id', '=', 'party_street.party_id')
             ->join('streets', 'streets.id', '=', 'party_street.street_id')
             ->join('cities', 'cities.id', '=', 'parties.city_id')
@@ -48,6 +48,35 @@ class Party extends Model
                 DB::raw('GROUP_CONCAT(types.title) as type_names')
             )
             ->groupBy('parties.id');
+
+        if (!empty($options['searchValue'])) {
+            foreach ($options['searchValue'] as $column => $value) {
+                $query->orWhere($column,'LIKE',"%$value%");
+            }
+
+            if (!empty($options['checkBoxes'])) {
+                foreach ($options['checkBoxes'] as $column => $condition) {
+                    if ($condition === true){
+                        $query->where("types.title",'LIKE',"%$column%");
+                    }
+                }
+            }
+        }else{
+            if (!empty($options['checkBoxes']) && in_array(true, $options['checkBoxes'])) {
+                foreach ($options['checkBoxes'] as $column => $condition) {
+                    if ($condition){
+                        $query->orWhere("types.title",'LIKE',"%$column%");
+                    }
+                }
+            }
+        }
+
+        return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public static function getAllWithFilterTest(array $options)
+    {
+        $query = Party::with('types', 'city', 'country', 'streets');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
