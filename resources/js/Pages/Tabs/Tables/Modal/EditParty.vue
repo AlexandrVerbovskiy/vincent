@@ -156,10 +156,6 @@ watch(selectedCountryID, (newValue) => {
         getCitiesByCountry(selectedCountryID.value);
     }
 })
-
-const prepareTypes = () => {
-    console.log(item.types);
-}
 </script>
 
 <template>

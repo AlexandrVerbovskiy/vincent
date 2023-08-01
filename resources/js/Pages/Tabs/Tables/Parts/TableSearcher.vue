@@ -57,33 +57,50 @@ onMounted(() => {
 
 <template>
     <div class="table-searcher">
-        <div class="select-searcher">
-            <v-autocomplete
-                class="nifty-autocomplete"
-                color="blue-grey-lighten-2"
-                v-model="searchField"
-                :disabled="isUpdating"
-                :items="searchItems"
-                item-title="name"
-                item-value="value"
-                variant="outlined"
-                multiple
-                chips
-                clearable
-                hide-details
-                hide-selected
-                closable-chips
-            >
-                <template v-slot:item="{ props, item }">
-                    <v-list-item
-                        v-bind="props"
-                        :title="item?.raw?.name"
-                    ></v-list-item>
-                </template>
-            </v-autocomplete>
+        <div class="table-search-container">
+            <div class="select-searcher">
+                <v-autocomplete
+                    class="nifty-autocomplete"
+                    color="blue-grey-lighten-2"
+                    v-model="searchField"
+                    :disabled="isUpdating"
+                    :items="searchItems"
+                    item-title="name"
+                    item-value="value"
+                    variant="outlined"
+                    label="search by ..."
+                    multiple
+                    chips
+                    clearable
+                    hide-details
+                    hide-selected
+                    closable-chips
+                >
+                    <template v-slot:item="{ props, item }">
+                        <v-list-item
+                            v-bind="props"
+                            :title="item?.raw?.name"
+                        ></v-list-item>
+                    </template>
+                </v-autocomplete>
+            </div>
+            <div class="input-searcher">
+                <input
+                    type="text"
+                    @input="updateSearchValue"
+                    v-model="searchValue"
+                    placeholder="Search in table..."
+                    class="form-control"
+                    autocomplete="off"
+                    :disabled="searchField.length === 0"
+                >
+            </div>
         </div>
-
-        <div class="type-select" v-if="checkbox">
+        <div
+            class="type-select"
+            v-if="checkbox"
+        >
+            <div style="font-family: 'Ubuntu', sans-serif; font-size: 14px;font-weight: bold">Selection:</div>
             <v-checkbox
                 v-for="type in types"
                 :key="type.id"
@@ -91,19 +108,6 @@ onMounted(() => {
                 :label="type.title"
                 hide-details
             ></v-checkbox>
-        </div>
-
-        <div class="form-group">
-            <input
-                style="width: 250px; margin-left: 24px;"
-                type="text"
-                @input="updateSearchValue"
-                v-model="searchValue"
-                placeholder="Search in table..."
-                class="form-control"
-                autocomplete="off"
-                :disabled="searchField.length === 0"
-            >
         </div>
     </div>
 </template>

@@ -143,15 +143,15 @@ defineProps({});
                 <!-- End - Brand -->
 
                 <div class="header__content">
-                    <!-- Content Header - Left Side: -->
-                    <div class="header__content-start">
+                    <div class="header__content-start" >
                         <!-- Navigation Toggler -->
-                        <div v-if="$page.props.auth.user_approved">
-                            <button type="button" class="nav-toggler header__btn btn btn-icon btn-sm ml-4"
-                                    aria-label="Nav Toggler">
-                                <span class="mdi mdi-menu header-icon "></span>
-                            </button>
-                        </div>
+
+<!--                        <div v-if="$page.props.auth.user_approved">-->
+<!--                            <button type="button" class="nav-toggler header__btn btn btn-icon btn-sm ml-4"-->
+<!--                                    aria-label="Nav Toggler">-->
+<!--                                <span class="mdi mdi-menu header-icon "></span>-->
+<!--                            </button>-->
+<!--                        </div>-->
 
                     </div>
                     <!-- End - Content Header - Left Side -->
@@ -245,7 +245,7 @@ defineProps({});
         </nav>
         <nav v-else></nav>
 
-        <div class="flex flex-col items-center sm:pt-0 bg-gray-100 sm:justify-center">
+        <div class="flex flex-col sm:pt-0 bg-gray-100 adaptive-width">
             <slot/>
         </div>
     </div>

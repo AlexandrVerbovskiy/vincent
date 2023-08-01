@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Parties\Party;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,6 +22,9 @@ class Country extends Model
         return $this->hasMany(City::class);
     }
 
-
+    public function parties()
+    {
+        return $this->hasMany(Party::class);
+    }
 
 }

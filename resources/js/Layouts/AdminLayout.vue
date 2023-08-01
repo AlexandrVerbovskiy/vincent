@@ -41,12 +41,11 @@ defineProps({
                 <div class="header__content">
                     <!-- Content Header - Left Side: -->
                     <div class="header__content-start">
-                        <!-- Navigation Toggler -->
-                        <button type="button" class="nav-toggler header__btn btn btn-icon btn-sm ml-4"
-                                aria-label="Nav Toggler">
-                            <span class="mdi mdi-menu header-icon "></span>
-                        </button>
-
+<!--                        &lt;!&ndash; Navigation Toggler &ndash;&gt;-->
+<!--                        <button type="button" class="nav-toggler header__btn btn btn-icon btn-sm ml-4"-->
+<!--                                aria-label="Nav Toggler">-->
+<!--                            <span class="mdi mdi-menu header-icon "></span>-->
+<!--                        </button>-->
                     </div>
                     <!-- End - Content Header - Left Side -->
 
@@ -73,8 +72,7 @@ defineProps({
         </nav>
         <nav v-else ></nav>
 
-        <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 sm:justify-center">
-<!--        <div class="main-h flex flex-col items-center sm:pt-0 bg-gray-100 ">-->
+        <div class="flex flex-col sm:pt-0 bg-gray-100 adaptive-width">
             <slot/>
         </div>
     </div>

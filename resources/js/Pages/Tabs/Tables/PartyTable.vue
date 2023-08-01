@@ -11,8 +11,8 @@ const headers = [
     {text: "Country", value: "country_name", sortable: true, width: 150},
     {text: "Street", value: "street_names", sortable: true, width: 150},
     {text: "Email", value: "email", sortable: true, width: 250},
-    {text: "Phone", value: "phone", sortable: true},
-    {text: "Fax", value: "fax"},
+    {text: "Phone", value: "phone", sortable: true, width: 150},
+    {text: "Fax", value: "fax", width: 150},
     {text: "Sales Term", value: "sales_term", sortable: true},
     {text: "Party Type", value: "type_names", sortable: true},
     {text: "-/-", value: "operation"},
@@ -40,14 +40,6 @@ const customTableSlots = [
     'item-street_names',
     'item-type_names'
 ];
-
-const separateStreets = (streets) => {
-    return streets.split(',');
-};
-
-const separateTypes = (types) => {
-    return [...new Set(types.split(','))];
-};
 </script>
 
 <template>
@@ -66,11 +58,11 @@ const separateTypes = (types) => {
         </template>
 
         <template #item-street_names="item">
-            <div v-for="street in separateStreets(item.item.street_names)">{{ street }}</div>
+            <div v-for="street in item.item.streets">{{ street.name }}</div>
         </template>
 
         <template #item-type_names="item">
-            <div v-for="type in separateTypes(item.item.type_names)">{{ type }}</div>
+            <div v-for="type in item.item.types">{{ type.title }}</div>
         </template>
 
         <template #item-operation="item">

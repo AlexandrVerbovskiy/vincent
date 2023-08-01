@@ -60,12 +60,12 @@ onMounted(() => {
 // ----------------------------------------------
     document.querySelectorAll( ".nav-toggler" ).forEach( ( navToggler ) => {
         navToggler.addEventListener( "click", () => {
-            if ( window.innerWidth < 992 || ( !root.classList.contains( "mn--min" ) && !root.classList.contains( "mn--max" ) )) {
-                root.classList.toggle( "mn--show" );
-            } else {
-                root.classList.toggle( "mn--min" );
-                root.classList.toggle( "mn--max" );
-            }
+            // if ( window.innerWidth < 992 || ( !root.classList.contains( "mn--min" ) && !root.classList.contains( "mn--max" ) )) {
+            //     // root.classList.toggle( "mn--show" );
+            // } else {
+                // root.classList.toggle( "mn--min" );
+                // root.classList.toggle( "mn--max" );
+            // }
         });
     });
 

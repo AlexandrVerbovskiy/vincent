@@ -35,7 +35,61 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-    $query = Party::with('types', 'country', 'city', 'streets');
+    $options = [
+        "page" => 1,
+        "rowsPerPage" => 15,
+        "sortBy" => "id",
+        "sortType" => "desc",
+        "searchValue" => [
+            "parties.code" => "test",
+            "parties.name" => "test",
+            "cities.name" => "test",
+            "countries.name" => "test",
+            "streets.name" => "test",
+            "parties.email" => "test",
+            "parties.sales_term" => "test"
+        ],
+        "checkBoxes" => []
+    ];
+
+    $query = Party::query();
+    $query->with('types', 'country', 'city', 'streets');
+
+//    if (!empty($options['searchValue'])) {
+//
+//        foreach ($options['searchValue'] as $column => $value) {
+//            $query->orWhere($column,'LIKE',"%$value%");
+//        }
+//
+//        if (!empty($options['checkBoxes'])) {
+//            foreach ($options['checkBoxes'] as $column => $condition) {
+//                if ($condition === true){
+//                    $query->where("types.title",'LIKE',"%$column%");
+//                }
+//            }
+//        }
+//
+//
+
+    $query->whereHas('streets', function ($query) {
+        $query->orderBy('name','desc');
+    });
+
+//    $query->whereHas('types', function ($query) {
+//        $query->where('title', 'consignee');
+//    });
+
+//    $query->orderBy('countries.name', 'desc');
+
+//    dd($query->paginate($options['rowsPerPage'], ['*'], 'page', $options['page'])->toArray());
+    dd($query->first()->toArray());
+});
+
+Route::get('/test2', function () {
+
+
+    $query = Party::query();
+    $query->with('types', 'country', 'city', 'streets');
 
     if (!empty($options['searchValue'])) {
 
