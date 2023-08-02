@@ -136,7 +136,7 @@ const prepareForm = () => {
 
     selectedCountryID.value = props.item.country_name;
     selectedCityID.value = props.item.city_name;
-    selectedTypesID.value = props.item.types;
+    selectedTypesID.value = props.item.types.map(type => type.id);
 }
 
 watch(selectedCityID, (newValue) => {

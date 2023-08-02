@@ -2,7 +2,7 @@
 import Vue3EasyDataTable from "vue3-easy-data-table";
 import {provide, ref, watch} from "vue";
 import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
-import TableSearcher from "@/Pages/Tabs/Tables/Parts/TableSearcher.vue";
+import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
 
 const props = defineProps({
@@ -35,6 +35,8 @@ const props = defineProps({
 
 });
 const updated = ref(null);
+
+const tableColumns = ref(props.headers);
 
 const timer = ref(false);
 const loading = ref(false);
@@ -91,10 +93,6 @@ const onSearchFieldUpdated = (newValue) => {
     } else {
         searchField.value = newValue;
     }
-
-    if (newValue.length < 1) {
-        searchValue.value = '';
-    }
 };
 const onUpdatedCheckboxes = (newValue) => {
     checkBoxes.value = newValue;
@@ -102,12 +100,25 @@ const onUpdatedCheckboxes = (newValue) => {
 };
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
+    let allFields = props.searchItems.map(item => item.value);
 
-    serverOptions.value.searchValue = arrayFields.reduce((obj, key) => {
-        obj[key] = searchValue.value;
-        return obj;
-    }, {})
+    if (arrayFields.length > 0){
+        serverOptions.value.searchValue = arrayFields.reduce((obj, key) => {
+            obj[key] = searchValue.value;
+            return obj;
+        }, {})
+    }else {
+        serverOptions.value.searchValue = allFields.reduce((obj, key) => {
+            obj[key] = searchValue.value;
+            return obj;
+        }, {})
+    }
+
     serverOptions.value.checkBoxes = checkBoxes.value;
+}
+
+const updateHeaders = (val) => {
+    tableColumns.value = val;
 }
 
 const clearSelectedItems = () => {
@@ -132,16 +143,16 @@ watch(itemsSelected, (value) => {
     }
 }, {immediate: true});
 
-
 // initial load
 loadFromServer();
 
 provide('loadFromServer', loadFromServer);
 provide('clearSelectedItems', clearSelectedItems);
+provide('tableColumns', tableColumns);
+provide('updateHeaders', updateHeaders);
 </script>
 
 <template>
-
     <HeaderTable :title="tableTitle">
         <ExportTableButton
             v-model:server-options="serverOptions"
@@ -166,7 +177,7 @@ provide('clearSelectedItems', clearSelectedItems);
             :server-items-length="serverItemsLength"
             :loading="loading"
             :items="items"
-            :headers="headers"
+            :headers="tableColumns"
             :rows-per-page="15"
             :rows-items="[15,30,50,75,100]"
             buttons-pagination
