@@ -333,3 +333,23 @@ span.header.direction-left {
     justify-content: center;
     align-items: center;
 }
+
+
+.nifty-autocomplete .v-label{
+    font-size: 14px;
+    font-family: "Ubuntu", sans-serif;
+}
+
+.form-input-label{
+    font-family: Ubuntu, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 7px;
+    margin-bottom: 7px;
+}
+
+.edit-modal-body{
+    height: 70vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}

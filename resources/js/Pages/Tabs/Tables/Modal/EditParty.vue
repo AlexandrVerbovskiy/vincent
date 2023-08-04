@@ -6,6 +6,8 @@ import {Link, useForm, usePage} from "@inertiajs/vue3";
 import useCities from "@/Components/composables/cities.js";
 import useCountries from "@/Components/composables/countries.js";
 import useTypes from "@/Components/composables/types.js";
+import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/InternalNotesComponent.vue";
+import forms from "@tailwindcss/forms";
 
 const loadFromServer = inject("loadFromServer");
 
@@ -72,6 +74,7 @@ const form = useForm({
     sales_term: '',
     internal_note: '',
     party_types_id: [],
+    attachment: [],
 });
 
 const submit = () => {
@@ -95,7 +98,7 @@ const post = () => {
 };
 
 const put = () => {
-    form.put(route(props.action.route, {id: props.item.id}), {
+    form.post(route(props.action.route, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();
@@ -112,11 +115,13 @@ const open = () => {
         prepareForm();
     }
 }
+
 const close = () => {
     if (props.action.method === 'post') {
         selectedCountryID.value = '';
         selectedCityID.value = '';
     }
+    form.errors = '';
     form.reset();
     dialog.value = false
 }
@@ -132,11 +137,19 @@ const prepareForm = () => {
     form.fax = props.item.fax;
     form.other_information = props.item.other_information;
     form.sales_term = props.item.sales_term;
-    form.internal_note = props.item.internal_note;
+    form.internal_note = props.item.note;
 
     selectedCountryID.value = props.item.country_name;
     selectedCityID.value = props.item.city_name;
     selectedTypesID.value = props.item.types.map(type => type.id);
+}
+
+const updateNote = (note) => {
+    form.internal_note = note;
+}
+
+const updateAttachment = (attachment) => {
+    form.attachment = attachment;
 }
 
 watch(selectedCityID, (newValue) => {
@@ -178,7 +191,10 @@ watch(selectedCountryID, (newValue) => {
         </template>
 
         <form @submit.prevent="submit">
-            <v-card min-height="500px">
+            <v-card
+                min-height="500px"
+
+            >
 
                 <div class="modal-create-user">
                     <h1> {{ button.headerModal }}</h1>
@@ -190,9 +206,10 @@ watch(selectedCountryID, (newValue) => {
                     ></v-btn>
                 </div>
 
-                <v-card-text>
+                <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
                         <div class="col-sm-2">
+                            <label class="form-input-label">Code</label>
                             <input
                                 v-model="form.code"
                                 type="text" class="form-control"
@@ -206,6 +223,7 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
                         <div class="col-sm-4">
+                            <label class="form-input-label">Name</label>
                             <input
                                 v-model="form.name"
                                 type="text"
@@ -219,6 +237,7 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
                         <div class="col-sm-6">
+                            <label class="form-input-label">Email</label>
                             <input
                                 v-model="form.email"
                                 type="email" class="form-control"
@@ -232,10 +251,10 @@ watch(selectedCountryID, (newValue) => {
                         </div>
 
                         <div class="col-sm-4">
+                            <label class="form-input-label">Country</label>
                             <v-autocomplete
                                 class="nifty-autocomplete"
                                 v-model="selectedCountryID"
-                                label="Country"
                                 :items="countries"
                                 item-title="name"
                                 item-value="id"
@@ -249,10 +268,11 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
                         <div class="col-sm-4">
+                            <label class="form-input-label">City</label>
+
                             <v-autocomplete
                                 class="nifty-autocomplete"
                                 v-model="selectedCityID"
-                                label="City"
                                 :items="cities"
                                 item-title="name"
                                 item-value="id"
@@ -266,6 +286,8 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
                         <div class="col-sm-4">
+                            <label class="form-input-label">Street</label>
+
                             <input
                                 v-model="form.street_names"
                                 type="text" class="form-control"
@@ -279,6 +301,8 @@ watch(selectedCountryID, (newValue) => {
                         </div>
 
                         <div class="col-sm-4">
+                            <label class="form-input-label">Phone</label>
+
                             <input
                                 v-model="form.phone"
                                 type="tel" class="form-control"
@@ -289,8 +313,9 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.phone"
                             />
                         </div>
-
                         <div class="col-sm-4">
+                            <label class="form-input-label">Fax</label>
+
                             <input
                                 v-model="form.fax"
                                 type="text" class="form-control"
@@ -302,8 +327,9 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.fax"
                             />
                         </div>
-
                         <div class="col-sm-4">
+                            <label class="form-input-label">Sales term</label>
+
                             <input
                                 v-model="form.sales_term"
                                 type="text" class="form-control"
@@ -316,35 +342,12 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
 
-                        <div class="col-sm-6 ">
-                            <textarea
-                                v-model="form.other_information"
-                                type="text"
-                                class="form-control min-h-180 h-180"
-                                placeholder="Other Information"
-                                aria-label="Other Information"
-                                style="min-height: 180px"
-                            ></textarea>
-                            <InputError class="mt-2" :message="form.errors.other_information"/>
-                        </div>
+                        <div class="col-sm-12">
+                            <label class="form-input-label">Party type</label>
 
-                        <div class="col-sm-6 min-h-50">
-                            <textarea
-                                v-model="form.internal_note"
-                                type="text"
-                                class="form-control min-h-180 h-180"
-                                placeholder="Internal Note"
-                                aria-label="Internal Note"
-                                style="min-height: 180px"
-                            ></textarea>
-                            <InputError class="mt-2" :message="form.errors.internal_note"/>
-                        </div>
-
-                        <div style="width: 570px;">
                             <v-autocomplete
                                 class="nifty-autocomplete"
                                 v-model="selectedTypesID"
-                                label="Party type"
                                 :items="types"
                                 item-title="title"
                                 item-value="id"
@@ -362,6 +365,26 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
 
+                        <div class="col-sm-12 ">
+                            <label class="form-input-label">Other Information</label>
+                            <textarea
+                                v-model="form.other_information"
+                                type="text"
+                                class="form-control min-h-180 h-180"
+                                placeholder="Other Information"
+                                aria-label="Other Information"
+                                style="min-height: 180px"
+                            ></textarea>
+                            <InputError class="mt-2" :message="form.errors.other_information"/>
+                        </div>
+
+                        <InternalNotesComponent
+                            :attachments="props.item.attachments"
+                            :note="props.item.note"
+                            :on-update-note="updateNote"
+                            :on-update-attachment="updateAttachment"
+                            :errors="form.errors"
+                        />
 
                     </div>
                 </v-card-text>

@@ -2,8 +2,10 @@
 
 namespace App\Models\Parties;
 
+use App\Models\Attachment;
 use App\Models\City;
 use App\Models\Country;
+use App\Models\Note;
 use App\Models\Street;
 use App\Models\Type;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,18 +28,16 @@ class Party extends Model
         'fax',
         'other_information',
         'sales_term',
-        'internal_note',
     ];
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::select('parties.*')
-            ->join('party_street', 'parties.id', '=', 'party_street.party_id')
-            ->join('party_type', 'parties.id', '=', 'party_type.party_id')
-            ->join('types', 'types.id', '=', 'party_type.type_id')
-            ->join('streets', 'streets.id', '=', 'party_street.street_id')
-            ->join('cities', 'cities.id', '=', 'parties.city_id')
-            ->join('countries', 'countries.id', '=', 'parties.country_id')
+        $query = self::leftJoin('party_street', 'parties.id', '=', 'party_street.party_id')
+            ->leftJoin('party_type', 'parties.id', '=', 'party_type.party_id')
+            ->leftJoin('types', 'types.id', '=', 'party_type.type_id')
+            ->leftJoin('streets', 'streets.id', '=', 'party_street.street_id')
+            ->leftJoin('cities', 'cities.id', '=', 'parties.city_id')
+            ->leftJoin('countries', 'countries.id', '=', 'parties.country_id')
             ->select(
                 'parties.*',
                 'cities.name as city_name',
@@ -46,7 +46,7 @@ class Party extends Model
                 DB::raw('GROUP_CONCAT(DISTINCT types.title) as type_names'),
             )
             ->groupBy('parties.id')
-            ->with('types','country','city','streets');
+            ->with('types','country','city','streets','note','attachments');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -78,6 +78,16 @@ class Party extends Model
         return $this->belongsTo(City::class);
     }
 
+    public function attachments()
+    {
+        return $this->hasMany(Attachment::class);
+    }
+
+    public function note()
+    {
+        return $this->belongsTo(Note::class);
+    }
+
     public function streets()
     {
         return $this->belongsToMany(Street::class);
@@ -92,4 +102,46 @@ class Party extends Model
     {
         return $this->belongsTo(Country::class);
     }
+
+    public function createNote(array|null $internalNote)
+    {
+        if (!empty($internalNote) && $internalNote){
+            $note = Note::create($internalNote);
+
+            $this->note_id = $note->id;
+            return $this->save();
+        }
+    }
+
+    public function updateNote(array $internalNote)
+    {
+        $internalNote['other_note'] = htmlspecialchars($internalNote['other_note']);
+
+        if ($internalNote['id']){
+            $note = Note::find($internalNote['id']);
+
+            $note->update($internalNote);
+            return $note->save();
+        }
+
+        $note = Note::create($internalNote);
+        $this->note_id = $note->id;
+        return $this->save();
+    }
+
+    public function attachStreets(string|null $streetNames)
+    {
+        if ($streetNames){
+            $streetNames = explode(',', $streetNames);
+
+            $streets = collect($streetNames)->map(function ($streetName){
+                return Street::firstOrCreate(['name' => $streetName]);
+            });
+
+            $this->streets()->sync($streets->pluck('id')->toArray());
+        }
+
+        return  true;
+    }
+
 }

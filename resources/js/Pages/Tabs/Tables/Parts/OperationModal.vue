@@ -3,6 +3,7 @@ import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 import NoteModal from "@/Pages/Tabs/Tables/Parts/NoteModal.vue";
+import {onMounted} from "vue";
 
 defineProps({
     item: {
@@ -10,6 +11,7 @@ defineProps({
         required: true,
     }
 })
+
 </script>
 
 <template>
@@ -36,9 +38,12 @@ defineProps({
                            <InfoModal :text="item.other_information"/>
                        </div>
 
-                       <div class="operation-item">
+                       <div v-if="item.note" class="operation-item">
                            <div style="margin-right: 11px;">Internal Notes</div>
-                           <NoteModal :text="item.internal_note"/>
+                           <NoteModal
+                               :note="item.note"
+                               :attachments="item.attachments"
+                           />
                        </div>
 
                        <div class="operation-item">

@@ -22,18 +22,26 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['required','string'],
-            'name' => ['required','string'],
-            'city_id' => ['required','numeric'],
-            'country_id' => ['required','numeric'],
-            'street_names' => ['required','string'],
-            'email' => ['email'],
-            'phone' => ['string'],
-            'fax' => ['string'],
-            'other_information' => ['string'],
-            'sales_term' => ['string'],
-            'internal_note' => ['string'],
-            'party_types_id'=> ['array','required'],
+            'code' => ['required', 'string'],
+            'name' => ['required', 'string'],
+            'city_id' => ['required', 'numeric'],
+            'country_id' => ['required', 'numeric'],
+            'street_names' => ['nullable', 'string'],
+            'email' => ['email','nullable'],
+            'phone' => ['string','nullable'],
+            'fax' => ['string','nullable'],
+            'other_information' => ['string','nullable'],
+            'sales_term' => ['string','nullable'],
+            'party_types_id' => ['array','nullable'],
+
+            'attachment.*' => ['max:102400'],
+
+            'internal_note' => ['array','nullable'],
+            'internal_note.id' => ['numeric', 'nullable'],
+            'internal_note.other_note' => ['nullable', 'string', 'max:10000'],
+            'internal_note.authority_number' => ['string', 'nullable', 'max:255'],
+            'internal_note.taxation_number' => ['string', 'nullable', 'max:255'],
+            'internal_note.company_number' => ['string', 'nullable', 'max:255'],
         ];
     }
 }

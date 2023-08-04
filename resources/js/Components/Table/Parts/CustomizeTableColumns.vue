@@ -19,8 +19,8 @@ const toggle = () => {
     }
 };
 
-watch(selectedColumns, (val) => {
-    update(val);
+watch(selectedColumns, (oldValue,newValue) => {
+    update(newValue);
 })
 </script>
 

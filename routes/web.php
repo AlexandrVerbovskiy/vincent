@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\CountryController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\ProfileController;
@@ -35,54 +36,7 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-    $options = [
-        "page" => 1,
-        "rowsPerPage" => 15,
-        "sortBy" => "id",
-        "sortType" => "desc",
-        "searchValue" => [
-            "parties.code" => "test",
-            "parties.name" => "test",
-            "cities.name" => "test",
-            "countries.name" => "test",
-            "streets.name" => "test",
-            "parties.email" => "test",
-            "parties.sales_term" => "test"
-        ],
-        "checkBoxes" => []
-    ];
-
-    $query = Party::query();
-    $query->with('types', 'country', 'city', 'streets');
-
-//    if (!empty($options['searchValue'])) {
-//
-//        foreach ($options['searchValue'] as $column => $value) {
-//            $query->orWhere($column,'LIKE',"%$value%");
-//        }
-//
-//        if (!empty($options['checkBoxes'])) {
-//            foreach ($options['checkBoxes'] as $column => $condition) {
-//                if ($condition === true){
-//                    $query->where("types.title",'LIKE',"%$column%");
-//                }
-//            }
-//        }
-//
-//
-
-    $query->whereHas('streets', function ($query) {
-        $query->orderBy('name','desc');
-    });
-
-//    $query->whereHas('types', function ($query) {
-//        $query->where('title', 'consignee');
-//    });
-
-//    $query->orderBy('countries.name', 'desc');
-
-//    dd($query->paginate($options['rowsPerPage'], ['*'], 'page', $options['page'])->toArray());
-    dd($query->first()->toArray());
+   dd();
 });
 
 Route::get('/test2', function () {
@@ -163,7 +117,7 @@ Route::middleware('auth')->group(function () {
 
     // party
     Route::get('/parties', [PartyController::class, 'index'])->name('party.index');
-    Route::put('/parties/update/{party}', [PartyController::class, 'update'])->name('party.update');
+    Route::post('/parties/update/{party}', [PartyController::class, 'update'])->name('party.update');
     Route::delete('/parties/{party}', [PartyController::class, 'delete'])->name('party.delete');
     Route::post('/parties', [PartyController::class, 'store'])->name('party.store');
     Route::post('/parties/get', [PartyController::class, 'get'])->name('party.get');
@@ -171,6 +125,9 @@ Route::middleware('auth')->group(function () {
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
     Route::post('/user/export/excel', [UserController::class, 'exportUserToExel'])->name('export.user.excel');
+
+    // download
+    Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
 
 });
 

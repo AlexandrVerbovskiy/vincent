@@ -8,9 +8,12 @@ use App\Http\Requests\Party\DeleteRequest;
 use App\Http\Requests\Party\SortRequest;
 use App\Http\Requests\Party\StoreRequest;
 use App\Http\Requests\Party\UpdateRequest;
+use App\Models\Attachment;
+use App\Models\Note;
 use App\Models\Parties\Party;
 use App\Models\Street;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -47,14 +50,13 @@ class PartyController extends Controller
     {
         $data = $request->validated();
         $data['other_information'] = htmlspecialchars($data['other_information']);
-        $data['internal_note'] = htmlspecialchars($data['internal_note']);
-
-        $street = Street::firstOrCreate(['name' => $request->validated('street_names')]);
 
         $party = Party::create($data);
-
-        $party->streets()->attach($street->id);
+        $party->createNote($request->validated('internal_note'));
+        $party->attachStreets($request->validated('street_names'));
         $party->types()->attach($request->validated('party_types_id'));
+
+        Attachment::store($request->file('attachment'),'party',$party->id);
 
         return redirect()->back()->with('message', __('party.created'));
     }
@@ -78,19 +80,14 @@ class PartyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, Party $party, Street $street)
+    public function update(UpdateRequest $request, Party $party)
     {
-        $streetNames = explode(',', $request->validated('street_names'));
-
-        // Создаем или находим улицы в базе данных
-        $streets = collect($streetNames)->map(function ($streetName) use ($street) {
-            return $street->firstOrCreate(['name' => $streetName]);
-        });
-
-        $party->streets()->sync($streets->pluck('id')->toArray());
         $party->types()->sync($request->validated('party_types_id'));
-
         $party->update($request->validated());
+        $party->attachStreets($request->validated('street_names'));
+        $party->updateNote($request->validated(['internal_note']));
+
+        Attachment::store($request->file('attachment'),'party',$party->id);
 
         return redirect()->back()->with('message', __('party.updated'));
     }
