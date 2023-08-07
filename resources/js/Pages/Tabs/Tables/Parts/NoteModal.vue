@@ -1,6 +1,5 @@
 <script setup>
 import {ref} from "vue";
-import {Link} from "@inertiajs/vue3";
 
 const props = defineProps({
     note: {
@@ -18,6 +17,12 @@ const prepareLink = (rawLink) => {
     let id = pathSegments[pathSegments.length - 1];
     let model = pathSegments[pathSegments.length - 2];
     return `download/file?model=${model}&id=${id}&file_name=${fileName}`;
+}
+
+const getFileName = (path) => {
+    let urlParts = path.split("/");
+
+    return urlParts[urlParts.length - 1];
 }
 </script>
 
@@ -77,7 +82,10 @@ const prepareLink = (rawLink) => {
                         </div>
 
                         <div class="col-sm-16">
-                            <a :href="prepareLink(attachment.path)" v-for="attachment in props.attachments"> {{ attachment.path }} </a>
+                            <div v-for="attachment in props.attachments" class="d-flex flex-row">
+                                <a :href="prepareLink(attachment.path)">
+                                    {{ getFileName(attachment.path) }} </a>
+                            </div>
                         </div>
                     </div>
                 </v-card-text>

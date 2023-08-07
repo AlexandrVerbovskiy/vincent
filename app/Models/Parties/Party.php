@@ -113,20 +113,22 @@ class Party extends Model
         }
     }
 
-    public function updateNote(array $internalNote)
+    public function updateNote(array|null $internalNote)
     {
-        $internalNote['other_note'] = htmlspecialchars($internalNote['other_note']);
+        if ($internalNote){
+            $internalNote['other_note'] = htmlspecialchars($internalNote['other_note']);
 
-        if ($internalNote['id']){
-            $note = Note::find($internalNote['id']);
+            if ($internalNote['id']){
+                $note = Note::find($internalNote['id']);
 
-            $note->update($internalNote);
-            return $note->save();
+                $note->update($internalNote);
+                return $note->save();
+            }
+
+            $note = Note::create($internalNote);
+            $this->note_id = $note->id;
+            return $this->save();
         }
-
-        $note = Note::create($internalNote);
-        $this->note_id = $note->id;
-        return $this->save();
     }
 
     public function attachStreets(string|null $streetNames)

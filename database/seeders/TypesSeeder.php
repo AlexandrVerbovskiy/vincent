@@ -13,6 +13,8 @@ class TypesSeeder extends Seeder
         'consignee',
         'notify party',
         'exporter',
+        'suppliers',
+        'shipping lines',
     ];
 
     /**
@@ -21,7 +23,7 @@ class TypesSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->types as $type) {
-            Type::create([
+            Type::firstOrCreate([
                 'title' => $type
             ]);
         }

@@ -183,7 +183,7 @@ defineProps({});
 
                         <MainNavigationTab
                             :title="`PARTNERS`"
-                            :link="'/'"
+                            :link="'/partners'"
                             :img="`mdi mdi-handshake-outline`"
                         />
                     </NavigationMenu>

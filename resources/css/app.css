@@ -188,7 +188,7 @@ span.header.direction-left {
     position: absolute !important;
     border-radius: 5px;
     top: 40%;
-    z-index: 2;
+    z-index: 10000;
     height: 200px !important;
     width: 30%;
     left: 50%;
@@ -204,6 +204,14 @@ span.header.direction-left {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+}
+
+.delete-attachment{
+    height: 24px;
+    margin-left: 15px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
 }
 
 .modal-create-user {

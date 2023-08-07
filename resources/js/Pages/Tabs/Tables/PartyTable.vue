@@ -3,6 +3,8 @@ import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import CreatePartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreatePartyModal.vue";
 import OperationModal from "@/Pages/Tabs/Tables/Parts/OperationModal.vue";
+import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
+import {provide} from "vue";
 
 const headers = [
     {text: "Code", value: "code", sortable: true},
@@ -40,6 +42,15 @@ const customTableSlots = [
     'item-street_names',
     'item-type_names'
 ];
+
+const expectedTypes = [
+    'buyer',
+    'consignee',
+    'exporter',
+    'notify party',
+];
+
+provide('expectedTypes', expectedTypes);
 </script>
 
 <template>
@@ -52,6 +63,7 @@ const customTableSlots = [
         :search-items="searchItems"
         :headers="headers"
         :checkbox="true"
+        :expected-types="expectedTypes"
     >
         <template #header-table>
             <CreatePartyModal/>

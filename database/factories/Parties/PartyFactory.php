@@ -35,7 +35,6 @@ class PartyFactory extends Factory
             'fax' => $this->faker->phoneNumber,
             'other_information' => $this->faker->text,
             'sales_term' => $this->faker->word,
-            'internal_note' => $this->faker->text,
         ];
     }
 
@@ -44,7 +43,13 @@ class PartyFactory extends Factory
         return $this->afterCreating(function (Party $party) {
             $times = rand(1, 2);
 
-            $type = Type::inRandomOrder()->first();
+            $type = Type::whereIn('title', [
+                'buyer',
+                'consignee',
+                'notify party',
+                'exporter'
+            ])->inRandomOrder()->first();
+
             $party->types()->attach($type);
 
             for ($i = 1; $i <= $times; $i++) {

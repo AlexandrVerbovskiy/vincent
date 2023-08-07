@@ -12,6 +12,7 @@ const likesAllItem = computed(() => selectedColumns.value.length === items.value
 const likesSomeItem = computed(() => selectedColumns.value.length > 0);
 
 const toggle = () => {
+    console.log('open')
     if (likesAllItem.value) {
         selectedColumns.value = [];
     } else {
@@ -20,7 +21,9 @@ const toggle = () => {
 };
 
 watch(selectedColumns, (oldValue,newValue) => {
-    update(newValue);
+    console.log(newValue)
+    console.log(oldValue)
+    update(oldValue);
 })
 </script>
 

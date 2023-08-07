@@ -9,7 +9,7 @@ class TypeController extends Controller
 {
     public function index(Request $request)
     {
-        $types = Type::all();
+        $types = Type::whereIn('title',explode(',',$request->input('types')))->get();
 
         return response()->json($types);
     }

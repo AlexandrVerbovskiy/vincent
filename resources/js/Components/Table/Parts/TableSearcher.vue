@@ -17,6 +17,10 @@ const props = defineProps({
         type: Function,
     },
     checkbox: Boolean,
+    expectedTypes:{
+        type: Array,
+        required: true,
+    }
 });
 
 const {types, getTypes} = useTypes();
@@ -48,7 +52,7 @@ watch(checkBoxes.value, (newValue) => {
 });
 
 onMounted(() => {
-    getTypes();
+    getTypes(props.expectedTypes);
 })
 </script>
 
@@ -62,7 +66,7 @@ onMounted(() => {
             <v-expansion-panel-text>
                 <div class="table-searcher">
                     <div class="type-select">
-                        <CustomizeTableColumns />
+                        <CustomizeTableColumns/>
                         <div class="table-check-box" v-if="checkbox">
                             <div style="font-family: 'Ubuntu', sans-serif; font-size: 14px;font-weight: bold">
                                 Selection:

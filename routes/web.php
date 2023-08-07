@@ -5,16 +5,15 @@ use App\Http\Controllers\CityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\TypeController;
 use App\Http\Controllers\UserController;
-use App\Models\City;
 use App\Models\Parties\Party;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -115,6 +114,13 @@ Route::middleware('auth')->group(function () {
     // mail
     Route::post('/mails/users/invitation', [MailController::class, 'sendInvitationForUsers'])->name('mail.users.invitation');
 
+    // partner
+    Route::get('/partners', [PartnerController::class, 'index'])->name('partner.index');
+    Route::post('/partners/get', [PartnerController::class, 'get'])->name('partner.get');
+    Route::post('/partners', [PartnerController::class, 'store'])->name('partner.store');
+    Route::post('/partners/update/{partner}', [PartnerController::class, 'update'])->name('partner.update');
+    Route::delete('/partners/{partner}', [PartnerController::class, 'delete'])->name('partner.delete');
+
     // party
     Route::get('/parties', [PartyController::class, 'index'])->name('party.index');
     Route::post('/parties/update/{party}', [PartyController::class, 'update'])->name('party.update');
@@ -124,10 +130,12 @@ Route::middleware('auth')->group(function () {
 
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
+    Route::post('/partners/export/excel', [PartnerController::class, 'exportToExcel'])->name('export.partner.excel');
     Route::post('/user/export/excel', [UserController::class, 'exportUserToExel'])->name('export.user.excel');
 
-    // download
+    // file
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
+    Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 
 });
 

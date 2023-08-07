@@ -13,6 +13,6 @@ class StreetsSeeder extends Seeder
      */
     public function run(): void
     {
-        Street::factory()->count(20)->create();
+        Street::factory()->count(50)->create();
     }
 }

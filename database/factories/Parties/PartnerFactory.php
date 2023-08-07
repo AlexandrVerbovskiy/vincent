@@ -1,0 +1,57 @@
+<?php
+
+namespace Database\Factories\Parties;
+
+use App\Models\City;
+use App\Models\Country;
+use App\Models\Parties\Partner;
+use App\Models\Parties\Party;
+use App\Models\Street;
+use App\Models\Type;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Parties\Party>
+ */
+class PartnerFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        $country = Country::has('cities')->inRandomOrder()->first();
+
+        $city = City::where('country_id', $country->id)->inRandomOrder()->first();
+
+        return [
+            'partner_code' => $this->faker->randomNumber(6),
+            'name' => $this->faker->name,
+            'city_id' => $city->id,
+            'country_id' => $country->id,
+            'email' => $this->faker->email,
+            'phone' => $this->faker->phoneNumber,
+            'fax' => $this->faker->phoneNumber,
+            'other_information' => $this->faker->text,
+            'sales_term' => $this->faker->word,
+        ];
+    }
+
+    public function configure()
+    {
+        return $this->afterCreating(function (Partner $partner) {
+            $times = rand(1, 2);
+
+            $type = Type::whereIn('title', ['suppliers', 'shipping lines'])->inRandomOrder()->first();
+            $partner->types()->attach($type);
+
+            for ($i = 1; $i <= $times; $i++) {
+                $numberOfStreets = rand(1, 26);
+                $streets = Street::find($numberOfStreets);
+                $partner->streets()->attach($streets);
+            }
+        });
+    }
+}

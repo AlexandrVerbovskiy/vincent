@@ -1,0 +1,90 @@
+<script setup>
+import TableComponent from "@/Components/Table/TableComponent.vue";
+import {Head} from "@inertiajs/vue3";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/OperationModal.vue";
+import CreatePartnerModal from "@/Pages/Tabs/Tables/Modal/Partner/CreatePartnerModal.vue";
+import UpdatePartner from "@/Pages/Tabs/Tables/Modal/Partner/UpdatePartner.vue";
+import {provide} from "vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+
+const headers = [
+    {text: "Partner Code", value: "partner_code", sortable: true},
+    {text: "Name", value: "name", sortable: true, width: 150},
+    {text: "City", value: "city_name", sortable: true, width: 150},
+    {text: "Country", value: "country_name", sortable: true, width: 150},
+    {text: "Street", value: "street_names", sortable: true, width: 150},
+    {text: "Email", value: "email", sortable: true, width: 250},
+    {text: "Phone", value: "phone", sortable: true, width: 150},
+    {text: "Fax", value: "fax", width: 150},
+    {text: "Sales Term", value: "sales_term", sortable: true},
+    {text: "Party Type", value: "type_names", sortable: true},
+    {text: "-/-", value: "operation"},
+];
+
+const searchItems = [
+    {name: 'partner code', value: 'partners.partner_code'},
+    {name: 'name', value: 'partners.name'},
+    {name: 'city', value: 'cities.name'},
+    {name: 'country', value: 'countries.name'},
+    {name: 'street', value: 'streets.name'},
+    {name: 'email', value: 'partners.email'},
+    {name: 'sales term', value: 'partners.sales_term'},
+];
+
+const routes = {
+    get: 'partner.get',
+    export: '/partners/export/excel',
+};
+
+const customTableSlots = [
+    'item-other_information',
+    'item-internal_note',
+    'item-operation',
+    'item-street_names',
+    'item-type_names'
+];
+
+const expectedTypes = [
+    'suppliers',
+    'shipping lines',
+];
+
+provide('expectedTypes', expectedTypes);
+</script>
+
+<template>
+    <Head title="Partners"/>
+
+    <TableComponent
+        :table-title="`Partners`"
+        :custom-slots="customTableSlots"
+        :routes="routes"
+        :search-items="searchItems"
+        :headers="headers"
+        :checkbox="true"
+        :expected-types="expectedTypes"
+    >
+        <template #header-table>
+            <CreatePartnerModal/>
+        </template>
+
+        <template #item-street_names="item">
+            <div v-for="street in item.item.streets">{{ street.name }}</div>
+        </template>
+
+        <template #item-type_names="item">
+            <div v-for="type in item.item.types">{{ type.title }}</div>
+        </template>
+
+        <template #item-operation="item">
+            <OperationModal :item="item.item">
+                <template #update>
+                    <UpdatePartner :item="item.item"></UpdatePartner>
+                </template>
+                <template #delete>
+                    <DeleteButton :path="`partner.delete`" :id="item.item.id"></DeleteButton>
+                </template>
+            </OperationModal>
+        </template>
+    </TableComponent>
+</template>

@@ -10,6 +10,7 @@ import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/InternalNotesCompo
 import forms from "@tailwindcss/forms";
 
 const loadFromServer = inject("loadFromServer");
+const expectedTypes = inject('expectedTypes');
 
 const {cities, getCitiesByCountry} = useCities();
 const {countries, getCountries} = useCountries();
@@ -52,7 +53,7 @@ const props = defineProps({
         styles: {
             type: String,
         }
-    }
+    },
 });
 
 const dialog = ref(false);
@@ -108,7 +109,7 @@ const put = () => {
 
 const open = () => {
     getCountries();
-    getTypes();
+    getTypes(expectedTypes);
 
     if (props.item.country_id) {
         getCitiesByCountry(props.item.country_id);

@@ -32,7 +32,10 @@ const props = defineProps({
         type: Function,
     },
     checkbox: Boolean,
-
+    expectedTypes:{
+        type: Array,
+        required: true,
+    }
 });
 const updated = ref(null);
 
@@ -169,6 +172,7 @@ provide('updateHeaders', updateHeaders);
             :on-update-search-field="onSearchFieldUpdated"
             :on-update-search-value="onSearchValueUpdated"
             :on-update-checkboxes-value="onUpdatedCheckboxes"
+            :expected-types="expectedTypes"
         />
 
         <Vue3EasyDataTable

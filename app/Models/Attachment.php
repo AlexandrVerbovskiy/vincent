@@ -16,6 +16,7 @@ class Attachment extends Model
     protected $fillable = [
         'path',
         'party_id',
+        'partner_id',
     ];
 
     public static function store(array|null $attachments, string $model, int $id)

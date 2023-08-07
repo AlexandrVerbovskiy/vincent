@@ -3,8 +3,12 @@ import {ref} from "vue";
 export default function useTypes() {
     const types = ref([]);
 
-    const getTypes = async () => {
-        let response = await axios.get('/types');
+    const getTypes = async (expectedTypes) => {
+
+        let typesString = expectedTypes.join(',');
+        let urlWithParameters = `/types?types=${encodeURIComponent(typesString)}`;
+
+        let response = await axios.get(urlWithParameters);
 
         if (response.data){
             types.value = response.data;

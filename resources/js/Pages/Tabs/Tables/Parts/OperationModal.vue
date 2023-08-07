@@ -3,7 +3,6 @@ import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 import NoteModal from "@/Pages/Tabs/Tables/Parts/NoteModal.vue";
-import {onMounted} from "vue";
 
 defineProps({
     item: {
@@ -30,33 +29,36 @@ defineProps({
 
             <v-list>
 
-
                 <v-list-item>
-                   <div class="operation-item-container">
-                       <div class="operation-item">
-                           <div style="margin-right: 11px;">Other Information</div>
-                           <InfoModal :text="item.other_information"/>
-                       </div>
+                    <div class="operation-item-container">
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Other Information</div>
+                            <InfoModal :text="item.other_information"/>
+                        </div>
 
-                       <div v-if="item.note" class="operation-item">
-                           <div style="margin-right: 11px;">Internal Notes</div>
-                           <NoteModal
-                               :note="item.note"
-                               :attachments="item.attachments"
-                           />
-                       </div>
+                        <div v-if="item.note" class="operation-item">
+                            <div style="margin-right: 11px;">Internal Notes</div>
+                            <NoteModal
+                                :note="item.note"
+                                :attachments="item.attachments"
+                            />
+                        </div>
 
-                       <div class="operation-item">
-                           <div style="margin-right: 11px;">Update</div>
-                           <UpdateParty :item="item"></UpdateParty>
-                       </div>
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Update</div>
+                            <slot name="update">
+                                <UpdateParty :item="item"></UpdateParty>
+                            </slot>
+                        </div>
 
-                       <div class="operation-item">
-                           <div style="margin-right: 11px;">Delete</div>
-                           <DeleteButton :path="`party.delete`" :id="item.id"></DeleteButton>
-                       </div>
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Delete</div>
+                            <slot name="delete">
+                                <DeleteButton :path="`party.delete`" :id="item.id"></DeleteButton>
+                            </slot>
+                        </div>
 
-                   </div>
+                    </div>
                 </v-list-item>
             </v-list>
         </v-menu>
