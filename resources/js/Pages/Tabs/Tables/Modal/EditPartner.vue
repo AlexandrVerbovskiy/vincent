@@ -7,10 +7,9 @@ import useCities from "@/Components/composables/cities.js";
 import useCountries from "@/Components/composables/countries.js";
 import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/InternalNotesComponent.vue";
-import forms from "@tailwindcss/forms";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes');
+const expectedTypes = inject('expectedTypes',null);
 
 const {cities, getCitiesByCountry} = useCities();
 const {countries, getCountries} = useCountries();

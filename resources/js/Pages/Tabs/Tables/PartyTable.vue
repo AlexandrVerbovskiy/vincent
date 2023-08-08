@@ -2,7 +2,7 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import CreatePartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreatePartyModal.vue";
-import OperationModal from "@/Pages/Tabs/Tables/Parts/OperationModal.vue";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationModal.vue";
 import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import {provide} from "vue";
 

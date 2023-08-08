@@ -17,6 +17,7 @@ class Attachment extends Model
         'path',
         'party_id',
         'partner_id',
+        'product_id',
     ];
 
     public static function store(array|null $attachments, string $model, int $id)
@@ -46,5 +47,10 @@ class Attachment extends Model
     public function party()
     {
         return $this->belongsTo(Party::class);
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
     }
 }

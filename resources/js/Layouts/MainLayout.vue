@@ -8,32 +8,10 @@ import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
-const EXPORT_PARTIES = [
-    {
-        title: 'PARTY',
-        link: '/parties',
-    },
-];
-
-const PARTNERS = [
-    {
-        title: 'PARTNER as template',
-        link: '/',
-    },
-    {
-        title: 'SUPPLIERS',
-        link: '/',
-    },
-    {
-        title: 'SHIPPING LINES',
-        link: '/',
-    },
-];
-
 const PRODUCTS = [
     {
         title: 'PRODUCT',
-        link: '/',
+        link: '/products',
     }
 ];
 

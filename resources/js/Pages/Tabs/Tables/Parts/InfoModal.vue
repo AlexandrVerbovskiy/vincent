@@ -3,7 +3,10 @@ import {ref} from "vue";
 
 const props = defineProps({
     text: String,
-    title: String,
+    title: {
+        type: String,
+        default: 'Other Information',
+    },
 });
 
 const dialog = ref(false);
@@ -13,7 +16,7 @@ const dialog = ref(false);
     <div class="text-center">
         <v-dialog
             v-model="dialog"
-            width="600px"
+            width="40%"
         >
             <template v-slot:activator="{ props }">
                 <button
@@ -24,7 +27,7 @@ const dialog = ref(false);
             </template>
 
             <v-card class="p-2">
-                <v-card-title> Other Information </v-card-title>
+                <v-card-title> {{ title }} </v-card-title>
                 <v-card-text>
                      <textarea
                          readonly

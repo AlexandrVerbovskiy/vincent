@@ -4,14 +4,15 @@ export default function useTypes() {
     const types = ref([]);
 
     const getTypes = async (expectedTypes) => {
+        if (expectedTypes){
+            let typesString = expectedTypes.join(',');
+            let urlWithParameters = `/types?types=${encodeURIComponent(typesString)}`;
 
-        let typesString = expectedTypes.join(',');
-        let urlWithParameters = `/types?types=${encodeURIComponent(typesString)}`;
+            let response = await axios.get(urlWithParameters);
 
-        let response = await axios.get(urlWithParameters);
-
-        if (response.data){
-            types.value = response.data;
+            if (response.data){
+                types.value = response.data;
+            }
         }
     };
 

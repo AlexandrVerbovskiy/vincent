@@ -1,7 +1,7 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import OperationModal from "@/Pages/Tabs/Tables/Parts/OperationModal.vue";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationModal.vue";
 import CreatePartnerModal from "@/Pages/Tabs/Tables/Modal/Partner/CreatePartnerModal.vue";
 import UpdatePartner from "@/Pages/Tabs/Tables/Modal/Partner/UpdatePartner.vue";
 import {provide} from "vue";

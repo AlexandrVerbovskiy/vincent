@@ -31,7 +31,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Create a New Account"/>
+    <Head title="Login"/>
 
     <MainLayout>
         <div class="custom-center">

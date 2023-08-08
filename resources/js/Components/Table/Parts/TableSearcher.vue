@@ -17,10 +17,7 @@ const props = defineProps({
         type: Function,
     },
     checkbox: Boolean,
-    expectedTypes:{
-        type: Array,
-        required: true,
-    }
+    expectedTypes: Array,
 });
 
 const {types, getTypes} = useTypes();

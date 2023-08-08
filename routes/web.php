@@ -3,10 +3,12 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\CountryController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
+use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\TypeController;
@@ -14,6 +16,7 @@ use App\Http\Controllers\UserController;
 use App\Models\Parties\Party;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -35,48 +38,18 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-   dd();
+
 });
 
 Route::get('/test2', function () {
 
-
-    $query = Party::query();
-    $query->with('types', 'country', 'city', 'streets');
-
-    if (!empty($options['searchValue'])) {
-
-        foreach ($options['searchValue'] as $column => $value) {
-            $query->orWhere($column,'LIKE',"%$value%");
-        }
-
-        if (!empty($options['checkBoxes'])) {
-            foreach ($options['checkBoxes'] as $column => $condition) {
-                if ($condition === true){
-                    $query->where("types.title",'LIKE',"%$column%");
-                }
-            }
-        }
-    }
-
-
-    $query->whereHas('country', function ($query) {
-        $query->where('name', 'LIKE', '%nepal%');
-    });
-
-//    $query->whereHas('types', function ($query) {
-//        $query->where('title', 'consignee');
-//    });
-
-
-    dd($query->paginate(5, ['*'], 'page', 1));
 });
 
 Route::get('/truncate', function (Request $request) {
 //    DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 //
 //// Выполняем TRUNCATE TABLE
-//    DB::table('parties')->truncate();
+//    DB::table('products')->truncate();
 //
 //// Включаем проверку внешних ключей
 //    DB::statement('SET FOREIGN_KEY_CHECKS=1;');
@@ -128,10 +101,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/parties', [PartyController::class, 'store'])->name('party.store');
     Route::post('/parties/get', [PartyController::class, 'get'])->name('party.get');
 
+    // product
+    Route::get('/products', [ProductController::class, 'index'])->name('product.index');
+    Route::post('/products/get', [ProductController::class, 'get'])->name('product.get');
+    Route::post('/products', [ProductController::class, 'store'])->name('product.store');
+    Route::delete('/products/{product}', [ProductController::class, 'delete'])->name('product.delete');
+    Route::post('/products/update/{product}', [ProductController::class, 'update'])->name('product.update');
+
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
     Route::post('/partners/export/excel', [PartnerController::class, 'exportToExcel'])->name('export.partner.excel');
     Route::post('/user/export/excel', [UserController::class, 'exportUserToExel'])->name('export.user.excel');
+    Route::post('/products/export/excel', [ProductController::class, 'exportToExel'])->name('export.product.excel');
 
     // file
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
@@ -147,5 +128,6 @@ Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCall
 Route::get('/cities', [CityController::class, 'index'])->name('cities.index');
 Route::get('/countries', [CountryController::class, 'get'])->name('countries.get');
 Route::get('/types', [TypeController::class, 'index'])->name('types.get');
+Route::get('/currencies', [CurrencyController::class, 'get'])->name('currency.get');
 
 require __DIR__ . '/auth.php';

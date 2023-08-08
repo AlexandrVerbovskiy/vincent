@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Controllers\Product;
+
+use App\Exports\Excel\ProductExport;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Product\DeleteRequest;
+use App\Http\Requests\Product\SortRequest;
+use App\Http\Requests\Product\StoreRequest;
+use App\Http\Requests\Product\UpdateRequest;
+use App\Models\Attachment;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
+
+class ProductController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return Inertia::render('Tabs/Products/Product');
+    }
+
+    public function get(SortRequest $request)
+    {
+        $parties = Product::getAllWithFilter($request->validated())
+            ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
+
+        return response()->json($parties);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreRequest $request)
+    {
+        $data = $request->validated();
+        $data['product_description'] = htmlspecialchars($data['product_description']);
+        $data['vendor_product_description'] = htmlspecialchars($data['vendor_product_description']);
+
+        $product = Product::create($data);
+
+        Attachment::store($request->file('attachment'), 'product', $product->id);
+
+        return redirect()->back()->with('message', __('product.created'));
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Product $product)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Product $product)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateRequest $request, Product $product)
+    {
+        $product->update($request->validated());
+
+        Attachment::store($request->file('attachment'),'product',$product->id);
+
+        return redirect()->back()->with('message', __('product.updated'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function delete(DeleteRequest $request,Product $product)
+    {
+        $product->delete();
+
+        return redirect()->back()->with('message', __('product.deleted'));
+    }
+
+    public function exportToExel(Request $request)
+    {
+        $fileName = 'products' . now() . '.xlsx';
+
+        return Excel::download(new ProductExport($request->input()), $fileName);
+    }
+}

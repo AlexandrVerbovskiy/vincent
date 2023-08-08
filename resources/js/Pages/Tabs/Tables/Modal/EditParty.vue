@@ -10,7 +10,7 @@ import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/InternalNotesCompo
 import forms from "@tailwindcss/forms";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes');
+const expectedTypes = inject('expectedTypes', null);
 
 const {cities, getCitiesByCountry} = useCities();
 const {countries, getCountries} = useCountries();

@@ -32,10 +32,7 @@ const props = defineProps({
         type: Function,
     },
     checkbox: Boolean,
-    expectedTypes:{
-        type: Array,
-        required: true,
-    }
+    expectedTypes: Array,
 });
 const updated = ref(null);
 
@@ -57,7 +54,7 @@ const serverOptions = ref({
     sortBy: 'id',
     sortType: 'desc',
     searchValue: {},
-    checkBoxes:{},
+    checkBoxes: {},
 });
 
 const loadFromServer = async () => {
@@ -105,12 +102,12 @@ const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
     let allFields = props.searchItems.map(item => item.value);
 
-    if (arrayFields.length > 0){
+    if (arrayFields.length > 0) {
         serverOptions.value.searchValue = arrayFields.reduce((obj, key) => {
             obj[key] = searchValue.value;
             return obj;
         }, {})
-    }else {
+    } else {
         serverOptions.value.searchValue = allFields.reduce((obj, key) => {
             obj[key] = searchValue.value;
             return obj;
@@ -141,7 +138,7 @@ watch(serverOptions, (value) => {
 });
 
 watch(itemsSelected, (value) => {
-    if (props.onItemsSelectedChange){
+    if (props.onItemsSelectedChange) {
         props.onItemsSelectedChange(value);
     }
 }, {immediate: true});
