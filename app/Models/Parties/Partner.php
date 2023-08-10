@@ -28,6 +28,7 @@ class Partner extends Model
         'fax',
         'other_information',
         'sales_term',
+        'post_code'
     ];
 
     public static function getAllWithFilter(array $options)
@@ -141,6 +142,8 @@ class Partner extends Model
             });
 
             $this->streets()->sync($streets->pluck('id')->toArray());
+        }else{
+            $this->streets()->detach();
         }
 
         return  true;

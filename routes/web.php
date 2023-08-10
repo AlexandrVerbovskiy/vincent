@@ -49,7 +49,7 @@ Route::get('/truncate', function (Request $request) {
 //    DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 //
 //// Выполняем TRUNCATE TABLE
-//    DB::table('products')->truncate();
+//    DB::table('parties')->truncate();
 //
 //// Включаем проверку внешних ключей
 //    DB::statement('SET FOREIGN_KEY_CHECKS=1;');

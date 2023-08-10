@@ -33,6 +33,7 @@ class UpdateRequest extends FormRequest
             'other_information' => ['string','nullable'],
             'sales_term' => ['string','nullable'],
             'partner_types_id' => ['array','nullable'],
+            'post_code' => ['string','nullable'],
 
             'attachment.*' => ['max:102400'],
 

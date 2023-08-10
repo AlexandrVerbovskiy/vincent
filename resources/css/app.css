@@ -361,3 +361,16 @@ span.header.direction-left {
     overflow-x: hidden;
     overflow-y: scroll;
 }
+
+.add-street:hover{
+    opacity: 50%;
+    cursor: pointer;
+}
+
+.remove-street-btn{
+    margin-left: 15px;
+    height: 15px;
+    width: 80px;
+    display: flex !important;
+    align-items: center !important;
+}

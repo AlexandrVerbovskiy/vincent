@@ -22,26 +22,27 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['required', 'string'],
-            'name' => ['required', 'string'],
-            'city_id' => ['required', 'numeric'],
-            'country_id' => ['required', 'numeric'],
-            'street_names' => ['nullable', 'string'],
-            'email' => ['email','nullable'],
-            'phone' => ['string','nullable'],
-            'fax' => ['string','nullable'],
+            'code' => ['required','string','max:255'],
+            'name' => ['required','string','max:255'],
+            'city_id' => ['required','numeric'],
+            'country_id' => ['required','numeric'],
+            'street_names' => ['string','nullable'],
+            'email' => ['email','nullable','max:255'],
+            'phone' => ['string','nullable','max:255'],
+            'fax' => ['string','nullable','max:255'],
             'other_information' => ['string','nullable'],
-            'sales_term' => ['string','nullable'],
-            'party_types_id' => ['array','nullable'],
+            'sales_term' => ['string','nullable','max:255'],
+            'party_types_id'=> ['array','nullable'],
+            'post_code'=> ['string','nullable','max:255'],
 
             'attachment.*' => ['max:102400'],
 
             'internal_note' => ['array','nullable'],
-            'internal_note.id' => ['numeric', 'nullable'],
-            'internal_note.other_note' => ['nullable', 'string', 'max:10000'],
-            'internal_note.authority_number' => ['string', 'nullable', 'max:255'],
-            'internal_note.taxation_number' => ['string', 'nullable', 'max:255'],
-            'internal_note.company_number' => ['string', 'nullable', 'max:255'],
+            'internal_note.id' => ['numeric','nullable'],
+            'internal_note.other_note' => ['nullable','string','max:10000'],
+            'internal_note.authority_number' => ['string','nullable','max:255'],
+            'internal_note.taxation_number' => ['string','nullable','max:255'],
+            'internal_note.company_number' => ['string','nullable','max:255'],
         ];
     }
 }

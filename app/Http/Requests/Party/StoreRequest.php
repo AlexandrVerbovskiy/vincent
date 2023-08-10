@@ -22,17 +22,18 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['required','string'],
-            'name' => ['required','string'],
+            'code' => ['required','string','max:255'],
+            'name' => ['required','string','max:255'],
             'city_id' => ['required','numeric'],
             'country_id' => ['required','numeric'],
             'street_names' => ['string','nullable'],
-            'email' => ['email','nullable'],
-            'phone' => ['string','nullable'],
-            'fax' => ['string','nullable'],
+            'email' => ['email','nullable','max:255'],
+            'phone' => ['string','nullable','max:255'],
+            'fax' => ['string','nullable','max:255'],
             'other_information' => ['string','nullable'],
-            'sales_term' => ['string','nullable'],
+            'sales_term' => ['string','nullable','max:255'],
             'party_types_id'=> ['array','nullable'],
+            'post_code'=> ['string','nullable','max:255'],
 
             'attachment.*' => ['max:102400'],
 

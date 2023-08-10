@@ -9,6 +9,7 @@ use App\Models\Parties\Party;
 use App\Models\Street;
 use App\Models\Type;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Parties\Party>
@@ -29,6 +30,7 @@ class PartnerFactory extends Factory
         return [
             'partner_code' => $this->faker->randomNumber(6),
             'name' => $this->faker->name,
+            'post_code' => Str::random(5),
             'city_id' => $city->id,
             'country_id' => $country->id,
             'email' => $this->faker->email,
@@ -49,8 +51,8 @@ class PartnerFactory extends Factory
 
             for ($i = 1; $i <= $times; $i++) {
                 $numberOfStreets = rand(1, 26);
-                $streets = Street::find($numberOfStreets);
-                $partner->streets()->attach($streets);
+                $street = Street::find($numberOfStreets);
+                $partner->streets()->attach($street->id);
             }
         });
     }

@@ -11,6 +11,7 @@ const headers = [
     {text: "Name", value: "name", sortable: true, width: 150},
     {text: "City", value: "city_name", sortable: true, width: 150},
     {text: "Country", value: "country_name", sortable: true, width: 150},
+    {text: "Post Code", value: "post_code", sortable: true},
     {text: "Street", value: "street_names", sortable: true, width: 150},
     {text: "Email", value: "email", sortable: true, width: 250},
     {text: "Phone", value: "phone", sortable: true, width: 150},

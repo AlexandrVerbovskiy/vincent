@@ -1,13 +1,13 @@
 <script setup>
-import {inject, onMounted, ref, watch, watchEffect} from 'vue';
+import {inject, ref, watch} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
-import {Link, useForm, usePage} from "@inertiajs/vue3";
+import {useForm} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
 import useCountries from "@/Components/composables/countries.js";
 import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/InternalNotesComponent.vue";
-import forms from "@tailwindcss/forms";
+import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -68,6 +68,7 @@ const form = useForm({
     city_id: '',
     country_id: '',
     street_names: '',
+    post_code: '',
     email: '',
     phone: '',
     fax: '',
@@ -133,6 +134,7 @@ const prepareForm = () => {
     form.city_id = props.item.city_id;
     form.country_id = props.item.country_id;
     form.street_names = props.item.street_names;
+    form.post_code = props.item.post_code,
     form.email = props.item.email;
     form.phone = props.item.phone;
     form.fax = props.item.fax;
@@ -147,6 +149,15 @@ const prepareForm = () => {
 
 const updateNote = (note) => {
     form.internal_note = note;
+}
+
+const updateStreets = (streets) => {
+    if (streets && streets.length <= 0 ){
+        form.street_names = null;
+    }else {
+        form.street_names = streets.join(', ');
+
+    }
 }
 
 const updateAttachment = (attachment) => {
@@ -209,6 +220,7 @@ watch(selectedCountryID, (newValue) => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
+                        <!-- Code -->
                         <div class="col-sm-2">
                             <label class="form-input-label">Code</label>
                             <input
@@ -223,6 +235,7 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.code"
                             />
                         </div>
+                        <!-- Name -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Name</label>
                             <input
@@ -237,6 +250,7 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.name"
                             />
                         </div>
+                        <!-- Email -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Email</label>
                             <input
@@ -251,6 +265,7 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
 
+                        <!-- Country -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Country</label>
                             <v-autocomplete
@@ -268,6 +283,7 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.country_id"
                             />
                         </div>
+                        <!-- City -->
                         <div class="col-sm-4">
                             <label class="form-input-label">City</label>
 
@@ -286,21 +302,42 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.city_id"
                             />
                         </div>
+                        <!-- Post Code -->
                         <div class="col-sm-4">
-                            <label class="form-input-label">Street</label>
-
+                            <label class="form-input-label">Post Code</label>
                             <input
-                                v-model="form.street_names"
-                                type="text" class="form-control"
-                                placeholder="Street"
-                                aria-label="Street"
+                                v-model="form.post_code"
+                                type="text"
+                                class="form-control"
+                                placeholder="Post Code"
+                                aria-label="Post Code"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors.street_names"
+                                :message="form.errors.post_code"
                             />
                         </div>
 
+                        <!-- Street -->
+                        <StreetInputComponent :streets="props.item.streets" :on-update-streets="updateStreets"></StreetInputComponent>
+
+
+                        <!--                        <div class="col-sm-12">-->
+                        <!--                            <label class="form-input-label">Street</label>-->
+
+                        <!--                            <input-->
+                        <!--                                v-model="form.street_names"-->
+                        <!--                                type="text" class="form-control"-->
+                        <!--                                placeholder="Street (Street 1,Street 2, Street 3, etc.)"-->
+                        <!--                                aria-label="Street"-->
+                        <!--                            >-->
+                        <!--                            <InputError-->
+                        <!--                                class="mt-2"-->
+                        <!--                                :message="form.errors.street_names"-->
+                        <!--                            />-->
+                        <!--                        </div>-->
+
+                        <!-- Phone -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Phone</label>
 
@@ -314,6 +351,7 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.phone"
                             />
                         </div>
+                        <!-- Fax -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Fax</label>
 
@@ -328,6 +366,7 @@ watch(selectedCountryID, (newValue) => {
                                 :message="form.errors.fax"
                             />
                         </div>
+                        <!-- Sales term -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Sales term</label>
 
@@ -343,6 +382,7 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
 
+                        <!-- Party type -->
                         <div class="col-sm-12">
                             <label class="form-input-label">Party type</label>
 
@@ -366,6 +406,7 @@ watch(selectedCountryID, (newValue) => {
                             />
                         </div>
 
+                        <!-- Other Information -->
                         <div class="col-sm-12 ">
                             <label class="form-input-label">Other Information</label>
                             <textarea
