@@ -50,7 +50,7 @@ class PartnerFactory extends Factory
             $partner->types()->attach($type);
 
             for ($i = 1; $i <= $times; $i++) {
-                $numberOfStreets = rand(1, 26);
+                $numberOfStreets = rand(1, 20);
                 $street = Street::find($numberOfStreets);
                 $partner->streets()->attach($street->id);
             }
