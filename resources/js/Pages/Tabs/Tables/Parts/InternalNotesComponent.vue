@@ -80,7 +80,6 @@ const deleteFile = (id) => {
                 if (indexToDelete !== -1) {
                     (props.attachments.splice(indexToDelete, 1));
                 }
-                console.log(props.attachments)
             }
         }));
     }

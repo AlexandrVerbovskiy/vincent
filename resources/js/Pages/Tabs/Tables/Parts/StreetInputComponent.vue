@@ -23,7 +23,6 @@ const removeStreet = index => {
 };
 
 watch(streets, (newStreets) => {
-    console.log(newStreets)
     props.onUpdateStreets(newStreets);
 }, {deep: true});
 
