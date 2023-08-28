@@ -42,7 +42,7 @@ Route::get('/test', function () {
 });
 
 Route::get('/test2', function () {
-
+    dd(asset('images/auswaste_logo_copy.png'));
 });
 
 Route::get('/truncate', function (Request $request) {

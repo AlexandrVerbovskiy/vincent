@@ -26,7 +26,7 @@ defineProps({
                         <div class="header__brand">
                             <div class="brand-wrap">
                                 <Link :href="route('home')" class="brand-img stretched-link">
-                                    <img src="../images/logo.svg" alt="Nifty Logo" class="Nifty logo" width="40" height="40">
+                                    <img src="../images/auswaste_logo_copy.png" alt="Nifty Logo" class="Nifty logo" width="40" height="40">
                                 </Link>
 
                                 <BrandLink :title="`AusWaste`"></BrandLink>
