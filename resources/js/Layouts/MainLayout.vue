@@ -8,27 +8,6 @@ import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
-const PRODUCTS = [
-    {
-        title: 'PRODUCT',
-        link: '/products',
-    }
-];
-
-const LAND_TRANSPORT_QUOTES = [
-    {
-        title: 'LAND TRANSPORT QUOTE',
-        link: '/',
-    },
-];
-
-const SHIPPING_LINES = [
-    {
-        title: 'SHIPPING LINE',
-        link: '/',
-    },
-];
-
 const SALES_ORDERS = [
     {
         title: 'SALES ORDER',
@@ -168,22 +147,22 @@ defineProps({});
 
                     <NavigationMenu :title="`PRODUCTS`">
                         <MainNavigationTab
-                            :title="`PRODUCTS`"
-                            :tabs="PRODUCTS"
+                            :title="`PRODUCT`"
+                            :link="`/products`"
                             :img="`mdi mdi-package-variant-closed`"
                         />
                     </NavigationMenu>
 
                     <NavigationMenu :title="`LOGISTIC QUOTES`">
                         <MainNavigationTab
-                            :title="`LAND TRANSPORT QUOTES`"
-                            :tabs="LAND_TRANSPORT_QUOTES"
+                            :title="`LAND TRANSPORT QUOTE`"
+                            :link="'/land-transport-quote'"
                             :img="`mdi mdi-train-car-centerbeam-full`"
                         />
 
                         <MainNavigationTab
-                            :title="`SHIPPING LINES`"
-                            :tabs="SHIPPING_LINES"
+                            :title="`SHIPPING LINE`"
+                            :link="'/'"
                             :img="`mdi mdi-ferry`"
                         />
                     </NavigationMenu>

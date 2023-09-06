@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
         exec('app:fill-db-countries-and-cities');
 
         $this->call(StreetsSeeder::class);
-        $this->call(PartySeeder::class);
+        $this->call(PartiesSeeder::class);
 
 
 

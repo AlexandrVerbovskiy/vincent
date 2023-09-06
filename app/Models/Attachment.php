@@ -18,23 +18,24 @@ class Attachment extends Model
         'party_id',
         'partner_id',
         'product_id',
+        'land_transport_quote_id',
     ];
 
-    public static function store(array|null $attachments, string $model, int $id)
+    public static function store(array|null $attachments, string $modelName, int $id)
     {
         if (!empty($attachments) && $attachments) {
             foreach ($attachments as $file) {
                 $originalName = $file->getClientOriginalName();
 
-                $projectFolder = "public/$model/$id";
+                $projectFolder = "public/$modelName/$id";
 
                 if (!Storage::exists($projectFolder)) {
                     Storage::makeDirectory($projectFolder);
                 }
                 Storage::putFileAs($projectFolder, $file, $originalName, 'public');
 
-                $fileUrl = Storage::url("$model/$id/$originalName");
-                $relationModel = $model . '_id';
+                $fileUrl = Storage::url("$modelName/$id/$originalName");
+                $relationModel = $modelName . '_id';
 
                 self::create([
                     'path' => $fileUrl,
