@@ -2,14 +2,20 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
+use App\Exports\Excel\LandTransportQuoteExport;
+use App\Exports\Excel\PartnerExport;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\StoreRequest;
+use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
 use App\Models\LogisticQuotes\LandTransportQuote;
 use App\Models\LogisticQuotes\LandTransportQuoteItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class LandTransportQuoteController extends Controller
 {
@@ -53,7 +59,7 @@ class LandTransportQuoteController extends Controller
 
         $landTransportQuote = LandTransportQuote::create($data);
 
-        Attachment::store($request->file('supporting_documents'),'land_transport_quote',$landTransportQuote->id);
+        Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
 
         return redirect()->back()->with('message', __('landTransportQuote.created'));
     }
@@ -77,18 +83,35 @@ class LandTransportQuoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, LandTransportQuote $landTransportQuote)
+    public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote)
     {
-        //
+        DB::transaction(function () use ($landTransportQuote, $request) {
+            $landTransportQuote->update($request->validated());
+
+            $item = LandTransportQuoteItem::find($landTransportQuote->item_id);
+
+            $item->updateWithNote($request->validated('item'));
+
+            Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
+        });
+
+        return redirect()->back()->with('message', __('landTransportQuote.updated'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(LandTransportQuote $landTransportQuote)
+    public function delete(DeleteRequest $request, LandTransportQuote $landTransportQuote)
     {
         $landTransportQuote->delete();
 
         return redirect()->back()->with('message', __('landTransportQuote.deleted'));
+    }
+
+    public function exportToExcel(Request $request)
+    {
+        $fileName = 'land_transport_quotes_' . now() . '.xlsx';
+
+        return Excel::download(new LandTransportQuoteExport($request->input()), $fileName);
     }
 }

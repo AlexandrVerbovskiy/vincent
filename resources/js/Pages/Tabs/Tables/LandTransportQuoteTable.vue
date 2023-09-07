@@ -2,19 +2,17 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import OperationLandTransportQuoteModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationLandTransportQuoteModal.vue";
-import CreateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
-import UpdateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/UpdateLandTransportQuoteModal.vue";
+import CreateLandTransportQuoteModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
 import ItemModal from "@/Pages/Tabs/Tables/Parts/ItemModal.vue";
+import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 
 const headers = [
     {text: "Quote Number", value: "quote_number", sortable: true},
     {text: "Transport Company", value: "transport_company", sortable: true},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true},
-    {text: "Rate End Date", value: "rate_end_date", sortable: true,width: 200},
-    {text: "Item", value: "item"},
-    {text: "Supporting Documents", value: "supporting_documents"},
+    {text: "Rate End Date", value: "rate_end_date", sortable: true, width: 200},
+    {text: "Item", value: "item",width: 75},
+    {text: "Supporting Documents", value: "attachments",width: 75},
     {text: "-/-", value: "operation"},
 ];
 
@@ -31,7 +29,7 @@ const routes = {
 const customTableSlots = [
     'item-operation',
     'item-item',
-    'item-supporting-documents'
+    'item-attachments'
 ];
 
 </script>
@@ -52,6 +50,10 @@ const customTableSlots = [
 
         <template #item-item="props">
             <ItemModal v-if="props.item.item" :item="props.item"></ItemModal>
+        </template>
+
+        <template #item-attachments="props">
+            <AttachmentsModal v-if="props.item.attachments.length > 0" :attachments="props.item.attachments"></AttachmentsModal>
         </template>
 
         <template #item-operation="props">

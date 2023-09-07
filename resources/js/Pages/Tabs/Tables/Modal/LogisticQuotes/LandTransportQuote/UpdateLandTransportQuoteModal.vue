@@ -19,7 +19,7 @@ const button = ref({
 
 const action = {
     method:'put',
-    route:'product.update',
+    route:'land.transport.quote.update',
 }
 </script>
 

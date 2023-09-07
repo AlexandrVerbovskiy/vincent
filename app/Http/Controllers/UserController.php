@@ -70,7 +70,7 @@ class UserController extends Controller
 
         return redirect()->back()->with('message', 'role has been updated');
     }
-    public function exportUserToExel(Request $request)
+    public function exportToExcel(Request $request)
     {
         $sortType = $request->input('sortType');
         $sortBy= $request->input('sortBy');

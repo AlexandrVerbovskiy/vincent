@@ -109,19 +109,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('/products/{product}', [ProductController::class, 'delete'])->name('product.delete');
     Route::post('/products/update/{product}', [ProductController::class, 'update'])->name('product.update');
 
-    // product
+    // land transport quote
     Route::get('/land-transport-quote', [LandTransportQuoteController::class, 'index'])->name('land.transport.quote.index');
     Route::post('/land-transport-quote/get', [LandTransportQuoteController::class, 'get'])->name('land.transport.quote.get');
     Route::post('/land-transport-quote', [LandTransportQuoteController::class, 'store'])->name('land.transport.quote.store');
     Route::delete('/land-transport-quote/{landTransportQuote}', [LandTransportQuoteController::class, 'delete'])->name('land.transport.quote.delete');
-//    Route::post('/land-transport-quote/update/{product}', [LandTransportQuoteController::class, 'update'])->name('land.transport.quote.update');
-
+    Route::post('/land-transport-quote/update/{landTransportQuote}', [LandTransportQuoteController::class, 'update'])->name('land.transport.quote.update');
 
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
     Route::post('/partners/export/excel', [PartnerController::class, 'exportToExcel'])->name('export.partner.excel');
-    Route::post('/user/export/excel', [UserController::class, 'exportUserToExel'])->name('export.user.excel');
-    Route::post('/products/export/excel', [ProductController::class, 'exportToExel'])->name('export.product.excel');
+    Route::post('/user/export/excel', [UserController::class, 'exportToExcel'])->name('export.user.excel');
+    Route::post('/products/export/excel', [ProductController::class, 'exportToExcel'])->name('export.product.excel');
+    Route::post('/land-transport-quote/export/excel', [LandTransportQuoteController::class, 'exportToExcel'])->name('land.transport.quote.excel');
 
     // file
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');

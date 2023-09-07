@@ -94,7 +94,7 @@ class ProductController extends Controller
         return redirect()->back()->with('message', __('product.deleted'));
     }
 
-    public function exportToExel(Request $request)
+    public function exportToExcel(Request $request)
     {
         $fileName = 'products' . now() . '.xlsx';
 

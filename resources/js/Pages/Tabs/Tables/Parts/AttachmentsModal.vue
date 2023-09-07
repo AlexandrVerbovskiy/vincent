@@ -41,7 +41,7 @@ const prepareAttachmentLink = (path) => {
                 <button
                     v-bind="props"
                     style="font-size: 22px;"
-                    class="mdi mdi-file-multiple hover-item"
+                    class="mdi mdi-file-document-outline"
                 ></button>
             </template>
 

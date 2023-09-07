@@ -10,6 +10,8 @@ class LandTransportQuoteItem extends Model
 {
     use HasFactory;
 
+    const TOTAL_RATE_COEFFICIENT = 1.1;
+
     protected $table = 'land_transport_quote_items';
 
     protected $fillable = [
@@ -33,7 +35,7 @@ class LandTransportQuoteItem extends Model
     {
         if ($data['note']) {
             $note = Note::create([
-                'other_note' => $data['note']
+                'other_note' => $data['note']['text'],
             ]);
             $data['note_id'] = $note->id;
         }
@@ -45,6 +47,16 @@ class LandTransportQuoteItem extends Model
         } else {
             return null;
         }
+    }
+
+    public function updateWithNote(array $data)
+    {
+        $note = Note::find($data['note']['id']);
+        $note->update([
+            'other_note' => $data['note']['text'],
+        ]);
+
+        $this->update($data);
     }
 
     public function note()

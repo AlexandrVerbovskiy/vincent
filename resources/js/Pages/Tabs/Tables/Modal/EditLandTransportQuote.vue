@@ -55,7 +55,6 @@ const props = defineProps({
 const dialog = ref(false);
 
 const rateStartDate = computed(() => form.rate_start_date);
-const rateEndDate = computed(() => form.rate_end_date);
 const totalRateBeforeAuGst = computed(() => form.item.total_rate_before_au_gst);
 
 const form = useForm({
@@ -78,7 +77,10 @@ const form = useForm({
         other_fee: '',
         total_rate_before_au_gst: '',
         total_rate_after_au_gst: '',
-        note: '',
+        note: {
+            id:'',
+            text: '',
+        },
     },
 });
 
@@ -145,8 +147,9 @@ const prepareForm = () => {
         form.item.total_rate_before_au_gst = props.item.item.total_rate_before_au_gst;
         form.item.total_rate_after_au_gst = props.item.item.total_rate_before_au_gst * totalRateCoefficient;
 
-        if (form.item.note){
-            form.item.note = props.item.item.note.other_note;
+        if (props.item.item.note){
+            form.item.note.id = props.item.item.note.id;
+            form.item.note.text = props.item.item.note.other_note;
         }
     }
 }
@@ -261,7 +264,7 @@ watch(totalRateBeforeAuGst, (value) => {
 
                         <!-- Item -->
                         <hr>
-                            <div> Item </div>
+                            <div class="item-header"> Item </div>
 
                             <!-- Item Number -->
                             <div class="col-sm-4">
@@ -316,12 +319,15 @@ watch(totalRateBeforeAuGst, (value) => {
                                 />
                             </div>
 
+                        <div class="rate-per-qty">RATE PER QTY</div>
                             <!-- Transport Rate -->
                             <div class="col-sm-4">
                                 <label class="form-input-label">Transport Rate</label>
                                 <input
                                     v-model="form.item.transport_rate"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Transport Rate"
                                 >
                                 <InputError
@@ -334,7 +340,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Wharf Fee</label>
                                 <input
                                     v-model="form.item.wharf_fee"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Wharf Fee"
                                 >
                                 <InputError
@@ -347,7 +355,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Fuel Surcharge</label>
                                 <input
                                     v-model="form.item.fuel_surcharge"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Fuel Surcharge"
                                 >
                                 <InputError
@@ -360,7 +370,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Fuel Surcharge</label>
                                 <input
                                     v-model="form.item.fuel_surcharge"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Fuel Surcharge"
                                 >
                                 <InputError
@@ -373,7 +385,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Energy Surcharge</label>
                                 <input
                                     v-model="form.item.energy_surcharge"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Energy Surcharge"
                                 >
                                 <InputError
@@ -386,7 +400,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Booking Fee</label>
                                 <input
                                     v-model="form.item.booking_fee"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Booking Fee"
                                 >
                                 <InputError
@@ -399,7 +415,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Container Chain Fee</label>
                                 <input
                                     v-model="form.item.container_chain_fee"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Container Chain Fee"
                                 >
                                 <InputError
@@ -412,7 +430,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Other Fee</label>
                                 <input
                                     v-model="form.item.other_fee"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Other Fee"
                                 >
                                 <InputError
@@ -425,7 +445,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Total Rate Before AU gst</label>
                                 <input
                                     v-model="form.item.total_rate_before_au_gst"
-                                    type="number" class="form-control"
+                                    type="number"
+                                    step="0.01"
+                                    class="form-control"
                                     placeholder="Total Rate Before AU gst"
                                 >
                                 <InputError
@@ -438,7 +460,9 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Total Rate After AU gst</label>
                                 <input
                                     v-model="form.item.total_rate_after_au_gst"
-                                    type="number" readonly class="form-control"
+                                    type="number"
+                                    readonly
+                                    class="form-control"
                                 >
                                 <InputError
                                     class="mt-2"
@@ -451,7 +475,7 @@ watch(totalRateBeforeAuGst, (value) => {
                                 <label class="form-input-label">Note</label>
                                 <textarea
                                     style="min-height: 130px"
-                                    v-model="form.item.note"
+                                    v-model="form.item.note.text"
                                     type="text" class="form-control"
                                     placeholder="Note"
                                 ></textarea>

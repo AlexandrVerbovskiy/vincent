@@ -29,7 +29,20 @@ class StoreRequest extends FormRequest
 
             'item' => ['array'],
             'item.item_number' => ['required', 'string'],
-            'item.note' => ['string', 'nullable', 'max:10000'],
+            'item.site' => ['string','max:255'],
+            'item.suburb' => ['string','max:255'],
+            'item.equipment' => ['string','max:255'],
+            'item.transport_rate' => ['numeric','nullable'],
+            'item.wharf_fee' => ['numeric','nullable'],
+            'item.fuel_surcharge' => [ 'numeric','nullable'],
+            'item.energy_surcharge' => [ 'numeric','nullable'],
+            'item.booking_fee' => [ 'numeric','nullable'],
+            'item.container_chain_fee' => [ 'numeric','nullable'],
+            'item.other_fee' => [ 'numeric','nullable'],
+            'item.total_rate_before_au_gst' => ['numeric','nullable'],
+            'item.total_rate_after_au_gst' => [ 'numeric','nullable'],
+
+            'item.note.text' => ['string', 'nullable', 'max:10000'],
         ];
     }
 
