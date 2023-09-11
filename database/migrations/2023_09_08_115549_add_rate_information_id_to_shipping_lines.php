@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('rate_informations', function (Blueprint $table) {
+        Schema::table('shipping_lines', function (Blueprint $table) {
             $table->unsignedBigInteger('rate_information_id')->nullable();
-            $table->foreign('rate_information_id')->references('id')->on('rate_informations')->onDelete('cascade');
+            $table->foreign('rate_information_id')->references('id')->on('rate_informations')->nullOnDelete();
         });
     }
 

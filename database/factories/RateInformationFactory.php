@@ -23,7 +23,6 @@ class RateInformationFactory extends Factory
         return [
             'shipping_line_code' => $this->faker->word,
             'shipping_line_name' => $this->faker->company,
-
             'rate_start_date' => $this->faker->date,
             'rate_end_date' => $this->faker->date,
             'quote_contract_reference' => $this->faker->text(10),
