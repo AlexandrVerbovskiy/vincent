@@ -23,6 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('shipping_lines', function (Blueprint $table) {
+
             $table->dropColumn('rate_information_id');
         });
     }
