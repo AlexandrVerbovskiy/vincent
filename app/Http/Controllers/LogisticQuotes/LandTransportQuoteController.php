@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\LogisticQuotes;
 
 use App\Exports\Excel\LandTransportQuoteExport;
-use App\Exports\Excel\PartnerExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\SortRequest;
