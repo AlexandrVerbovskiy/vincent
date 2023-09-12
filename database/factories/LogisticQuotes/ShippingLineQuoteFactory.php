@@ -7,9 +7,9 @@ use Database\Factories\RateInformationFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LogisticQuotes\ShippingLine>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\LogisticQuotes\ShippingLineQuote>
  */
-class ShippingLineFactory extends Factory
+class ShippingLineQuoteFactory extends Factory
 {
     /**
      * Define the model's default state.

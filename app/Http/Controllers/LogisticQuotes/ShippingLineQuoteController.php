@@ -2,27 +2,27 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
-use App\Exports\Excel\ShippingLineExport;
+use App\Exports\Excel\ShippingLineQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\ShippingLine\DeleteRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLine\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLine\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLine\UpdateRequest;
-use App\Models\LogisticQuotes\ShippingLine;
+use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\RateInformation;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
-class ShippingLineController extends Controller
+class ShippingLineQuoteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return Inertia::render('Tabs/LogisticQuotes/ShippingLine');
+        return Inertia::render('Tabs/LogisticQuotes/ShippingLineQuote');
     }
 
     /**
@@ -30,7 +30,7 @@ class ShippingLineController extends Controller
      */
     public function get(SortRequest $request)
     {
-        $parties = ShippingLine::getAllWithFilter($request->validated())
+        $parties = ShippingLineQuote::getAllWithFilter($request->validated())
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
         return response()->json($parties);
@@ -55,7 +55,7 @@ class ShippingLineController extends Controller
 
         $data['rate_information_id'] = $rateInformation->id;
 
-        ShippingLine::create($data);
+        ShippingLineQuote::create($data);
 
         return redirect()->back()->with('message', __('shippingLine.created'));
     }
@@ -63,7 +63,7 @@ class ShippingLineController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ShippingLine $shippingLine)
+    public function show(ShippingLineQuote $shippingLine)
     {
         //
     }
@@ -71,7 +71,7 @@ class ShippingLineController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ShippingLine $shippingLine)
+    public function edit(ShippingLineQuote $shippingLine)
     {
         //
     }
@@ -79,7 +79,7 @@ class ShippingLineController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, ShippingLine $shippingLine)
+    public function update(UpdateRequest $request, ShippingLineQuote $shippingLine)
     {
         $shippingLine->update($request->validated());
         $shippingLine->rateInformation->update($request->validated('rate_information'));
@@ -90,7 +90,7 @@ class ShippingLineController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(DeleteRequest $request, ShippingLine $shippingLine)
+    public function delete(DeleteRequest $request, ShippingLineQuote $shippingLine)
     {
         DB::transaction(function () use ($shippingLine){
             $shippingLine->rateInformation->delete();
@@ -104,6 +104,6 @@ class ShippingLineController extends Controller
     {
         $fileName = 'shipping_lines_' . now() . '.xlsx';
 
-        return Excel::download(new ShippingLineExport($request->input()), $fileName);
+        return Excel::download(new ShippingLineQuoteExport($request->input()), $fileName);
     }
 }

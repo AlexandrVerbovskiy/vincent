@@ -6,7 +6,7 @@ use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
-use App\Http\Controllers\LogisticQuotes\ShippingLineController;
+use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
@@ -121,11 +121,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/land-transport-quote/update/{landTransportQuote}', [LandTransportQuoteController::class, 'update'])->name('land.transport.quote.update');
 
     // shipping line
-    Route::get('/shipping-lines', [ShippingLineController::class, 'index'])->name('shipping.line.index');
-    Route::post('/shipping-lines/get', [ShippingLineController::class, 'get'])->name('shipping.line.get');
-    Route::post('/shipping-lines', [ShippingLineController::class, 'store'])->name('shipping.line.store');
-    Route::delete('/shipping-lines/{shippingLine}', [ShippingLineController::class, 'delete'])->name('shipping.line.delete');
-    Route::post('/shipping-lines/update/{shippingLine}', [ShippingLineController::class, 'update'])->name('shipping.line.update');
+    Route::get('/shipping-lines', [ShippingLineQuoteController::class, 'index'])->name('shipping.line.index');
+    Route::post('/shipping-lines/get', [ShippingLineQuoteController::class, 'get'])->name('shipping.line.get');
+    Route::post('/shipping-lines', [ShippingLineQuoteController::class, 'store'])->name('shipping.line.store');
+    Route::delete('/shipping-lines/{shippingLine}', [ShippingLineQuoteController::class, 'delete'])->name('shipping.line.delete');
+    Route::post('/shipping-lines/update/{shippingLine}', [ShippingLineQuoteController::class, 'update'])->name('shipping.line.update');
 
 
     // export model
@@ -134,7 +134,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/user/export/excel', [UserController::class, 'exportToExcel'])->name('export.user.excel');
     Route::post('/products/export/excel', [ProductController::class, 'exportToExcel'])->name('export.product.excel');
     Route::post('/land-transport-quote/export/excel', [LandTransportQuoteController::class, 'exportToExcel'])->name('land.transport.quote.excel');
-    Route::post('/shipping-lines/export/excel', [ShippingLineController::class, 'exportToExcel'])->name('shipping.line.excel');
+    Route::post('/shipping-lines/export/excel', [ShippingLineQuoteController::class, 'exportToExcel'])->name('shipping.line.excel');
 
     // file
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');

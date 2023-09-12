@@ -3,13 +3,13 @@
 namespace App\Exports\Excel;
 
 use App\Models\LogisticQuotes\LandTransportQuote;
-use App\Models\LogisticQuotes\ShippingLine;
+use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Product;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class ShippingLineExport implements FromCollection, WithHeadings, WithMapping
+class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMapping
 {
     private array $sortOptions;
 
@@ -23,7 +23,7 @@ class ShippingLineExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        return ShippingLine::getAllWithFilter($this->sortOptions)->get();
+        return ShippingLineQuote::getAllWithFilter($this->sortOptions)->get();
     }
 
     public function headings(): array

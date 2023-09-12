@@ -6,11 +6,11 @@ use App\Models\RateInformation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ShippingLine extends Model
+class ShippingLineQuote extends Model
 {
     use HasFactory;
 
-    protected $table = 'shipping_lines';
+    protected $table = 'shipping_line_quotes';
 
     protected $fillable = [
         'shipping_line_code',

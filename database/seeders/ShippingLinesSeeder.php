@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\LogisticQuotes\ShippingLine;
+use App\Models\LogisticQuotes\ShippingLineQuote;
 use Illuminate\Database\Seeder;
 
 class ShippingLinesSeeder extends Seeder
@@ -12,6 +12,6 @@ class ShippingLinesSeeder extends Seeder
      */
     public function run(): void
     {
-        ShippingLine::factory()->count(300)->create();
+        ShippingLineQuote::factory()->count(300)->create();
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\LogisticQuotes\ShippingLine;
+use App\Models\LogisticQuotes\ShippingLineQuote;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
