@@ -161,8 +161,8 @@ defineProps({});
                         />
 
                         <MainNavigationTab
-                            :title="`SHIPPING LINE`"
-                            :link="'/shipping-lines'"
+                            :title="`SHIPPING LINE QUOTE`"
+                            :link="'/shipping-line-quotes'"
                             :img="`mdi mdi-ferry`"
                         />
                     </NavigationMenu>

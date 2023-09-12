@@ -23,8 +23,8 @@ class ShippingLineQuote extends Model
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::select('shipping_lines.*')
-            ->groupBy('shipping_lines.id')
+        $query = self::select('shipping_line_quotes.*')
+            ->groupBy('shipping_line_quotes.id')
             ->with('rateInformation');
 
         if (!empty($options['searchValue'])) {

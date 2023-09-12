@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\LogisticQuotes\ShippingLine;
+namespace App\Http\Requests\LogisticQuotes\ShippingLineQuote;
 
 use Illuminate\Foundation\Http\FormRequest;
 

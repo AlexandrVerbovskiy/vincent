@@ -27,8 +27,8 @@ const searchItems = [
 ];
 
 const routes = {
-    get: 'shipping.line.get',
-    export: '/shipping-lines/export/excel',
+    get: 'shipping.line.quote.get',
+    export: '/shipping-line-quotes/export/excel',
 };
 
 const customTableSlots = [
