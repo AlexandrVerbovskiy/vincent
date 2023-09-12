@@ -4,10 +4,10 @@ namespace App\Http\Controllers\LogisticQuotes;
 
 use App\Exports\Excel\ShippingLineQuoteExport;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\LogisticQuotes\ShippingLine\DeleteRequest;
-use App\Http\Requests\LogisticQuotes\ShippingLine\SortRequest;
-use App\Http\Requests\LogisticQuotes\ShippingLine\StoreRequest;
-use App\Http\Requests\LogisticQuotes\ShippingLine\UpdateRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\DeleteRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\RateInformation;
 use Illuminate\Support\Facades\DB;

@@ -10,7 +10,7 @@ const button = ref({
 
 const action = {
     method:'post',
-    route:'shipping.line.store',
+    route:'shipping.line.quote.store',
 }
 </script>
 
