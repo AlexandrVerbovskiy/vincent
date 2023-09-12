@@ -6,7 +6,7 @@ import ShippingLineTable from "@/Pages/Tabs/Tables/ShippingLineTable.vue";
 
 <template>
     <MainLayout>
-        <ShippingLineTable></ShippingLineTable>
+        <ShippingLineTable> </ShippingLineTable>
     </MainLayout>
 </template>
 
