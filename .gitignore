@@ -1,6 +1,8 @@
 /.phpunit.cache
 /node_modules
 /public/build
+/public/font
+/public/images
 /public/hot
 /public/storage
 /storage/*.key
