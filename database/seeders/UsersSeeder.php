@@ -19,7 +19,9 @@ class UsersSeeder extends Seeder
             'last_name' => 'Admin',
             'email' => 'admin@gmail.com',
             'role_id' => 1,
-            'password' => Hash::make('123123123')
+            'password' => Hash::make('123123123'),
+            'approved' => true,
+            'email_verified_at' => '2023-12-12',
         ]);
 
         User::factory()->count(50)->create();

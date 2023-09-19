@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-//        User::factory()->count(50)->create();
         $this->call(RolesSeeder::class);
         $this->call(UsersSeeder::class);
 
@@ -26,5 +25,9 @@ class DatabaseSeeder extends Seeder
         $this->call(CurrenciesSeeder::class);
         $this->call(SettingSeeder::class);
         $this->call(TypesSeeder::class);
+        $this->call(PartnersSeeder::class);
+        $this->call(ProductsSeeder::class);
+        $this->call(LandTransportQuotesSeeder::class);
+        $this->call(ShippingLinesSeeder::class);
     }
 }
