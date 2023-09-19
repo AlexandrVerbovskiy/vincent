@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call(RolesSeeder::class);
         $this->call(UsersSeeder::class);
 
-        exec('app:fill-db-countries-and-cities');
+        exec('php artisan app:fill-db-countries-and-cities');
 
         $this->call(StreetsSeeder::class);
         $this->call(PartiesSeeder::class);
