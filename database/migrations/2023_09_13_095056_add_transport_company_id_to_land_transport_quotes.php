@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::table('land_transport_quotes', function (Blueprint $table) {
             $table->dropColumn('transport_company');
-            $table->unsignedBigInteger('transport_company_id');
-            $table->foreign('transport_company_id')->references('id')->on('transport_companies')->onDelete('cascade');
+            $table->unsignedBigInteger('transport_company_id')->nullable();
+            $table->foreign('transport_company_id')->references('id')->on('transport_companies')->nullOnDelete();
         });
     }
 
