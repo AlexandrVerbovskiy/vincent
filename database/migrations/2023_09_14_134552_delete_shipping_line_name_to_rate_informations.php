@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::table('rate_informations', function (Blueprint $table) {
             $table->dropColumn('shipping_line_code');
             $table->dropColumn('shipping_line_name');
-            $table->dropColumn('email');
             $table->dropColumn('phone');
             $table->dropColumn('description');
         });

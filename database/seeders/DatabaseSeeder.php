@@ -22,8 +22,5 @@ class DatabaseSeeder extends Seeder
 
         $this->call(StreetsSeeder::class);
         $this->call(PartiesSeeder::class);
-
-
-
     }
 }
