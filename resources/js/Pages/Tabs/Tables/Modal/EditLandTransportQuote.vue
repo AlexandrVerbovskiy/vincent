@@ -6,18 +6,15 @@ import {useForm} from "@inertiajs/vue3";
 import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css'
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
+import useTransportCompanies from "@/Components/composables/transport-companies.js";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
+const {companies, getTransportCompanies} = useTransportCompanies();
 
 const props = defineProps({
     item: {
         type: Object,
-        default: {
-            item: {
-                attachments: [],
-            }
-        }
     },
     action: {
         method: {
@@ -58,34 +55,34 @@ const rateStartDate = computed(() => form.rate_start_date);
 const totalRateBeforeAuGst = computed(() => form.item.total_rate_before_au_gst);
 
 const form = useForm({
-    quote_number: '',
-    transport_company: '',
-    rate_start_date: '',
-    rate_end_date: '',
-    supporting_documents: '',
+    quote_number: null,
+    transport_company: null,
+    rate_start_date: null,
+    rate_end_date: null,
+    supporting_documents: null,
     item: {
-        item_number: '',
-        site: '',
-        suburb: '',
-        equipment: '',
-        transport_rate: '',
-        wharf_fee: '',
-        fuel_surcharge: '',
-        energy_surcharge: '',
-        booking_fee: '',
-        container_chain_fee: '',
-        other_fee: '',
-        total_rate_before_au_gst: '',
-        total_rate_after_au_gst: '',
+        item_number: null,
+        site: null,
+        suburb: null,
+        equipment: null,
+        transport_rate: null,
+        wharf_fee: null,
+        fuel_surcharge: null,
+        energy_surcharge: null,
+        booking_fee: null,
+        container_chain_fee: null,
+        other_fee: null,
+        total_rate_before_au_gst: null,
+        total_rate_after_au_gst: null,
         note: {
-            id:'',
-            text: '',
+            id:null,
+            text: null,
         },
+        attachments: [],
     },
 });
 
 const totalRateCoefficient = 1.1;
-
 const submit = () => {
     switch (props.action.method) {
         case 'post':
@@ -115,6 +112,7 @@ const put = () => {
 };
 
 const open = () => {
+    getTransportCompanies();
     prepareForm();
 }
 
@@ -125,31 +123,40 @@ const close = () => {
 }
 
 const prepareForm = () => {
-    if (props.item) {
-        form.quote_number = props.item.quote_number;
-        form.transport_company = props.item.transport_company;
-        form.rate_start_date = props.item.rate_start_date;
-        form.rate_end_date = props.item.rate_end_date;
-        form.supporting_documents = props.item.supporting_documents;
+    if (props.item){
+        if (props.item.item){
+            form.quote_number = props.item.quote_number;
+            form.rate_start_date = props.item.rate_start_date;
+            form.rate_end_date = props.item.rate_end_date;
+            form.supporting_documents = props.item.supporting_documents;
 
-        form.item.item_number = props.item.item.item_number;
-        form.item.site = props.item.item.site;
-        form.item.suburb = props.item.item.suburb;
-        form.item.equipment = props.item.item.equipment;
+            form.item.item_number = props.item.item.item_number;
+            form.item.site = props.item.item.site;
+            form.item.suburb = props.item.item.suburb;
+            form.item.equipment = props.item.item.equipment;
 
-        form.item.transport_rate = props.item.item.transport_rate;
-        form.item.wharf_fee = props.item.item.wharf_fee;
-        form.item.fuel_surcharge = props.item.item.fuel_surcharge;
-        form.item.energy_surcharge = props.item.item.energy_surcharge;
-        form.item.booking_fee = props.item.item.booking_fee;
-        form.item.container_chain_fee = props.item.item.container_chain_fee;
-        form.item.other_fee = props.item.item.other_fee;
-        form.item.total_rate_before_au_gst = props.item.item.total_rate_before_au_gst;
-        form.item.total_rate_after_au_gst = props.item.item.total_rate_before_au_gst * totalRateCoefficient;
+            form.item.transport_rate = props.item.item.transport_rate;
+            form.item.wharf_fee = props.item.item.wharf_fee;
+            form.item.fuel_surcharge = props.item.item.fuel_surcharge;
+            form.item.energy_surcharge = props.item.item.energy_surcharge;
+            form.item.booking_fee = props.item.item.booking_fee;
+            form.item.container_chain_fee = props.item.item.container_chain_fee;
+            form.item.other_fee = props.item.item.other_fee;
+            form.item.total_rate_before_au_gst = props.item.item.total_rate_before_au_gst;
+            form.item.total_rate_after_au_gst = props.item.item.total_rate_before_au_gst * totalRateCoefficient;
+        }
 
         if (props.item.item.note){
             form.item.note.id = props.item.item.note.id;
             form.item.note.text = props.item.item.note.other_note;
+        }
+
+        if (props.item.transport_company){
+            form.transport_company = props.item.transport_company.name;
+        }
+
+        if (props.item.attachments){
+            form.item.attachments = props.item.attachments
         }
     }
 }
@@ -219,13 +226,18 @@ watch(totalRateBeforeAuGst, (value) => {
                         <!-- Transport Company -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Transport Company</label>
-                            <input
+                            <v-combobox
+                                class="nifty-autocomplete"
                                 v-model="form.transport_company"
-                                type="text" class="form-control"
-                                placeholder="Transport Company"
-                                aria-label="Transport Company"
-                                autofocus=""
-                            >
+                                :items="companies"
+                                item-title="name"
+                                item-value="name"
+                                variant="outlined"
+                                clearable
+                                hide-details
+                                hide-selected
+                                :return-object="false"
+                            ></v-combobox>
                             <InputError
                                 class="mt-2"
                                 :message="form.errors.transport_company"
@@ -365,21 +377,6 @@ watch(totalRateBeforeAuGst, (value) => {
                                     :message="form.errors['item.fuel_surcharge']"
                                 />
                             </div>
-                            <!-- Fuel Surcharge -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Fuel Surcharge</label>
-                                <input
-                                    v-model="form.item.fuel_surcharge"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Fuel Surcharge"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.fuel_surcharge']"
-                                />
-                            </div>
                             <!-- Energy Surcharge -->
                             <div class="col-sm-4">
                                 <label class="form-input-label">Energy Surcharge</label>
@@ -491,7 +488,7 @@ watch(totalRateBeforeAuGst, (value) => {
                             <label class="form-input-label">Supporting Documents</label>
 
                             <AttachmentsComponent
-                                :attachments="props.item.attachments"
+                                :attachments="form.item.attachments"
                                 :on-update-attachment="updateAttachment"
                                 :errors="form.errors"
                             />

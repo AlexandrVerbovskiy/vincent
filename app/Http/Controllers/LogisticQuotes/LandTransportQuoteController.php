@@ -11,6 +11,7 @@ use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
 use App\Models\LogisticQuotes\LandTransportQuote;
 use App\Models\LogisticQuotes\LandTransportQuoteItem;
+use App\Models\TransportCompany;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -50,13 +51,19 @@ class LandTransportQuoteController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $data = $request->validated();
+        $company = TransportCompany::firstOrCreate([
+            'name' => $request->validated('transport_company'),
+        ]);
 
         $item = LandTransportQuoteItem::store($request->input('item'));
 
-        $data['item_id'] = $item->id;
-
-        $landTransportQuote = LandTransportQuote::create($data);
+        $landTransportQuote = LandTransportQuote::create([
+            'quote_number' => $request->validated('quote_number'),
+            'transport_company_id' => $company->id,
+            'rate_start_date' => $request->validated('rate_start_date'),
+            'rate_end_date' => $request->validated('rate_end_date'),
+            'item_id' => $item->id,
+        ]);
 
         Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
 

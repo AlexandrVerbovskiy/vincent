@@ -2,6 +2,7 @@
 
 namespace Database\Factories\LogisticQuotes;
 
+use Database\Factories\TransportCompanyFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,10 +19,14 @@ class LandTransportQuoteFactory extends Factory
     {
         return [
             'quote_number' => $this->faker->unique()->numerify('####'),
-            'transport_company' => $this->faker->company,
+            'transport_company_id' => function () {
+                return TransportCompanyFactory::new()->create()->id;
+            },
             'rate_start_date' => $this->faker->date,
             'rate_end_date' => $this->faker->date,
-            'supporting_documents' => $this->faker->sentence,
+            'item_id' => function () {
+                return LandTransportQuoteItemFactory::new()->create()->id;
+            },
         ];
     }
 }

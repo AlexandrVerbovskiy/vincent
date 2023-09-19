@@ -33,8 +33,6 @@ const dialog = ref(false);
                          readonly
                          type="text"
                          class="form-control min-h-180 h-180 font-si"
-                         placeholder="Other Information"
-                         aria-label="Other Information"
                          style="min-height: 180px"
                      >{{ text }}</textarea>
                 </v-card-text>

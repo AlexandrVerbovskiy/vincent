@@ -3,7 +3,7 @@ import {ref} from "vue";
 
 const props = defineProps({
     note: {
-        type: Object
+        type: Object,
     },
     attachments: Object,
 });

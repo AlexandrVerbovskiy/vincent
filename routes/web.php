@@ -13,6 +13,7 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
+use App\Http\Controllers\TransportCompanyController;
 use App\Http\Controllers\TypeController;
 use App\Http\Controllers\UserController;
 use App\Models\Parties\Party;
@@ -54,7 +55,9 @@ Route::get('/truncate', function (Request $request) {
 //    DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 //
 //// Выполняем TRUNCATE TABLE
-//    DB::table('parties')->truncate();
+//    DB::table('shipping_companies')->truncate();
+//    DB::table('rate_informations')->truncate();
+//    DB::table('commodities')->truncate();
 //
 //// Включаем проверку внешних ключей
 //    DB::statement('SET FOREIGN_KEY_CHECKS=1;');
@@ -65,7 +68,6 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-
     // profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -120,7 +122,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/land-transport-quote/{landTransportQuote}', [LandTransportQuoteController::class, 'delete'])->name('land.transport.quote.delete');
     Route::post('/land-transport-quote/update/{landTransportQuote}', [LandTransportQuoteController::class, 'update'])->name('land.transport.quote.update');
 
-    // shipping line
+    // shipping line quote
     Route::get('/shipping-line-quotes', [ShippingLineQuoteController::class, 'index'])->name('shipping.line.quote.index');
     Route::post('/shipping-line-quotes/get', [ShippingLineQuoteController::class, 'get'])->name('shipping.line.quote.get');
     Route::post('/shipping-line-quotes', [ShippingLineQuoteController::class, 'store'])->name('shipping.line.quote.store');
@@ -145,11 +147,5 @@ Route::middleware('auth')->group(function () {
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCallback']);
-
-// APi
-Route::get('/cities', [CityController::class, 'index'])->name('cities.index');
-Route::get('/countries', [CountryController::class, 'get'])->name('countries.get');
-Route::get('/types', [TypeController::class, 'index'])->name('types.get');
-Route::get('/currencies', [CurrencyController::class, 'get'])->name('currency.get');
 
 require __DIR__ . '/auth.php';

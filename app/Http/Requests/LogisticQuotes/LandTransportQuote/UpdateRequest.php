@@ -29,9 +29,9 @@ class UpdateRequest extends FormRequest
 
             'item' => ['array'],
             'item.item_number' => ['required', 'string','max:255'],
-            'item.site' => ['string','max:255'],
-            'item.suburb' => ['string','max:255'],
-            'item.equipment' => ['string','max:255'],
+            'item.site' => ['string','nullable','max:255'],
+            'item.suburb' => ['string','nullable','max:255'],
+            'item.equipment' => ['string','nullable','max:255'],
             'item.transport_rate' => ['numeric','nullable'],
             'item.wharf_fee' => ['numeric','nullable'],
             'item.fuel_surcharge' => [ 'numeric','nullable'],
@@ -43,7 +43,7 @@ class UpdateRequest extends FormRequest
             'item.total_rate_after_au_gst' => [ 'numeric','nullable'],
 
             'item.note.text' => ['string', 'nullable', 'max:10000'],
-            'item.note.id' => ['numeric'],
+            'item.note.id' => ['numeric','nullable'],
         ];
     }
 

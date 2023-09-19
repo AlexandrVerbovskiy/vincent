@@ -12,6 +12,6 @@ class LandTransportQuotesSeeder extends Seeder
      */
     public function run(): void
     {
-        LandTransportQuote::factory()->count(300)->create();
+        LandTransportQuote::factory()->count(500)->create();
     }
 }

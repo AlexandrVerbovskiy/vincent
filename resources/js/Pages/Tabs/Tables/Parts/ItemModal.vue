@@ -109,17 +109,6 @@ const dialog = ref(false);
                                 readonly
                             >
                         </div>
-                        <!-- Fuel Surcharge -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Fuel Surcharge</label>
-                            <input
-                                v-model="props.item.item.fuel_surcharge"
-                                type="number"
-                                class="form-control"
-                                placeholder="Fuel Surcharge"
-                                readonly
-                            >
-                        </div>
                         <!-- Energy Surcharge -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Energy Surcharge</label>

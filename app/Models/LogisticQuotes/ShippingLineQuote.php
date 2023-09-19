@@ -3,6 +3,7 @@
 namespace App\Models\LogisticQuotes;
 
 use App\Models\RateInformation;
+use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,19 +14,21 @@ class ShippingLineQuote extends Model
     protected $table = 'shipping_line_quotes';
 
     protected $fillable = [
-        'shipping_line_code',
-        'shipping_line_name',
-        'email',
-        'phone',
-        'description',
+        'shipping_company_id',
         'rate_information_id',
     ];
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::select('shipping_line_quotes.*')
+        $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
+            ->select(
+                'shipping_line_quotes.*',
+                'shipping_companies.name',
+                'shipping_companies.phone',
+                'shipping_companies.email',
+            )
             ->groupBy('shipping_line_quotes.id')
-            ->with('rateInformation');
+            ->with('rateInformation.commodity','shippingCompany');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -39,5 +42,9 @@ class ShippingLineQuote extends Model
     public function rateInformation()
     {
         return $this->belongsTo(RateInformation::class);
+    }
+    public function shippingCompany()
+    {
+        return $this->belongsTo(ShippingCompany::class);
     }
 }

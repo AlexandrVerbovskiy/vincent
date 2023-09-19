@@ -6,6 +6,10 @@ import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
 
 const props = defineProps({
+    multiselect: {
+        type: Boolean,
+        default: true,
+    },
     onItemsSelectedChange: {
         type: Function,
     },
@@ -125,11 +129,26 @@ const clearSelectedItems = () => {
     itemsSelected.value = [];
 }
 
+function searchSortByValue(objects, name) {
+    for (let i = 0; i < objects.length; i++) {
+        if (objects[i].value === name) {
+            return objects[i].sortBy;
+        }
+    }
+
+    return false;
+}
+
 watch(serverOptions, (value) => {
-    if (value.sortBy && value.sortType) {
-        serverOptions.value.sortBy = value.sortBy;
+    let sortByValue = searchSortByValue(props.headers, value.sortBy);
+
+    if (sortByValue) {
+        serverOptions.value.sortBy = sortByValue;
         serverOptions.value.sortType = value.sortType;
-    } else {
+    } else if (value.sortBy && value.sortType){
+        serverOptions.value.sortBy = value.sortBy ;
+        serverOptions.value.sortType = value.sortType;
+    }else {
         serverOptions.value.sortBy = 'id';
         serverOptions.value.sortType = 'desc';
     }
@@ -172,7 +191,9 @@ provide('updateHeaders', updateHeaders);
             :expected-types="expectedTypes"
         />
 
+        <!--   With multiselect   -->
         <Vue3EasyDataTable
+            v-if="multiselect"
             v-model:server-options="serverOptions"
             v-model:items-selected="itemsSelected"
             :server-items-length="serverItemsLength"
@@ -184,6 +205,31 @@ provide('updateHeaders', updateHeaders);
             buttons-pagination
             show-index
         >
+            <template #header="header" style="display: flex;">
+                {{ header.text }}
+            </template>
+
+            <template v-for="slotName in customSlots" v-slot:[slotName]="item">
+                <slot :name="slotName" :item="item"></slot>
+            </template>
+        </Vue3EasyDataTable>
+        <!--   Without multiselect   -->
+        <Vue3EasyDataTable
+            v-else
+            v-model:server-options="serverOptions"
+            :server-items-length="serverItemsLength"
+            :loading="loading"
+            :items="items"
+            :headers="tableColumns"
+            :rows-per-page="15"
+            :rows-items="[15,30,50,75,100]"
+            buttons-pagination
+            show-index
+        >
+            <template #header="header" style="display: flex;">
+                {{ header.text }}
+            </template>
+
             <template v-for="slotName in customSlots" v-slot:[slotName]="item">
                 <slot :name="slotName" :item="item"></slot>
             </template>

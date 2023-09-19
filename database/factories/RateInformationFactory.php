@@ -21,8 +21,6 @@ class RateInformationFactory extends Factory
     public function definition(): array
     {
         return [
-            'shipping_line_code' => $this->faker->word,
-            'shipping_line_name' => $this->faker->company,
             'rate_start_date' => $this->faker->date,
             'rate_end_date' => $this->faker->date,
             'quote_contract_reference' => $this->faker->text(10),
@@ -35,7 +33,9 @@ class RateInformationFactory extends Factory
             'destination_port_code' => $this->faker->text(5),
             'destination_country' => $this->faker->country,
             'free_time_port_of_loading' => $this->faker->text(10),
-            'commodity' => $this->faker->word,
+            'commodity_id' => function () {
+                return CommodityFactory::new()->create()->id;
+            },
             'container_size' => $this->faker->word,
             'container_type' => $this->faker->word,
             'rate_types' => $this->faker->word,

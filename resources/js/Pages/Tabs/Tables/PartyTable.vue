@@ -58,12 +58,13 @@ provide('expectedTypes', expectedTypes);
     <Head title="Party"/>
 
     <TableComponent
+        :multiselect="false"
+        :checkbox="true"
         :table-title="`Parties`"
         :custom-slots="customTableSlots"
         :routes="routes"
         :search-items="searchItems"
         :headers="headers"
-        :checkbox="true"
         :expected-types="expectedTypes"
     >
         <template #header-table>

@@ -33,7 +33,7 @@ class LandTransportQuoteItem extends Model
 
     public static function store(array $data)
     {
-        if ($data['note']) {
+        if ($data['note']['text']) {
             $note = Note::create([
                 'other_note' => $data['note']['text'],
             ]);
@@ -51,12 +51,24 @@ class LandTransportQuoteItem extends Model
 
     public function updateWithNote(array $data)
     {
-        $note = Note::find($data['note']['id']);
-        $note->update([
-            'other_note' => $data['note']['text'],
-        ]);
+        $note = Note::firstOrCreate(
+            [
+                'id' => $data['note']['id']
+            ],
+            [
+                'other_note' => $data['note']['text']
+            ]
+        );
 
-        $this->update($data);
+        if(!$note->wasRecentlyCreated){
+            $note->update([
+                'other_note' => $data['note']['text'],
+            ]);
+        }else{
+            $this->note_id = $note->id;
+        }
+
+        return $this->update($data);
     }
 
     public function note()

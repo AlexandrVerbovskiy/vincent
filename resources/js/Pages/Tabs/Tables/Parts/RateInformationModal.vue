@@ -2,7 +2,7 @@
 import {ref} from "vue";
 
 const props = defineProps({
-    rate_information: Object,
+    item: Object,
     title: {
         type: String,
         default: 'Rate Information',
@@ -30,32 +30,12 @@ const dialog = ref(false);
                 <v-card-title> {{ title }} </v-card-title>
                 <v-card-text>
                     <div class="d-inline-flex row g-3 mb-4">
-                        <!-- Shipping Line Code -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Shipping Line Code</label>
-                            <input
-                                readonly
-                                v-model="rate_information.shipping_line_code"
-                                type="text"
-                                class="form-control"
-                            >
-                        </div>
-                        <!-- Shipping Line Name -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Shipping Line Name</label>
-                            <input
-                                readonly
-                                v-model="rate_information.shipping_line_name"
-                                type="text"
-                                class="form-control"
-                            >
-                        </div>
                         <!-- Rate Start Date -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Rate Start Date</label>
                             <input
                                 readonly
-                                v-model="rate_information.rate_start_date"
+                                v-model="item.rate_information.rate_start_date"
                                 type="text"
                                 class="form-control"
                             >
@@ -65,7 +45,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Rate End Date</label>
                             <input
                                 readonly
-                                v-model="rate_information.rate_end_date"
+                                v-model="item.rate_information.rate_end_date"
                                 type="text"
                                 class="form-control"
                             >
@@ -76,7 +56,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Quote Contract Reference</label>
                             <input
                                 readonly
-                                v-model="rate_information.quote_contract_reference"
+                                v-model="item.rate_information.quote_contract_reference"
                                 type="text"
                                 class="form-control"
                             >
@@ -86,7 +66,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Routing Party</label>
                             <input
                                 readonly
-                                v-model="rate_information.routing_party"
+                                v-model="item.rate_information.routing_party"
                                 type="text"
                                 class="form-control"
                             >
@@ -96,7 +76,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Origin Country</label>
                             <input
                                 readonly
-                                v-model="rate_information.origin_country"
+                                v-model="item.rate_information.origin_country"
                                 type="text"
                                 class="form-control"
                             >
@@ -106,7 +86,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Load Port Code</label>
                             <input
                                 readonly
-                                v-model="rate_information.load_port_code"
+                                v-model="item.rate_information.load_port_code"
                                 type="text"
                                 class="form-control"
                             >
@@ -116,7 +96,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Load Port Name</label>
                             <input
                                 readonly
-                                v-model="rate_information.load_port_name"
+                                v-model="item.rate_information.load_port_name"
                                 type="text"
                                 class="form-control"
                             >
@@ -126,7 +106,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Transshipment Port Code</label>
                             <input
                                 readonly
-                                v-model="rate_information.transshipment_port_code"
+                                v-model="item.rate_information.transshipment_port_code"
                                 type="text"
                                 class="form-control"
                             >
@@ -136,7 +116,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Transshipment Port Name</label>
                             <input
                                 readonly
-                                v-model="rate_information.transshipment_port_name"
+                                v-model="item.rate_information.transshipment_port_name"
                                 type="text"
                                 class="form-control"
                             >
@@ -146,7 +126,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Destination Port Code</label>
                             <input
                                 readonly
-                                v-model="rate_information.destination_port_code"
+                                v-model="item.rate_information.destination_port_code"
                                 type="text"
                                 class="form-control"
                             >
@@ -156,7 +136,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Destination Country</label>
                             <input
                                 readonly
-                                v-model="rate_information.destination_country"
+                                v-model="item.rate_information.destination_country"
                                 type="text"
                                 class="form-control"
                             >
@@ -166,7 +146,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Free Time Port of Loading</label>
                             <input
                                 readonly
-                                v-model="rate_information.free_time_port_of_loading"
+                                v-model="item.rate_information.free_time_port_of_loading"
                                 type="text"
                                 class="form-control"
                             >
@@ -176,7 +156,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Commodity</label>
                             <input
                                 readonly
-                                v-model="rate_information.commodity"
+                                v-model="item.rate_information.commodity.name"
                                 type="text"
                                 class="form-control"
                             >
@@ -186,7 +166,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Container Size</label>
                             <input
                                 readonly
-                                v-model="rate_information.container_size"
+                                v-model="item.rate_information.container_size"
                                 type="text"
                                 class="form-control"
                             >
@@ -196,7 +176,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Container Type</label>
                             <input
                                 readonly
-                                v-model="rate_information.container_type"
+                                v-model="item.rate_information.container_type"
                                 type="text"
                                 class="form-control"
                             >
@@ -206,10 +186,9 @@ const dialog = ref(false);
                             <label class="form-input-label">Rate Types</label>
                             <input
                                 readonly
-                                v-model="rate_information.rate_types"
+                                v-model="item.rate_information.rate_types"
                                 type="text"
                                 class="form-control"
-                                placeholder="Rate Types"
                             >
                         </div>
                         <!-- Per Container Shipment -->
@@ -217,7 +196,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Per Container Shipment</label>
                             <input
                                 readonly
-                                v-model="rate_information.per_container_shipment"
+                                v-model="item.rate_information.per_container_shipment"
                                 type="text"
                                 class="form-control"
                             >
@@ -227,7 +206,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Currency</label>
                             <input
                                 readonly
-                                v-model="rate_information.currency"
+                                v-model="item.rate_information.currency"
                                 type="text"
                                 class="form-control"
                             >
@@ -237,7 +216,7 @@ const dialog = ref(false);
                             <label class="form-input-label">Amount</label>
                             <input
                                 readonly
-                                v-model="rate_information.amount"
+                                v-model="item.rate_information.amount"
                                 type="number"
                                 step="1"
                                 class="form-control"

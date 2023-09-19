@@ -2,7 +2,7 @@
 import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
-import NoteModal from "@/Pages/Tabs/Tables/Parts/NoteModal.vue";
+import NoteModal from "@/Pages/Tabs/Tables/Parts/Notes/NoteModal.vue";
 
 defineProps({
     item: {

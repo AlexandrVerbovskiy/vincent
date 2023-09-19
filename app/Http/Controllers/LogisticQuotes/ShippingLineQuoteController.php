@@ -8,8 +8,10 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\DeleteRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
+use App\Models\Commodity;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\RateInformation;
+use App\Models\ShippingCompany;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
@@ -51,11 +53,16 @@ class ShippingLineQuoteController extends Controller
     {
         $data = $request->validated();
 
-        $rateInformation = RateInformation::create($request->validated('rate_information'));
+        DB::transaction(function () use ($request, $data) {
+            $data['rate_information']['commodity_id'] = Commodity::firstOrCreate([
+                'name' => $request->validated('rate_information.commodity'),
+            ])->id;
 
-        $data['rate_information_id'] = $rateInformation->id;
+            $data['rate_information_id'] = RateInformation::create($data['rate_information'])->id;
+            $data['shipping_company_id'] = ShippingCompany::firstOrCreate($request->validated(['shipping_company']))->id;
 
-        ShippingLineQuote::create($data);
+            ShippingLineQuote::create($data);
+        });
 
         return redirect()->back()->with('message', __('shippingLine.created'));
     }
@@ -79,10 +86,32 @@ class ShippingLineQuoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, ShippingLineQuote $shippingLine)
+    public function update(UpdateRequest $request, ShippingLineQuote $shippingLine,)
     {
-        $shippingLine->update($request->validated());
-        $shippingLine->rateInformation->update($request->validated('rate_information'));
+        $data = $request->validated();
+
+        DB::transaction(function () use ($shippingLine, $data, $request) {
+            $data['rate_information']['commodity_id'] = Commodity::updateOrCreate([
+                'name' => $data['rate_information']['commodity'],
+            ])->id;
+
+            $data['rate_information_id'] = RateInformation::updateOrCreate(
+                [
+                    'id' => $data['rate_information']['id'],
+                ],
+                $data['rate_information']
+            )->id;
+
+            $data['shipping_company_id'] = ShippingCompany::updateOrCreate(
+                [
+                    'id' => $data['shipping_company']['id'],
+                    'name'=> $data['shipping_company']['name'],
+                ],
+                $request->validated(['shipping_company'])
+            )->id;
+
+            $shippingLine->update($data);
+        });
 
         return redirect()->back()->with('message', __('shippingLine.updated'));
     }
@@ -92,7 +121,7 @@ class ShippingLineQuoteController extends Controller
      */
     public function delete(DeleteRequest $request, ShippingLineQuote $shippingLine)
     {
-        DB::transaction(function () use ($shippingLine){
+        DB::transaction(function () use ($shippingLine) {
             $shippingLine->rateInformation->delete();
             $shippingLine->delete();
         });

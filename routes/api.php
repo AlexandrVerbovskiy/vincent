@@ -1,5 +1,12 @@
 <?php
 
+use App\Http\Controllers\CityController;
+use App\Http\Controllers\CommodityController;
+use App\Http\Controllers\CountryController;
+use App\Http\Controllers\CurrencyController;
+use App\Http\Controllers\ModelController;
+use App\Http\Controllers\TransportCompanyController;
+use App\Http\Controllers\TypeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +24,12 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::get('/transport-companies', [TransportCompanyController::class, 'get'])->name('companies.get');
+Route::get('/cities', [CityController::class, 'index'])->name('cities.index');
+Route::get('/countries', [CountryController::class, 'get'])->name('countries.get');
+Route::get('/types', [TypeController::class, 'index'])->name('types.get');
+Route::get('/currencies', [CurrencyController::class, 'get'])->name('currency.get');
+Route::get('/commodities', [CommodityController::class, 'get'])->name('commodity.get');
+
+Route::get('/models', [ModelController::class, 'getByTables'])->name('model.by.table.get');

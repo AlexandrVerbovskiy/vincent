@@ -184,6 +184,10 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
+        'Country' => App\Models\Country::class,
+        'Currency' => App\Models\Currency::class,
+        'Commodity' => App\Models\Commodity::class,
+        'ShippingCompany' => App\Models\ShippingCompany::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
     ])->toArray(),
 

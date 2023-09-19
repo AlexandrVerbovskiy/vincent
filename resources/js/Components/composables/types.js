@@ -6,7 +6,7 @@ export default function useTypes() {
     const getTypes = async (expectedTypes) => {
         if (expectedTypes){
             let typesString = expectedTypes.join(',');
-            let urlWithParameters = `/types?types=${encodeURIComponent(typesString)}`;
+            let urlWithParameters = `api/types?types=${encodeURIComponent(typesString)}`;
 
             let response = await axios.get(urlWithParameters);
 

@@ -22,15 +22,14 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'shipping_line_code' => ['required','string','max:255'],
-            'shipping_line_name' => ['required','string','max:255'],
-            'email' => ['email','nullable','max:255'],
-            'phone' => ['string','nullable'],
-            'description' => ['string','nullable','max:10000'],
+            'shipping_company' => ['array'],
+            'shipping_company.code' => ['required','string'],
+            'shipping_company.name' => ['required','string'],
+            'shipping_company.email' => ['email','nullable','max:255'],
+            'shipping_company.phone' => ['string','nullable'],
+            'shipping_company.description' => ['string','nullable','max:10000'],
 
             'rate_information' => ['array'],
-            'rate_information.shipping_line_code' => ['required','string'],
-            'rate_information.shipping_line_name' => ['required','string'],
             'rate_information.rate_start_date' => ['date','nullable'],
             'rate_information.rate_end_date' => ['date','nullable'],
             'rate_information.quote_contract_reference' => ['string','nullable','max:255'],
@@ -43,13 +42,14 @@ class StoreRequest extends FormRequest
             'rate_information.destination_port_code' => ['string','nullable','max:255'],
             'rate_information.destination_country' => ['string','nullable','max:255'],
             'rate_information.free_time_port_of_loading' => ['string','nullable','max:255'],
-            'rate_information.commodity' => ['string','nullable','max:255'],
+            'rate_information.commodity' => ['string','required','max:255'],
             'rate_information.container_size' => ['string','nullable','max:255'],
             'rate_information.container_type' => ['string','nullable','max:255'],
             'rate_information.rate_types' => ['string','nullable','max:255'],
             'rate_information.per_container_shipment' => ['string','nullable','max:255'],
             'rate_information.currency' => ['string','nullable','max:255'],
             'rate_information.amount' => ['numeric','nullable'],
+
         ];
     }
 

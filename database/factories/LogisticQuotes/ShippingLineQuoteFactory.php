@@ -4,6 +4,7 @@ namespace Database\Factories\LogisticQuotes;
 
 use App\Models\RateInformation;
 use Database\Factories\RateInformationFactory;
+use Database\Factories\ShippingCompanyFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,11 +20,9 @@ class ShippingLineQuoteFactory extends Factory
     public function definition(): array
     {
         return [
-            'shipping_line_code' => $this->faker->word,
-            'shipping_line_name' => $this->faker->company,
-            'email' => $this->faker->unique()->safeEmail,
-            'phone' => $this->faker->phoneNumber,
-            'description' => $this->faker->text,
+            'shipping_company_id' => function (){
+                return ShippingCompanyFactory::new()->create()->id;
+            },
             'rate_information_id' => function () {
                 return RateInformationFactory::new()->create()->id;
             },

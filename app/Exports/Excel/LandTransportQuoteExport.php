@@ -75,7 +75,7 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
                 $model->item->total_rate_before_au_gst,
                 $model->item->total_rate_after_au_gst,
 
-                $model->item->note->other_note,
+                $model->item->note ? $model->item->note->other_note : '',
 
                 $model->created_at->format('Y-m-d H:i:s')
             ];

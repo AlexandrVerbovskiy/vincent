@@ -1,17 +1,20 @@
 import {ref} from "vue";
 
 export default function useModels() {
-    const model = ref([]);
+    const models = ref({});
 
-    const getOne = async (id, modelName) => {
-        let path = `/${modelName}/show/${id}`;
+    const getModels = async (params) => {
+        let path = `api/models?names=${params.join(',')}`;
 
         let response = await axios.get(path);
-        return response.data;
+
+        if (response.data){
+            models.value = response.data;
+        }
     };
 
     return {
-        model,
-        getOne
+        models,
+        getModels
     }
 }

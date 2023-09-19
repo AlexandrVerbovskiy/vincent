@@ -9,7 +9,10 @@ const props = defineProps({
         default: '',
     },
     onUpdateAttachment: Function,
-    attachments: Object,
+    attachments: {
+        type:Object,
+        default: [],
+    },
 })
 
 const attachments = ref([]);

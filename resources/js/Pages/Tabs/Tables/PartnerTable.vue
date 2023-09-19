@@ -45,25 +45,26 @@ const customTableSlots = [
     'item-type_names'
 ];
 
-const expectedTypes = [
+const checkbox = [
     'suppliers',
     'shipping lines',
 ];
 
-provide('expectedTypes', expectedTypes);
+provide('expectedTypes', checkbox);
 </script>
 
 <template>
     <Head title="Partners"/>
 
     <TableComponent
+        :multiselect="false"
+        :checkbox="true"
+        :expected-types="checkbox"
         :table-title="`Partners`"
         :custom-slots="customTableSlots"
         :routes="routes"
         :search-items="searchItems"
         :headers="headers"
-        :checkbox="true"
-        :expected-types="expectedTypes"
     >
         <template #header-table>
             <CreatePartnerModal/>

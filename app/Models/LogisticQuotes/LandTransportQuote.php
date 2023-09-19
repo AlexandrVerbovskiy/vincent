@@ -4,6 +4,7 @@ namespace App\Models\LogisticQuotes;
 
 use App\Models\Attachment;
 use App\Models\Note;
+use App\Models\TransportCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,7 +16,7 @@ class LandTransportQuote extends Model
 
     protected $fillable = [
         'quote_number',
-        'transport_company',
+        'transport_company_id',
         'rate_start_date',
         'rate_end_date',
         'item_id',
@@ -23,9 +24,13 @@ class LandTransportQuote extends Model
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::select('land_transport_quotes.*')
+        $query = self::leftJoin('transport_companies', 'transport_companies.id', '=', 'land_transport_quotes.transport_company_id')
+            ->select(
+                'land_transport_quotes.*',
+                'transport_companies.name as transport_company_name',
+            )
             ->groupBy('land_transport_quotes.id')
-            ->with('attachments','item.note');
+            ->with('attachments', 'item.note', 'transportCompany');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -43,11 +48,16 @@ class LandTransportQuote extends Model
 
     public function items()
     {
-        return $this->hasMany(LandTransportQuoteItem::class,'id','item_id');
+        return $this->hasMany(LandTransportQuoteItem::class, 'id', 'item_id');
     }
 
     public function item()
     {
-        return $this->belongsTo(LandTransportQuoteItem::class,'item_id','id');
+        return $this->belongsTo(LandTransportQuoteItem::class, 'item_id', 'id');
+    }
+
+    public function transportCompany()
+    {
+        return $this->belongsTo(TransportCompany::class, 'transport_company_id', 'id');
     }
 }

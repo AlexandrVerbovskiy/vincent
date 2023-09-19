@@ -36,8 +36,6 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             'Phone',
             'Description',
 
-            'Shipping Line Code',
-            'Shipping Line Name',
             'Rate Start Date',
             'Rate End Date',
             'Quote Contract Reference',
@@ -69,8 +67,6 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             $model->phone,
             $model->description,
 
-            $model->rateInformation->shipping_line_code,
-            $model->rateInformation->shipping_line_name,
             $model->rateInformation->rate_start_date,
             $model->rateInformation->rate_end_date,
             $model->rateInformation->quote_contract_reference,
@@ -83,7 +79,7 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             $model->rateInformation->destination_port_code,
             $model->rateInformation->destination_country,
             $model->rateInformation->free_time_port_of_loading,
-            $model->rateInformation->commodity,
+            $model->rateInformation->commodity->name,
             $model->rateInformation->container_size,
             $model->rateInformation->container_type,
             $model->rateInformation->rate_types,

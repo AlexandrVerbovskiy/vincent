@@ -51,6 +51,7 @@ const customTableSlots = [
     <Head title="Products"/>
 
     <TableComponent
+        :multiselect="false"
         :table-title="`Products`"
         :custom-slots="customTableSlots"
         :routes="routes"

@@ -12,6 +12,6 @@ class ShippingLinesSeeder extends Seeder
      */
     public function run(): void
     {
-        ShippingLineQuote::factory()->count(300)->create();
+        ShippingLineQuote::factory()->count(100)->create();
     }
 }

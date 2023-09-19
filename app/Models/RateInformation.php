@@ -13,8 +13,6 @@ class RateInformation extends Model
     protected $table = 'rate_informations';
 
     protected $fillable = [
-        'shipping_line_code',
-        'shipping_line_name',
         'rate_start_date',
         'rate_end_date',
         'quote_contract_reference',
@@ -27,7 +25,7 @@ class RateInformation extends Model
         'destination_port_code',
         'destination_country',
         'free_time_port_of_loading',
-        'commodity',
+        'commodity_id',
         'container_size',
         'container_type',
         'rate_types',
@@ -35,4 +33,9 @@ class RateInformation extends Model
         'currency',
         'amount',
     ];
+
+    public function commodity()
+    {
+        return $this->belongsTo(Commodity::class);
+    }
 }
