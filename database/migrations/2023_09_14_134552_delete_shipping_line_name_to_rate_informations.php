@@ -25,9 +25,6 @@ return new class extends Migration
         Schema::table('rate_informations', function (Blueprint $table) {
             $table->string('shipping_line_code');
             $table->string('shipping_line_name');
-            $table->string('email')->nullable();
-            $table->string('phone')->nullable();
-            $table->text('description')->nullable();
         });
     }
 };

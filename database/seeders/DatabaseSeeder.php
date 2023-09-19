@@ -22,5 +22,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call(StreetsSeeder::class);
         $this->call(PartiesSeeder::class);
+
+        $this->call(CurrenciesSeeder::class);
+        $this->call(SettingSeeder::class);
+        $this->call(TypesSeeder::class);
     }
 }

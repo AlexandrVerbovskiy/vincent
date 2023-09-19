@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UsersSeeder extends Seeder
 {
@@ -13,6 +14,14 @@ class UsersSeeder extends Seeder
      */
     public function run(): void
     {
+        User::create([
+            'first_name' => 'Admin',
+            'last_name' => 'Admin',
+            'email' => 'admin@gmail.com',
+            'role_id' => 1,
+            'password' => Hash::make('123123123')
+        ]);
+
         User::factory()->count(50)->create();
     }
 }
