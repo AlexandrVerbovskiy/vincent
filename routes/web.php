@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\CityController;
-use App\Http\Controllers\CountryController;
-use App\Http\Controllers\CurrencyController;
+
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
 use App\Http\Controllers\MailController;
@@ -13,13 +12,10 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
-use App\Http\Controllers\TransportCompanyController;
-use App\Http\Controllers\TypeController;
+
 use App\Http\Controllers\UserController;
-use App\Models\Parties\Party;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -41,10 +37,7 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-
-    $info = \App\Models\RateInformation::find(5);
-
-    dd($info->delete());
+    return Inertia::render('test/TestComponent1');
 });
 
 Route::get('/test2', function () {
@@ -121,6 +114,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/land-transport-quote', [LandTransportQuoteController::class, 'store'])->name('land.transport.quote.store');
     Route::delete('/land-transport-quote/{landTransportQuote}', [LandTransportQuoteController::class, 'delete'])->name('land.transport.quote.delete');
     Route::post('/land-transport-quote/update/{landTransportQuote}', [LandTransportQuoteController::class, 'update'])->name('land.transport.quote.update');
+    Route::post('/land-transport-quote/import', [LandTransportQuoteController::class, 'import'])->name('land.transport.quote.import');
 
     // shipping line quote
     Route::get('/shipping-line-quotes', [ShippingLineQuoteController::class, 'index'])->name('shipping.line.quote.index');
@@ -142,10 +136,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
     Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 
+    //import
+    Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');
+
 });
 
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCallback']);
+
+
 
 require __DIR__ . '/auth.php';

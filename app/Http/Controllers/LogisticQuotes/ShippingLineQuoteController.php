@@ -11,6 +11,7 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\Commodity;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\RateInformation;
+use App\Models\Setting;
 use App\Models\ShippingCompany;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;

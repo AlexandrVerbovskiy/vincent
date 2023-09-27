@@ -18,7 +18,6 @@ class LandTransportQuoteFactory extends Factory
     public function definition(): array
     {
         return [
-            'quote_number' => $this->faker->unique()->numerify('####'),
             'transport_company_id' => function () {
                 return TransportCompanyFactory::new()->create()->id;
             },

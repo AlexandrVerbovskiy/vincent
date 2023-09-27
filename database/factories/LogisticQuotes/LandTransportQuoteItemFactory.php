@@ -17,7 +17,6 @@ class LandTransportQuoteItemFactory extends Factory
     public function definition(): array
     {
         return [
-            'item_number' => $this->faker->word,
             'site' => $this->faker->word,
             'suburb' => $this->faker->word,
             'equipment' => $this->faker->word,

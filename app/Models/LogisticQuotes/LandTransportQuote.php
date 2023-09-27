@@ -15,11 +15,17 @@ class LandTransportQuote extends Model
     protected $table = 'land_transport_quotes';
 
     protected $fillable = [
-        'quote_number',
         'transport_company_id',
         'rate_start_date',
         'rate_end_date',
+
+
         'item_id',
+    ];
+
+    protected $casts = [
+        'rate_start_date'  => 'date:d-m-Y',
+        'rate_end_date'  => 'date:d-m-Y',
     ];
 
     public static function getAllWithFilter(array $options)

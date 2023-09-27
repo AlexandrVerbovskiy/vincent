@@ -3,7 +3,7 @@ import {ref} from "vue";
 import EditLandTransportQuote from "@/Pages/Tabs/Tables/Modal/EditLandTransportQuote.vue";
 
 const button = ref({
-    title: 'Add New Land Transport Quote',
+    title: 'Manual Add',
     headerModal:'Add New Land Transport Quote',
     classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });

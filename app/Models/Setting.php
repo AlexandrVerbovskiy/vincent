@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Setting extends Model
+{
+    use HasFactory;
+
+    protected $table = 'settings';
+
+    protected $fillable = [
+        'key',
+        'value'
+    ];
+
+    public static function getAllAsKeyValue()
+    {
+        $settings = self::all();
+
+        foreach ($settings as $setting) {
+            $key = $setting->key;
+            $value = $setting->value;
+
+            // Делайте что-то с ключами и значениями
+        }
+    }
+}

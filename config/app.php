@@ -188,6 +188,8 @@ return [
         'Currency' => App\Models\Currency::class,
         'Commodity' => App\Models\Commodity::class,
         'ShippingCompany' => App\Models\ShippingCompany::class,
+        'TransportCompany' => App\Models\TransportCompany::class,
+        'Setting' => App\Models\Setting::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
     ])->toArray(),
 

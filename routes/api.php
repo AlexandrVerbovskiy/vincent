@@ -4,6 +4,7 @@ use App\Http\Controllers\CityController;
 use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\ModelController;
 use App\Http\Controllers\TransportCompanyController;
 use App\Http\Controllers\TypeController;

@@ -10,12 +10,9 @@ class LandTransportQuoteItem extends Model
 {
     use HasFactory;
 
-    const TOTAL_RATE_COEFFICIENT = 1.1;
-
     protected $table = 'land_transport_quote_items';
 
     protected $fillable = [
-        'item_number',
         'site',
         'suburb',
         'equipment',

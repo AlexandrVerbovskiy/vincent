@@ -213,6 +213,7 @@ provide('updateHeaders', updateHeaders);
                 <slot :name="slotName" :item="item"></slot>
             </template>
         </Vue3EasyDataTable>
+
         <!--   Without multiselect   -->
         <Vue3EasyDataTable
             v-else

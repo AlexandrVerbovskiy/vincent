@@ -34,6 +34,11 @@ class RateInformation extends Model
         'amount',
     ];
 
+    protected $casts = [
+        'rate_start_date'  => 'date:d-m-Y',
+        'rate_end_date'  => 'date:d-m-Y',
+    ];
+
     public function commodity()
     {
         return $this->belongsTo(Commodity::class);

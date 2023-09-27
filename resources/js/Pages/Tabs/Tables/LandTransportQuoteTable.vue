@@ -6,13 +6,16 @@ import CreateLandTransportQuoteModal from "@/Pages/Tabs/Tables/Modal/LogisticQuo
 import ItemModal from "@/Pages/Tabs/Tables/Parts/ItemModal.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import LandTransportQuoteNoteModal from "@/Pages/Tabs/Tables/Parts/Notes/LandTransportQuoteNoteModal.vue";
+import ImportLandTransportQuotes
+    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
+import AddNewLandTransportQuotes
+    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
 
 const headers = [
-    {text: "Quote Number", value: "quote_number", sortable: true},
+    {text: "Quote Number", value: "id"},
     {text: "Transport Company", value: "transport_company_name", sortable: true},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true,width: 100},
     {text: "Rate End Date", value: "rate_end_date", sortable: true,width: 100},
-    {text: "Item Number", value: "item.item_number"},
     {text: "Site", value: "item.site"},
     {text: "Suburb", value: "item.suburb"},
     {text: "Equipment", value: "item.equipment"},
@@ -31,7 +34,6 @@ const headers = [
 ];
 
 const searchItems = [
-    {name: 'Quote Number', value: 'land_transport_quotes.quote_number'},
     {name: 'Transport Company', value: 'transport_companies.name'},
 ];
 
@@ -65,7 +67,7 @@ const customTableSlots = [
         :headers="headers"
     >
         <template #header-table>
-            <CreateLandTransportQuoteModal></CreateLandTransportQuoteModal>
+            <AddNewLandTransportQuotes/>
         </template>
 
         <template #header-item.total_rate_before_au_gst="header">

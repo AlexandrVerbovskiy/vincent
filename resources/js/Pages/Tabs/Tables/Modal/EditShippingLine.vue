@@ -203,6 +203,8 @@ watch(shippingCompany, (value) => {
 watch(rateStartDate, (value) => {
     form.rate_information.rate_end_date = value;
 });
+
+
 </script>
 
 <template>

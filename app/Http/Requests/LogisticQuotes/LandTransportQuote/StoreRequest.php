@@ -22,13 +22,11 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'quote_number' => ['string', 'max:255'],
             'rate_start_date' => ['required','date'],
             'rate_end_date' => ['required','date'],
             'transport_company' => ['required','string','max:255'],
 
             'item' => ['array'],
-            'item.item_number' => ['required', 'string'],
             'item.site' => ['string','nullable','max:255'],
             'item.suburb' => ['string','nullable','max:255'],
             'item.equipment' => ['string','nullable','max:255'],
@@ -48,8 +46,6 @@ class StoreRequest extends FormRequest
 
     public function messages()
     {
-        return [
-            'item.item_number' => 'A item number is required',
-        ];
+        return [];
     }
 }

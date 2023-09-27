@@ -1,16 +1,22 @@
 <script setup>
-import {computed, inject,ref, watch} from 'vue';
+import {computed, inject, ref, watch, watchEffect} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 
-import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css'
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
-import useTransportCompanies from "@/Components/composables/transport-companies.js";
+import UInput from "@/Components/Form/UInput.vue";
+import UDatePicker from "@/Components/Form/UDatePicker.vue";
+import UCombobox from "@/Components/Form/UCombobox.vue";
+import useModels from "@/Components/composables/models.js";
+import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
+import ExpansionPanel from "@/Components/ExpansionPanels/ExpansionPanel.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
-const {companies, getTransportCompanies} = useTransportCompanies();
+const settings = inject('settings');
+
+const {models, getModels} = useModels();
 
 const props = defineProps({
     item: {
@@ -53,15 +59,14 @@ const dialog = ref(false);
 
 const rateStartDate = computed(() => form.rate_start_date);
 const totalRateBeforeAuGst = computed(() => form.item.total_rate_before_au_gst);
+const totalRateCoefficient = Number(settings.TOTAL_RATE_COEFFICIENT);
 
 const form = useForm({
-    quote_number: null,
     transport_company: null,
     rate_start_date: null,
     rate_end_date: null,
     supporting_documents: null,
     item: {
-        item_number: null,
         site: null,
         suburb: null,
         equipment: null,
@@ -75,14 +80,13 @@ const form = useForm({
         total_rate_before_au_gst: null,
         total_rate_after_au_gst: null,
         note: {
-            id:null,
+            id: null,
             text: null,
         },
         attachments: [],
     },
 });
 
-const totalRateCoefficient = 1.1;
 const submit = () => {
     switch (props.action.method) {
         case 'post':
@@ -112,7 +116,7 @@ const put = () => {
 };
 
 const open = () => {
-    getTransportCompanies();
+    getModels(['TransportCompany']);
     prepareForm();
 }
 
@@ -123,14 +127,12 @@ const close = () => {
 }
 
 const prepareForm = () => {
-    if (props.item){
-        if (props.item.item){
-            form.quote_number = props.item.quote_number;
+    if (props.item) {
+        if (props.item.item) {
             form.rate_start_date = props.item.rate_start_date;
             form.rate_end_date = props.item.rate_end_date;
             form.supporting_documents = props.item.supporting_documents;
 
-            form.item.item_number = props.item.item.item_number;
             form.item.site = props.item.item.site;
             form.item.suburb = props.item.item.suburb;
             form.item.equipment = props.item.item.equipment;
@@ -146,16 +148,16 @@ const prepareForm = () => {
             form.item.total_rate_after_au_gst = props.item.item.total_rate_before_au_gst * totalRateCoefficient;
         }
 
-        if (props.item.item.note){
+        if (props.item.item.note) {
             form.item.note.id = props.item.item.note.id;
             form.item.note.text = props.item.item.note.other_note;
         }
 
-        if (props.item.transport_company){
+        if (props.item.transport_company) {
             form.transport_company = props.item.transport_company.name;
         }
 
-        if (props.item.attachments){
+        if (props.item.attachments) {
             form.item.attachments = props.item.attachments
         }
     }
@@ -169,10 +171,27 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-watch(totalRateBeforeAuGst, (value) => {
-    form.item.total_rate_after_au_gst = (value * totalRateCoefficient).toFixed(2);
-});
+watch(totalRateBeforeAuGst, (newValue) => {
+    form.item.total_rate_after_au_gst = (newValue * totalRateCoefficient).toFixed(2);
+})
 
+watchEffect(() => {
+    const wharfFeeValue = form.item.wharf_fee;
+    const fuelSurchargeValue = form.item.fuel_surcharge;
+    const energySurchargeValue = form.item.energy_surcharge;
+    const containerChainFeeValue = form.item.container_chain_fee;
+    const bookingFeeValue = form.item.booking_fee;
+    const otherFeeValue = form.item.other_fee;
+
+    form.item.total_rate_before_au_gst = (
+        Number(wharfFeeValue) +
+        Number(fuelSurchargeValue) +
+        Number(energySurchargeValue) +
+        Number(containerChainFeeValue) +
+        Number(bookingFeeValue) +
+        Number(otherFeeValue)
+    ).toFixed(2);
+});
 </script>
 
 <template>
@@ -181,7 +200,6 @@ watch(totalRateBeforeAuGst, (value) => {
         persistent
         width="1000px"
     >
-
         <template v-slot:activator="{ props }">
             <button
                 @click="open"
@@ -208,279 +226,174 @@ watch(totalRateBeforeAuGst, (value) => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
-                        <!-- Quote Number -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Quote Number</label>
-                            <input
-                                v-model="form.quote_number"
-                                type="text" class="form-control"
-                                placeholder="Quote Number"
-                                aria-label="Quote Number"
-                                autofocus=""
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.quote_number"
-                            />
-                        </div>
                         <!-- Transport Company -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Transport Company</label>
-                            <v-combobox
-                                class="nifty-autocomplete"
-                                v-model="form.transport_company"
-                                :items="companies"
-                                item-title="name"
-                                item-value="name"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                                :return-object="false"
-                            ></v-combobox>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.transport_company"
-                            />
-                        </div>
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.transport_company"
+                            :items="models.transport_companies"
+                            :error="form.errors.transport_company"
+                        >
+                            Transport Company
+                        </UCombobox>
+
                         <!-- Rate Start Date -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Rate Start Date</label>
-                            <vue-date-picker
-                                v-model="form.rate_start_date"
-                                week-numbers="iso"
-                                teleport-center
-                                :enable-time-picker="false"
-                                :min-date="new Date()"
-                            ></vue-date-picker>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.rate_start_date"
-                            />
-                        </div>
+                        <UDatePicker
+                            v-model="form.rate_start_date"
+                            :error="form.errors.rate_start_date"
+                            class="col-sm-6"
+                        >
+                            Rate Start Date
+                        </UDatePicker>
+
                         <!-- Rate End Date -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Rate End Date</label>
-                            <vue-date-picker
-                                v-model="form.rate_end_date"
-                                week-numbers="iso"
-                                teleport-center
-                                :min-date="form.rate_start_date"
-                                :enable-time-picker="false"
-                            ></vue-date-picker>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.rate_end_date"
-                            />
-                        </div>
+                        <UDatePicker
+                            v-model="form.rate_end_date"
+                            :min-date="form.rate_start_date"
+                            :error="form.errors.rate_end_date"
+                            class="col-sm-6"
+                        >
+                            Rate End Date
+                        </UDatePicker>
 
                         <!-- Item -->
-                        <hr>
-                            <div class="item-header"> Item </div>
 
-                            <!-- Item Number -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Item Number</label>
-                                <input
-                                    v-model="form.item.item_number"
-                                    type="text" class="form-control"
-                                    placeholder="Item Number"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.item_number']"
-                                />
-                            </div>
-                            <!-- Site -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Site</label>
-                                <input
-                                    v-model="form.item.site"
-                                    type="text" class="form-control"
-                                    placeholder="Site"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.site']"
-                                />
-                            </div>
-                            <!-- Suburb -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Suburb</label>
-                                <input
-                                    v-model="form.item.suburb"
-                                    type="text" class="form-control"
-                                    placeholder="Suburb"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.suburb']"
-                                />
-                            </div>
-                            <!-- Equipment -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Equipment</label>
-                                <input
-                                    v-model="form.item.equipment"
-                                    type="text" class="form-control"
-                                    placeholder="Equipment"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.equipment']"
-                                />
-                            </div>
+                        <!-- Site -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.item.site"
+                            :error="form.errors['item.site']"
+                        >
+                            Site
+                        </UInput>
 
-                        <div class="rate-per-qty">RATE PER QTY</div>
-                            <!-- Transport Rate -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Transport Rate</label>
-                                <input
-                                    v-model="form.item.transport_rate"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Transport Rate"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.transport_rate']"
-                                />
-                            </div>
-                            <!-- Wharf Fee-->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Wharf Fee</label>
-                                <input
+                        <!-- Suburb -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.item.suburb"
+                            :error="form.errors['item.suburb']"
+                        >
+                            Suburb
+                        </UInput>
+
+                        <!-- Equipment -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.item.equipment"
+                            :error="form.errors['item.equipment']"
+                        >
+                            Equipment
+                        </UInput>
+
+                        <!-- RATE -->
+
+                        <!-- Total Rate Before AU gst -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.item.total_rate_before_au_gst"
+                            :error="form.errors['item.total_rate_before_au_gst']"
+                            :step="'0.01'"
+                            :type="'number'"
+                        >
+                            Total Rate Before AU gst
+                        </UInput>
+
+                        <!-- Total Rate After AU gst -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.item.total_rate_after_au_gst"
+                            :error="form.errors['item.total_rate_after_au_gst']"
+                            :step="'0.01'"
+                            :type="'number'"
+                        >
+                            Total Rate After AU gst
+                        </UInput>
+
+                        <ExpansionPanel
+                            :title="'RATE PER QTY'"
+                        >
+                            <div class="d-inline-flex row g-3 mb-4">
+                                <!-- Wharf Fee-->
+                                <UInput
+                                    class="col-sm-4"
                                     v-model="form.item.wharf_fee"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Wharf Fee"
+                                    :error="form.errors['item.wharf_fee']"
+                                    :step="'0.01'"
+                                    :type="'number'"
                                 >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.wharf_fee']"
-                                />
-                            </div>
-                            <!-- Fuel Surcharge -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Fuel Surcharge</label>
-                                <input
-                                    v-model="form.item.fuel_surcharge"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Fuel Surcharge"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.fuel_surcharge']"
-                                />
-                            </div>
-                            <!-- Energy Surcharge -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Energy Surcharge</label>
-                                <input
-                                    v-model="form.item.energy_surcharge"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Energy Surcharge"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.energy_surcharge']"
-                                />
-                            </div>
-                            <!-- Booking Fee -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Booking Fee</label>
-                                <input
-                                    v-model="form.item.booking_fee"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Booking Fee"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.booking_fee']"
-                                />
-                            </div>
-                            <!-- Container Chain Fee -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Container Chain Fee</label>
-                                <input
-                                    v-model="form.item.container_chain_fee"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Container Chain Fee"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.container_chain_fee']"
-                                />
-                            </div>
-                            <!-- Other Fee -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Other Fee</label>
-                                <input
-                                    v-model="form.item.other_fee"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Other Fee"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.other_fee']"
-                                />
-                            </div>
-                            <!-- Total Rate Before AU gst -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Total Rate Before AU gst</label>
-                                <input
-                                    v-model="form.item.total_rate_before_au_gst"
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    placeholder="Total Rate Before AU gst"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.total_rate_before_au_gst']"
-                                />
-                            </div>
-                            <!-- Total Rate After AU gst -->
-                            <div class="col-sm-4">
-                                <label class="form-input-label">Total Rate After AU gst</label>
-                                <input
-                                    v-model="form.item.total_rate_after_au_gst"
-                                    type="number"
-                                    readonly
-                                    class="form-control"
-                                >
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.total_rate_after_au_gst']"
-                                />
-                            </div>
+                                    Wharf Fee
+                                </UInput>
 
-                            <!-- note -->
-                            <div class="col-sm-12">
-                                <label class="form-input-label">Note</label>
-                                <textarea
-                                    style="min-height: 130px"
-                                    v-model="form.item.note.text"
-                                    type="text" class="form-control"
-                                    placeholder="Note"
-                                ></textarea>
-                                <InputError
-                                    class="mt-2"
-                                    :message="form.errors['item.note']"
-                                />
+                                <!-- Fuel Surcharge -->
+                                <UInput
+                                    class="col-sm-4"
+                                    v-model="form.item.fuel_surcharge"
+                                    :error="form.errors['item.fuel_surcharge']"
+                                    :step="'0.01'"
+                                    :type="'number'"
+                                >
+                                    Fuel Surcharge
+                                </UInput>
+
+                                <!-- Energy Surcharge -->
+                                <UInput
+                                    class="col-sm-4"
+                                    v-model="form.item.energy_surcharge"
+                                    :error="form.errors['item.energy_surcharge']"
+                                    :step="'0.01'"
+                                    :type="'number'"
+                                >
+                                    Energy Surcharge
+                                </UInput>
+
+                                <!-- Booking Fee -->
+                                <UInput
+                                    class="col-sm-4"
+                                    v-model="form.item.booking_fee"
+                                    :error="form.errors['item.booking_fee']"
+                                    :step="'0.01'"
+                                    :type="'number'"
+                                >
+                                    Booking Fee
+                                </UInput>
+
+                                <!-- Container Chain Fee -->
+                                <UInput
+                                    class="col-sm-4"
+                                    v-model="form.item.container_chain_fee"
+                                    :error="form.errors['item.container_chain_fee']"
+                                    :step="'0.01'"
+                                    :type="'number'"
+                                >
+                                    Container Chain Fee
+                                </UInput>
+
+                                <!-- Other Fee -->
+                                <UInput
+                                    class="col-sm-4"
+                                    v-model="form.item.other_fee"
+                                    :error="form.errors['item.other_fee']"
+                                    :step="'0.01'"
+                                    :type="'number'"
+                                >
+                                    Other Fee
+                                </UInput>
                             </div>
+                        </ExpansionPanel>
+
+                        <!-- note -->
+                        <div class="col-sm-12">
+                            <label class="form-input-label">Note</label>
+                            <textarea
+                                style="min-height: 130px"
+                                v-model="form.item.note.text"
+                                type="text" class="form-control"
+                                placeholder="Note"
+                            ></textarea>
+                            <InputError
+                                class="mt-2"
+                                :message="form.errors['item.note']"
+                            />
+                        </div>
                         <hr>
 
                         <!-- Supporting Documents -->
