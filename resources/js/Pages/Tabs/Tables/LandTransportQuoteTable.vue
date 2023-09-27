@@ -16,19 +16,19 @@ const headers = [
     {text: "Transport Company", value: "transport_company_name", sortable: true},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true,width: 100},
     {text: "Rate End Date", value: "rate_end_date", sortable: true,width: 100},
-    {text: "Site", value: "item.site"},
-    {text: "Suburb", value: "item.suburb"},
-    {text: "Equipment", value: "item.equipment"},
-    {text: "Transport Rate", value: "item.transport_rate"},
-    {text: "Wharf Fee", value: "item.wharf_fee"},
-    {text: "Fuel Surcharge", value: "item.fuel_surcharge"},
-    {text: "Energy Surcharge", value: "item.energy_surcharge"},
-    {text: "Booking Fee", value: "item.booking_fee"},
-    {text: "Container Chain Fee", value: "item.container_chain_fee"},
-    {text: "Other Fee", value: "item.other_fee"},
-    {text: "Total Rate Before AU gst", value: "item.total_rate_before_au_gst",width: 110},
-    {text: "Total Rate After AU gst", value: "item.total_rate_after_au_gst",width: 110},
-    {text: "Note", value: "item.note",width: 75},
+    {text: "Site", value: "site"},
+    {text: "Suburb", value: "suburb"},
+    {text: "Equipment", value: "equipment"},
+    {text: "Transport Rate", value: "transport_rate"},
+    {text: "Wharf Fee", value: "wharf_fee"},
+    {text: "Fuel Surcharge", value: "fuel_surcharge"},
+    {text: "Energy Surcharge", value: "energy_surcharge"},
+    {text: "Booking Fee", value: "booking_fee"},
+    {text: "Container Chain Fee", value: "container_chain_fee"},
+    {text: "Other Fee", value: "other_fee"},
+    {text: "Total Rate Before AU gst", value: "total_rate_before_au_gst",width: 110},
+    {text: "Total Rate After AU gst", value: "total_rate_after_au_gst",width: 110},
+    {text: "Note", value: "note",width: 75},
     {text: "Supporting Documents", value: "attachments",width: 75},
     {text: "-/-", value: "operation"},
 ];
@@ -44,9 +44,8 @@ const routes = {
 
 const customTableSlots = [
     'item-operation',
-    'item-item',
+    'item-note',
     'item-attachments',
-    'item-item.note',
 
     // headers
     'header-item.total_rate_before_au_gst',
@@ -78,14 +77,10 @@ const customTableSlots = [
             <div>Total Rate<div style="font-size: 9px">( After AU gst )</div></div>
         </template>
 
-        <template #item-item="props">
-            <ItemModal v-if="props.item.item" :item="props.item"></ItemModal>
-        </template>
-
-        <template #item-item.note="props">
+        <template #item-note="props">
             <LandTransportQuoteNoteModal
-                v-if="props.item.item.note"
-                :note="props.item.item.note"
+                v-if="props.item.note"
+                :note="props.item.note"
             />
         </template>
 

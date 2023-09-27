@@ -34,7 +34,6 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
             'Rate Start Date',
             'Rate End Date',
 
-            'Item Number',
             'Site',
             'Suburb',
             'Equipment',
@@ -56,24 +55,23 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
 
         if ($model->item){
             return [
-                $model->quote_number,
+                $model->id,
                 $model->transport_company,
                 $model->rate_start_date,
                 $model->rate_end_date,
 
-                $model->item->item_number,
-                $model->item->site,
-                $model->item->suburb,
-                $model->item->equipment,
-                $model->item->transport_rate,
-                $model->item->wharf_fee,
-                $model->item->fuel_surcharge,
-                $model->item->energy_surcharge,
-                $model->item->booking_fee,
-                $model->item->container_chain_fee,
-                $model->item->other_fee,
-                $model->item->total_rate_before_au_gst,
-                $model->item->total_rate_after_au_gst,
+                $model->site,
+                $model->suburb,
+                $model->equipment,
+                $model->transport_rate,
+                $model->wharf_fee,
+                $model->fuel_surcharge,
+                $model->energy_surcharge,
+                $model->booking_fee,
+                $model->container_chain_fee,
+                $model->other_fee,
+                $model->total_rate_before_au_gst,
+                $model->total_rate_after_au_gst,
 
                 $model->item->note ? $model->item->note->other_note : '',
 

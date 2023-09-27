@@ -23,9 +23,18 @@ class LandTransportQuoteFactory extends Factory
             },
             'rate_start_date' => $this->faker->date,
             'rate_end_date' => $this->faker->date,
-            'item_id' => function () {
-                return LandTransportQuoteItemFactory::new()->create()->id;
-            },
+            'site' => $this->faker->word,
+            'suburb' => $this->faker->word,
+            'equipment' => $this->faker->word,
+            'transport_rate' => $this->faker->randomFloat(2, 0, 1000),
+            'wharf_fee' => $this->faker->randomFloat(2, 0, 1000),
+            'fuel_surcharge' => $this->faker->randomFloat(2, 0, 1000),
+            'energy_surcharge' => $this->faker->randomFloat(2, 0, 1000),
+            'booking_fee' => $this->faker->randomFloat(2, 0, 1000),
+            'container_chain_fee' => $this->faker->randomFloat(2, 0, 1000),
+            'other_fee' => $this->faker->randomFloat(2, 0, 1000),
+            'total_rate_before_au_gst' => $this->faker->randomFloat(2, 0, 1000),
+            'total_rate_after_au_gst' => $this->faker->randomFloat(2, 0, 1000),
         ];
     }
 }

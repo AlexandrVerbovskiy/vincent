@@ -15,12 +15,23 @@ class LandTransportQuote extends Model
     protected $table = 'land_transport_quotes';
 
     protected $fillable = [
+        'note_id',
         'transport_company_id',
+
         'rate_start_date',
         'rate_end_date',
-
-
-        'item_id',
+        'site',
+        'suburb',
+        'equipment',
+        'transport_rate',
+        'wharf_fee',
+        'fuel_surcharge',
+        'energy_surcharge',
+        'booking_fee',
+        'container_chain_fee',
+        'other_fee',
+        'total_rate_before_au_gst',
+        'total_rate_after_au_gst',
     ];
 
     protected $casts = [
@@ -36,7 +47,7 @@ class LandTransportQuote extends Model
                 'transport_companies.name as transport_company_name',
             )
             ->groupBy('land_transport_quotes.id')
-            ->with('attachments', 'item.note', 'transportCompany');
+            ->with('attachments', 'note', 'transportCompany');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -52,18 +63,35 @@ class LandTransportQuote extends Model
         return $this->hasMany(Attachment::class);
     }
 
-    public function items()
+    public function note()
     {
-        return $this->hasMany(LandTransportQuoteItem::class, 'id', 'item_id');
-    }
-
-    public function item()
-    {
-        return $this->belongsTo(LandTransportQuoteItem::class, 'item_id', 'id');
+        return $this->belongsTo(Note::class,'note_id','id');
     }
 
     public function transportCompany()
     {
         return $this->belongsTo(TransportCompany::class, 'transport_company_id', 'id');
+    }
+
+    public function updateWithNote(array $data)
+    {
+        $note = Note::firstOrCreate(
+            [
+                'id' => $data['note']['id']
+            ],
+            [
+                'other_note' => $data['note']['text']
+            ]
+        );
+
+        if(!$note->wasRecentlyCreated){
+            $note->update([
+                'other_note' => $data['note']['text'],
+            ]);
+        }else{
+            $this->note_id = $note->id;
+        }
+
+        return $this->update($data);
     }
 }

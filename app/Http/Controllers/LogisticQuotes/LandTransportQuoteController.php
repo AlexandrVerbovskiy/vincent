@@ -58,19 +58,13 @@ class LandTransportQuoteController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $company = TransportCompany::firstOrCreate([
+        $data = $request->validated();
+
+        $data['transport_company_id'] = TransportCompany::firstOrCreate([
             'name' => $request->validated('transport_company'),
-        ]);
+        ])->id;
 
-        $item = LandTransportQuoteItem::store($request->input('item'));
-
-        $landTransportQuote = LandTransportQuote::create([
-            'quote_number' => $request->validated('quote_number'),
-            'transport_company_id' => $company->id,
-            'rate_start_date' => $request->validated('rate_start_date'),
-            'rate_end_date' => $request->validated('rate_end_date'),
-            'item_id' => $item->id,
-        ]);
+        $landTransportQuote = LandTransportQuote::create($data);
 
         Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
 
@@ -99,12 +93,7 @@ class LandTransportQuoteController extends Controller
     public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote)
     {
         DB::transaction(function () use ($landTransportQuote, $request) {
-            $landTransportQuote->update($request->validated());
-
-            $item = LandTransportQuoteItem::find($landTransportQuote->item_id);
-
-            $item->updateWithNote($request->validated('item'));
-
+            $landTransportQuote->updateWithNote($request->validated());
             Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
         });
 

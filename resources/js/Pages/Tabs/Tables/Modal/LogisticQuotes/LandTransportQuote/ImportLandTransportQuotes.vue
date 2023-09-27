@@ -6,8 +6,6 @@ import UInput from "@/Components/Form/UInput.vue";
 import UCombobox from "@/Components/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
 import useModels from "@/Components/composables/models.js";
-import UDatePicker from "@/Components/Form/UDatePicker.vue";
-import VueDatePicker from "@vuepic/vue-datepicker";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 
 const {models, getModels} = useModels();

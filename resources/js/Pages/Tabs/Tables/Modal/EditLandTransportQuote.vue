@@ -58,7 +58,7 @@ const props = defineProps({
 const dialog = ref(false);
 
 const rateStartDate = computed(() => form.rate_start_date);
-const totalRateBeforeAuGst = computed(() => form.item.total_rate_before_au_gst);
+const totalRateBeforeAuGst = computed(() => form.total_rate_before_au_gst);
 const totalRateCoefficient = Number(settings.TOTAL_RATE_COEFFICIENT);
 
 const form = useForm({
@@ -66,25 +66,23 @@ const form = useForm({
     rate_start_date: null,
     rate_end_date: null,
     supporting_documents: null,
-    item: {
-        site: null,
-        suburb: null,
-        equipment: null,
-        transport_rate: null,
-        wharf_fee: null,
-        fuel_surcharge: null,
-        energy_surcharge: null,
-        booking_fee: null,
-        container_chain_fee: null,
-        other_fee: null,
-        total_rate_before_au_gst: null,
-        total_rate_after_au_gst: null,
-        note: {
-            id: null,
-            text: null,
-        },
-        attachments: [],
+    site: null,
+    suburb: null,
+    equipment: null,
+    transport_rate: null,
+    wharf_fee: null,
+    fuel_surcharge: null,
+    energy_surcharge: null,
+    booking_fee: null,
+    container_chain_fee: null,
+    other_fee: null,
+    total_rate_before_au_gst: null,
+    total_rate_after_au_gst: null,
+    note: {
+        id: null,
+        text: null,
     },
+    attachments: [],
 });
 
 const submit = () => {
@@ -128,29 +126,27 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        if (props.item.item) {
-            form.rate_start_date = props.item.rate_start_date;
-            form.rate_end_date = props.item.rate_end_date;
-            form.supporting_documents = props.item.supporting_documents;
+        form.rate_start_date = props.item.rate_start_date;
+        form.rate_end_date = props.item.rate_end_date;
+        form.supporting_documents = props.item.supporting_documents;
 
-            form.item.site = props.item.item.site;
-            form.item.suburb = props.item.item.suburb;
-            form.item.equipment = props.item.item.equipment;
+        form.site = props.item.site;
+        form.suburb = props.item.suburb;
+        form.equipment = props.item.equipment;
 
-            form.item.transport_rate = props.item.item.transport_rate;
-            form.item.wharf_fee = props.item.item.wharf_fee;
-            form.item.fuel_surcharge = props.item.item.fuel_surcharge;
-            form.item.energy_surcharge = props.item.item.energy_surcharge;
-            form.item.booking_fee = props.item.item.booking_fee;
-            form.item.container_chain_fee = props.item.item.container_chain_fee;
-            form.item.other_fee = props.item.item.other_fee;
-            form.item.total_rate_before_au_gst = props.item.item.total_rate_before_au_gst;
-            form.item.total_rate_after_au_gst = props.item.item.total_rate_before_au_gst * totalRateCoefficient;
-        }
+        form.transport_rate = props.item.transport_rate;
+        form.wharf_fee = props.item.wharf_fee;
+        form.fuel_surcharge = props.item.fuel_surcharge;
+        form.energy_surcharge = props.item.energy_surcharge;
+        form.booking_fee = props.item.booking_fee;
+        form.container_chain_fee = props.item.container_chain_fee;
+        form.other_fee = props.item.other_fee;
+        form.total_rate_before_au_gst = props.item.total_rate_before_au_gst;
+        form.total_rate_after_au_gst = props.item.total_rate_before_au_gst * totalRateCoefficient;
 
-        if (props.item.item.note) {
-            form.item.note.id = props.item.item.note.id;
-            form.item.note.text = props.item.item.note.other_note;
+        if (props.item.note) {
+            form.note.id = props.item.note.id;
+            form.note.text = props.item.note.other_note;
         }
 
         if (props.item.transport_company) {
@@ -158,7 +154,7 @@ const prepareForm = () => {
         }
 
         if (props.item.attachments) {
-            form.item.attachments = props.item.attachments
+            form.attachments = props.attachments
         }
     }
 }
@@ -172,18 +168,18 @@ watch(rateStartDate, (value) => {
 });
 
 watch(totalRateBeforeAuGst, (newValue) => {
-    form.item.total_rate_after_au_gst = (newValue * totalRateCoefficient).toFixed(2);
+    form.total_rate_after_au_gst = (newValue * totalRateCoefficient).toFixed(2);
 })
 
 watchEffect(() => {
-    const wharfFeeValue = form.item.wharf_fee;
-    const fuelSurchargeValue = form.item.fuel_surcharge;
-    const energySurchargeValue = form.item.energy_surcharge;
-    const containerChainFeeValue = form.item.container_chain_fee;
-    const bookingFeeValue = form.item.booking_fee;
-    const otherFeeValue = form.item.other_fee;
+    const wharfFeeValue = form.wharf_fee;
+    const fuelSurchargeValue = form.fuel_surcharge;
+    const energySurchargeValue = form.energy_surcharge;
+    const containerChainFeeValue = form.container_chain_fee;
+    const bookingFeeValue = form.booking_fee;
+    const otherFeeValue = form.other_fee;
 
-    form.item.total_rate_before_au_gst = (
+    form.total_rate_before_au_gst = (
         Number(wharfFeeValue) +
         Number(fuelSurchargeValue) +
         Number(energySurchargeValue) +
@@ -260,7 +256,7 @@ watchEffect(() => {
                         <!-- Site -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.item.site"
+                            v-model="form.site"
                             :error="form.errors['item.site']"
                         >
                             Site
@@ -269,7 +265,7 @@ watchEffect(() => {
                         <!-- Suburb -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.item.suburb"
+                            v-model="form.suburb"
                             :error="form.errors['item.suburb']"
                         >
                             Suburb
@@ -278,7 +274,7 @@ watchEffect(() => {
                         <!-- Equipment -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.item.equipment"
+                            v-model="form.equipment"
                             :error="form.errors['item.equipment']"
                         >
                             Equipment
@@ -289,7 +285,7 @@ watchEffect(() => {
                         <!-- Total Rate Before AU gst -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.item.total_rate_before_au_gst"
+                            v-model="form.total_rate_before_au_gst"
                             :error="form.errors['item.total_rate_before_au_gst']"
                             :step="'0.01'"
                             :type="'number'"
@@ -300,7 +296,7 @@ watchEffect(() => {
                         <!-- Total Rate After AU gst -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.item.total_rate_after_au_gst"
+                            v-model="form.total_rate_after_au_gst"
                             :error="form.errors['item.total_rate_after_au_gst']"
                             :step="'0.01'"
                             :type="'number'"
@@ -315,7 +311,7 @@ watchEffect(() => {
                                 <!-- Wharf Fee-->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.wharf_fee"
+                                    v-model="form.wharf_fee"
                                     :error="form.errors['item.wharf_fee']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -326,7 +322,7 @@ watchEffect(() => {
                                 <!-- Fuel Surcharge -->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.fuel_surcharge"
+                                    v-model="form.fuel_surcharge"
                                     :error="form.errors['item.fuel_surcharge']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -337,7 +333,7 @@ watchEffect(() => {
                                 <!-- Energy Surcharge -->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.energy_surcharge"
+                                    v-model="form.energy_surcharge"
                                     :error="form.errors['item.energy_surcharge']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -348,7 +344,7 @@ watchEffect(() => {
                                 <!-- Booking Fee -->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.booking_fee"
+                                    v-model="form.booking_fee"
                                     :error="form.errors['item.booking_fee']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -359,7 +355,7 @@ watchEffect(() => {
                                 <!-- Container Chain Fee -->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.container_chain_fee"
+                                    v-model="form.container_chain_fee"
                                     :error="form.errors['item.container_chain_fee']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -370,7 +366,7 @@ watchEffect(() => {
                                 <!-- Other Fee -->
                                 <UInput
                                     class="col-sm-4"
-                                    v-model="form.item.other_fee"
+                                    v-model="form.other_fee"
                                     :error="form.errors['item.other_fee']"
                                     :step="'0.01'"
                                     :type="'number'"
@@ -385,7 +381,7 @@ watchEffect(() => {
                             <label class="form-input-label">Note</label>
                             <textarea
                                 style="min-height: 130px"
-                                v-model="form.item.note.text"
+                                v-model="form.note.text"
                                 type="text" class="form-control"
                                 placeholder="Note"
                             ></textarea>
@@ -401,7 +397,7 @@ watchEffect(() => {
                             <label class="form-input-label">Supporting Documents</label>
 
                             <AttachmentsComponent
-                                :attachments="form.item.attachments"
+                                :attachments="form.attachments"
                                 :on-update-attachment="updateAttachment"
                                 :errors="form.errors"
                             />
