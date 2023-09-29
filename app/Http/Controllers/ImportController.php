@@ -23,6 +23,8 @@ class ImportController extends Controller
             return $value !== null;
         });
 
-        return redirect()->back()->with('data', $headers);
+        $result = str_replace(array("\r", "\n", "'", "\""), '', $headers);
+
+        return redirect()->back()->with('data', $result);
     }
 }

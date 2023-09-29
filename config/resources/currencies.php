@@ -172,15 +172,6 @@ $currencies = '{
 		"code": "BWP",
 		"name_plural": "Botswanan pulas"
 	},
-	"BYN": {
-		"symbol": "Br",
-		"name": "Belarusian Ruble",
-		"symbol_native": "руб.",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "BYN",
-		"name_plural": "Belarusian rubles"
-	},
 	"BZD": {
 		"symbol": "BZ$",
 		"name": "Belize Dollar",
@@ -235,15 +226,6 @@ $currencies = '{
 		"code": "COP",
 		"name_plural": "Colombian pesos"
 	},
-	"CRC": {
-		"symbol": "₡",
-		"name": "Costa Rican Colón",
-		"symbol_native": "₡",
-		"decimal_digits": 0,
-		"rounding": 0,
-		"code": "CRC",
-		"name_plural": "Costa Rican colóns"
-	},
 	"CVE": {
 		"symbol": "CV$",
 		"name": "Cape Verdean Escudo",
@@ -297,15 +279,6 @@ $currencies = '{
 		"rounding": 0,
 		"code": "DZD",
 		"name_plural": "Algerian dinars"
-	},
-	"EEK": {
-		"symbol": "Ekr",
-		"name": "Estonian Kroon",
-		"symbol_native": "kr",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "EEK",
-		"name_plural": "Estonian kroons"
 	},
 	"EGP": {
 		"symbol": "EGP",
@@ -568,24 +541,6 @@ $currencies = '{
 		"code": "LKR",
 		"name_plural": "Sri Lankan rupees"
 	},
-	"LTL": {
-		"symbol": "Lt",
-		"name": "Lithuanian Litas",
-		"symbol_native": "Lt",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "LTL",
-		"name_plural": "Lithuanian litai"
-	},
-	"LVL": {
-		"symbol": "Ls",
-		"name": "Latvian Lats",
-		"symbol_native": "Ls",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "LVL",
-		"name_plural": "Latvian lati"
-	},
 	"LYD": {
 		"symbol": "LD",
 		"name": "Libyan Dinar",
@@ -702,15 +657,6 @@ $currencies = '{
 		"rounding": 0,
 		"code": "NGN",
 		"name_plural": "Nigerian nairas"
-	},
-	"NIO": {
-		"symbol": "C$",
-		"name": "Nicaraguan Córdoba",
-		"symbol_native": "C$",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "NIO",
-		"name_plural": "Nicaraguan córdobas"
 	},
 	"NOK": {
 		"symbol": "Nkr",
@@ -1000,15 +946,6 @@ $currencies = '{
 		"code": "UZS",
 		"name_plural": "Uzbekistan som"
 	},
-	"VEF": {
-		"symbol": "Bs.F.",
-		"name": "Venezuelan Bolívar",
-		"symbol_native": "Bs.F.",
-		"decimal_digits": 2,
-		"rounding": 0,
-		"code": "VEF",
-		"name_plural": "Venezuelan bolívars"
-	},
 	"VND": {
 		"symbol": "₫",
 		"name": "Vietnamese Dong",
@@ -1053,24 +990,6 @@ $currencies = '{
 		"rounding": 0,
 		"code": "ZAR",
 		"name_plural": "South African rand"
-	},
-	"ZMK": {
-		"symbol": "ZK",
-		"name": "Zambian Kwacha",
-		"symbol_native": "ZK",
-		"decimal_digits": 0,
-		"rounding": 0,
-		"code": "ZMK",
-		"name_plural": "Zambian kwachas"
-	},
-	"ZWL": {
-		"symbol": "ZWL$",
-		"name": "Zimbabwean Dollar",
-		"symbol_native": "ZWL$",
-		"decimal_digits": 0,
-		"rounding": 0,
-		"code": "ZWL",
-		"name_plural": "Zimbabwean Dollar"
 	}
 }';
 

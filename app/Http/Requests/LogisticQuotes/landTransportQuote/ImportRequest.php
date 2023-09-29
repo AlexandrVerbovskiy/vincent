@@ -23,8 +23,31 @@ class ImportRequest extends FormRequest
     {
         return [
             'file' => ['required'],
+            'validity' => ['required', 'array'],
+            'header_offset' => ['required', 'numeric'],
+
             'headers' => ['required', 'array'],
-            'header_offset' => ['required', 'numeric']
+            'headers.transport_company' => ['required','string'],
+            'headers.site' => ['string','nullable'],
+            'headers.suburb' => ['string','nullable'],
+            'headers.equipment' => ['string','nullable'],
+            'headers.transport_rate' => ['string','nullable'],
+            'headers.wharf_fee' => ['string','nullable'],
+            'headers.fuel_surcharge' => ['string','nullable'],
+            'headers.energy_surcharge' => ['string','nullable'],
+            'headers.booking_fee' => ['string','nullable'],
+            'headers.container_chain_fee' => ['string','nullable'],
+            'headers.other_fee' => ['string','nullable'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'headers.transport_company' => [
+                'string' => 'The transport company must be string',
+                'required' => 'The transport company field is required.',
+            ],
         ];
     }
 }

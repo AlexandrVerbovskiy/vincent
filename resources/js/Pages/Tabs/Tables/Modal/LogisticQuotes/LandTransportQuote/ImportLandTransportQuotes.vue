@@ -1,5 +1,5 @@
 <script setup>
-import {ref, watch} from "vue";
+import {inject, ref, watch} from "vue";
 import UDialogPersistent from "@/Components/Dialogs/UDialogPersistent.vue";
 import {useForm} from "@inertiajs/vue3";
 import UInput from "@/Components/Form/UInput.vue";
@@ -9,33 +9,49 @@ import useModels from "@/Components/composables/models.js";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 
 const {models, getModels} = useModels();
-
-const dialog = ref(false);
+const loadFromServer = inject("loadFromServer");
 
 const saveButton = ref('Get Headers');
 
+const emit = defineEmits();
+
 const currentHeaders = ref(null);
+const closeDialog = ref(false);
 
 const form = useForm({
     file: null,
     header_offset: null,
-    headers: {}
+    validity: null,
+    headers: {
+        transport_company: null,
+
+        site: null,
+        suburb: null,
+        equipment: null,
+        transport_rate: null,
+        wharf_fee: null,
+        fuel_surcharge: null,
+        energy_surcharge: null,
+        booking_fee: null,
+        container_chain_fee: null,
+        other_fee: null,
+    }
 })
 
 const submit = () => {
-    if (Object.keys(form.headers).length) {
-        form.post(route('land.transport.quote.import'), {
-            onSuccess: () => {
-                // form.reset();
-                // dialog.value = false;
-                // loadFromServer();
-            }
-        });
-    } else {
+    if (saveButton.value === 'Get Headers') {
         form.post(route('get.headers.excel'), {
             onSuccess: (response) => {
                 currentHeaders.value = response.props.data;
                 saveButton.value = 'Save';
+            }
+        });
+    } else {
+        form.post(route('land.transport.quote.import'), {
+            onSuccess: () => {
+                form.reset();
+                closeDialog.value = true;
+                loadFromServer();
             }
         });
     }
@@ -61,14 +77,14 @@ const updateHeaders = (array, objectToRemove) => {
 const openForm = () => {
     getModels(['TransportCompany'])
 }
-
 </script>
 
 <template>
     <UDialogPersistent
         :button-title="'Import From Excel'"
-        :button-icon="'mdi mdi-import'"
+        :button-icon="'mdi mdi-application-import'"
         @openDialog="openForm"
+        :close-dialog="closeDialog"
     >
         <form @submit.prevent="submit">
             <v-card>
@@ -81,24 +97,99 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.transport_company"
                             :items="models.transport_companies"
+                            :error="form.errors['headers.transport_company']"
                         >
                             Transport Company
                         </UCombobox>
 
                         <UDatePickerRange
-                            v-model="form.headers.dates"
+                            v-model="form.validity"
+                            :error="form.errors.validity"
                         >
                             Validity
                         </UDatePickerRange>
 
                         <UCombobox
                             class="col-sm-12"
-                            v-model="form.headers.port_name"
+                            v-model="form.headers.site"
                             :items="currentHeaders"
                         >
-                            Port Name
+                            Site
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.suburb"
+                            :items="currentHeaders"
+                        >
+                            Suburb
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.equipment"
+                            :items="currentHeaders"
+                        >
+                            Equipment
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.transport_rate"
+                            :items="currentHeaders"
+                        >
+                            Transport Rate
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.wharf_fee"
+                            :items="currentHeaders"
+                        >
+                            Wharf Fee
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.fuel_surcharge"
+                            :items="currentHeaders"
+                        >
+                            Fuel Surcharge
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.energy_surcharge"
+                            :items="currentHeaders"
+                        >
+                            Energy Surcharge
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.booking_fee"
+                            :items="currentHeaders"
+                        >
+                            Booking Fee
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.container_chain_fee"
+                            :items="currentHeaders"
+                        >
+                            Container Chain Fee
+                        </UCombobox>
+
+                        <UCombobox
+                            class="col-sm-12"
+                            v-model="form.headers.other_fee"
+                            :items="currentHeaders"
+                        >
+                            Other Fee
                         </UCombobox>
                     </div>
+
                     <div v-else>
                         <UInput
                             v-model="form.header_offset"
@@ -109,6 +200,7 @@ const openForm = () => {
 
                     <v-file-input
                         v-model="form.file"
+                        style="margin-right: 15px;margin-top: 24px;"
                         variant="outlined"
                         accept=".xlsx"
                         label="Excel File"

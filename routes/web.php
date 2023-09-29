@@ -14,8 +14,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SocialController;
 
 use App\Http\Controllers\UserController;
+use App\Models\Currency;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -41,7 +43,19 @@ Route::get('/test', function () {
 });
 
 Route::get('/test2', function () {
-    dd(asset('images/auswaste_logo_copy.png'));
+    $array = [];
+    $array['transport_rate'] = null;
+    $array['wharf_fee'] = null;
+    $array['transport_rate'] = null;
+    $array['fuel_surcharge'] = null;
+    $array['energy_surcharge'] = 115.85522;
+    $array['booking_fee'] = 32.68404;
+    $array['container_chain_fee'] = 32.68404;
+    $array['other_fee'] = null;
+
+    dd(array_sum([
+        $array['transport_rate'] , $array['energy_surcharge'] , $array['booking_fee']
+    ]));
 });
 
 Route::get('/truncate', function (Request $request) {
@@ -144,7 +158,6 @@ Route::middleware('auth')->group(function () {
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCallback']);
-
 
 
 require __DIR__ . '/auth.php';

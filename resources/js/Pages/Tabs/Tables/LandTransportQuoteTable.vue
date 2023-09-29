@@ -13,7 +13,7 @@ import AddNewLandTransportQuotes
 
 const headers = [
     {text: "Quote Number", value: "id"},
-    {text: "Transport Company", value: "transport_company_name", sortable: true},
+    {text: "Transport Company", value: "transport_company_name", sortable: true,width: 150},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true,width: 100},
     {text: "Rate End Date", value: "rate_end_date", sortable: true,width: 100},
     {text: "Site", value: "site"},
@@ -69,11 +69,11 @@ const customTableSlots = [
             <AddNewLandTransportQuotes/>
         </template>
 
-        <template #header-item.total_rate_before_au_gst="header">
+        <template #header-total_rate_before_au_gst="header">
             <div class="customize-header">Total Rate<div style="font-size: 9px">( Before AU gst )</div></div>
         </template>
 
-        <template #header-item.total_rate_after_au_gst="header">
+        <template #header-total_rate_after_au_gst="header">
             <div>Total Rate<div style="font-size: 9px">( After AU gst )</div></div>
         </template>
 

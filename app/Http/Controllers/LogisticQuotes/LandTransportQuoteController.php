@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
+use App\Actions\Import\CheckImportValueAction;
+use App\Actions\Import\PrepareSheetToImportAction;
+use App\Actions\LandTransportQuote\CalculateTotalRateAction;
 use App\Exports\Excel\LandTransportQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
@@ -11,7 +14,6 @@ use App\Http\Requests\LogisticQuotes\LandTransportQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
 use App\Models\LogisticQuotes\LandTransportQuote;
-use App\Models\LogisticQuotes\LandTransportQuoteItem;
 use App\Models\Setting;
 use App\Models\TransportCompany;
 use Illuminate\Http\Request;
@@ -29,7 +31,7 @@ class LandTransportQuoteController extends Controller
     {
         $settings = Setting::all();
 
-        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote',[
+        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
             'settings' => $settings->pluck('value', 'key')->toArray(),
         ]);
     }
@@ -117,32 +119,36 @@ class LandTransportQuoteController extends Controller
         return Excel::download(new LandTransportQuoteExport($request->input()), $fileName);
     }
 
-    public function import(ImportRequest $request)
+    public function import(ImportRequest $request, LandTransportQuote $landTransportQuote)
     {
-        $offset = 6;
+        $offset = $request->validated('header_offset');
+        $file = $request->file('file')[0]->getRealPath();
+        $rateStartDate = $request->validated('validity')[0];
+        $rateStartEnd = $request->validated('validity')[0];
+        $transportCompanyName = $request->validated('headers.transport_company');
 
-        $tempFilePath = $request->file('file')[0]->getRealPath();
+        $transportCompanyId = TransportCompany::firstOrCreate(['name' => $transportCompanyName])->id;
 
-        $spreadsheet = IOFactory::load($tempFilePath);
+        $data = PrepareSheetToImportAction::run($file, $offset);
 
-        $sheet = $spreadsheet->getSheet(0);
+        foreach ($data as $item) {
+            $mergedArray = [];
+            $mergedArray['rate_start_date'] = $rateStartDate;
+            $mergedArray['rate_end_date'] = $rateStartEnd;
+            $mergedArray['transport_company_id'] = $transportCompanyId;
 
-        $data = $sheet->toArray();
-
-        $headers = $data[$offset - 1];
-
-        $transportQuotes = array_slice($data,$offset);
-
-        $result = [];
-
-        foreach ($transportQuotes as $transportQuote){
-            if (!empty(array_filter($transportQuote))){
-                $result[] = array_combine($headers, $transportQuote);
-            }else{
-                break;
+            foreach ($request->validated('headers') as $header => $currentHeader) {
+                var_dump($currentHeader);
+                if (array_key_exists($currentHeader, $item)) {
+                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader);
+                }
             }
-        }
 
-        dd($result);
+            $mergedArray = CalculateTotalRateAction::run($mergedArray);
+
+            $landTransportQuote->create($mergedArray);
+        };
+
+        return redirect()->back()->with('message', __('landTransportQuote.imported'));
     }
 }

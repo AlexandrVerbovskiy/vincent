@@ -1,5 +1,5 @@
 <script setup>
-import {ref} from "vue";
+import {ref, watch} from "vue";
 
 const emit = defineEmits();
 
@@ -16,13 +16,21 @@ const props = defineProps({
         type: String,
         default: 'btn btn-primary hstack gap-2 align-self-center header-buttons',
     },
+    closeDialog: Boolean,
 })
 
 const dialog = ref(false);
 
 const close = () => {
+    emit('closeDialog');
     dialog.value = false
 }
+
+watch(() => props.closeDialog, (value) => {
+    if (value){
+        dialog.value = false
+    }
+})
 
 const handleButtonClick = () => {
     emit("openDialog");
@@ -38,6 +46,7 @@ const handleButtonClick = () => {
         <template v-slot:activator="{ props }">
             <button
                 v-bind="props"
+                style="height: 36px"
                 :class="buttonClasses"
                 @click="handleButtonClick"
             >
