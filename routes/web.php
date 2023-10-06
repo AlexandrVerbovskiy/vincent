@@ -7,6 +7,7 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\Orders\SaleOrderController;
 use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\SocialController;
 
 use App\Http\Controllers\UserController;
 use App\Models\Currency;
+use App\Models\Parties\Party;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -39,23 +41,17 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-    return Inertia::render('test/TestComponent1');
+    $ports = config('resources.ports');
+
+    dd(json_decode($ports, true));
 });
 
 Route::get('/test2', function () {
-    $array = [];
-    $array['transport_rate'] = null;
-    $array['wharf_fee'] = null;
-    $array['transport_rate'] = null;
-    $array['fuel_surcharge'] = null;
-    $array['energy_surcharge'] = 115.85522;
-    $array['booking_fee'] = 32.68404;
-    $array['container_chain_fee'] = 32.68404;
-    $array['other_fee'] = null;
+    $buyerParties = Party::whereHas('types', function ($query) {
+        $query->where('title', 'buyer');
+    })->get();
 
-    dd(array_sum([
-        $array['transport_rate'] , $array['energy_surcharge'] , $array['booking_fee']
-    ]));
+    dd($buyerParties->toArray());
 });
 
 Route::get('/truncate', function (Request $request) {
@@ -137,6 +133,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/shipping-line-quotes/{shippingLine}', [ShippingLineQuoteController::class, 'delete'])->name('shipping.line.quote.delete');
     Route::post('/shipping-line-quotes/update/{shippingLine}', [ShippingLineQuoteController::class, 'update'])->name('shipping.line.quote.update');
 
+    // sale order
+    Route::get('/sale-orders', [SaleOrderController::class, 'index'])->name('sale.order.index');
+    Route::post('/sale-orders/get', [SaleOrderController::class, 'get'])->name('sale.order.get');
+    Route::post('/sale-orders', [SaleOrderController::class, 'store'])->name('sale.order.store');
+    Route::delete('/sale-orders/{shippingLine}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
+    Route::post('/sale-orders/update/{saleOrder}', [SaleOrderController::class, 'update'])->name('sale.order.update');
+
 
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
@@ -146,13 +149,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/land-transport-quote/export/excel', [LandTransportQuoteController::class, 'exportToExcel'])->name('land.transport.quote.excel');
     Route::post('/shipping-line-quotes/export/excel', [ShippingLineQuoteController::class, 'exportToExcel'])->name('shipping.line.quote.excel');
 
-    // file
-    Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
-    Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
-
     //import
     Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');
 
+
+    // file
+    Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
+    Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 });
 
 // google auth

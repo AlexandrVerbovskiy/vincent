@@ -17,13 +17,9 @@ class CommodityFactory extends Factory
      */
     public function definition(): array
     {
-        $name = $this->faker->unique()->word;
-
-        // Проверяем, существует ли такое имя в таблице 'commodities'
-        if (Commodity::where('name', $name)->exists()) {
-            // Если имя уже существует, генерируем новое уникальное имя
-            $name = $this->faker->unique()->word;
-        }
+        do {
+            $name = 'commodity_' . $this->faker->word . '_' . $this->faker->numberBetween(1, 500);
+        } while (Commodity::where('name', $name)->exists());
 
         return [
             'name' => $name,

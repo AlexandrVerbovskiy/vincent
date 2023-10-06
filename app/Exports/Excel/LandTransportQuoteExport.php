@@ -52,57 +52,29 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
 
     public function map($model): array
     {
+        return [
+            $model->id,
+            $model->transportCompany->name,
+            $model->rate_start_date,
+            $model->rate_end_date,
 
-        if ($model->item){
-            return [
-                $model->id,
-                $model->transport_company,
-                $model->rate_start_date,
-                $model->rate_end_date,
+            $model->site,
+            $model->suburb,
+            $model->equipment,
+            $model->transport_rate,
+            $model->wharf_fee,
+            $model->fuel_surcharge,
+            $model->energy_surcharge,
+            $model->booking_fee,
+            $model->container_chain_fee,
+            $model->other_fee,
+            $model->total_rate_before_au_gst,
+            $model->total_rate_after_au_gst,
 
-                $model->site,
-                $model->suburb,
-                $model->equipment,
-                $model->transport_rate,
-                $model->wharf_fee,
-                $model->fuel_surcharge,
-                $model->energy_surcharge,
-                $model->booking_fee,
-                $model->container_chain_fee,
-                $model->other_fee,
-                $model->total_rate_before_au_gst,
-                $model->total_rate_after_au_gst,
+            $model->note ? $model->note->other_note : '',
 
-                $model->item->note ? $model->item->note->other_note : '',
-
-                $model->created_at->format('Y-m-d H:i:s')
-            ];
-        }else{
-            return [
-                $model->quote_number,
-                $model->transport_company,
-                $model->rate_start_date,
-                $model->rate_end_date,
-
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-
-                '',
-
-                $model->created_at->format('Y-m-d H:i:s')
-            ];
-        }
+            $model->created_at->format('Y-m-d H:i:s')
+        ];
     }
 
 }

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\SaleOrder;
 use App\Models\Street;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -29,5 +30,14 @@ class DatabaseSeeder extends Seeder
         $this->call(ProductsSeeder::class);
         $this->call(LandTransportQuotesSeeder::class);
         $this->call(ShippingLinesSeeder::class);
+
+        $this->call(UnitMeasuresSeeder::class);
+        $this->call(IncotermsSeeder::class);
+        $this->call(PaymentsSeeder::class);
+        $this->call(PackingsSeeder::class);
+        $this->call(PaymentTermsSeeder::class);
+        $this->call(SellerBanksSeeder::class);
+
+        $this->call(SaleOrdersSeeder::class);
     }
 }

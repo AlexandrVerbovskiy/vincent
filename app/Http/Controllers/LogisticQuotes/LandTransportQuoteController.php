@@ -126,6 +126,7 @@ class LandTransportQuoteController extends Controller
         $rateStartDate = $request->validated('validity')[0];
         $rateStartEnd = $request->validated('validity')[0];
         $transportCompanyName = $request->validated('headers.transport_company');
+        $defaultCurrency = $request->validated('default_currency');
 
         $transportCompanyId = TransportCompany::firstOrCreate(['name' => $transportCompanyName])->id;
 
@@ -138,13 +139,12 @@ class LandTransportQuoteController extends Controller
             $mergedArray['transport_company_id'] = $transportCompanyId;
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
-                var_dump($currentHeader);
                 if (array_key_exists($currentHeader, $item)) {
-                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader);
+                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $defaultCurrency);
                 }
             }
 
-            $mergedArray = CalculateTotalRateAction::run($mergedArray);
+            $mergedArray = CalculateTotalRateAction::run($mergedArray, $defaultCurrency);
 
             $landTransportQuote->create($mergedArray);
         };

@@ -23,6 +23,7 @@ class ImportRequest extends FormRequest
     {
         return [
             'file' => ['required'],
+            'default_currency' => ['required','string'],
             'validity' => ['required', 'array'],
             'header_offset' => ['required', 'numeric'],
 

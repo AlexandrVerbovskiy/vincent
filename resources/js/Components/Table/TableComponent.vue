@@ -139,6 +139,7 @@ function searchSortByValue(objects, name) {
     return false;
 }
 
+// watcher for filters
 watch(serverOptions, (value) => {
     let sortByValue = searchSortByValue(props.headers, value.sortBy);
 
@@ -156,6 +157,7 @@ watch(serverOptions, (value) => {
     loadFromServer();
 });
 
+// watcher for select item (if set multiselect)
 watch(itemsSelected, (value) => {
     if (props.onItemsSelectedChange) {
         props.onItemsSelectedChange(value);

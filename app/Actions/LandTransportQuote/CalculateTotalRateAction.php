@@ -11,7 +11,7 @@ class CalculateTotalRateAction
 
     public function handle(array $data)
     {
-        $totalRateCoefficient = Setting::where('key','TOTAL_RATE_COEFFICIENT')->first();
+        $totalRateCoefficient = Setting::where('key', 'TOTAL_RATE_COEFFICIENT')->first();
 
         $data['total_rate_before_au_gst'] = array_sum([
             $data['transport_rate'],

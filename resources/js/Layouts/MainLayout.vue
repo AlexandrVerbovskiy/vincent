@@ -8,67 +8,12 @@ import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
-const SALES_ORDERS = [
-    {
-        title: 'SALES ORDER',
-        link: '/',
-    },
-];
-
-const PURCAHSE_ORDERS = [
-    {
-        title: 'SALES ORDER',
-        link: '/',
-    },
-];
-
 const SHIPMENTS = [
     {
         title: 'PRODUCT',
         link: '/',
     },
 ];
-
-
-const tabs = [
-    {
-        title: 'PRODUCTS',
-        link: '/',
-    },
-    {
-        title: 'LOGISTIC QUOTES',
-        link: '/',
-    },
-    {
-        title: 'ORDERS',
-        link: '/',
-    },
-    {
-        title: 'ALLOCATIONS',
-        link: '/',
-    },
-    {
-        title: 'SHIPMENTS/BOOKING',
-        link: '/',
-    },
-    {
-        title: 'DOCUMENTATION',
-        link: '/',
-    },
-    {
-        title: 'FOREX',
-        link: '/',
-    },
-    {
-        title: 'ACOUNTING',
-        link: '/',
-    },
-    {
-        title: 'CLAIMS',
-        link: '/',
-    },
-];
-
 defineProps({});
 </script>
 
@@ -170,13 +115,13 @@ defineProps({});
                     <NavigationMenu :title="`ORDERS`">
                         <MainNavigationTab
                             :title="`SALES ORDERS`"
-                            :tabs="SALES_ORDERS"
+                            :link="'/sale-orders'"
                             :img="`mdi mdi-cash-plus`"
                         />
 
                         <MainNavigationTab
-                            :title="`PURCAHSE ORDERS`"
-                            :tabs="PURCAHSE_ORDERS"
+                            :title="`PURCHASE ORDERS`"
+                            :link="'/purchase-orders'"
                             :img="`mdi mdi-cash-minus`"
                         />
                     </NavigationMenu>

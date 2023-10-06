@@ -7,6 +7,7 @@ import UCombobox from "@/Components/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
 import useModels from "@/Components/composables/models.js";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
+import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 
 const {models, getModels} = useModels();
 const loadFromServer = inject("loadFromServer");
@@ -22,6 +23,7 @@ const form = useForm({
     file: null,
     header_offset: null,
     validity: null,
+    default_currency: 'USD',
     headers: {
         transport_company: null,
 
@@ -60,7 +62,6 @@ const submit = () => {
 watch(form.headers, (newValue) => {
     currentHeaders.value = updateHeaders(currentHeaders.value, newValue)
 })
-
 const updateHeaders = (array, objectToRemove) => {
     return array.filter((item) => {
         if (typeof item === 'string') {
@@ -75,7 +76,7 @@ const updateHeaders = (array, objectToRemove) => {
 }
 
 const openForm = () => {
-    getModels(['TransportCompany'])
+    getModels(['TransportCompany', 'Currency'])
 }
 </script>
 
@@ -108,6 +109,17 @@ const openForm = () => {
                         >
                             Validity
                         </UDatePickerRange>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.default_currency"
+                            :items="models.currencies"
+                            :item-title="'code'"
+                            :item-value="'code'"
+                            :error="form.errors.default_currency"
+                        >
+                            Default Currency
+                        </UAutocomplete>
 
                         <UCombobox
                             class="col-sm-12"
