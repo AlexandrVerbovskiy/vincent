@@ -52,11 +52,11 @@ return new class extends Migration
 
             $table->unsignedBigInteger('port_discharge_id')->nullable();
             $table->foreign('port_discharge_id')->references('id')
-                ->on('ports.php')->nullOnDelete();
+                ->on('ports')->nullOnDelete();
 
             $table->unsignedBigInteger('port_destination_id')->nullable();
             $table->foreign('port_destination_id')->references('id')
-                ->on('ports.php')->nullOnDelete();
+                ->on('ports')->nullOnDelete();
 
             $table->unsignedBigInteger('incoterm_id')->nullable();
             $table->foreign('incoterm_id')->references('id')
