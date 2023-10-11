@@ -137,7 +137,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/sale-orders', [SaleOrderController::class, 'index'])->name('sale.order.index');
     Route::post('/sale-orders/get', [SaleOrderController::class, 'get'])->name('sale.order.get');
     Route::post('/sale-orders', [SaleOrderController::class, 'store'])->name('sale.order.store');
-    Route::delete('/sale-orders/{shippingLine}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
+    Route::delete('/sale-orders/{saleOrder}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
     Route::post('/sale-orders/update/{saleOrder}', [SaleOrderController::class, 'update'])->name('sale.order.update');
 
 
@@ -148,6 +148,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/products/export/excel', [ProductController::class, 'exportToExcel'])->name('export.product.excel');
     Route::post('/land-transport-quote/export/excel', [LandTransportQuoteController::class, 'exportToExcel'])->name('land.transport.quote.excel');
     Route::post('/shipping-line-quotes/export/excel', [ShippingLineQuoteController::class, 'exportToExcel'])->name('shipping.line.quote.excel');
+    Route::post('/sale-orders/export/excel', [SaleOrderController::class, 'exportToExcel'])->name('sale.order.excel');
 
     //import
     Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');
@@ -161,6 +162,7 @@ Route::middleware('auth')->group(function () {
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCallback']);
+
 
 
 require __DIR__ . '/auth.php';

@@ -29,7 +29,7 @@ const headers = [
     {text: "Total Rate Before AU gst", value: "total_rate_before_au_gst",width: 110},
     {text: "Total Rate After AU gst", value: "total_rate_after_au_gst",width: 110},
     {text: "Note", value: "note",width: 75},
-    {text: "Supporting Documents", value: "attachments",width: 75},
+    {text: "Supporting Document", value: "attachments",width: 75},
     {text: "-/-", value: "operation"},
 ];
 

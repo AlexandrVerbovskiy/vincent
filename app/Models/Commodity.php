@@ -11,6 +11,11 @@ class Commodity extends Model
 
     protected $table = 'commodities';
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
+
     protected $fillable = [
         'name',
     ];

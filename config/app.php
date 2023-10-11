@@ -191,6 +191,18 @@ return [
         'TransportCompany' => App\Models\TransportCompany::class,
         'Setting' => App\Models\Setting::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+
+        'Party' => \App\Models\Parties\Party::class,
+        'Container' => \App\Models\Container::class,
+        'UnitMeasure' => \App\Models\UnitMeasure::class,
+        'Port' => \App\Models\Port::class,
+        'Incoterm' => \App\Models\Incoterm::class,
+        'Packing' => \App\Models\Packing::class,
+        'Payment' => \App\Models\Payment::class,
+        'PaymentTerm' => \App\Models\PaymentTerm::class,
+        'SellerBank' => \App\Models\SellerBank::class,
+        'BLInstuction' => \App\Models\BillOfLadingInstruction::class,
+        'Document' => \App\Models\Document::class,
     ])->toArray(),
 
 ];

@@ -392,7 +392,7 @@ watchEffect(() => {
                         </div>
                         <hr>
 
-                        <!-- Supporting Documents -->
+                        <!-- Supporting Document -->
                         <div class="col-sm-12">
                             <label class="form-input-label">Supporting Documents</label>
 

@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Requests\SaleOrder;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'heading' => ['required','string'],
+            'title' => ['required','string'],
+            'contract_number' => ['string','nullable'],
+            'buyer' => ['required','array'],
+            'seller' => ['required','array'],
+            'commodity' => ['required','string'],
+            'quantity' => ['numeric','nullable'],
+            'quantity_tolerance' => ['numeric','nullable'],
+            'container' => ['string','nullable'],
+            'unit_price' => ['numeric','nullable'],
+            'currency' => ['array','nullable'],
+            'unit_measure' => ['array','nullable'],
+            'total_value' => ['numeric','nullable'],
+            'contract_value' => ['numeric','nullable'],
+            'port_discharge' => ['string','nullable'],
+            'port_destination' => ['string','nullable'],
+            'incoterm' => ['array','nullable'],
+            'packing' => ['string','nullable'],
+            'payment' => ['string','nullable'],
+            'payment_term' => ['string','nullable'],
+            'ETA' => ['required','array'],
+            'shipment_schedule' => ['required','string'],
+            'loading_requirement' => ['numeric','nullable'],
+            'seller_bank' => ['array'],
+            'seller_bank.title' => ['string'],
+            'seller_bank.bank_name' => ['string'],
+            'seller_bank.account_number' => ['string'],
+            'seller_bank.swift_code' => ['string'],
+            'seller_bank.address' => ['string'],
+            'bl_instructions' => ['array'],
+            'bl_instructions.description' => ['string'],
+            'note' => ['array','nullable'],
+            'additional_conditions' => ['boolean'],
+            'documents' => ['array','nullable'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'ETA' => 'Estimated time accomplishments field is required.',
+        ];
+    }
+}

@@ -56,12 +56,6 @@ onMounted(() => {
                 </button>
             </div>
         </div>
-
-        <!--        <InputError-->
-        <!--            class="mt-2"-->
-        <!--            :message="form.errors.street_names"-->
-        <!--        />-->
-
     </div>
 </template>
 

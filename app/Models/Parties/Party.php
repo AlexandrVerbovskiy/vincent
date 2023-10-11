@@ -18,6 +18,10 @@ class Party extends Model
 
     protected $table = 'parties';
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
     protected $fillable = [
         'code',
         'name',

@@ -3,7 +3,8 @@ import InputError from "@/Components/other/InputError.vue";
 import {ref, watch} from "vue";
 
 const emits = defineEmits([
-    'update:modelValue'
+    'update:modelValue',
+    'clear',
 ]);
 
 const props = defineProps({

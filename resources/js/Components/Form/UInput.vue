@@ -40,6 +40,7 @@ watch(() => props.modelValue, (newValue) => {
     <div>
         <label class="form-input-label"> <slot/> </label>
         <input
+            v-if="type !== 'textarea'"
             v-model="value"
             :type="type"
             :step="step"
@@ -47,6 +48,13 @@ watch(() => props.modelValue, (newValue) => {
             :placeholder="placeholder"
             :aria-label="placeholder"
         >
+        <textarea
+            v-else
+            class="form-control"
+            style="min-height: 80%"
+            v-model="value"
+        >
+        </textarea>
         <InputError
             class="mt-2"
             :message="error"

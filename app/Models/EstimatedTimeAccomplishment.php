@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class EstimatedTimeAccomplishment extends Model
 {
     use HasFactory;
+
+    protected $table = 'estimated_time_accomplishments';
+
+    protected $fillable = [
+        'quantity',
+        'date',
+    ];
 }

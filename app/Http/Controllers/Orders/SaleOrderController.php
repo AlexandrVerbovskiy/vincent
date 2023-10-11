@@ -2,10 +2,29 @@
 
 namespace App\Http\Controllers\Orders;
 
+use App\Exports\Excel\SaleOrderExport;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Orders\SalerOrder\SortRequest;
+use App\Http\Requests\SaleOrder\DeleteRequest;
+use App\Http\Requests\SaleOrder\StoreRequest;
+use App\Http\Requests\SaleOrder\UpdateRequest;
+use App\Models\BillOfLadingInstruction;
+use App\Models\Commodity;
+use App\Models\Container;
+use App\Models\Document;
+use App\Models\EstimatedTimeAccomplishment;
+use App\Models\Incoterm;
+use App\Models\Note;
+use App\Models\Packing;
+use App\Models\Payment;
+use App\Models\PaymentTerm;
+use App\Models\Port;
 use App\Models\SaleOrder;
+use App\Models\SellerBank;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SaleOrderController extends Controller
 {
@@ -15,6 +34,17 @@ class SaleOrderController extends Controller
     public function index()
     {
         return Inertia::render('Tabs/Orders/SaleOrder');
+    }
+
+    /**
+     * Display the all resources.
+     */
+    public function get(SortRequest $request)
+    {
+        $saleOrders = SaleOrder::getAllWithFilter($request->validated())
+            ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
+
+        return response()->json($saleOrders);
     }
 
     /**
@@ -28,9 +58,50 @@ class SaleOrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreRequest $request)
     {
-        //
+        DB::transaction(function () use ($request){
+            $saleOrder = SaleOrder::create([
+                'heading' => $request->validated('heading'),
+                'title' => $request->validated('heading'),
+                'contract_number' => $request->validated('contract_number'),
+                'buyer_id' => $request->validated('buyer.id'),
+                'seller_id' => $request->validated('seller.id'),
+                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'quantity' => $request->validated('quantity'),
+                'quantity_tolerance' => $request->validated('quantity_tolerance'),
+                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+                'unit_price' => $request->validated('unit_price'),
+                'currency_id' => $request->validated('currency.id'),
+                'unit_measure_id' => $request->validated('unit_measure.id'),
+                'total_value' => $request->validated('total_value'),
+                'contract_value' => $request->validated('contract_value'),
+                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
+                'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
+                'incoterm_id' => $request->validated('incoterm.id'),
+                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
+                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
+                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
+                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'loading_requirement' =>  $request->validated('loading_requirement'),
+                'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
+                'bl_instruction_id' => BillOfLadingInstruction::firstOrCreate($request->validated('bl_instructions'))->id,
+                'note_id' => Note::create(['other_note' => $request->validated('note.other_note')])->id,
+                'additional_conditions' => $request->validated('additional_conditions'),
+            ]);
+
+            foreach ($request->validated('ETA') as $eta){
+                $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+            }
+
+            if ($request->validated('documents')){
+                foreach ($request->validated('documents') as $document){
+                    $saleOrder->documents()->attach($document['id']);
+                }
+            }
+        });
+
+        return redirect()->back()->with('message', __('saleOrder.created'));
     }
 
     /**
@@ -52,16 +123,81 @@ class SaleOrderController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, SaleOrder $saleOrder)
+    public function update(UpdateRequest $request, SaleOrder $saleOrder)
     {
-        //
+        DB::transaction(function () use ($request,$saleOrder){
+            $sellerBank  = SellerBank::find($request->validated('seller_bank.id'));
+            $sellerBank->update($request->validated('seller_bank'));
+            $sellerBank->save();
+
+            $billOfLadingInstruction = BillOfLadingInstruction::find($request->validated('bl_instructions.id'));
+            $billOfLadingInstruction->update($request->validated('bl_instructions'));
+            $billOfLadingInstruction->save();
+
+            $note = Note::find($request->validated('note.id'));
+            $note->update(['other_note' => $request->validated('note.other_note')]);
+            $note->save();
+
+            $saleOrder->update([
+                'heading' => $request->validated('heading'),
+                'title' => $request->validated('heading'),
+                'contract_number' => $request->validated('contract_number'),
+                'buyer_id' => $request->validated('buyer.id'),
+                'seller_id' => $request->validated('seller.id'),
+                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'quantity' => $request->validated('quantity'),
+                'quantity_tolerance' => $request->validated('quantity_tolerance'),
+                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+                'unit_price' => $request->validated('unit_price'),
+                'currency_id' => $request->validated('currency.id'),
+                'unit_measure_id' => $request->validated('unit_measure.id'),
+                'total_value' => $request->validated('total_value'),
+                'contract_value' => $request->validated('contract_value'),
+                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
+                'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
+                'incoterm_id' => $request->validated('incoterm.id'),
+                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
+                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
+                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
+                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'loading_requirement' =>  $request->validated('loading_requirement'),
+                'seller_bank_id' => $sellerBank->id,
+                'bl_instruction_id' => $billOfLadingInstruction->id,
+                'note_id' => $note->id,
+                'additional_conditions' => $request->validated('additional_conditions'),
+            ]);
+
+            $saleOrder->etas()->detach();
+
+            foreach ($request->validated('ETA') as $eta){
+                $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+            }
+
+            if ($request->validated('documents')){
+                $saleOrder->documents()->detach();
+                foreach ($request->validated('documents') as $document){
+                    $saleOrder->documents()->attach($document['id']);
+                }
+            }
+        });
+
+        return redirect()->back()->with('message', __('saleOrder.updated'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(SaleOrder $saleOrder)
+    public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
-        //
+        $saleOrder->delete();
+
+        return redirect()->back()->with('message', __('saleOrder.deleted'));
+    }
+
+    public function exportToExcel(Request $request)
+    {
+        $fileName = 'land_transport_quotes_' . now() . '.xlsx';
+
+        return Excel::download(new SaleOrderExport($request->input()), $fileName);
     }
 }

@@ -11,6 +11,11 @@ class Container extends Model
 
     protected $table = 'containers';
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
+
     protected $fillable = [
         'name',
         'description',

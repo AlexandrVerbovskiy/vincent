@@ -16,8 +16,8 @@ class RolesSeeder extends Seeder
         'General Manager',
 
         ## PURCHASE & SALE
-        'Sales Rep',
-        'Purchase Rep',
+        'Sales Manager',
+        'Purchase Manager',
 
         ## DOCUMENTATION
         'Document Manager',

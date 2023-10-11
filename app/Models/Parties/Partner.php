@@ -18,6 +18,11 @@ class Partner extends Model
 
     protected $table = 'partners';
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
+
     protected $fillable = [
         'partner_code',
         'name',

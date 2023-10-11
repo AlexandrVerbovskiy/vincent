@@ -11,6 +11,7 @@ const props = defineProps({
     items: {
         type: [Object, Array],
         required: true,
+        default: [],
     },
     itemTitle: {
         type: String,
@@ -27,6 +28,10 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    multiple:{
+        type: Boolean,
+        default: false,
+    }
 });
 
 let value = ref(props.modelValue);
@@ -55,6 +60,7 @@ watch(() => props.modelValue, (newValue) => {
             hide-details
             hide-selected
             :return-object="returnObject"
+            :multiple="multiple"
         ></v-autocomplete>
         <InputError
             class="mt-2"
