@@ -53,22 +53,21 @@ class PurchaseOrderController extends Controller
         $saleOrders = PurchaseOrder::getAllWithFilter($request->validated())
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
-//        $saleOrdersJson = $saleOrders->toJson();
-//
-//        // Define the file path where you want to save the JSON data
-//        $filePath = storage_path('app/purchase_orders.json');
-//
-//        // Save the JSON data to a file
-//        file_put_contents($filePath, $saleOrdersJson);
-
         return response()->json($saleOrders);
     }
+
     /**
      * Store a newly created resource in storage.
      */
     public function store(StoreRequest $request)
     {
-        DB::transaction(function () use ($request) {
+        $noteId = null;
+
+        if ($request->validated('note.other_note')) {
+            $noteId = Note::create(['other_note' => $request->validated('note.other_note')])->id;
+        }
+
+        DB::transaction(function () use ($request, $noteId) {
             $purchaseOrder = PurchaseOrder::create([
                 'heading' => $request->validated('heading'),
                 'po_number' => $request->validated('po_number'),
@@ -92,7 +91,7 @@ class PurchaseOrderController extends Controller
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'loading_requirement' => $request->validated('loading_requirement'),
-                'note_id' => Note::create(['other_note' => $request->validated('note.other_note')])->id,
+                'note_id' => $noteId,
             ]);
 
             foreach ($request->validated('ETA') as $eta) {
@@ -133,15 +132,21 @@ class PurchaseOrderController extends Controller
     public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder)
     {
         DB::transaction(function () use ($request, $purchaseOrder) {
+            $noteID = null;
+
+            if ($request->validated('note.id')) {
+                $note = Note::find($request->validated('note.id'));
+                $note->update(['other_note' => $request->validated('note.other_note')]);
+                $note->save();
+                $noteID = $note->id;
+            } else if ($request->validated('note.other_note')) {
+                $noteID = Note::create(['other_note' => $request->validated('note.other_note')])->id;
+            }
 
             $purchaseOrder->contractTerms()->detach();
             foreach ($request->validated('contract_terms') as $contractTerm) {
                 $purchaseOrder->contractTerms()->attach($contractTerm['id']);
             }
-
-            $note = Note::find($request->validated('note.id'));
-            $note->update(['other_note' => $request->validated('note.other_note')]);
-            $note->save();
 
             $purchaseOrder = PurchaseOrder::create([
                 'heading' => $request->validated('heading'),
@@ -166,7 +171,7 @@ class PurchaseOrderController extends Controller
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'loading_requirement' => $request->validated('loading_requirement'),
-                'note_id' => $note->id,
+                'note_id' => $noteID,
             ]);
 
             $purchaseOrder->etas()->detach();
@@ -190,7 +195,7 @@ class PurchaseOrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(DeleteRequest $request,PurchaseOrder $purchaseOrder)
+    public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
         $purchaseOrder->etas()->detach();
         $purchaseOrder->delete();
@@ -270,7 +275,7 @@ $sellerName under the following terms and conditions:", $detailsStyle);
         $section->addText("• Commodity: $comodity", $detailsStyle);
         $section->addText("• Quantity: $quantity $unitMeasure", $detailsStyle);
         $section->addText("• ORIGIN: $origin", $detailsStyle);
-        $section->addText("• Unit price and value: $currency $price/$unitMeasure;" , $detailsStyle);
+        $section->addText("• Unit price and value: $currency $price/$unitMeasure;", $detailsStyle);
         $section->addText("• Packing: " . $packing, $detailsStyle);
         $section->addText("• Payment: " . $payment, $detailsStyle);
         $section->addText("• Port of Loading: " . $portLoading, $detailsStyle);
