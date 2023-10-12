@@ -97,6 +97,7 @@ let form = useForm({
     },
     documents: null,
     additional_conditions: false,
+    contract_terms: null,
 });
 
 const submit = () => {
@@ -141,7 +142,8 @@ const open = () => {
         'PaymentTerm',
         'SellerBank',
         'BLInstuction',
-        'Document'
+        'Document',
+        'ContractTerm'
     ]);
     prepareForm();
 }
@@ -154,8 +156,6 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        console.log(props.item.documents)
-
         form.heading = props.item.heading;
         form.title = props.item.title;
         form.contract_number = props.item.contract_number;
@@ -190,8 +190,9 @@ const prepareForm = () => {
                 shipper: props.item.bl_instructions.shipper,
                 consignee: props.item.bl_instructions.consignee,
                 notify_party: props.item.bl_instructions.notify_party,
-
             };
+
+            form.contract_terms = props.item.bl_instructions.contract_terms;
         }
 
         if (props.item.documents){
@@ -617,8 +618,23 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                         >
                             Description
                         </UInput>
+
+                        <!-- Contract Terms -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            :items="models.contract_terms"
+                            :item-title="'term'"
+                            v-model="form.contract_terms"
+                            return-object
+                            multiple
+                            :error="form.errors.contract_terms"
+                        >
+                            Contract Terms
+                        </UAutocomplete>
+
                         <hr>
 
+                        <!-- Documents -->
                         <h3> Documents </h3>
                         <UAutocomplete
                             class="col-sm-12"

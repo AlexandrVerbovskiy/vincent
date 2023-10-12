@@ -7,6 +7,7 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\Orders\PurchaseOrderController;
 use App\Http\Controllers\Orders\SaleOrderController;
 use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
@@ -139,7 +140,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/sale-orders', [SaleOrderController::class, 'store'])->name('sale.order.store');
     Route::delete('/sale-orders/{saleOrder}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
     Route::post('/sale-orders/update/{saleOrder}', [SaleOrderController::class, 'update'])->name('sale.order.update');
+    Route::get('/sale-orders/export/word/{saleOrder}', [SaleOrderController::class, 'exportToWord'])->name('sale.order.export.word');
 
+    // purchase order
+    Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.order.index');
+    Route::post('/purchase/get', [PurchaseOrderController::class, 'get'])->name('purchase.order.get');
+    Route::post('/purchase-orders', [PurchaseOrderController::class, 'store'])->name('purchase.order.store');
+    Route::delete('/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'delete'])->name('purchase.order.delete');
+    Route::post('/purchase-orders/update/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('purchase.order.update');
+    Route::get('/purchase-orders/export/word/{purchaseOrder}', [PurchaseOrderController::class, 'exportToWord'])->name('purchase.order.export.word');
 
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
@@ -149,6 +158,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/land-transport-quote/export/excel', [LandTransportQuoteController::class, 'exportToExcel'])->name('land.transport.quote.excel');
     Route::post('/shipping-line-quotes/export/excel', [ShippingLineQuoteController::class, 'exportToExcel'])->name('shipping.line.quote.excel');
     Route::post('/sale-orders/export/excel', [SaleOrderController::class, 'exportToExcel'])->name('sale.order.excel');
+    Route::post('/purchase-orders/export/excel', [PurchaseOrderController::class, 'exportToExcel'])->name('purchase.order.excel');
 
     //import
     Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');

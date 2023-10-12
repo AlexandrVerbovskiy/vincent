@@ -1,7 +1,5 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import UpdateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/UpdateLandTransportQuoteModal.vue";
 import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
 
 defineProps({
@@ -31,6 +29,11 @@ defineProps({
 
                 <v-list-item>
                     <div class="operation-item-container">
+
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Export</div>
+                            <a :href="`/sale-orders/export/word/${item.id}`" style="font-size: 24px" class="mdi mdi-file-download-outline"></a>
+                        </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>

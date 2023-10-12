@@ -16,6 +16,7 @@
         "lorisleiva/laravel-actions": "^2.7",
         "maatwebsite/excel": "^3.1",
         "phpoffice/phpspreadsheet": "^1.29",
+        "phpoffice/phpword": "^1.1",
         "tightenco/ziggy": "^1.0"
     },
     "require-dev": {

@@ -203,6 +203,7 @@ return [
         'SellerBank' => \App\Models\SellerBank::class,
         'BLInstuction' => \App\Models\BillOfLadingInstruction::class,
         'Document' => \App\Models\Document::class,
+        'ContractTerm' => \App\Models\ContractTerm::class,
     ])->toArray(),
 
 ];

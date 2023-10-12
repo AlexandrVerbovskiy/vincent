@@ -33,7 +33,7 @@ class StoreRequest extends FormRequest
             'container' => ['string','nullable'],
             'unit_price' => ['numeric','nullable'],
             'currency' => ['array','nullable'],
-            'unit_measure' => ['array','nullable'],
+            'unit_measure' => ['required','array'],
             'total_value' => ['numeric','nullable'],
             'contract_value' => ['numeric','nullable'],
             'port_discharge' => ['string','nullable'],
@@ -56,6 +56,7 @@ class StoreRequest extends FormRequest
             'note' => ['array','nullable'],
             'additional_conditions' => ['boolean'],
             'documents' => ['array','nullable'],
+            'contract_terms' => ['required','array']
         ];
     }
 

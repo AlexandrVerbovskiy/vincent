@@ -188,6 +188,7 @@ class SaleOrder extends Model
             'shipper',
             'consignee',
             'notifyParty',
+            'contractTerms'
         ]);
     }
 
@@ -205,6 +206,4 @@ class SaleOrder extends Model
     {
         return $this->belongsTo(Note::class);
     }
-
-
 }

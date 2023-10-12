@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Requests\PurchaseOrder;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'heading' => ['required','string'],
+            'po_number' => ['required','string'],
+            'contract_date' => ['string','nullable'],
+            'buyer' => ['required','array'],
+            'seller' => ['required','array'],
+            'commodity' => ['required','string'],
+            'quantity' => ['numeric','nullable'],
+            'quantity_tolerance' => ['numeric','nullable'],
+            'unit_price' => ['numeric','nullable'],
+            'currency' => ['array','nullable'],
+            'unit_measure' => ['required','array'],
+            'port_loading' => ['required','string'],
+            'incoterm' => ['array','nullable'],
+            'packing' => ['required','string'],
+            'payment' => ['required','string'],
+            'payment_term' => ['required','string'],
+            'ETA' => ['required','array'],
+            'loading' => ['numeric','nullable'],
+            'contract_terms' => ['required','array'],
+            'origin_country' => ['required','array'],
+            'latest_date_shipment' => ['string','nullable'],
+            'note' => ['array','nullable'],
+            'attachments' => ['array','nullable'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'ETA' => 'Estimated time accomplishments field is required.',
+        ];
+    }
+}

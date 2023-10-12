@@ -1,0 +1,183 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Parties\Party;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PurchaseOrder extends Model
+{
+    use HasFactory;
+
+    protected $table = 'purchase_orders';
+
+    protected $hidden = [
+        'buyer_id',
+        'seller_id',
+        'commodity_id',
+        'container_id',
+        'currency_id',
+        'unit_measure_id',
+        'port_loading_id',
+        'incoterm_id',
+        'packing_id',
+        'payment_id',
+        'payment_term_id',
+        'note_id',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $fillable = [
+        'heading',
+        'po_number',
+        'contract_date',
+        'buyer_id',
+        'seller_id',
+        'commodity_id',
+        'quantity',
+        'quantity_tolerance',
+        'currency_id',
+        'unit_measure_id',
+        'unit_price',
+        'origin_country_id',
+        'incoterm_id',
+        'packing_id',
+        'payment_id',
+        'payment_term_id',
+        //        ETA
+        'port_loading_id',
+        'latest_date_shipment',
+        'loading',
+        'note_id',
+        //        attachments
+        //        contract terms
+    ];
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'purchase_orders.buyer_id')
+            ->leftJoin('parties as seller', 'seller.id', '=', 'purchase_orders.seller_id')
+            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'purchase_orders.port_loading_id')
+            ->leftJoin('countries', 'countries.id', '=', 'purchase_orders.origin_country_id')
+            ->leftJoin('commodities', 'commodities.id', '=', 'purchase_orders.commodity_id')
+            ->leftJoin('currencies', 'currencies.id', '=', 'purchase_orders.currency_id')
+            ->leftJoin('incoterms', 'incoterms.id', '=', 'purchase_orders.incoterm_id')
+            ->leftJoin('packings', 'packings.id', '=', 'purchase_orders.packing_id')
+            ->leftJoin('payments', 'payments.id', '=', 'purchase_orders.payment_id')
+            ->leftJoin('payment_terms', 'payment_terms.id', '=', 'purchase_orders.payment_term_id')
+            ->select(
+                'purchase_orders.*',
+                'buyer.name as buyer_name',
+                'seller.name as seller_name',
+                'port_loading.name as port_loading_name',
+                'countries.name as origin_country_name',
+                'commodities.name as commodity_name',
+                'currencies.code as currency_code',
+                'payments.name as payment_name',
+                'payment_terms.name as payment_term_name',
+            )
+            ->groupBy('purchase_orders.id')
+            ->with(
+                'buyer',
+                'seller',
+                'commodity',
+                'currency',
+                'unitMeasure',
+                'portLoading',
+                'originCountry',
+                'incoterm',
+                'packing',
+                'payment',
+                'paymentTerm',
+                'note',
+                'etas',
+                'attachments',
+                'contractTerms'
+            );
+
+        if (!empty($options['searchValue'])) {
+            foreach ($options['searchValue'] as $column => $value) {
+                $query->orWhere($column, 'LIKE', "%$value%");
+            }
+        }
+
+        return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public function attachments()
+    {
+        return $this->hasMany(Attachment::class);
+    }
+
+    public function buyer()
+    {
+        return $this->belongsTo(Party::class);
+    }
+
+    public function seller()
+    {
+        return $this->belongsTo(Party::class);
+    }
+
+    public function commodity()
+    {
+        return $this->belongsTo(Commodity::class);
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class);
+    }
+
+    public function unitMeasure()
+    {
+        return $this->belongsTo(UnitMeasure::class);
+    }
+
+    public function portLoading()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function originCountry()
+    {
+        return $this->belongsTo(Country::class,'origin_country_id');
+    }
+
+    public function incoterm()
+    {
+        return $this->belongsTo(Incoterm::class);
+    }
+
+    public function packing()
+    {
+        return $this->belongsTo(Packing::class);
+    }
+
+    public function payment()
+    {
+        return $this->belongsTo(Payment::class);
+    }
+
+    public function paymentTerm()
+    {
+        return $this->belongsTo(PaymentTerm::class);
+    }
+
+    public function etas()
+    {
+        return $this->belongsToMany(EstimatedTimeAccomplishment::class, 'purchase_order_estimated_time', 'purchase_order_id', 'estimated_time_id');
+    }
+
+    public function note()
+    {
+        return $this->belongsTo(Note::class);
+    }
+
+    public function contractTerms()
+    {
+        return $this->belongsToMany(ContractTerm::class, 'purchase_order_contract_term', 'purchase_order_id', 'contract_term_id');
+    }
+}

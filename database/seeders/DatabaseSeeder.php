@@ -39,6 +39,7 @@ class DatabaseSeeder extends Seeder
         $this->call(PaymentTermsSeeder::class);
         $this->call(SellerBanksSeeder::class);
         $this->call(DocumentsSeeder::class);
+        $this->call(ContractTermsSeeder::class);
 
         $this->call(SaleOrdersSeeder::class);
     }

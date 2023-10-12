@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class ContractTerm extends Model
 {
     use HasFactory;
+
+    protected $table = 'contract_terms';
+
+    protected $fillable = [
+        'title',
+        'term',
+    ];
 }

@@ -19,6 +19,7 @@ class Attachment extends Model
         'partner_id',
         'product_id',
         'land_transport_quote_id',
+        'purchase_order_id',
     ];
 
     public static function store(array|null $attachments, string $modelName, int $id)

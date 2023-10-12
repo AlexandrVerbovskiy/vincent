@@ -28,6 +28,10 @@ const props = defineProps({
         type: String,
         default: 'name',
     },
+    multiple:{
+        type: Boolean,
+        default: false,
+    }
 });
 
 let value = ref(props.modelValue);
@@ -55,6 +59,7 @@ watch(() => props.modelValue, (newValue) => {
             hide-details
             hide-selected
             :return-object="returnObject"
+            :multiple="multiple"
         ></v-combobox>
         <InputError
             class="mt-2"

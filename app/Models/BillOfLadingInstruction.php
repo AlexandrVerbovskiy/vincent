@@ -20,6 +20,11 @@ class BillOfLadingInstruction extends Model
         'notify_party_id',
     ];
 
+    public function contractTerms()
+    {
+        return $this->belongsToMany(ContractTerm::class, 'bl_instruction_contract_term', 'bl_instruction_id', 'contract_term_id');
+    }
+
     public function shipper()
     {
         return $this->belongsTo(Party::class);

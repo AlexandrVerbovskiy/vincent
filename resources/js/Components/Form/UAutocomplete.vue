@@ -31,6 +31,10 @@ const props = defineProps({
     multiple:{
         type: Boolean,
         default: false,
+    },
+    hideSelected:{
+        type: Boolean,
+        default: true,
     }
 });
 
@@ -58,10 +62,14 @@ watch(() => props.modelValue, (newValue) => {
             :item-value="itemValue"
             variant="outlined"
             hide-details
-            hide-selected
+            :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
-        ></v-autocomplete>
+        >
+            <template v-slot:selection="{ item }">
+                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ,' : item.title + ' ,' }}
+            </template>
+        </v-autocomplete>
         <InputError
             class="mt-2"
             :message="error"
