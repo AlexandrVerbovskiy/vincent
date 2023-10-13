@@ -2,10 +2,180 @@
 
 namespace App\Models;
 
+use App\Models\LogisticQuotes\ShippingLineQuote;
+use App\Models\Parties\Party;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Shipment extends Model
 {
     use HasFactory;
+
+    protected $table = 'shipments';
+
+    protected $hidden = [
+        'shipping_line_quote_id',
+        'container_id',
+        'commodity_id',
+        'origin_place_id',
+        'port_loading_id',
+        'first_discharge_port_id',
+        'port_destination_id',
+        'empty_depot_id',
+        'terminal_id',
+        'vessel_id',
+        'shipper_id',
+        'consignee_id',
+        'notify_party_id',
+
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $fillable = [
+        'booking_number',
+        'shipping_line_quote_id',
+        'container_id',
+        'containers_number',
+        'booking_status',
+        'commodity_id',
+        'origin_place_id',
+        'port_loading_id',
+        'first_discharge_port_id',
+        'port_destination_id',
+        'empty_depot_id',
+        'terminal_id',
+        'vessel_id',
+        'voyage_number',
+        //        <-- dates --->
+        'si_cutoff',
+        'vgm_cutoff',
+        'fcl_cutoff',
+        'estimated_departure_date',
+        'cargo_cutoff',
+        //        <----->
+
+        // ETA (many to many)
+
+        'shipper_id',
+        'consignee_id',
+        'notify_party_id',
+    ];
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
+            ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
+            ->leftJoin('rate_informations', 'rate_informations.id', '=', 'shipping_line_quotes.rate_information_id')
+            ->leftJoin('containers', 'containers.id', '=', 'shipments.container_id')
+            ->leftJoin('commodities', 'commodities.id', '=', 'shipments.commodity_id')
+            ->leftJoin('countries', 'countries.id', '=', 'shipments.origin_place_id')
+            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'shipments.port_loading_id')
+            ->leftJoin('ports as first_discharge_port', 'first_discharge_port.id', '=', 'shipments.first_discharge_port_id')
+            ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'shipments.port_destination_id')
+            ->leftJoin('depots', 'depots.id', '=', 'shipments.empty_depot_id')
+            ->leftJoin('terminals', 'terminals.id', '=', 'shipments.terminal_id')
+            ->leftJoin('vessel_code_liners as vessels', 'vessels.id', '=', 'shipments.vessel_id')
+            ->leftJoin('parties as shipper', 'shipper.id', '=', 'shipments.shipper_id')
+            ->leftJoin('parties as consignee', 'consignee.id', '=', 'shipments.consignee_id')
+            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'shipments.notify_party_id')
+            ->select(
+                'shipments.*',
+            )
+            ->groupBy('shipments.id')
+            ->with(
+                'shippingLine',
+                'container',
+                'commodity',
+                'originPlace',
+                'portLoading',
+                'firstDischargePort',
+                'portDestination',
+                'emptyDepot',
+                'terminal',
+                'vessel',
+                'shipper',
+                'consignee',
+                'notifyParty',
+                'etas'
+            );
+
+        if (!empty($options['searchValue'])) {
+            foreach ($options['searchValue'] as $column => $value) {
+                $query->orWhere($column, 'LIKE', "%$value%");
+            }
+        }
+
+        return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public function etas()
+    {
+        return $this->belongsToMany(EstimatedTimeAccomplishment::class, 'shipment_estimated_time', 'shipment_id', 'estimated_time_id');
+    }
+
+    public function shippingLine()
+    {
+        return $this->belongsTo(ShippingLineQuote::class,'shipping_line_quote_id')
+            ->with(['rateInformation','shippingCompany']);
+    }
+
+    public function container()
+    {
+        return $this->belongsTo(Container::class);
+    }
+
+    public function commodity()
+    {
+        return $this->belongsTo(Commodity::class);
+    }
+    public function originPlace()
+    {
+        return $this->belongsTo(Country::class,'origin_place_id');
+    }
+
+    public function portLoading()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function firstDischargePort()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function portDestination()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function emptyDepot()
+    {
+        return $this->belongsTo(Depot::class);
+    }
+
+    public function terminal()
+    {
+        return $this->belongsTo(Terminal::class);
+    }
+
+    public function vessel()
+    {
+        return $this->belongsTo(VesselCodeLiner::class,'vessel_id');
+    }
+
+    public function shipper()
+    {
+        return $this->belongsTo(Party::class);
+    }
+
+    public function consignee()
+    {
+        return $this->belongsTo(Party::class);
+    }
+
+    public function notifyParty()
+    {
+        return $this->belongsTo(Party::class);
+    }
 }

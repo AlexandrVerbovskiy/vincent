@@ -3,8 +3,8 @@ import {ref} from "vue";
 import EditShippingLineQuote from "@/Pages/Tabs/Tables/Modal/EditShippingLine.vue";
 
 const button = ref({
-    title: 'Add New Shipping Line',
-    headerModal:'Add New Shipping Line',
+    title: 'Add New Shipping Line Quote',
+    headerModal:'Add New Shipping Line Quote',
     classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });
 

@@ -6,6 +6,14 @@
     font-size: 14px;
 }
 
+.button-link{
+    color: #0b69c6
+}
+
+.button-link:hover{
+    color: #3ac1e1;
+}
+
 .social-sing-in-links {
     display: flex;
     justify-content: center;

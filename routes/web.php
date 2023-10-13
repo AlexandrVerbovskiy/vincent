@@ -13,6 +13,7 @@ use App\Http\Controllers\Parties\PartnerController;
 use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\SocialController;
 
 use App\Http\Controllers\UserController;
@@ -42,17 +43,7 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-    $ports = config('resources.ports');
-
-    dd(json_decode($ports, true));
-});
-
-Route::get('/test2', function () {
-    $buyerParties = Party::whereHas('types', function ($query) {
-        $query->where('title', 'buyer');
-    })->get();
-
-    dd($buyerParties->toArray());
+    dd(config('resources.vesel'));
 });
 
 Route::get('/truncate', function (Request $request) {
@@ -150,6 +141,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/purchase-orders/update/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('purchase.order.update');
     Route::get('/purchase-orders/export/word/{purchaseOrder}', [PurchaseOrderController::class, 'exportToWord'])->name('purchase.order.export.word');
 
+    // shipment
+    Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipment.index');
+    Route::post('/shipments/get', [ShipmentController::class, 'get'])->name('shipment.get');
+    Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipment.store');
+    Route::delete('/shipments/{shipment}', [ShipmentController::class, 'delete'])->name('shipment.delete');
+    Route::post('/shipments/update/{shipment}', [ShipmentController::class, 'update'])->name('shipment.update');
+
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
     Route::post('/partners/export/excel', [PartnerController::class, 'exportToExcel'])->name('export.partner.excel');
@@ -159,6 +157,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/shipping-line-quotes/export/excel', [ShippingLineQuoteController::class, 'exportToExcel'])->name('shipping.line.quote.excel');
     Route::post('/sale-orders/export/excel', [SaleOrderController::class, 'exportToExcel'])->name('sale.order.excel');
     Route::post('/purchase-orders/export/excel', [PurchaseOrderController::class, 'exportToExcel'])->name('purchase.order.excel');
+    Route::post('/shipments/export/excel', [ShipmentController::class, 'exportToExcel'])->name('shipment.excel');
 
     //import
     Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');

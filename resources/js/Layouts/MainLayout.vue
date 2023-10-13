@@ -8,12 +8,6 @@ import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
-const SHIPMENTS = [
-    {
-        title: 'PRODUCT',
-        link: '/',
-    },
-];
 defineProps({});
 </script>
 
@@ -129,7 +123,7 @@ defineProps({});
                     <NavigationMenu :title="`SHIPMENTS/BOOKINGS`">
                         <MainNavigationTab
                             :title="`SHIPMENTS`"
-                            :tabs="SHIPMENTS"
+                            :link="'/shipments'"
                             :img="`mdi mdi-truck-cargo-container`"
                         />
                     </NavigationMenu>

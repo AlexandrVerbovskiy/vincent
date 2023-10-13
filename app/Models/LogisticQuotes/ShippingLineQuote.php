@@ -13,6 +13,10 @@ class ShippingLineQuote extends Model
 
     protected $table = 'shipping_line_quotes';
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
     protected $fillable = [
         'shipping_company_id',
         'rate_information_id',

@@ -18,7 +18,6 @@ use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\PurchaseOrder;
-use App\Models\SaleOrder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -205,7 +204,7 @@ class PurchaseOrderController extends Controller
 
     public function exportToExcel(Request $request)
     {
-        $fileName = 'land_transport_quotes_' . now() . '.xlsx';
+        $fileName = 'purchase_orders_' . now() . '.xlsx';
 
         return Excel::download(new PurchaseOrderExport($request->input()), $fileName);
     }
