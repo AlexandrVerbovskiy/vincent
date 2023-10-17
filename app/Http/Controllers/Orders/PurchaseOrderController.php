@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Orders;
 
+use Carbon\Carbon;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use App\Exports\Excel\PurchaseOrderExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PurchaseOrder\DeleteRequest;
@@ -18,8 +21,10 @@ use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\PurchaseOrder;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpWord\IOFactory;
@@ -218,10 +223,10 @@ class PurchaseOrderController extends Controller
         $today = date("d.m.Y");
         $section = $phpWord->addSection();
 
-        $headerStyle = ['bold' => true, 'size' => 20, 'name' => 'Arial'];
-        $detailsBoldStyle = ['bold' => true, 'size' => 12, 'name' => 'Arial'];
-        $detailsStyle = ['size' => 12, 'name' => 'Arial'];
-        $detailsCenteredStyle = ['size' => 12, 'name' => 'Arial', 'align' => Jc::CENTER];
+        $headerStyle = ['bold' => true, 'size' => 20];
+        $detailsBoldStyle = ['bold' => true, 'size' => 12];
+        $detailsStyle = ['size' => 12];
+        $detailsCenteredStyle = ['size' => 12, 'align' => Jc::CENTER];
         $tableStyle = [
             'borderColor' => '000000',
             'borderSize' => 6,
@@ -312,12 +317,42 @@ $sellerName under the following terms and conditions:", $detailsStyle);
         $section->addTextBreak();
         $section->addText('Please sign with stamp and return one copy of this contract to operation@auswaste.com.au.', ["bold" => true, 'size' => 11, 'name' => 'Ink Free', 'align' => Jc::CENTER]);
 
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
+        $now = Carbon::now();
 
-        $tempFileName = tempnam(sys_get_temp_dir(), 'AUSWASTE_RECYCLING') . '.docx';
+        $dateString = $now->format('Y-m-d_H-i-s');
 
-        $objWriter->save($tempFileName);
+        $fileNameHtml = "purchase_order_" . $dateString;
 
-        return response()->download($tempFileName, "AUSWASTE_RECYCLING_PURCHASE_ORDER_$purchaseOrder->id.docx")->deleteFileAfterSend(true);
+        $writer = IOFactory::createWriter($phpWord, 'HTML');
+//        dd(Storage::path("temp/html/$fileNameHtml.html"));
+
+        if(!Storage::exists('temp/html')){
+            Storage::makeDirectory('temp/html');
+        }
+
+        $writer->save(Storage::path("temp/html/$fileNameHtml.html"));
+
+        $html = Storage::get("temp/html/$fileNameHtml.html");
+
+        $options = new Options();
+        $options->set('isHtml5ParserEnabled', true); // Enable HTML5 parsing
+        $options->set('isPhpEnabled', true); // Enable PHP code in HTML
+        $options->set('isFontSubsettingEnabled', true);
+
+        $dompdf = new Dompdf();
+
+        $dompdf->loadHtml($html);
+
+        $dompdf->setPaper('A4', 'portrait');
+
+        $dompdf->render();
+
+        Storage::put("temp/pdf/$fileNameHtml.pdf", $dompdf->output());
+
+        $url = Storage::url("temp/pdf/$fileNameHtml.pdf");
+
+        dd($url);
+
+
     }
 }

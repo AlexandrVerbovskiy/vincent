@@ -1,8 +1,10 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
 import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/UpdatePurchaseOrderModal.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
+import usePrinter from "@/Components/composables/printer.js";
+
+const {doPrint} = usePrinter();
 
 defineProps({
     item: {
@@ -39,7 +41,8 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Export</div>
-                            <a :href="`/purchase-orders/export/word/${item.id}`" style="font-size: 24px" class="mdi mdi-file-download-outline"></a>
+<!--                            <a :href="`/purchase-orders/export/word/${item.id}`" style="font-size: 24px" class="mdi mdi-file-download-outline"></a>-->
+                            <div @click="doPrint(`/purchase-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline"></div>
                         </div>
 
                         <div class="operation-item">

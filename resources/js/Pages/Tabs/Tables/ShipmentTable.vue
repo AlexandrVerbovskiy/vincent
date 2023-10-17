@@ -24,9 +24,10 @@ const headers = [
     {text: "Booking Number", value: "booking_number", sortable: true},
     {text: "Shipping Line", value: "shipping_line", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance
     {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name'},
-    {text: "Containers Number", value: "containers_number", sortable: true},
     {text: "Booking Status", value: "booking_status", sortable: true},
     {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name'},
+    {text: "Estimated Departure Date", value: "estimated_departure_date", sortable: true,width: 100},
+    {text: "ETA", value: "etas", width: 200},
     {text: "Origin Place", value: "origin_place.name", sortable: true,sortBy: 'countries.name'},
     {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name'},
     {text: "First Discharge Port", value: "first_discharge_port.name",sortable: true, sortBy: 'first_discharge_port.name'},
@@ -39,8 +40,6 @@ const headers = [
     {text: "VGM Cutoff", value: "vgm_cutoff", sortable: true,width: 100},
     {text: "FCL Cutoff", value: "fcl_cutoff", sortable: true,width: 100},
     {text: "Cargo Cutoff", value: "cargo_cutoff", sortable: true,width: 100},
-    {text: "Estimated Departure Date", value: "estimated_departure_date", sortable: true,width: 100},
-    {text: "ETA", value: "etas", width: 200},
 
     {text: "Rate", value: "shipping_line.rate_information.amount", width: 100,sortable: true, sortBy: 'rate_informations.amount'},
 

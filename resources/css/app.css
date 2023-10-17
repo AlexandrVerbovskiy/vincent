@@ -4,6 +4,7 @@
 
 * {
     font-size: 14px;
+    font-family: "Ubuntu", sans-serif !important;
 }
 
 .button-link{
@@ -369,7 +370,6 @@ span.header.direction-left {
 
 .nifty-autocomplete .v-label {
     font-size: 14px;
-    font-family: "Ubuntu", sans-serif;
 }
 
 .form-input-label {

@@ -47,7 +47,7 @@ class ShipmentFactory extends Factory
             'cargo_cutoff' => $this->faker->date,
             'shipper_id' => Party::inRandomOrder()->first()->id,
             'consignee_id' => Party::inRandomOrder()->first()->id,
-            'notify_party_id' =>Party::inRandomOrder()->first()->id,
+            'notify_party_id' => Party::inRandomOrder()->first()->id,
         ];
     }
 }

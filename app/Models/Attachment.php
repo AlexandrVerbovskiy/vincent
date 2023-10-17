@@ -28,7 +28,7 @@ class Attachment extends Model
             foreach ($attachments as $file) {
                 $originalName = $file->getClientOriginalName();
 
-                $projectFolder = "public/$modelName/$id";
+                $projectFolder = "attachments/$modelName/$id";
 
                 if (!Storage::exists($projectFolder)) {
                     Storage::makeDirectory($projectFolder);

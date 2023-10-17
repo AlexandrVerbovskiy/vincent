@@ -16,6 +16,7 @@ const headers = [
     {text: "Rate End Date", value: "rate_information.rate_end_date", width: 150},
     {text: "Quote Contract Reference", value: "rate_information.quote_contract_reference"},
     {text: "Routing Party", value: "rate_information.routing_party"},
+
     {text: "Origin Country", value: "rate_information.origin_country"},
     {text: "Load Port Code", value: "rate_information.load_port_code",sortable: true,sortBy: 'rate_informations.load_port_code'},
     {text: "Load Port Name", value: "rate_information.load_port_name",sortable: true,sortBy: 'rate_informations.load_port_name'},
