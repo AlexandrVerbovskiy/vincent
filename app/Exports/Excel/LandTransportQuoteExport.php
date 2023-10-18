@@ -54,7 +54,7 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
     {
         return [
             $model->id,
-            $model->transportCompany->name,
+            $model->transportCompany ? $model->transportCompany->name : '',
             $model->rate_start_date,
             $model->rate_end_date,
 
