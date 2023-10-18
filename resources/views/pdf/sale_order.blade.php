@@ -109,7 +109,7 @@
 
           <div>
               Shipper:
-              @if($blInstructions->shipper)
+              @if($blInstructions->shipper !== null)
                   {{ $blInstructions->shipper->name }}
               @endif
           </div>
