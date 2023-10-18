@@ -8,7 +8,7 @@
             font-weight: normal;
             font-style: normal;
             font-variant: normal;
-            src: url("https://vince.dev.yeducoders.com/storage/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
+            src: url("storage/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
         }
 
         body {
