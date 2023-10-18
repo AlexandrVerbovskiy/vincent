@@ -234,7 +234,7 @@ class SaleOrderController extends Controller
 
     public function exportToWord(Request $request, SaleOrder $saleOrder)
     {
-        dd($saleOrder->toArray());
+//        dd($saleOrder->toArray());
 
         $now = Carbon::now();
 
