@@ -51,6 +51,7 @@
             </tr>
 
             <tr style="width: 50%; text-align: center">
+
                 <td>{{ $buyer }}</td>
                 <td>{{ $seller }}</td>
             </tr>
