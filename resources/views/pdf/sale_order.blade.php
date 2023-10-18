@@ -129,6 +129,7 @@
 
     {{--  contract terms  --}}
     <div style="margin-top: 35px">
+
 {{--        @foreach($blInstructions->contractTerms as $item)--}}
 {{--            <div style="margin-top: 10px">{{ $item->term }}</div>--}}
 {{--        @endforeach--}}
