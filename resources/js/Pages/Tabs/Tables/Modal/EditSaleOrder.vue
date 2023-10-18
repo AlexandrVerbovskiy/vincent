@@ -170,8 +170,6 @@ const prepareForm = () => {
         form.unit_measure = props.item.unit_measure;
         form.total_value = props.item.total_value;
         form.contract_value = props.item.contract_value;
-        form.port_discharge = props.item.port_discharge.name;
-        form.port_destination = props.item.port_destination.name;
         form.incoterm = props.item.incoterm;
         form.packing = props.item.packing.name;
         form.payment = props.item.payment.name;
@@ -181,6 +179,14 @@ const prepareForm = () => {
         form.loading_requirement = props.item.loading_requirement;
         form.seller_bank = props.item.seller_bank;
         form.additional_conditions = props.item.additional_conditions;
+
+        if(props.item.port_discharge){
+            form.port_discharge = props.item.port_discharge.name;
+        }
+
+        if (props.item.port_destination){
+            form.port_destination = props.item.port_destination.name;
+        }
 
         if (props.item.bl_instructions){
             form.bl_instructions = {

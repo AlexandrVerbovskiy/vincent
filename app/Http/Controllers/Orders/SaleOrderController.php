@@ -21,8 +21,14 @@ use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\SaleOrder;
 use App\Models\SellerBank;
+use App\Services\DompdfService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpWord\IOFactory;
@@ -228,156 +234,42 @@ class SaleOrderController extends Controller
 
     public function exportToWord(Request $request, SaleOrder $saleOrder)
     {
+        $now = Carbon::now();
 
-//        dd($saleOrder->blInstructions->contractTerms->toArray() );
-
-        $phpWord = new PhpWord();
-        $today = date("d.m.Y");
-        $section = $phpWord->addSection();
-
-        $headerStyle = ['bold' => true, 'size' => 24, 'name' => 'Arial'];
-        $detailsBoldStyle = ['bold' => true, 'size' => 12, 'name' => 'Arial'];
-        $detailsStyle = ['size' => 12, 'name' => 'Arial'];
-        $detailsCenteredStyle = ['size' => 12, 'name' => 'Arial', 'align' => Jc::CENTER];
-        $tableStyle = [
-            'borderColor' => '000000',
-            'borderSize' => 6,
-            'cellMargin' => 50,
-            'align' => Jc::CENTER
+        $data = [
+            'title' => 'sale_order',
+            'today' => $now->format("d.m.Y"),
+            'contractNumber' => $saleOrder->contract_number ?: "",
+            'seller' => $saleOrder->seller ? $saleOrder->seller->name : "",
+            'sellerBank' => $saleOrder->sallerBank ?: null,
+            'buyer' => $saleOrder->buyer ? $saleOrder->buyer->name : "AUSWASTE RECYCLING PTY. LTD",
+            'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
+            'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
+            'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name: "",
+            'quantity' => $saleOrder->quantity ?: "",
+            'currency' => $saleOrder->currency ? $saleOrder->currency->code : "USD",
+            'unitPrice' => $saleOrder->unit_price ?: "",
+            'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
+            'packing' => $saleOrder->packing ? $saleOrder->packing->name: "",
+            'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
+            'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
+            'payment' => $saleOrder->payment ?  $saleOrder->payment->name : "",
+            'shipmentSchedule' => $saleOrder->shipment_schedule ?: "",
+            'loading' => $saleOrder->loading ?: "",
+            'paymentTerm' => $saleOrder->paymentTerm ? $saleOrder->paymentTerm->name : "",
+            'container' => $saleOrder->container ? $saleOrder->container->name : "",
+            'documents' => $saleOrder->documents,
+            'blInstructions' => $saleOrder->blInstructions,
         ];
-        $paragraphStyle = [
-            'alignment' => Jc::CENTER
-        ];
-        $cellStyle = ['valign' => 'center'];
-        $sellerName = $saleOrder->seller->name ?: "AUSWASTE RECYCLING PTY. LTD";
-        $buyerName = $saleOrder->buyer->name ?: "";
-        $comodity = $saleOrder->commodity->name ?: "";
-        $contractNumber = $saleOrder->contract_number ?: "";
-        $unitMeasure = $saleOrder->unitMeasure->name ?: "";
-        $quantity = $saleOrder->quantity ?: "";
-        $currency = $saleOrder->currency->code ?: "USD";
-        $price = $saleOrder->unit_price ?: "";
-        $incoterm = $saleOrder->incoterm->title ?: "";
-        $portDestination = $saleOrder->portDestination->name ?: "";
-        $portDischarge = $saleOrder->portDischarge->name ?: "";
-        $packing = $saleOrder->packing->name ?: "";
-        $payment = $saleOrder->payment->name ?: "";
-        $paymentTerm = $saleOrder->paymentTerm->name ?: "";
-        $shipmentSchedule = $saleOrder->shipment_schedule ?: "";
-        $loading = $saleOrder->loading_requirement ?: "";
-        $titleBank = $saleOrder->sellerBank->title ?: "";
-        $nameBank = $saleOrder->sellerBank->bank_name ?: "";
-        $accNumBank = $saleOrder->sellerBank->account_number ?: "";
-        $swiftCodeBank = $saleOrder->sellerBank->swift_code ?: "";
-        $addressBank = $saleOrder->sellerBank->address ?: "";
-        $blInstructionsShipper = $saleOrder->blInstructions->shipper ? $saleOrder->blInstructions->shipper->name : "";
-        $blInstructionsConsignee = $saleOrder->blInstructions->consignee ? $saleOrder->blInstructions->consignee->name : "";
-        $blInstructionsNotifyParty = $saleOrder->blInstructions->notify_party ? $saleOrder->blInstructions->notify_party->name : "";
-        $blInstructionsDescription = $saleOrder->blInstructions ? $saleOrder->blInstructions->description : "";
-        $blInstructionsHSCode = $saleOrder->blInstructions ? $saleOrder->blInstructions->hs_code : "";
-        $blInstructionsContractTerms = $saleOrder->blInstructions->contractTerms ? $saleOrder->blInstructions->contractTerms : null;
-        $section->addText('AUSWASTE RECYCLING PTY. LTD.', $headerStyle, ['align' => Jc::CENTER]);
-        $section->addText('ABN: 18 102 521 460', $detailsBoldStyle, ['align' => Jc::CENTER]);
-        $section->addText('Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA', $detailsBoldStyle, ['align' => Jc::CENTER]);
-        $section->addText('P: 61 7 3345 1288', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText('F: 61 7 3344 1288', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText('operation@auswaste.com.au', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addTextBreak();
-        $section->addLine(['weight' => 1, 'width' => 450, 'height' => 0]);
-        $section->addTextBreak();
-        $section->addText("CONTRACT NO.: $contractNumber", $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText("DATE: $today", $detailsStyle, ['align' => Jc::END]);
-        $section->addTextBreak(3);
-        $table = $section->addTable($tableStyle);
-        $cell = $table->addRow()->addCell(5000);
-        $cell->addText('Buyer 买方:', $detailsStyle);
-        $cell->addText($buyerName, $detailsBoldStyle);
-        $cell = $table->addCell(5000);
-        $cell->addText('Seller 卖方: ', $detailsStyle);
-        $cell->addText($sellerName, $detailsBoldStyle);
-        $section->addTextBreak();
-        $section->addText("We, $sellerName, confirm that we are ready, willing and able to sell $comodity to
-$buyerName under the following terms and conditions:", $detailsStyle);
-        $section->addText("• Commodity 商品名称: $comodity", $detailsStyle);
-        $section->addText("• Quantity 数量: $quantity $unitMeasure", $detailsStyle);
-        $section->addText("• Unit price 单价: $currency $price/$unitMeasure;" . $incoterm . " - " . $portDestination, $detailsStyle);
-        $section->addText("• Port of Discharge 目的港: " . $portDischarge, $detailsStyle);
-        $section->addText("• Packing 包装: " . $packing, $detailsStyle);
-        $section->addText("• Payment 付款条款: " . $payment, $detailsStyle);
-        $section->addText("• Payment terms: " . $paymentTerm, $detailsStyle);
-        $section->addText("• Shipment schedule 装运期: " . $shipmentSchedule, $detailsStyle);
-        $section->addText("• Loading 装柜要求: " . $loading . " " . $unitMeasure . "  per 40'FT. HQ", $detailsStyle);
-        $section->addTextBreak();
-        $section->addText("Other Terms:", $detailsStyle);
-        $section->addTextBreak();
 
-        if ($saleOrder->documents) {
-            $section->addText('• Documents 文档要求:', $detailsStyle);
-            foreach ($saleOrder->documents as $key => $document) {
-                $index = $key + 1;
-                $section->addText("          ($index) $document->name", $detailsStyle);
-            }
-        }
+        $pdf = PDF::loadView('pdf.sale_order', $data);
 
-        $section->addTextBreak();
-        $section->addText('• Sellers BANK DETAILS 银行资料:', $detailsStyle);
-        $section->addText($titleBank, $detailsBoldStyle);
-        $section->addTextBreak();
-        $section->addText($nameBank, $detailsStyle);
-        $section->addTextBreak();
-        $section->addText("$currency A/C NO.: " . $accNumBank, $detailsStyle);
-        $section->addText("SWIFT CODE: " . $swiftCodeBank, $detailsStyle);
-        $section->addText($nameBank . ", " . $addressBank, $detailsStyle);
-        $section->addText('• B/L INSTRUCTIOIN 提单要求:', $detailsStyle);
-        $section->addTextBreak();
-        $section->addText('Shipper: ' . $blInstructionsShipper, $detailsStyle);
-        $section->addTextBreak();
-        $section->addText('CONSIGNEE and Notify party:: ' . $blInstructionsConsignee . ", " . $blInstructionsNotifyParty, $detailsStyle);
-        $section->addTextBreak();
-        $section->addText('BL DESCRIPTION: ' . $blInstructionsDescription, $detailsStyle);
-        $section->addText('HS CODE: ' . $blInstructionsHSCode, $detailsStyle);
-        $section->addTextBreak(2);
+        $fileNameHtml = '1' . $now->format('Y-m-d_H-i-s');
 
-        if ($blInstructionsContractTerms) {
-            foreach ($blInstructionsContractTerms as $key => $item) {
-                $section->addText("• $item->term", $detailsStyle);
-                if ($key == 0) {
-                    $section->addText('合同交货形式：双方确认为 ' . $incoterm . ", " . $portDestination . ' 交货条款，货物
-在抵达目的港后一切风险转移至买方； 如因买方进口许可证或其他清关问题产生的额外费用，
-卖方概不负责。', $detailsStyle);
-                }
-            }
-        }
-        $section->addTextBreak(3);
+        $link = Storage::url("temp/pdf/$fileNameHtml.pdf");;
 
-        $table = $section->addTable(['leftFromText' => 1000]);
+        Storage::put("temp/pdf/$fileNameHtml.pdf", $pdf->output());
 
-        $row = $table->addRow();
-        $cell1 = $row->addCell(6000, $cellStyle);
-        $cell1->addText("THE BUYER", $detailsCenteredStyle, $paragraphStyle);
-        $cell2 = $row->addCell(6000, $cellStyle);
-        $cell2->addText("THE SELLER", $detailsCenteredStyle, $paragraphStyle);
-
-        for ($i = 0; $i < 3; $i++) {
-            $row = $table->addRow();
-            $cell1 = $row->addCell(6000, $cellStyle);
-            $cell1->addText("", $detailsCenteredStyle);
-            $cell2 = $row->addCell(6000, $cellStyle);
-            $cell2->addText("", $detailsCenteredStyle);
-        }
-
-        $row = $table->addRow();
-        $cell1 = $row->addCell(6000, $cellStyle);
-        $cell1->addText($buyerName, $detailsCenteredStyle, $paragraphStyle);
-        $cell2 = $row->addCell(6000, $cellStyle);
-        $cell2->addText($sellerName, $detailsCenteredStyle, $paragraphStyle);
-
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
-
-        $tempFileName = tempnam(sys_get_temp_dir(), 'AUSWASTE_RECYCLING') . '.docx';
-
-        $objWriter->save($tempFileName);
-
-        return response()->download($tempFileName, "AUSWASTE_RECYCLING_SALE_ORDER_$saleOrder->id.docx")->deleteFileAfterSend(true);
+        return response()->json(['link' => $link]);
     }
 }

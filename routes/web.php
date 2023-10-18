@@ -43,7 +43,7 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
-    dd(config('resources.vesel'));
+
 });
 
 Route::get('/truncate', function (Request $request) {

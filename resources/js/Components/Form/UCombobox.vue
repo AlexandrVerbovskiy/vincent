@@ -60,7 +60,8 @@ watch(() => props.modelValue, (newValue) => {
             hide-selected
             :return-object="returnObject"
             :multiple="multiple"
-        ></v-combobox>
+        >
+        </v-combobox>
         <InputError
             class="mt-2"
             :message="error"

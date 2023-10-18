@@ -353,6 +353,7 @@ span.header.direction-left {
 
 .hover-item:hover {
     opacity: 60%;
+    cursor: pointer;
 }
 
 .adaptive-width {

@@ -67,7 +67,7 @@ watch(() => props.modelValue, (newValue) => {
             :multiple="multiple"
         >
             <template v-slot:selection="{ item }">
-                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ,' : item.title + ' ,' }}
+                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
             </template>
         </v-autocomplete>
         <InputError

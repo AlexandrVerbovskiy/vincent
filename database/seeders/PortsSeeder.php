@@ -1,0 +1,221 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Country;
+use App\Models\Port;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class PortsSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $ports = [
+            [
+                'un_code' => 'AUSYD',
+                'port' => 'SYDNEY',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUMEL',
+                'port' => 'MELBOURNE',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUBNE',
+                'port' => 'BRISBANE',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUADL',
+                'port' => 'ADELAIDE',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUFRE',
+                'port' => 'FREMANTLE',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUBEL',
+                'port' => 'BELL BAY',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'AUDRW',
+                'port' => 'DARWIN',
+                'country' => 'AUSTRALIA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'NZLYT',
+                'port' => 'LYTTELTON',
+                'country' => 'NEW ZEALAND',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'NZAKL',
+                'port' => 'AUCKLAND',
+                'country' => 'NEW ZEALAND',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'KRKAN',
+                'port' => 'KWANGYANG',
+                'country' => 'SOUTH KOREA',
+                'status' => 'loading',
+            ],
+            [
+                'un_code' => 'CNTXG',
+                'port' => 'XINGANG TIANJIN',
+                'country' => 'CHINA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'CNNBG',
+                'port' => 'NINGBO, ZHEJIANG',
+                'country' => 'CHINA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'CNNSA',
+                'port' => 'NANSHA PORT',
+                'country' => 'CHINA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'CNXIN',
+                'port' => 'XINHUI PORT',
+                'country' => 'CHINA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'MYPEN',
+                'port' => 'PENANG',
+                'country' => 'MALAYSIA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'MYPKG',
+                'port' => 'PORT KLANG',
+                'country' => 'MALAYSIA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'VNHPH',
+                'port' => 'HAIPHONG',
+                'country' => 'VIETNAM',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'VNVCA',
+                'port' => 'CAN THO',
+                'country' => 'VIETNAM',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => '',
+                'port' => 'BINH DUONG',
+                'country' => 'VIETNAM',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'VNVUT',
+                'port' => 'VUNG TAU',
+                'country' => 'VIETNAM',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'VNTCT',
+                'port' => 'CAI MEP',
+                'country' => 'VIETNAM',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'THBKK',
+                'port' => 'BANGKOK',
+                'country' => 'THAILAND',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'THLCH',
+                'port' => 'LAEM CHABANG',
+                'country' => 'THAILAND',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'THLKR',
+                'port' => 'LAT KRABANG',
+                'country' => 'THAILAND',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'IDJKT',
+                'port' => 'JAKARTA',
+                'country' => 'INDONESIA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'IDSUB',
+                'port' => 'SURABAYA',
+                'country' => 'INDONESIA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'HKHKG',
+                'port' => 'HONG KONG',
+                'country' => 'HONG KONG',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'TWKHH',
+                'port' => 'KAOHSIUNG',
+                'country' => 'TAIWAN',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'KRICH',
+                'port' => 'INCHEON',
+                'country' => 'SOUTH KOREA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'KRPUS',
+                'port' => 'BUSAN',
+                'country' => 'SOUTH KOREA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'KRKAN',
+                'port' => 'KWANGYANG',
+                'country' => 'SOUTH KOREA',
+                'status' => 'destination',
+            ],
+            [
+                'un_code' => 'SGSIN',
+                'port' => 'SINGAPORE',
+                'country' => 'SINGAPORE',
+                'status' => 'destination',
+            ],
+        ];
+
+        foreach ($ports as $port) {
+            Port::create([
+                'name' => $port['port'],
+                'country_id' => Country::where('name',ucfirst(strtolower($port['country'])))->first()->id,
+                'status' => $port['status'],
+                'un_code' => $port['un_code'],
+            ]);
+        }
+    }
+}

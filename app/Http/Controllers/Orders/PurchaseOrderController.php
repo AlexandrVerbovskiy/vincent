@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Orders;
 
+use App\Services\DompdfService;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -216,143 +217,37 @@ class PurchaseOrderController extends Controller
 
     public function exportToWord(Request $request, PurchaseOrder $purchaseOrder)
     {
-
-//        dd($purchaseOrder->contractTerms->toArray());
-
-        $phpWord = new PhpWord();
-        $today = date("d.m.Y");
-        $section = $phpWord->addSection();
-
-        $headerStyle = ['bold' => true, 'size' => 20];
-        $detailsBoldStyle = ['bold' => true, 'size' => 12];
-        $detailsStyle = ['size' => 12];
-        $detailsCenteredStyle = ['size' => 12, 'align' => Jc::CENTER];
-        $tableStyle = [
-            'borderColor' => '000000',
-            'borderSize' => 6,
-            'cellMargin' => 50,
-            'align' => Jc::CENTER
-        ];
-        $paragraphStyle = [
-            'alignment' => Jc::CENTER
-        ];
-        $cellStyle = ['valign' => 'center'];
-        $sellerName = $purchaseOrder->seller->name ?: "";
-        $poNumber = $purchaseOrder->po_number ?: "";
-        $buyerName = $purchaseOrder->buyer->name ?: "AUSWASTE RECYCLING PTY. LTD";
-        $origin = $purchaseOrder->originCountry->name ?: "";
-        $comodity = $purchaseOrder->commodity->name ?: "";
-        $unitMeasure = $purchaseOrder->unitMeasure->name ?: "";
-        $quantity = $purchaseOrder->quantity ?: "";
-        $currency = $purchaseOrder->currency->code ?: "USD";
-        $price = $purchaseOrder->unit_price ?: "";
-        $incoterm = $purchaseOrder->incoterm ? $purchaseOrder->incoterm->code : "";
-        $portLoading = $purchaseOrder->portLoading->name ?: "";
-        $packing = $purchaseOrder->packing->name ?: "";
-        $payment = $purchaseOrder->payment->name ?: "";
-        $shipmentSchedule = $purchaseOrder->latest_date_shipment ?: "";
-        $loading = $purchaseOrder->loading ?: "";
-        $contactTerms = $purchaseOrder->contractTerms ?: [];
-
-        $section->addText('AUSWASTE RECYCLING PTY. LTD.', $headerStyle, ['align' => Jc::CENTER]);
-        $section->addText('ABN: 18 102 521 460', $detailsBoldStyle, ['align' => Jc::CENTER]);
-        $section->addText('Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA', $detailsBoldStyle, ['align' => Jc::CENTER]);
-        $section->addText('P: 61 7 3345 1288', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText('F: 61 7 3344 1288', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText('operation@auswaste.com.au', $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addLine(['weight' => 1, 'width' => 450, 'height' => 0]);
-        $section->addTextBreak();
-        $section->addText("CONTRACT", $detailsBoldStyle, ['align' => Jc::CENTER]);
-        $section->addText($poNumber, $detailsBoldStyle, ['align' => Jc::END]);
-        $section->addText($today, $detailsBoldStyle, ['align' => Jc::END]);
-        $table = $section->addTable($tableStyle);
-        $cell = $table->addRow()->addCell(5000);
-        $cell->addText('Buyer:', $detailsStyle);
-        $cell->addText($buyerName, $detailsBoldStyle);
-        $cell = $table->addCell(5000);
-        $cell->addText('Seller: ', $detailsStyle);
-        $cell->addText($sellerName, $detailsBoldStyle);
-        $section->addTextBreak();
-        $section->addText("We, $buyerName, confirm that we are ready, willing and able to buy $comodity from
-$sellerName under the following terms and conditions:", $detailsStyle);
-        $section->addTextBreak();
-        $section->addText("• Commodity: $comodity", $detailsStyle);
-        $section->addText("• Quantity: $quantity $unitMeasure", $detailsStyle);
-        $section->addText("• ORIGIN: $origin", $detailsStyle);
-        $section->addText("• Unit price and value: $currency $price/$unitMeasure;", $detailsStyle);
-        $section->addText("• Packing: " . $packing, $detailsStyle);
-        $section->addText("• Payment: " . $payment, $detailsStyle);
-        $section->addText("• Port of Loading: " . $portLoading, $detailsStyle);
-        $section->addText("• Latest date of shipment:: " . $shipmentSchedule, $detailsStyle);
-        $section->addText("• Loading: " . $loading . " " . $unitMeasure . "  per 40'FT. HQ", $detailsStyle);
-        $section->addTextBreak();
-
-        $section->addText("Other Terms:", $detailsStyle);
-        foreach ($contactTerms as $contractTerm) {
-            $section->addText("• $contractTerm->term", $detailsStyle);
-        }
-        $section->addTextBreak(2);
-
-        $table = $section->addTable(['leftFromText' => 1000]);
-
-        $row = $table->addRow();
-        $cell1 = $row->addCell(6000, $cellStyle);
-        $cell1->addText("THE BUYER", $detailsCenteredStyle, $paragraphStyle);
-        $cell2 = $row->addCell(6000, $cellStyle);
-        $cell2->addText("THE SELLER", $detailsCenteredStyle, $paragraphStyle);
-
-        for ($i = 0; $i < 7; $i++) {
-            $row = $table->addRow();
-            $cell1 = $row->addCell(6000, $cellStyle);
-            $cell1->addText("", $detailsCenteredStyle);
-            $cell2 = $row->addCell(6000, $cellStyle);
-            $cell2->addText("", $detailsCenteredStyle);
-        }
-
-        $row = $table->addRow();
-        $cell1 = $row->addCell(6000, $cellStyle);
-        $cell1->addText($buyerName, $detailsCenteredStyle, $paragraphStyle);
-        $cell2 = $row->addCell(6000, $cellStyle);
-        $cell2->addText($sellerName, $detailsCenteredStyle, $paragraphStyle);
-        $section->addTextBreak();
-        $section->addText('Please sign with stamp and return one copy of this contract to operation@auswaste.com.au.', ["bold" => true, 'size' => 11, 'name' => 'Ink Free', 'align' => Jc::CENTER]);
-
         $now = Carbon::now();
 
-        $dateString = $now->format('Y-m-d_H-i-s');
+        $data = [
+            'title' => 'purchase_order',
+            'today' => $now->format("d.m.Y"),
+            'seller' => $purchaseOrder->seller ? $purchaseOrder->seller->name : "",
+            'buyer' => $purchaseOrder->buyer ? $purchaseOrder->buyer->name : "AUSWASTE RECYCLING PTY. LTD",
+            'poNumber' => $purchaseOrder->po_number ?: "",
+            'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
+            'origin' => $purchaseOrder->originCountry ? $purchaseOrder->originCountry->name : "",
+            'unitMeasure' => $purchaseOrder->unitMeasure ? $purchaseOrder->unitMeasure->name: "",
+            'quantity' => $purchaseOrder->quantity ?: "",
+            'currency' => $purchaseOrder->currency ? $purchaseOrder->currency->code : "USD",
+            'unitPrice' => $purchaseOrder->unit_price ?: "",
+            'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name: "",
+            'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name: "",
+            'payment' => $purchaseOrder->payment ?  $purchaseOrder->payment->name : "",
+            'loading' => $purchaseOrder->loading ?: "",
+            'latestShipment' => $purchaseOrder->latest_date_shipment ?: "",
+            'container' => $purchaseOrder->container ?: "",
+            'contractTerms' => $purchaseOrder->contractTerms ?: [],
+        ];
 
-        $fileNameHtml = "purchase_order_" . $dateString;
+        $pdf = PDF::loadView('pdf.purchase_order', $data);
 
-        $writer = IOFactory::createWriter($phpWord, 'HTML');
-//        dd(Storage::path("temp/html/$fileNameHtml.html"));
+        $fileNameHtml = '1' . $now->format('Y-m-d_H-i-s');
 
-        if(!Storage::exists('temp/html')){
-            Storage::makeDirectory('temp/html');
-        }
+        $link = Storage::url("temp/pdf/$fileNameHtml.pdf");;
 
-        $writer->save(Storage::path("temp/html/$fileNameHtml.html"));
+        Storage::put("temp/pdf/$fileNameHtml.pdf", $pdf->output());
 
-        $html = Storage::get("temp/html/$fileNameHtml.html");
-
-        $options = new Options();
-        $options->set('isHtml5ParserEnabled', true); // Enable HTML5 parsing
-        $options->set('isPhpEnabled', true); // Enable PHP code in HTML
-        $options->set('isFontSubsettingEnabled', true);
-
-        $dompdf = new Dompdf();
-
-        $dompdf->loadHtml($html);
-
-        $dompdf->setPaper('A4', 'portrait');
-
-        $dompdf->render();
-
-        Storage::put("temp/pdf/$fileNameHtml.pdf", $dompdf->output());
-
-        $url = Storage::url("temp/pdf/$fileNameHtml.pdf");
-
-        dd($url);
-
-
+        return response()->json(['link' => $link]);
     }
 }

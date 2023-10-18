@@ -6,16 +6,9 @@ export default function usePrinter() {
         let response = await axios.get(link);
 
         if (response.status === 200) {
-            const blob = new Blob([response.data],{ type: "application/pdf" });
+            let link = response.data.link;
 
-            const url = window.URL.createObjectURL(blob);
-
-            const printWindow = window.open(url);
-
-            printWindow.onload = () => {
-                printWindow.print();
-
-            };
+            window.open(link, '_blank');
         }
     };
 
