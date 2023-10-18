@@ -107,23 +107,23 @@
     <div style="margin-top: 35px">
           <div>• B/L INSTRUCTIOIN 提单要求 :</div>
 
-{{--          <div>--}}
-{{--              Shipper:--}}
-{{--              @if($blInstructions->shipper)--}}
-{{--                  {{ $blInstructions->shipper->name }}--}}
-{{--              @endif--}}
-{{--          </div>--}}
-{{--          <div>--}}
-{{--              CONSIGNEE/NOTIFY PARTY :--}}
-{{--              @if($blInstructions->consignee)--}}
-{{--                  {{ $blInstructions->consignee->name }}--}}
-{{--              @endif--}}
-{{--              @if($blInstructions->notify_party)--}}
-{{--                   /{{ $blInstructions->notify_party->name }}--}}
-{{--              @endif--}}
-{{--          </div>--}}
-{{--          <div>BL DESCRIPTION : {{ $blInstructions->description }}</div>--}}
-{{--          <div>HS CODE : {{ $blInstructions->hs_code }}</div>--}}
+          <div>
+              Shipper:
+              @if($blInstructions->shipper)
+                  {{ $blInstructions->shipper->name }}
+              @endif
+          </div>
+          <div>
+              CONSIGNEE/NOTIFY PARTY :
+              @if($blInstructions->consignee)
+                  {{ $blInstructions->consignee->name }}
+              @endif
+              @if($blInstructions->notify_party)
+                   /{{ $blInstructions->notify_party->name }}
+              @endif
+          </div>
+          <div>BL DESCRIPTION : {{ $blInstructions->description }}</div>
+          <div>HS CODE : {{ $blInstructions->hs_code }}</div>
     </div>
 
     {{--  contract terms  --}}
