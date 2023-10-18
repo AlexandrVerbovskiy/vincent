@@ -83,7 +83,7 @@
     </div>
 
     {{--  documents  --}}
-    @if($documents)
+    @if(count($documents) >= 1)
         <div style="margin-top: 35px">
             <div>• Documents 文档要求 :</div>
             @foreach($documents as $index => $document )

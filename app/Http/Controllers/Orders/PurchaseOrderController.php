@@ -237,7 +237,7 @@ class PurchaseOrderController extends Controller
             'loading' => $purchaseOrder->loading ?: "",
             'latestShipment' => $purchaseOrder->latest_date_shipment ?: "",
             'container' => $purchaseOrder->container ?: "",
-            'contractTerms' => $purchaseOrder->contractTerms ?: [],
+            'contractTerms' => $purchaseOrder->contractTerms ?: null,
         ];
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);

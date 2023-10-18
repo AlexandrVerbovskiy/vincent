@@ -79,12 +79,15 @@
     </div>
 
     {{--  other terms  --}}
-    <div style="margin-top: 35px">
-        <div>Other Terms:</div>
-        @foreach($contractTerms as $contractTerm)
-            <div style="margin-top: 10px">{{ $contractTerm->term }}</div>
-        @endforeach
-    </div>
+    @if($contractTerms)
+        <div style="margin-top: 35px">
+            <div>Other Terms:</div>
+            @foreach($contractTerms as $contractTerm)
+                <div style="margin-top: 10px">{{ $contractTerm->term }}</div>
+            @endforeach
+        </div>
+    @endif
+
     {{-- footer --}}
     <div style="margin-top: 35px">
         <table style="width: 100%">
