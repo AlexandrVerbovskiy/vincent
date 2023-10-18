@@ -95,6 +95,7 @@
         <div style="margin-top: 35px">
             <div>• Sellers BANK DETAILS 银行资料 :</div>
 
+
             <div style="margin-top: 10px;margin-left: 15px">{{ $sellerBank->title }}</div>
             <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
             <div style="margin-left: 15px">USD A/C NO. : {{ $sellerBank->account_number }}</div>
