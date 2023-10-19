@@ -6,6 +6,7 @@ use App\Models\Country;
 use App\Models\Port;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PortsSeeder extends Seeder
 {
@@ -14,6 +15,8 @@ class PortsSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('ports')->truncate();
+
         $ports = [
             [
                 'un_code' => 'AUSYD',

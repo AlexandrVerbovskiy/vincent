@@ -31,7 +31,7 @@ class PartiesSeeder extends Seeder
         ];
 
         $buyer = Party::create($buyer);
-        $buyer->streets->detach();
+        $buyer->streets()->detach();
         $buyer->attachStreets('Suite 1 88 McCullough Street');
         $buyer->types()->attach(1);
 
