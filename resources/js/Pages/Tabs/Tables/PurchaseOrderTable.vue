@@ -17,7 +17,6 @@ import CreatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseO
 import OperationPurchaseOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPurchaseOrderModal.vue";
 
 const headers = [
-    {text: "Heading", value: "heading", sortable: true},
     {text: "PO Number", value: "po_number", sortable: true},
     {text: "Contract Date", value: "contract_date", sortable: true},
     {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name'},
@@ -42,7 +41,6 @@ const headers = [
 ];
 
 const searchItems = [
-    {name: 'Heading', value: 'purchase_orders.heading'},
     {name: 'Contract Date', value: 'purchase_orders.contract_number'},
     {name: 'Buyer', value: 'buyer.name'},
     {name: 'Seller', value: 'seller.name'},

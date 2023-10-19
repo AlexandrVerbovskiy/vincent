@@ -74,7 +74,6 @@ class PurchaseOrderController extends Controller
 
         DB::transaction(function () use ($request, $noteId) {
             $purchaseOrder = PurchaseOrder::create([
-                'heading' => $request->validated('heading'),
                 'po_number' => $request->validated('po_number'),
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
@@ -154,7 +153,6 @@ class PurchaseOrderController extends Controller
             }
 
             $purchaseOrder = PurchaseOrder::create([
-                'heading' => $request->validated('heading'),
                 'po_number' => $request->validated('po_number'),
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),

@@ -77,8 +77,7 @@ class SaleOrderController extends Controller
             }
 
             $saleOrder = SaleOrder::create([
-                'heading' => $request->validated('heading'),
-                'title' => $request->validated('heading'),
+                'title' => $request->validated('title'),
                 'contract_number' => $request->validated('contract_number'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
@@ -160,8 +159,7 @@ class SaleOrderController extends Controller
             $note->save();
 
             $saleOrder->update([
-                'heading' => $request->validated('heading'),
-                'title' => $request->validated('heading'),
+                'title' => $request->validated('title'),
                 'contract_number' => $request->validated('contract_number'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),

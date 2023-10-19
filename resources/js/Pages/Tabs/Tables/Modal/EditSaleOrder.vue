@@ -55,7 +55,6 @@ const props = defineProps({
 const dialog = ref(false);
 
 let form = useForm({
-    heading: null,
     title: null,
     contract_number: null,
     buyer: null,
@@ -156,7 +155,6 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        form.heading = props.item.heading;
         form.title = props.item.title;
         form.contract_number = props.item.contract_number;
         form.buyer = props.item.buyer;
@@ -286,15 +284,6 @@ watch(() => form.bl_instructions.notify_party, (value) => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
-                        <!-- Heading -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.heading"
-                            :error="form.errors.heading"
-                        >
-                            Heading
-                        </UInput>
-
                         <!-- Title -->
                         <UInput
                             class="col-sm-4"

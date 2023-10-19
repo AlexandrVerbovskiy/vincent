@@ -15,7 +15,6 @@ import CreateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/Cre
 import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationSaleOrderModal.vue";
 
 const headers = [
-    {text: "Heading", value: "heading", sortable: true},
     {text: "Title", value: "title", sortable: true},
     {text: "Contract Number", value: "contract_number", sortable: true},
     {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name'},
@@ -44,7 +43,6 @@ const headers = [
 ];
 
 const searchItems = [
-    {name: 'Heading', value: 'sale_orders.heading'},
     {name: 'Title', value: 'sale_orders.title'},
     {name: 'Contract Number', value: 'sale_orders.contract_number'},
     {name: 'Buyer', value: 'buyer.name'},

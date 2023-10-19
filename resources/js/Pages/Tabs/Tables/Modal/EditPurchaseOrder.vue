@@ -61,7 +61,6 @@ const props = defineProps({
 const dialog = ref(false);
 
 let form = useForm({
-    heading: null,
     po_number: null,
     contract_date: null,
     buyer: null,
@@ -140,9 +139,8 @@ const close = () => {
 }
 
 const prepareForm = () => {
-    if (props.item.heading) {
+    if (props.item) {
 
-        form.heading = props.item.heading;
         form.po_number = props.item.po_number;
         form.contract_date = props.item.contract_date;
         form.buyer = props.item.buyer;
@@ -214,15 +212,6 @@ const updateAttachment = (attachment) => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
-                        <!-- Heading -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.heading"
-                            :error="form.errors.heading"
-                        >
-                            Heading
-                        </UInput>
-
                         <!-- PO Number -->
                         <UInput
                             class="col-sm-4"

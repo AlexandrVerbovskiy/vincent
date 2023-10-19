@@ -15,5 +15,6 @@ class ReSeeder extends Seeder
         $this->call(PartiesSeeder::class);
         $this->call(SaleOrdersSeeder::class);
         $this->call(PurchaseOrdersSeeder::class);
+        $this->call(ShipmentsSeeder::class);
     }
 }

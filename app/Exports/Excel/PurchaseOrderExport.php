@@ -31,7 +31,6 @@ class PurchaseOrderExport implements FromCollection, WithHeadings, WithMapping
     {
         // Заголовки для столбцов в Excel
         return [
-            'HEADING',
             'PO NUMBER',
             'CONTRACT DATE',
             'BUYER',
@@ -64,7 +63,6 @@ class PurchaseOrderExport implements FromCollection, WithHeadings, WithMapping
         }
 
         return [
-            $model->heading,
             $model->po_number,
             $model->contract_date,
             $model->buyer ? $model->buyer->name : '',

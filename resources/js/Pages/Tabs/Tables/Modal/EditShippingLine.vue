@@ -9,12 +9,15 @@ import useCurrencies from "@/Components/composables/currencies.js";
 import useCountries from "@/Components/composables/countries.js";
 import useCommodities from "@/Components/composables/commodities.js";
 import useModels from "@/Components/composables/models.js";
+import UInput from "@/Components/Form/UInput.vue";
+import UCombobox from "@/Components/Form/UCombobox.vue";
+import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const {models, getModels} = useModels();
 
-const rateStartDate = computed(() => form.rate_information.rate_start_date);
+const rateStartDate = computed(() => form.rate_start_date);
 
 const props = defineProps({
     item: {
@@ -63,6 +66,25 @@ const dialog = ref(false);
 const shippingCompany = ref(null);
 
 const form = useForm({
+    rate_start_date: '',
+    rate_end_date: '',
+    quote_contract_reference: '',
+    routing_party: '',
+    origin_country: null,
+    load_port_code: '',
+    load_port_name: '',
+    transshipment_port_code: '',
+    transshipment_port_name: '',
+    destination_port_code: '',
+    destination_country: null,
+    free_time_port_of_loading: '',
+    commodity: null,
+    container_size: '',
+    container_type: '',
+    rate_types: '',
+    per_container_shipment: '',
+    currency: null,
+    amount: '',
     shipping_company: {
         id: '',
         code: '',
@@ -71,28 +93,6 @@ const form = useForm({
         phone: '',
         description: '',
     },
-    rate_information: {
-        id: '',
-        rate_start_date: '',
-        rate_end_date: '',
-        quote_contract_reference: '',
-        routing_party: '',
-        origin_country: null,
-        load_port_code: '',
-        load_port_name: '',
-        transshipment_port_code: '',
-        transshipment_port_name: '',
-        destination_port_code: '',
-        destination_country: null,
-        free_time_port_of_loading: '',
-        commodity: null,
-        container_size: '',
-        container_type: '',
-        rate_types: '',
-        per_container_shipment: '',
-        currency: null,
-        amount: '',
-    }
 });
 
 const submit = () => {
@@ -138,38 +138,34 @@ const close = () => {
 const prepareForm = () => {
 
     if (props.item) {
-        // Shipping Line
+        form.rate_start_date = props.item.rate_start_date;
+        form.rate_end_date = props.item.rate_end_date;
+        form.quote_contract_reference = props.item.quote_contract_reference;
+        form.routing_party = props.item.routing_party;
+        form.origin_country = props.item.origin_country;
+        form.load_port_code = props.item.load_port_code;
+        form.load_port_name = props.item.load_port_name;
+        form.transshipment_port_code = props.item.transshipment_port_code;
+        form.transshipment_port_name = props.item.transshipment_port_name;
+        form.destination_port_code = props.item.destination_port_code;
+        form.destination_country = props.item.destination_country;
+        form.free_time_port_of_loading = props.item.free_time_port_of_loading;
+        form.container_size = props.item.container_size;
+        form.container_type = props.item.container_type;
+        form.rate_types = props.item.rate_types;
+        form.per_container_shipment = props.item.per_container_shipment;
+        form.currency = props.item.currency;
+        form.amount = props.item.amount;
+
+        form.commodity = props.item.commodity;
+
+        // Shipping Line CMP
         if (props.item.shipping_company) {
             form.shipping_company.code = props.item.shipping_company.code;
             shippingCompany.value = props.item.shipping_company;
             form.shipping_company.email = props.item.shipping_company.email;
             form.shipping_company.phone = props.item.shipping_company.phone;
             form.shipping_company.description = props.item.shipping_company.description;
-        }
-
-        // Rate information
-        if (props.item.rate_information) {
-            form.rate_information.id = props.item.rate_information.id;
-            form.rate_information.rate_start_date = props.item.rate_information.rate_start_date;
-            form.rate_information.rate_end_date = props.item.rate_information.rate_end_date;
-            form.rate_information.quote_contract_reference = props.item.rate_information.quote_contract_reference;
-            form.rate_information.routing_party = props.item.rate_information.routing_party;
-            form.rate_information.origin_country = props.item.rate_information.origin_country;
-            form.rate_information.load_port_code = props.item.rate_information.load_port_code;
-            form.rate_information.load_port_name = props.item.rate_information.load_port_name;
-            form.rate_information.transshipment_port_code = props.item.rate_information.transshipment_port_code;
-            form.rate_information.transshipment_port_name = props.item.rate_information.transshipment_port_name;
-            form.rate_information.destination_port_code = props.item.rate_information.destination_port_code;
-            form.rate_information.destination_country = props.item.rate_information.destination_country;
-            form.rate_information.free_time_port_of_loading = props.item.rate_information.free_time_port_of_loading;
-            form.rate_information.container_size = props.item.rate_information.container_size;
-            form.rate_information.container_type = props.item.rate_information.container_type;
-            form.rate_information.rate_types = props.item.rate_information.rate_types;
-            form.rate_information.per_container_shipment = props.item.rate_information.per_container_shipment;
-            form.rate_information.currency = props.item.rate_information.currency;
-            form.rate_information.amount = props.item.rate_information.amount;
-
-            form.rate_information.commodity = props.item.rate_information.commodity.name;
         }
     }
 }
@@ -201,7 +197,7 @@ watch(shippingCompany, (value) => {
 })
 
 watch(rateStartDate, (value) => {
-    form.rate_information.rate_end_date = value;
+    form.rate_end_date = value;
 });
 
 
@@ -241,81 +237,51 @@ watch(rateStartDate, (value) => {
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
                         <!-- Shipping Line Code -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Shipping Line Code</label>
-                            <input
-                                v-model="form.shipping_company.code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Shipping Line Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['shipping_company.code']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.shipping_company.code"
+                            :error="form.errors['shipping_company.code']"
+                        >
+                            Shipping Line Code
+                        </UInput>
+
                         <!-- Shipping Line Name -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Shipping Line Name</label>
-                            <v-combobox
-                                class="nifty-autocomplete"
-                                v-model="shippingCompany"
-                                :items="models.shipping_companies"
-                                item-title="name"
-                                item-value="name"
-                                variant="outlined"
-                                hide-details
-                                hide-selected
-                                :clearable="true"
-                            ></v-combobox>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['shipping_company.name']"
-                            />
-                        </div>
+                        <UCombobox
+                            class="col-sm-6"
+                            v-model="shippingCompany"
+                            :items="models.shipping_companies"
+                            :error="form.errors['shipping_company.name']"
+                        >
+                            Shipping Line Name
+                        </UCombobox>
+
                         <!-- Email -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Email</label>
-                            <input
-                                v-model="form.shipping_company.email"
-                                type="email"
-                                class="form-control"
-                                placeholder="Email"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['shipping_company.email']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.shipping_company.email"
+                            :type="'email'"
+                            :error="form.errors['shipping_company.email']"
+                        >
+                            Email
+                        </UInput>
+
                         <!-- Phone -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Phone</label>
-                            <input
-                                v-model="form.shipping_company.phone"
-                                type="text"
-                                class="form-control"
-                                placeholder="Phone"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['shipping_company.phone']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.shipping_company.phone"
+                            :error="form.errors['shipping_company.phone']"
+                        >
+                            Phone
+                        </UInput>
+
                         <!-- Description -->
-                        <div class="col-sm-12">
-                            <label class="form-input-label">Description</label>
-                            <textarea
-                                style="min-height: 200px"
-                                v-model="form.shipping_company.description"
-                                type="text"
-                                class="form-control"
-                                placeholder="Description"
-                            ></textarea>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['shipping_company.description']"
-                            />
-                        </div>
+                        <UInput
+                            v-model="form.shipping_company.description"
+                            :type="'textarea'"
+                            :error="form.errors['shipping_company.description']"
+                        >
+                            Description
+                        </UInput>
 
                         <hr>
                         <div class="item-header">Rate Information</div>
@@ -324,7 +290,7 @@ watch(rateStartDate, (value) => {
                         <div class="col-sm-6">
                             <label class="form-input-label">Rate Start Date</label>
                             <vue-date-picker
-                                v-model="form.rate_information.rate_start_date"
+                                v-model="form.rate_start_date"
                                 week-numbers="iso"
                                 teleport-center
                                 :enable-time-picker="false"
@@ -335,129 +301,110 @@ watch(rateStartDate, (value) => {
                         <div class="col-sm-6">
                             <label class="form-input-label">Rate End Date</label>
                             <vue-date-picker
-                                v-model="form.rate_information.rate_end_date"
+                                v-model="form.rate_end_date"
                                 week-numbers="iso"
                                 teleport-center
-                                :min-date="form.rate_information.rate_start_date"
+                                :min-date="form.rate_start_date"
                                 :enable-time-picker="false"
                             ></vue-date-picker>
                         </div>
 
                         <!-- Quote Contract Reference -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Quote Contract Reference</label>
-                            <input
-                                v-model="form.rate_information.quote_contract_reference"
-                                type="text"
-                                class="form-control"
-                                placeholder="Quote Contract Reference"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['rate_information.quote_contract_reference']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.quote_contract_reference"
+                            :error="form.errors.quote_contract_reference"
+                        >
+                            Quote Contract Reference
+                        </UInput>
+
                         <!-- Routing Party -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Routing Party</label>
-                            <input
-                                v-model="form.rate_information.routing_party"
-                                type="text"
-                                class="form-control"
-                                placeholder="Routing Party"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['rate_information.routing_party']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.routing_party"
+                            :error="form.errors.routing_party"
+                        >
+                            Routing Party
+                        </UInput>
+
                         <!-- Origin Country -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Origin Country</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="form.rate_information.origin_country"
-                                :items="models.countries"
-                                item-title="name"
-                                item-value="name"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['rate_information.origin_country']"
-                            />
-                        </div>
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.countries"
+                            v-model="form.origin_country"
+                            :error="form.errors.origin_country"
+                        >
+                            Origin Country
+                        </UAutocomplete>
+
                         <!-- Load Port Code -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Load Port Code</label>
                             <input
-                                v-model="form.rate_information.load_port_code"
+                                v-model="form.load_port_code"
                                 type="text"
                                 class="form-control"
                                 placeholder="Load Port Code"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.load_port_code']"
+                                :message="form.errors.load_port_code"
                             />
                         </div>
                         <!-- Load Port Name -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Load Port Name</label>
                             <input
-                                v-model="form.rate_information.load_port_name"
+                                v-model="form.load_port_name"
                                 type="text"
                                 class="form-control"
                                 placeholder="Load Port Name"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.load_port_name']"
+                                :message="form.errors.load_port_name"
                             />
                         </div>
                         <!-- Transshipment Port Code -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Transshipment Port Code</label>
                             <input
-                                v-model="form.rate_information.transshipment_port_code"
+                                v-model="form.transshipment_port_code"
                                 type="text"
                                 class="form-control"
                                 placeholder="Transshipment Port Code"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.transshipment_port_code']"
+                                :message="form.errors.transshipment_port_code"
                             />
                         </div>
                         <!-- Transshipment Port Name -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Transshipment Port Name</label>
                             <input
-                                v-model="form.rate_information.transshipment_port_name"
+                                v-model="form.transshipment_port_name"
                                 type="text"
                                 class="form-control"
                                 placeholder="Transshipment Port Name"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.transshipment_port_name']"
+                                :message="form.errors.transshipment_port_name"
                             />
                         </div>
                         <!-- Destination Port Code -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Destination Port Code</label>
                             <input
-                                v-model="form.rate_information.destination_port_code"
+                                v-model="form.destination_port_code"
                                 type="text"
                                 class="form-control"
                                 placeholder="Destination Port Code"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.destination_port_code']"
+                                :message="form.errors.destination_port_code"
                             />
                         </div>
                         <!-- Destination Country -->
@@ -465,7 +412,7 @@ watch(rateStartDate, (value) => {
                             <label class="form-input-label">Destination Country</label>
                             <v-autocomplete
                                 class="nifty-autocomplete"
-                                v-model="form.rate_information.destination_country"
+                                v-model="form.destination_country"
                                 :items="models.countries"
                                 item-title="name"
                                 item-value="name"
@@ -476,21 +423,21 @@ watch(rateStartDate, (value) => {
                             ></v-autocomplete>
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.destination_country']"
+                                :message="form.errors.destination_country"
                             />
                         </div>
                         <!-- Free Time Port of Loading -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Free Time Port of Loading</label>
                             <input
-                                v-model="form.rate_information.free_time_port_of_loading"
+                                v-model="form.free_time_port_of_loading"
                                 type="text"
                                 class="form-control"
                                 placeholder="Free Time Port of Loading"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.free_time_port_of_loading']"
+                                :message="form.errors.free_time_port_of_loading"
                             />
                         </div>
                         <!-- Commodity -->
@@ -498,7 +445,7 @@ watch(rateStartDate, (value) => {
                             <label class="form-input-label">Commodity</label>
                             <v-combobox
                                 class="nifty-autocomplete"
-                                v-model="form.rate_information.commodity"
+                                v-model="form.commodity"
                                 :items="models.commodities"
                                 item-title="name"
                                 item-value="name"
@@ -510,62 +457,62 @@ watch(rateStartDate, (value) => {
                             ></v-combobox>
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.commodity']"
+                                :message="form.errors.commodity"
                             />
                         </div>
                         <!-- Container Size -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Container Size</label>
                             <input
-                                v-model="form.rate_information.container_size"
+                                v-model="form.container_size"
                                 type="text"
                                 class="form-control"
                                 placeholder="Container Size"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.container_size']"
+                                :message="form.errors.container_size"
                             />
                         </div>
                         <!-- Container Type -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Container Type</label>
                             <input
-                                v-model="form.rate_information.container_type"
+                                v-model="form.container_type"
                                 type="text"
                                 class="form-control"
                                 placeholder="Container Type"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.container_type']"
+                                :message="form.errors.container_type"
                             />
                         </div>
                         <!-- Rate Types -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Rate Types</label>
                             <input
-                                v-model="form.rate_information.rate_types"
+                                v-model="form.rate_types"
                                 type="text"
                                 class="form-control"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.rate_types']"
+                                :message="form.errors.rate_types"
                             />
                         </div>
                         <!-- Per Container Shipment -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Per Container Shipment</label>
                             <input
-                                v-model="form.rate_information.per_container_shipment"
+                                v-model="form.per_container_shipment"
                                 type="text"
                                 class="form-control"
                                 placeholder="Per Container Shipment"
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.per_container_shipment']"
+                                :message="form.errors.per_container_shipment"
                             />
                         </div>
                         <!-- Currency -->
@@ -573,7 +520,7 @@ watch(rateStartDate, (value) => {
                             <label class="form-input-label">Currency</label>
                             <v-autocomplete
                                 class="nifty-autocomplete"
-                                v-model="form.rate_information.currency"
+                                v-model="form.currency"
                                 :items="models.currencies"
                                 item-title="code"
                                 item-value="code"
@@ -584,14 +531,14 @@ watch(rateStartDate, (value) => {
                             ></v-autocomplete>
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.currency']"
+                                :message="form.errors.currency"
                             />
                         </div>
                         <!-- Amount -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Amount</label>
                             <input
-                                v-model="form.rate_information.amount"
+                                v-model="form.amount"
                                 type="number"
                                 step="1"
                                 class="form-control"
@@ -599,7 +546,7 @@ watch(rateStartDate, (value) => {
                             >
                             <InputError
                                 class="mt-2"
-                                :message="form.errors['rate_information.amount']"
+                                :message="form.errors.amount"
                             />
                         </div>
                         <hr>

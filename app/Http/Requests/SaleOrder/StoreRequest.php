@@ -22,7 +22,6 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'heading' => ['required','string'],
             'title' => ['required','string'],
             'contract_number' => ['string','nullable'],
             'buyer' => ['required','array'],

@@ -55,11 +55,6 @@ class ShippingLineQuoteController extends Controller
         $data = $request->validated();
 
         DB::transaction(function () use ($request, $data) {
-            $data['rate_information']['commodity_id'] = Commodity::firstOrCreate([
-                'name' => $request->validated('rate_information.commodity'),
-            ])->id;
-
-            $data['rate_information_id'] = RateInformation::create($data['rate_information'])->id;
             $data['shipping_company_id'] = ShippingCompany::firstOrCreate($request->validated(['shipping_company']))->id;
 
             ShippingLineQuote::create($data);
@@ -92,17 +87,6 @@ class ShippingLineQuoteController extends Controller
         $data = $request->validated();
 
         DB::transaction(function () use ($shippingLine, $data, $request) {
-            $data['rate_information']['commodity_id'] = Commodity::updateOrCreate([
-                'name' => $data['rate_information']['commodity'],
-            ])->id;
-
-            $data['rate_information_id'] = RateInformation::updateOrCreate(
-                [
-                    'id' => $data['rate_information']['id'],
-                ],
-                $data['rate_information']
-            )->id;
-
             $data['shipping_company_id'] = ShippingCompany::updateOrCreate(
                 [
                     'id' => $data['shipping_company']['id'],

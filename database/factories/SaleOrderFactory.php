@@ -27,7 +27,6 @@ class SaleOrderFactory extends Factory
     public function definition(): array
     {
         return [
-            'heading' => $this->faker->sentence,
             'title' => $this->faker->sentence,
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => function () {
