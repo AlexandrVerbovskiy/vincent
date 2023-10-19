@@ -201,12 +201,6 @@ class PortsSeeder extends Seeder
                 'status' => 'destination',
             ],
             [
-                'un_code' => 'KRKAN',
-                'port' => 'KWANGYANG',
-                'country' => 'SOUTH KOREA',
-                'status' => 'destination',
-            ],
-            [
                 'un_code' => 'SGSIN',
                 'port' => 'SINGAPORE',
                 'country' => 'SINGAPORE',
