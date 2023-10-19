@@ -27,7 +27,6 @@ class PurchaseOrderFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->sentence,
             'po_number' => $this->faker->word,
             'contract_date' => $this->faker->date,
             'buyer_id' => Party::inRandomOrder()->first()->id,
