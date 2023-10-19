@@ -58,6 +58,7 @@ const dialog = ref(false);
 let form = useForm({
     booking_number: null,
     shipping_line_quote: null,
+    shipping_company: null,
     container: null,
     containers_number: null,
     booking_status: null,
@@ -119,6 +120,7 @@ const put = () => {
 const open = () => {
     getModels([
         'ShippingCompany',
+        'ShippingLineQuote',
         'Container',
         'Commodity',
         'Country',
@@ -165,15 +167,15 @@ const prepareForm = () => {
         form.consignee = '';
         form.notify_party = '';
 
-        if (props.item.empty_depot){
+        if (props.item.empty_depot) {
             form.empty_depot = props.item.empty_depot.name;
         }
 
-        if (props.item.container){
+        if (props.item.container) {
             form.container = props.item.container.name;
         }
 
-        if (props.item.shipping_line_quote){
+        if (props.item.shipping_line_quote) {
             form.shipping_line_quote = props.item.shipping_line_quote;
         }
     }
@@ -182,6 +184,10 @@ const prepareForm = () => {
 const updateETA = (value) => {
     form.ETA = value;
 }
+
+watch(() => form, (newValue) => {
+    console.log(newValue)
+})
 </script>
 
 <template>
@@ -225,15 +231,14 @@ const updateETA = (value) => {
                             Booking Number
                         </UInput>
 
-                        <!--                        &lt;!&ndash; Shipping Line Company &ndash;&gt;-->
-                        <!--                        <UAutocomplete-->
-                        <!--                            class="col-sm-4"-->
-                        <!--                            :items="models.shipping_companies"-->
-                        <!--                            v-model="form.shipping_line_quote"-->
-                        <!--                            :error="form.errors.shipping_line_quote"-->
-                        <!--                        >-->
-                        <!--                            Shipping Line Quote-->
-                        <!--                        </UAutocomplete>-->
+                        <!-- Shipping Company -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.shipping_companies"
+                            v-model="form.shipping_company"
+                        >
+                            Shipping Company
+                        </UAutocomplete>
 
                         <!-- Container -->
                         <UAutocomplete
@@ -249,7 +254,6 @@ const updateETA = (value) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.containers_number"
-                            :type="'number'"
                             :error="form.errors.containers_number"
                         >
                             Containers Number
@@ -409,6 +413,16 @@ const updateETA = (value) => {
                         </UDatePicker>
 
                         <hr>
+
+                        <UAutocomplete
+                            :items="models.shipping_line_quotes"
+                            :item-title="'amount'"
+                        >
+                            Rate
+                        </UAutocomplete>
+
+                        <hr>
+
                         <!-- ETA -->
                         <ETAInputComponent
                             @update-item="updateETA"
