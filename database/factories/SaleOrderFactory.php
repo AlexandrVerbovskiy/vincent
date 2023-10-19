@@ -7,6 +7,7 @@ use App\Models\Container;
 use App\Models\Currency;
 use App\Models\Incoterm;
 use App\Models\Packing;
+use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
@@ -30,15 +31,9 @@ class SaleOrderFactory extends Factory
         return [
             'title' => $this->faker->sentence,
             'contract_number' => $this->faker->unique()->randomNumber(6),
-            'buyer_id' => function () {
-                return PartyFactory::new()->create()->id;
-            },
-            'seller_id' => function () {
-                return PartyFactory::new()->create()->id;
-            },
-            'commodity_id' => function () {
-                return CommodityFactory::new()->create()->id;
-            },
+            'buyer_id' => Party::inRandomOrder()->first()->id,
+            'seller_id' => Party::inRandomOrder()->first()->id,
+            'commodity_id' => Party::inRandomOrder()->first()->id,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => function () {
