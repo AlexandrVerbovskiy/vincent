@@ -27,7 +27,6 @@ class SaleOrder extends Model
         'payment_term_id',
         'seller_bank_id',
         'note_id',
-        'created_at',
         'updated_at',
     ];
 

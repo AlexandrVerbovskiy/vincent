@@ -43,8 +43,6 @@ class PartyFactory extends Factory
     public function configure()
     {
         return $this->afterCreating(function (Party $party) {
-            $times = rand(1, 2);
-
             $type = Type::whereIn('title', [
                 'buyer',
                 'consignee',
@@ -54,11 +52,7 @@ class PartyFactory extends Factory
 
             $party->types()->attach($type);
 
-            for ($i = 1; $i <= $times; $i++) {
-                $numberOfStreets = rand(1, 20);
-                $street = Street::find($numberOfStreets);
-                $party->streets()->attach($street->id);
-            }
+            $party->streets()->attach(Street::factory()->create()->id);
         });
     }
 }

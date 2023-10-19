@@ -218,12 +218,13 @@ class PurchaseOrderController extends Controller
     public function exportToWord(Request $request, PurchaseOrder $purchaseOrder)
     {
         $now = Carbon::now();
+        $date = Carbon::create($purchaseOrder->contract_date);
 
         $data = [
             'title' => 'purchase_order',
-            'today' => $now->format("d.m.Y"),
-            'seller' => $purchaseOrder->seller ? $purchaseOrder->seller->name : "",
-            'buyer' => $purchaseOrder->buyer ? $purchaseOrder->buyer->name : "AUSWASTE RECYCLING PTY. LTD",
+            'date' => $date->format("d.m.Y"),
+            'seller' => $purchaseOrder->seller ?: null,
+            'buyer' => $purchaseOrder->buyer ? : null,
             'poNumber' => $purchaseOrder->po_number ?: "",
             'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
             'origin' => $purchaseOrder->originCountry ? $purchaseOrder->originCountry->name : "",
@@ -242,11 +243,12 @@ class PurchaseOrderController extends Controller
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);
 
-        $fileNameHtml = '1' . $now->format('Y-m-d_H-i-s');
+        $fileNameHtml = 'purchase_order_' . $now->format('Y-m-d_H-i-s');
+        $filePath = "temp/pdf/$fileNameHtml.pdf";
 
-        $link = Storage::url("temp/pdf/$fileNameHtml.pdf");;
+        $link = Storage::url($filePath);
 
-        Storage::put("temp/pdf/$fileNameHtml.pdf", $pdf->output());
+        Storage::put($filePath, $pdf->output());
 
         return response()->json(['link' => $link]);
     }

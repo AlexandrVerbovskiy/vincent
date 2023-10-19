@@ -37,7 +37,7 @@
             </div>
             <div style="font-weight: bold;margin-top: 25px">
                 <div>CONTRACT NO.: {{ $contractNumber }}</div>
-                <div>DATE: {{ $today }}</div>
+                <div>DATE: {{ $date }}</div>
             </div>
         </div>
     </div>
@@ -51,8 +51,26 @@
             </tr>
 
             <tr style="width: 50%; text-align: center">
-                <td>{{ $buyer }}</td>
-                <td>{{ $seller }}</td>
+                <td>
+                    @if($buyer)
+                        <div>{{ $buyer->name }}</div>
+                        @foreach($buyer->streets as $street)
+                            <div>{{ $street->name }} , {{$buyer->city->name}}</div>
+                        @endforeach
+                        <div>{{ $buyer->country->name }}</div>
+
+                    @endif
+                </td>
+                <td>
+                    @if($seller)
+                        <div>{{ $seller->name }}</div>
+                        @foreach($seller->streets as $street)
+                            <div>{{ $seller->name }}</div>
+                        @endforeach
+                        <div>{{ $seller->country->name }}</div>
+
+                    @endif
+                </td>
             </tr>
         </table>
     </div>
@@ -148,8 +166,16 @@
         </tr>
 
         <tr style="width: 50%; text-align: center">
-            <td>{{ $buyer }}</td>
-            <td>{{ $seller }}</td>
+            @if($buyer)
+                <td>{{ $buyer->name }}</td>
+            @else
+                <td>AUSWASTE RECYCLING PTY. LTD</td>
+            @endif
+
+            @if($seller)
+                <td>{{ $seller->name }}</td>
+
+            @endif
         </tr>
     </table>
 </body>

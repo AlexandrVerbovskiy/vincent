@@ -53,14 +53,6 @@ class SaleOrderController extends Controller
         $saleOrders = SaleOrder::getAllWithFilter($request->validated())
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
-//        $saleOrdersJson = $saleOrders->toJson();
-//
-//        // Define the file path where you want to save the JSON data
-//        $filePath = storage_path('app/sale_orders.json');
-//
-//        // Save the JSON data to a file
-//        file_put_contents($filePath, $saleOrdersJson);
-
         return response()->json($saleOrders);
     }
 
@@ -235,25 +227,26 @@ class SaleOrderController extends Controller
     public function exportToWord(Request $request, SaleOrder $saleOrder)
     {
         $now = Carbon::now();
+        $date = Carbon::create($saleOrder->created_at);
 
         $data = [
             'title' => 'sale_order',
-            'today' => $now->format("d.m.Y"),
+            'date' => $date->format("d.m.Y"),
             'contractNumber' => $saleOrder->contract_number ?: "",
-            'seller' => $saleOrder->seller ? $saleOrder->seller->name : "",
+            'seller' => $saleOrder->seller ?: null,
+            'buyer' => $saleOrder->buyer ?: null,
             'sellerBank' => $saleOrder->sallerBank ?: null,
-            'buyer' => $saleOrder->buyer ? $saleOrder->buyer->name : "AUSWASTE RECYCLING PTY. LTD",
             'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
             'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
-            'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name: "",
+            'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name : "",
             'quantity' => $saleOrder->quantity ?: "",
             'currency' => $saleOrder->currency ? $saleOrder->currency->code : "USD",
             'unitPrice' => $saleOrder->unit_price ?: "",
             'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
-            'packing' => $saleOrder->packing ? $saleOrder->packing->name: "",
+            'packing' => $saleOrder->packing ? $saleOrder->packing->name : "",
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
             'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
-            'payment' => $saleOrder->payment ?  $saleOrder->payment->name : "",
+            'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
             'shipmentSchedule' => $saleOrder->shipment_schedule ?: "",
             'loading' => $saleOrder->loading ?: "",
             'paymentTerm' => $saleOrder->paymentTerm ? $saleOrder->paymentTerm->name : "",
@@ -264,11 +257,12 @@ class SaleOrderController extends Controller
 
         $pdf = PDF::loadView('pdf.sale_order', $data);
 
-        $fileNameHtml = '1' . $now->format('Y-m-d_H-i-s');
+        $fileNameHtml = 'sale_order_' . $now->format('Y-m-d_H-i-s');
+        $filePath = "temp/pdf/$fileNameHtml.pdf";
 
-        $link = Storage::url("temp/pdf/$fileNameHtml.pdf");;
+        $link = Storage::url($filePath);
 
-        Storage::put("temp/pdf/$fileNameHtml.pdf", $pdf->output());
+        Storage::put($filePath, $pdf->output());
 
         return response()->json(['link' => $link]);
     }

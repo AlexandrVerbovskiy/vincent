@@ -248,6 +248,7 @@ const updateAttachment = (attachment) => {
                             v-model="form.buyer"
                             :error="form.errors.buyer"
                             return-object
+                            auto-select-first
                         >
                             Buyer
                         </UAutocomplete>

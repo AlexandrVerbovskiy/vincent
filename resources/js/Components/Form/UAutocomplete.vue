@@ -35,6 +35,10 @@ const props = defineProps({
     hideSelected:{
         type: Boolean,
         default: true,
+    },
+    autoSelectFirst: {
+        type: Boolean,
+        default: false,
     }
 });
 
@@ -46,6 +50,13 @@ watch(value, () => {
 
 watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
+});
+
+// auto-select-first element
+watch(() => props.items, (newItems) => {
+    if (newItems && newItems.length > 0 && props.autoSelectFirst ) {
+        value.value = newItems[0];
+    }
 });
 </script>
 

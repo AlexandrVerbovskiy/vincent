@@ -45,6 +45,27 @@ class PartyController extends Controller
      */
     public function store(StoreRequest $request)
     {
+        $buyer = [
+            "code" => "228",
+            "name" => "Auswaste Recycling Pty Ltd",
+            "city_id" => 2328,
+            "country_id" => 11,
+            "street_names" => "Suite 1 88 McCullough Street",
+            "email" => null,
+            "phone" => null,
+            "fax" => null,
+            "other_information" => null,
+            "sales_term" => null,
+            "post_code" => null,
+            "party_types_id" => 1,
+        ];
+
+        $buyer = Party::create($buyer);
+        $buyer->attachStreets($buyer['street_names']);
+        $buyer->types()->attach(1);
+
+        dd($buyer->toArray());
+
         $data = $request->validated();
         $data['other_information'] = htmlspecialchars($data['other_information']);
 
