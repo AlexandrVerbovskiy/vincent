@@ -9,6 +9,7 @@ use App\Models\Incoterm;
 use App\Models\Packing;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
+use App\Models\Port;
 use App\Models\SellerBank;
 use App\Models\UnitMeasure;
 use Database\Factories\Parties\PartyFactory;
@@ -48,12 +49,8 @@ class SaleOrderFactory extends Factory
             'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
             'total_value' => $this->faker->randomFloat(2, 1000, 10000),
             'contract_value' => $this->faker->randomFloat(2, 10000, 50000),
-            'port_discharge_id' => function () {
-                return PortFactory::new()->create()->id;
-            },
-            'port_destination_id' => function () {
-                return PortFactory::new()->create()->id;
-            },
+            'port_discharge_id' => Port::inRandomOrder()->first()->id,
+            'port_destination_id' => Port::inRandomOrder()->first()->id,
             'incoterm_id' => Incoterm::inRandomOrder()->first()->id,
             'packing_id' => Packing::inRandomOrder()->first()->id,
             'payment_id' => Payment::inRandomOrder()->first()->id,
