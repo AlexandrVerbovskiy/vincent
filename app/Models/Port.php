@@ -13,5 +13,13 @@ class Port extends Model
 
     protected $fillable = [
         'name',
+        'un_code',
+        'status',
+        'country_id',
     ];
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
 }

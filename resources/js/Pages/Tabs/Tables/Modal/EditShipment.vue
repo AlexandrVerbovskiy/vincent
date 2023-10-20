@@ -1,6 +1,6 @@
 <script setup>
 import {inject, ref, watch} from 'vue';
-import {useForm} from "@inertiajs/vue3";
+import {useForm, usePage} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/Form/UInput.vue";
@@ -9,7 +9,7 @@ import UCombobox from "@/Components/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
-import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
+import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -54,6 +54,10 @@ const props = defineProps({
 });
 
 const dialog = ref(false);
+
+const model = ref(models);
+
+const rates = ref([]);
 
 let form = useForm({
     booking_number: null,
@@ -177,6 +181,7 @@ const prepareForm = () => {
 
         if (props.item.shipping_line_quote) {
             form.shipping_line_quote = props.item.shipping_line_quote;
+            form.shipping_company = props.item.shipping_line_quote.shipping_company;
         }
     }
 }
@@ -185,9 +190,72 @@ const updateETA = (value) => {
     form.ETA = value;
 }
 
-watch(() => form, (newValue) => {
-    console.log(newValue)
-})
+const filterRate = (searchCriteria) => {
+    let array = [];
+
+    if (model.value.shipping_line_quotes){
+        array = model.value.shipping_line_quotes;
+    }
+
+    function filterObjects(obj) {
+        return searchCriteria.every(criteria => {
+            if (criteria.key === 'shipping_company') {
+                return obj.shipping_company.name === criteria.value;
+            }
+            return obj[criteria.key] === criteria.value;
+        });
+    }
+
+    return array.filter(filterObjects);
+}
+
+let alertTimer = false;
+
+const show = ref(false);
+
+watch([
+    () => form.shipping_company,
+    () => form.container,
+    () => form.port_loading,
+    () => form.port_destination,
+], (newValue) => {
+    if(alertTimer){
+        clearTimeout(alertTimer);
+    }
+
+    let searchCriteria = [
+        { key: 'container_type', value: form.container },
+        { key: 'load_port_name', value: form.port_loading },
+        { key: 'destination_port_name', value: form.port_destination },
+        { key: 'shipping_company', value: form.shipping_company ? form.shipping_company.name : '' },
+    ];
+
+    let hasNullValue = newValue.some((value) => value === null);
+
+    if (!hasNullValue) {
+        let quotes = filterRate(searchCriteria);
+        if (quotes.length){
+            rates.value = quotes;
+        }else {
+           alertTimer = setTimeout(function (){
+              show.value = true;
+               rates.value = [];
+               form.shipping_line_quote = null;
+           },3500);
+        }
+    }
+});
+
+// watch(models,() => {
+//     let searchCriteria = [
+//         { key: 'container_type', value: form.container },
+//         { key: 'load_port_name', value: form.port_loading },
+//         { key: 'destination_port_name', value: form.port_destination },
+//         { key: 'shipping_company', value: form.shipping_company.name },
+//     ];
+//
+//     rates.value = filterRate(searchCriteria,form.shipping_company);
+// })
 </script>
 
 <template>
@@ -196,6 +264,8 @@ watch(() => form, (newValue) => {
         persistent
         width="80%"
     >
+       <UFlashMessage v-model="show" :message="'There is no any matched quotation found. Please add valid quotation to be used'"/>
+
         <template v-slot:activator="{ props }">
             <button
                 @click="open"
@@ -229,34 +299,6 @@ watch(() => form, (newValue) => {
                             :error="form.errors.booking_number"
                         >
                             Booking Number
-                        </UInput>
-
-                        <!-- Shipping Company -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.shipping_companies"
-                            v-model="form.shipping_company"
-                        >
-                            Shipping Company
-                        </UAutocomplete>
-
-                        <!-- Container -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.containers"
-                            v-model="form.container"
-                            :error="form.errors.container"
-                        >
-                            Container
-                        </UAutocomplete>
-
-                        <!-- Containers Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.containers_number"
-                            :error="form.errors.containers_number"
-                        >
-                            Containers Number
                         </UInput>
 
                         <!-- booking_status -->
@@ -296,6 +338,36 @@ watch(() => form, (newValue) => {
                             Origin Place
                         </UAutocomplete>
 
+                        <!-- Shipping Company -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.shipping_companies"
+                            v-model="form.shipping_company"
+                            :error="form.errors.shipping_company"
+                            return-object
+                        >
+                            Shipping Company
+                        </UAutocomplete>
+
+                        <!-- Container -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.containers"
+                            v-model="form.container"
+                            :error="form.errors.container"
+                        >
+                            Container
+                        </UAutocomplete>
+
+                        <!-- Containers Number -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.containers_number"
+                            :error="form.errors.containers_number"
+                        >
+                            Containers Number
+                        </UInput>
+
                         <!-- Port Loading -->
                         <UCombobox
                             class="col-sm-4"
@@ -306,16 +378,6 @@ watch(() => form, (newValue) => {
                             Port Loading
                         </UCombobox>
 
-                        <!-- first_discharge_port -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.ports"
-                            v-model="form.first_discharge_port"
-                            :error="form.errors.first_discharge_port"
-                        >
-                            First Discharge Port
-                        </UCombobox>
-
                         <!-- port_destination -->
                         <UCombobox
                             class="col-sm-4"
@@ -324,6 +386,16 @@ watch(() => form, (newValue) => {
                             :error="form.errors.port_destination"
                         >
                             Port Destination
+                        </UCombobox>
+
+                        <!-- first_discharge_port -->
+                        <UCombobox
+                            class="col-sm-4"
+                            :items="models.ports"
+                            v-model="form.first_discharge_port"
+                            :error="form.errors.first_discharge_port"
+                        >
+                            First Discharge Port
                         </UCombobox>
 
                         <!-- empty_depot -->
@@ -413,10 +485,12 @@ watch(() => form, (newValue) => {
                         </UDatePicker>
 
                         <hr>
-
+                        <!-- Rate -->
                         <UAutocomplete
-                            :items="models.shipping_line_quotes"
-                            :item-title="'amount'"
+                            v-model="form.shipping_line_quote"
+                            :items="rates"
+                            :custom-title="['shipping_company.name','load_port_name','destination_port_name','amount']"
+                            return-object
                         >
                             Rate
                         </UAutocomplete>

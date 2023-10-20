@@ -33,4 +33,4 @@ Route::get('/types', [TypeController::class, 'index'])->name('types.get');
 Route::get('/currencies', [CurrencyController::class, 'get'])->name('currency.get');
 Route::get('/commodities', [CommodityController::class, 'get'])->name('commodity.get');
 
-Route::get('/models', [ModelController::class, 'getByTables'])->name('model.by.table.get');
+Route::get('/models', [ModelController::class, 'get'])->name('model.get');

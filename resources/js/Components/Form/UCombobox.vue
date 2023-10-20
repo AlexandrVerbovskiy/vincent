@@ -15,6 +15,7 @@ const props = defineProps({
     },
     items:{
         type: Object,
+        default: [],
     },
     returnObject:{
         type: Boolean,

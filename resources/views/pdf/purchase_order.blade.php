@@ -35,7 +35,14 @@
             <div>F: 61 7 3344 1288</div>
             <div>operation@auswaste.com.au</div>
         </div>
-        <div style="font-weight: bold;margin-top: 25px">
+
+        <hr>
+
+        <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
+            <div>CONTRACT</div>
+        </div>
+
+        <div style="font-weight: bold;margin-top: 10px">
             <div>CONTRACT NO.: {{ $poNumber }}</div>
             <div>DATE: {{ $date }}</div>
         </div>
@@ -78,18 +85,18 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        We, Tessie Schumm, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
-        Mr. Tatum Schowalter PhD under the following terms and conditions:
+        We, {{ $buyer->name }}, confirm that we are ready, willing and able to buy commodity_temporibus_230 from
+        {{ $seller->name }} PhD under the following terms and conditions:
     </div>
 
     <div style="margin-top: 15px">
         <div>• Commodity 商品名称: {{ $commodity }}</div>
         <div>• Quantity 数量: {{ $quantity }} {{ $unitMeasure }}</div>
         <div>• Origin 起源地: {{ $origin }}</div>
-        <div>• Unit price and value 单价和价值: {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}}</div>
+        <div>• Unit price and value 单价和价值: {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}</div>
         <div>• Packing 包装: {{ $packing }}</div>
         <div>• Payment 付款条款: {{ $payment }}</div>
-        <div>• Port of Loading 装货港: {{ $portLoading }}</div>
+        <div>• Port of Loading 装货港: {{ $portLoading }} {{ $portLoadingCountry }}</div>
         <div>• Latest date of shipment 最晚装运日期: {{ $latestShipment }}</div>
         <div>• Loading 装柜要求: {{ $loading }} {{ $unitMeasure }} per 40'FT. HQ</div>
     </div>
@@ -99,8 +106,9 @@
 @if($contractTerms)
     <div style="margin-top: 35px">
         <div>Other Terms:</div>
+        <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>
         @foreach($contractTerms as $contractTerm)
-            <div style="margin-top: 10px">{{ $contractTerm->term }}</div>
+            <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
         @endforeach
     </div>
 @endif
@@ -124,7 +132,7 @@
         </tr>
         </table>
 
-        <div style="margin-top: 35px;font-weight: bold">
+        <div style="margin-top: 150px;font-weight: bold">
             Please sign with stamp and return one copy of this contract to operation@auswaste.com.au
         </div>
     </div>

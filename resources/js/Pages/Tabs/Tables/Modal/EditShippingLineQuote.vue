@@ -76,6 +76,7 @@ const form = useForm({
     transshipment_port_code: '',
     transshipment_port_name: '',
     destination_port_code: '',
+    destination_port_name: '',
     destination_country: null,
     free_time_port_of_loading: '',
     commodity: null,
@@ -136,7 +137,6 @@ const close = () => {
 }
 
 const prepareForm = () => {
-
     if (props.item) {
         form.rate_start_date = props.item.rate_start_date;
         form.rate_end_date = props.item.rate_end_date;
@@ -148,6 +148,7 @@ const prepareForm = () => {
         form.transshipment_port_code = props.item.transshipment_port_code;
         form.transshipment_port_name = props.item.transshipment_port_name;
         form.destination_port_code = props.item.destination_port_code;
+        form.destination_port_name = props.item.destination_port_name;
         form.destination_country = props.item.destination_country;
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.container_size = props.item.container_size;
@@ -251,6 +252,7 @@ watch(rateStartDate, (value) => {
                             v-model="shippingCompany"
                             :items="models.shipping_companies"
                             :error="form.errors['shipping_company.name']"
+                            return-object
                         >
                             Shipping Line Name
                         </UCombobox>
@@ -338,7 +340,7 @@ watch(rateStartDate, (value) => {
                         </UAutocomplete>
 
                         <!-- Load Port Code -->
-                        <div class="col-sm-4">
+                        <div class="col-sm-6">
                             <label class="form-input-label">Load Port Code</label>
                             <input
                                 v-model="form.load_port_code"
@@ -352,7 +354,7 @@ watch(rateStartDate, (value) => {
                             />
                         </div>
                         <!-- Load Port Name -->
-                        <div class="col-sm-4">
+                        <div class="col-sm-6">
                             <label class="form-input-label">Load Port Name</label>
                             <input
                                 v-model="form.load_port_name"
@@ -405,6 +407,21 @@ watch(rateStartDate, (value) => {
                             <InputError
                                 class="mt-2"
                                 :message="form.errors.destination_port_code"
+                            />
+                        </div>
+
+                        <!-- Load Port Name -->
+                        <div class="col-sm-6">
+                            <label class="form-input-label">Destination Port Name</label>
+                            <input
+                                v-model="form.destination_port_name"
+                                type="text"
+                                class="form-control"
+                                placeholder="Destination Port Name"
+                            >
+                            <InputError
+                                class="mt-2"
+                                :message="form.errors.destination_port_name"
                             />
                         </div>
                         <!-- Destination Country -->

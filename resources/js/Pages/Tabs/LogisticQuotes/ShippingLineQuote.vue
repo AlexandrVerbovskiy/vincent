@@ -1,6 +1,6 @@
 <script setup>
 import MainLayout from "@/Layouts/MainLayout.vue";
-import ShippingLineTable from "@/Pages/Tabs/Tables/ShippingLineTable.vue";
+import ShippingLineTable from "@/Pages/Tabs/Tables/ShippingLineQuoteTable.vue";
 
 </script>
 

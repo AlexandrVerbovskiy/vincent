@@ -1,6 +1,6 @@
 <script setup>
 import {ref} from "vue";
-import EditShippingLineQuote from "@/Pages/Tabs/Tables/Modal/EditShippingLine.vue";
+import EditShippingLineQuote from "@/Pages/Tabs/Tables/Modal/EditShippingLineQuote.vue";
 
 const button = ref({
     title: 'Add New Shipping Line Quote',

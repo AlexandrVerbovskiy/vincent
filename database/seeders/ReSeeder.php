@@ -12,7 +12,12 @@ class ReSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(PortsSeeder::class);
+        $this->call(ContainersSeeder::class);
+        $this->call(StreetsSeeder::class);
+
         $this->call(PartiesSeeder::class);
+        $this->call(ShippingLinesSeeder::class);
         $this->call(SaleOrdersSeeder::class);
         $this->call(PurchaseOrdersSeeder::class);
         $this->call(ShipmentsSeeder::class);

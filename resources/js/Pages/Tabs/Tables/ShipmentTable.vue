@@ -22,7 +22,7 @@ import CreateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/CreateShipme
 
 const headers = [
     {text: "Booking Number", value: "booking_number", sortable: true},
-    {text: "Shipping Line", value: "shipping_line", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance
+    {text: "Shipping Line", value: "shipping_line_quote.shipping_company.name", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance
     {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name'},
     {text: "Booking Status", value: "booking_status", sortable: true},
     {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name'},

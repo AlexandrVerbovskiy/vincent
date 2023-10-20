@@ -33,12 +33,10 @@ class SaleOrderFactory extends Factory
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => Party::inRandomOrder()->first()->id,
+            'commodity_id' => Commodity::inRandomOrder()->first()->id,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
-            'container_id' => function () {
-                return ContainerFactory::new()->create()->id;
-            },
+            'container_id' => Container::inRandomOrder()->first()->id,
             'unit_price' => $this->faker->randomFloat(2, 10, 100),
             'currency_id' => Currency::inRandomOrder()->first()->id,
             'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,

@@ -10,7 +10,7 @@ const headers = [
     {text: "Shipping Line Сode", value: "shipping_company.code", sortable: true, sortBy: 'shipping_companies.name'},
     {text: "Shipping Line Name", value: "shipping_company.name", sortable: true, sortBy: 'shipping_companies.name', width: 150},
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email'},
-    {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone'},
+    {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone',width: 150},
 
     {text: "Rate Start Date", value: "rate_start_date", width: 150},
     {text: "Rate End Date", value: "rate_end_date", width: 150},
@@ -23,6 +23,7 @@ const headers = [
     {text: "Transshipment Port Code", value: "transshipment_port_code",sortable: true},
     {text: "Transshipment Port Name", value: "transshipment_port_name",sortable: true},
     {text: "Destination Port Code", value: "destination_port_code"},
+    {text: "Destination Port Name", value: "destination_port_name"},
     {text: "Destination Country", value: "destination_country"},
     {text: "Free Time Port of Loading", value: "free_time_port_of_loading"},
     {text: "Commodity", value: "commodity"},
@@ -62,11 +63,11 @@ const customTableSlots = [
 </script>
 
 <template>
-    <Head title="Shipping Line"/>
+    <Head title="Shipping Line Quote"/>
 
     <TableComponent
         :multiselect="false"
-        :table-title="`Shipping Line`"
+        :table-title="`Shipping Line Quote`"
         :custom-slots="customTableSlots"
         :routes="routes"
         :search-items="searchItems"

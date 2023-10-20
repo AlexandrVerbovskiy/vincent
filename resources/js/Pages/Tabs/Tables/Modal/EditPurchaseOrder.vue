@@ -145,7 +145,6 @@ const prepareForm = () => {
         form.contract_date = props.item.contract_date;
         form.buyer = props.item.buyer;
         form.seller = props.item.seller;
-        form.commodity = props.item.commodity.name;
         form.quantity = props.item.quantity;
         form.quantity_tolerance = props.item.quantity_tolerance;
         form.currency = props.item.currency;
@@ -154,12 +153,29 @@ const prepareForm = () => {
         form.latest_date_shipment = props.item.latest_date_shipment;
         form.origin_country = props.item.origin_country;
         form.incoterm = props.item.incoterm;
-        form.packing = props.item.packing.name;
-        form.payment = props.item.payment.name;
-        form.payment_term = props.item.payment_term.name;
         form.ETA = props.item.etas;
         form.loading = props.item.loading;
         form.contract_terms = props.item.contract_terms
+
+
+        if(props.item.packing){
+            form.packing = props.item.packing.name;
+
+        }
+
+        if(props.item.payment){
+            form.payment = props.item.payment.name;
+
+        }
+
+        if(props.item.payment_term){
+            form.payment_term = props.item.payment_term.name;
+
+        }
+
+        if (props.item.commodity){
+            form.commodity = props.item.commodity.name;
+        }
 
         if(props.item.port_loading){
             form.port_loading = props.item.port_loading.name;

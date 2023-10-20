@@ -229,7 +229,7 @@ class SaleOrderController extends Controller
 
         $data = [
             'title' => 'sale_order',
-            'date' => $date->format("d.m.Y"),
+            'date' => $date->format("d F Y"),
             'contractNumber' => $saleOrder->contract_number ?: "",
             'seller' => $saleOrder->seller ?: null,
             'buyer' => $saleOrder->buyer ?: null,
@@ -245,7 +245,7 @@ class SaleOrderController extends Controller
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
             'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
-            'shipmentSchedule' => $saleOrder->shipment_schedule ?: "",
+            'shipmentSchedule' => $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule)->format('d F Y') : "",
             'loading' => $saleOrder->loading ?: "",
             'paymentTerm' => $saleOrder->paymentTerm ? $saleOrder->paymentTerm->name : "",
             'container' => $saleOrder->container ? $saleOrder->container->name : "",

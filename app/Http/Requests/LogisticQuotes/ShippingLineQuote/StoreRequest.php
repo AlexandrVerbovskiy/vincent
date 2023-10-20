@@ -39,6 +39,7 @@ class StoreRequest extends FormRequest
             'transshipment_port_code' => ['string','nullable','max:255'],
             'transshipment_port_name' => ['string','nullable','max:255'],
             'destination_port_code' => ['string','nullable','max:255'],
+            'destination_port_name' => ['string','nullable','max:255'],
             'destination_country' => ['string','nullable','max:255'],
             'free_time_port_of_loading' => ['string','nullable','max:255'],
             'commodity' => ['string','required','max:255'],

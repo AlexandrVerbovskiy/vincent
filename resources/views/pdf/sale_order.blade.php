@@ -35,7 +35,14 @@
                 <div>F: 61 7 3344 1288</div>
                 <div>operation@auswaste.com.au</div>
             </div>
-            <div style="font-weight: bold;margin-top: 25px">
+
+            <hr>
+
+            <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
+                <div>CONTRACT</div>
+            </div>
+
+            <div style="font-weight: bold;margin-top: 10px">
                 <div>CONTRACT NO.: {{ $contractNumber }}</div>
                 <div>DATE: {{ $date }}</div>
             </div>
@@ -78,8 +85,8 @@
     {{--  content  --}}
     <div style="margin-top: 45px">
         <div>
-            We, Tessie Schumm, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
-            Mr. Tatum Schowalter PhD under the following terms and conditions:
+            {{ $buyer->name }}, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
+            {{ $seller->name }} under the following terms and conditions:
         </div>
 
         <div style="margin-top: 15px">

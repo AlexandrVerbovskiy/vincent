@@ -56,7 +56,7 @@ class ShipmentController extends Controller
         DB::transaction(function () use ($request) {
             $shipment = Shipment::create([
                 'booking_number' => $request->validated('booking_number'),
-                'shipping_line_quote_id' => null,
+                'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),
@@ -116,7 +116,7 @@ class ShipmentController extends Controller
         DB::transaction(function () use ($request,$shipment) {
             $shipment->update([
                 'booking_number' => $request->validated('booking_number'),
-                'shipping_line_quote_id' => null,
+                'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),

@@ -3,7 +3,7 @@ import {ref} from "vue";
 import EditPartner from "@/Pages/Tabs/Tables/Modal/EditPartner.vue";
 import EditProduct from "@/Pages/Tabs/Tables/Modal/EditProduct.vue";
 import EditLandTransportQuote from "@/Pages/Tabs/Tables/Modal/EditLandTransportQuote.vue";
-import EditShippingLine from "@/Pages/Tabs/Tables/Modal/EditShippingLine.vue";
+import EditShippingLine from "@/Pages/Tabs/Tables/Modal/EditShippingLineQuote.vue";
 
 const props = defineProps({
     item:{

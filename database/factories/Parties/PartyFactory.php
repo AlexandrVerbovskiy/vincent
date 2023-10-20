@@ -52,7 +52,7 @@ class PartyFactory extends Factory
 
             $party->types()->attach($type);
 
-            $party->streets()->attach(Street::factory()->create()->id);
+            $party->streets()->attach(Street::inRandomOrder()->first()->id);
         });
     }
 }

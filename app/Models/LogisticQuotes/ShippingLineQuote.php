@@ -13,10 +13,13 @@ class ShippingLineQuote extends Model
 
     protected $table = 'shipping_line_quotes';
 
+    protected $with = ['shippingCompany'];
+
     protected $hidden = [
         'created_at',
         'updated_at',
     ];
+
     protected $fillable = [
         'shipping_company_id',
         'rate_start_date',
@@ -29,6 +32,7 @@ class ShippingLineQuote extends Model
         'transshipment_port_code',
         'transshipment_port_name',
         'destination_port_code',
+        'destination_port_name',
         'destination_country',
         'free_time_port_of_loading',
         'commodity',

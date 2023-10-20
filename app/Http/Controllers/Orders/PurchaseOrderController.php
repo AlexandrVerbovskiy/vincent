@@ -93,7 +93,7 @@ class PurchaseOrderController extends Controller
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'note_id' => $noteId,
             ]);
@@ -172,7 +172,7 @@ class PurchaseOrderController extends Controller
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'note_id' => $noteID,
             ]);
@@ -184,6 +184,7 @@ class PurchaseOrderController extends Controller
             }
 
             if ($request->validated('contract_terms')) {
+                $purchaseOrder->contractTerms()->detach();
                 foreach ($request->validated('contract_terms') as $contractTerm) {
                     $purchaseOrder->contractTerms()->attach($contractTerm['id']);
                 }
@@ -220,7 +221,7 @@ class PurchaseOrderController extends Controller
 
         $data = [
             'title' => 'purchase_order',
-            'date' => $date->format("d.m.Y"),
+            'date' => $date->format("d F Y"),
             'seller' => $purchaseOrder->seller ?: null,
             'buyer' => $purchaseOrder->buyer ? : null,
             'poNumber' => $purchaseOrder->po_number ?: "",
@@ -232,9 +233,11 @@ class PurchaseOrderController extends Controller
             'unitPrice' => $purchaseOrder->unit_price ?: "",
             'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name: "",
             'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name: "",
+            'portLoadingCountry' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->country->name: "",
             'payment' => $purchaseOrder->payment ?  $purchaseOrder->payment->name : "",
+            'incoterm' => $purchaseOrder->incoterm ?  $purchaseOrder->incoterm->code : "",
             'loading' => $purchaseOrder->loading ?: "",
-            'latestShipment' => $purchaseOrder->latest_date_shipment ?: "",
+            'latestShipment' => $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment)->format('d F Y'): "",
             'container' => $purchaseOrder->container ?: "",
             'contractTerms' => $purchaseOrder->contractTerms ?: null,
         ];

@@ -15,7 +15,7 @@ const props = defineProps({
     },
     itemTitle: {
         type: String,
-        default: 'name'
+        default: 'name',
     },
     itemValue: {
         type: String,
@@ -39,7 +39,12 @@ const props = defineProps({
     autoSelectFirst: {
         type: Boolean,
         default: false,
+    },
+    customTitle : {
+        type: [Array,Boolean],
+        default: false,
     }
+
 });
 
 let value = ref(props.modelValue);
@@ -58,10 +63,48 @@ watch(() => props.items, (newItems) => {
         value.value = newItems[0];
     }
 });
+
+const getItemText = (item) => {
+    return props.customTitle.map(title => {
+        const keys = title.split('.');
+        let value = item;
+
+        for (const key of keys) {
+            value = value[key];
+        }
+
+        return value;
+    }).join('  -  ');
+}
 </script>
 
 <template>
-    <div>
+    <div v-if="customTitle">
+        <label class="form-input-label">
+            <slot></slot>
+        </label>
+        <v-autocomplete
+            class="nifty-autocomplete"
+            v-model="value"
+            :items="items"
+            :item-title="getItemText"
+            :item-value="itemValue"
+            variant="outlined"
+            hide-details
+            :hide-selected="hideSelected"
+            :return-object="returnObject"
+            :multiple="multiple"
+        >
+            <template v-slot:selection="{ item }">
+                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
+            </template>
+        </v-autocomplete>
+        <InputError
+            class="mt-2"
+            :message="error"
+        />
+    </div>
+    <div v-else>
         <label class="form-input-label">
             <slot></slot>
         </label>

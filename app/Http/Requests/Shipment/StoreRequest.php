@@ -23,9 +23,10 @@ class StoreRequest extends FormRequest
     {
         return [
             'booking_number' => ['string','nullable'],
-            'shipping_line_quote' => ['array','nullable'],
+            'shipping_line_quote' => ['required','array'],
+            'shipping_company' => ['required','array'],
             'container' => ['required','string'],
-            'containers_number' => ['numeric','nullable'],
+            'containers_number' => ['required','string'],
             'booking_status' => ['string','nullable'],
             'commodity' => ['required','string'],
             'origin_place' => ['required','array'],

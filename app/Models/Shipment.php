@@ -84,7 +84,7 @@ class Shipment extends Model
             )
             ->groupBy('shipments.id')
             ->with(
-                'shippingLine',
+                'shippingLineQuote',
                 'container',
                 'commodity',
                 'originPlace',
@@ -114,10 +114,10 @@ class Shipment extends Model
         return $this->belongsToMany(EstimatedTimeAccomplishment::class, 'shipment_estimated_time', 'shipment_id', 'estimated_time_id');
     }
 
-    public function shippingLine()
+    public function shippingLineQuote()
     {
         return $this->belongsTo(ShippingLineQuote::class,'shipping_line_quote_id')
-            ->with(['rateInformation','shippingCompany']);
+            ->with(['shippingCompany']);
     }
 
     public function container()
