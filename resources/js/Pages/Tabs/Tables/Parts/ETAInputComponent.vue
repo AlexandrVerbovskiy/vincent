@@ -9,10 +9,15 @@ const emits = defineEmits([
 ])
 
 const props = defineProps({
-    error: Object,
+    error: [Object,String],
     items: {
         type: Object,
-        default: [],
+        default: [
+            {
+                title: "",
+                date: "",
+            },
+        ],
     },
 })
 

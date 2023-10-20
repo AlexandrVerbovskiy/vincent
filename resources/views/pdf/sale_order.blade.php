@@ -21,170 +21,240 @@
 
 <body>
 
-    {{-- header --}}
-    <div>
-        <div style="display: block;text-align: center;font-weight: bold;">
-            <div>AUSWASTE RECYCLING PTY. LTD.</div>
-            <div>ABN: 18 102 521 460</div>
-            <div>Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA</div>
-        </div>
-
-        <div style="display: block;text-align: right;">
-            <div style="font-weight: bold;margin-top: 25px">
-                <div>P: 61 7 3345 1288</div>
-                <div>F: 61 7 3344 1288</div>
-                <div>operation@auswaste.com.au</div>
-            </div>
-
-            <hr>
-
-            <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
-                <div>CONTRACT</div>
-            </div>
-
-            <div style="font-weight: bold;margin-top: 10px">
-                <div>CONTRACT NO.: {{ $contractNumber }}</div>
-                <div>DATE: {{ $date }}</div>
-            </div>
-        </div>
+{{-- header --}}
+<div>
+    <div style="display: block;text-align: center;font-weight: bold;">
+        <div>AUSWASTE RECYCLING PTY. LTD.</div>
+        <div>ABN: 18 102 521 460</div>
+        <div>Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA</div>
     </div>
 
-    {{-- buyer - seller --}}
-    <div style="margin-top: 35px;">
-        <table style="width: 100%">
-            <tr style="width: 50%; text-align: center;">
-                <td>Buyer 买方:</td>
-                <td>Seller 卖方:</td>
-            </tr>
+    <div style="display: block;text-align: right;">
+        <div style="font-weight: bold;margin-top: 25px">
+            <div>P: 61 7 3345 1288</div>
+            <div>F: 61 7 3344 1288</div>
+            <div>operation@auswaste.com.au</div>
+        </div>
 
-            <tr style="width: 50%; text-align: center">
-                <td>
-                    @if($buyer)
-                        <div>{{ $buyer->name }}</div>
-                        @foreach($buyer->streets as $street)
-                            <div>{{ $street->name }} , {{$buyer->city->name}}</div>
-                        @endforeach
-                        <div>{{ $buyer->country->name }}</div>
+        <hr>
 
-                    @endif
-                </td>
-                <td>
-                    @if($seller)
+        <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
+            <div>CONTRACT</div>
+        </div>
+
+        <div style="font-weight: bold;margin-top: 10px">
+            <div>CONTRACT NO.: {{ $contractNumber }}</div>
+            <div>DATE: {{ $date }}</div>
+        </div>
+    </div>
+</div>
+
+{{-- buyer - seller --}}
+<div style="margin-top: 35px;">
+    <table style="width: 100%">
+        <tr style="width: 50%; text-align: center;">
+            <td>Buyer 买方:</td>
+            <td>Seller 卖方:</td>
+        </tr>
+
+        <tr style="width: 50%; text-align: center">
+            <td>
+                @if($buyer)
+                    <div>{{ $buyer->name }}</div>
+                    @foreach($buyer->streets as $street)
+                        <div>{{ $street->name }} , {{$buyer->city->name}}</div>
+                    @endforeach
+                    <div>{{ $buyer->country->name }}</div>
+
+                @endif
+            </td>
+            <td>
+                @if($seller)
+                    <div>{{ $seller->name }}</div>
+                    @foreach($seller->streets as $street)
                         <div>{{ $seller->name }}</div>
-                        @foreach($seller->streets as $street)
-                            <div>{{ $seller->name }}</div>
-                        @endforeach
-                        <div>{{ $seller->country->name }}</div>
+                    @endforeach
+                    <div>{{ $seller->country->name }}</div>
 
-                    @endif
-                </td>
-            </tr>
-        </table>
+                @endif
+            </td>
+        </tr>
+    </table>
+</div>
+
+{{--  content  --}}
+<div style="margin-top: 45px">
+    <div>
+        {{ $buyer->name }}, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
+        {{ $seller->name }} under the following terms and conditions:
     </div>
 
-    {{--  content  --}}
-    <div style="margin-top: 45px">
-        <div>
-            {{ $buyer->name }}, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
-            {{ $seller->name }} under the following terms and conditions:
-        </div>
-
-        <div style="margin-top: 15px">
-            <div>• Commodity 商品名称 : {{ $commodity }}</div>
-            <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }}</div>
-            <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }} - {{ $portDestination }}</div>
-            <div>• Port of Discharge 目的港: {{ $portDischarge }}</div>
-            <div>• Packing 包装 : {{ $packing }}</div>
-            <div>• Payment 付款条款: {{ $payment }}</div>
-            <div>• Payment terms : {{ $paymentTerm }}</div>
-            <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
-            <div>• Loading 装柜要求 : {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
-        </div>
+    <div style="margin-top: 15px">
+        <div>• Commodity 商品名称 : {{ $commodity }}</div>
+        <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }}</div>
+        <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
+            - {{ $portDestination }}</div>
+        <div>• Port of Discharge 目的港: {{ $portDischarge }}</div>
+        <div>• Packing 包装 : {{ $packing }}</div>
+        <div>• Payment 付款条款: {{ $payment }}</div>
+        <div>• Payment terms : {{ $paymentTerm }}</div>
+        <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
+        <div>• Loading 装柜要求 : {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
     </div>
+</div>
 
-    {{--  other terms  --}}
+{{--  other terms  --}}
+<div style="margin-top: 35px">
+    <div>Other Terms :</div>
+</div>
+
+{{--  documents  --}}
+@if(count($documents) >= 1)
     <div style="margin-top: 35px">
-        <div>Other Terms :</div>
+        <div>• Documents 文档要求 :</div>
+        @foreach($documents as $index => $document )
+            <div>({{ $index + 1 }}) {{ $document->name }}</div>
+        @endforeach
+    </div>
+@endif
+
+{{--  Sellers BANK DETAILS  --}}
+@if($sellerBank)
+    <div style="margin-top: 35px">
+        <div>• Sellers BANK DETAILS 银行资料 :</div>
+
+
+        <div style="margin-top: 10px;margin-left: 15px">{{ $sellerBank->title }}</div>
+        <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
+        <div style="margin-left: 15px">USD A/C NO. : {{ $sellerBank->account_number }}</div>
+        <div style="margin-left: 15px">SWIFT CODE : {{ $sellerBank->swift_code }}</div>
+        <div style="margin-left: 15px">{{ $sellerBank->bank_name }}, {{ $sellerBank->address }}</div>
+    </div>
+@endif
+
+{{--  B/L INSTRUCTIOIN  --}}
+@if($blInstructions)
+    <div style="margin-top: 35px">
+        <div>• B/L INSTRUCTIOIN 提单要求 :</div>
+
+        <div>
+            Shipper:
+            @if($blInstructions->shipper)
+                {{ $blInstructions->shipper->name }}
+            @endif
+        </div>
+        <div>
+            CONSIGNEE/NOTIFY PARTY :
+            @if($blInstructions->consignee)
+                {{ $blInstructions->consignee->name }}
+            @endif
+
+            @if($blInstructions->notify_party)
+                /{{ $blInstructions->notify_party->name }}
+            @endif
+        </div>
+        <div>BL DESCRIPTION : {{ $blInstructions->description }}</div>
+        <div>HS CODE : {{ $blInstructions->hs_code }}</div>
     </div>
 
-    {{--  documents  --}}
-    @if(count($documents) >= 1)
-        <div style="margin-top: 35px">
-            <div>• Documents 文档要求 :</div>
-            @foreach($documents as $index => $document )
-                <div>({{ $index + 1 }}) {{ $document->name }}</div>
-            @endforeach
-        </div>
-    @endif
-
-    {{--  Sellers BANK DETAILS  --}}
-    @if($sellerBank)
-        <div style="margin-top: 35px">
-            <div>• Sellers BANK DETAILS 银行资料 :</div>
+    {{--  contract terms  --}}
+    <div style="margin-top: 35px">
+        @foreach($blInstructions->contractTerms as $item)
+            <div style="margin-top: 10px">{{ $item->term }}</div>
+        @endforeach
+    </div>
+@endif
 
 
-            <div style="margin-top: 10px;margin-left: 15px">{{ $sellerBank->title }}</div>
-            <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
-            <div style="margin-left: 15px">USD A/C NO. : {{ $sellerBank->account_number }}</div>
-            <div style="margin-left: 15px">SWIFT CODE : {{ $sellerBank->swift_code }}</div>
-            <div style="margin-left: 15px">{{ $sellerBank->bank_name }}, {{ $sellerBank->address }}</div>
-        </div>
-    @endif
+{{-- footer --}}
+<table style="width: 100%;margin-top: 35px">
+    <tr style="width: 50%; text-align: center">
+        <td>THE BUYER</td>
+        <td>THE SELLER</td>
+    </tr>
 
-    {{--  B/L INSTRUCTIOIN  --}}
-    @if($blInstructions)
-        <div style="margin-top: 35px">
-            <div>• B/L INSTRUCTIOIN 提单要求 :</div>
+    <tr style="width: 50%; text-align: center">
+        @if($buyer)
+            <td>{{ $buyer->name }}</td>
+        @else
+            <td>AUSWASTE RECYCLING PTY. LTD</td>
+        @endif
 
-            <div>
-                Shipper:
-                @if($blInstructions->shipper)
-                    {{ $blInstructions->shipper->name }}
-                @endif
-            </div>
-            <div>
-                CONSIGNEE/NOTIFY PARTY :
-                @if($blInstructions->consignee)
-                    {{ $blInstructions->consignee->name }}
-                @endif
+        @if($seller)
+            <td>{{ $seller->name }}</td>
 
-                @if($blInstructions->notify_party)
-                    /{{ $blInstructions->notify_party->name }}
-                @endif
-            </div>
-            <div>BL DESCRIPTION : {{ $blInstructions->description }}</div>
-            <div>HS CODE : {{ $blInstructions->hs_code }}</div>
-        </div>
+        @endif
+    </tr>
+</table>
 
-        {{--  contract terms  --}}
-        <div style="margin-top: 35px">
-            @foreach($blInstructions->contractTerms as $item)
-                <div style="margin-top: 10px">{{ $item->term }}</div>
-            @endforeach
-        </div>
-    @endif
+<div style="page-break-before: always;padding:35px">
 
+    <div>
+        Refer Contract No: {{ $contractNumber }}
+    </div>
 
-    {{-- footer --}}
-    <table style="width: 100%;margin-top: 35px">
+    <div style="font-weight: bold; text-decoration: underline; margin-top: 20px">
+        ADDITIONAL CONDITIONS - The below conditions are integral part of this
+    </div>
+
+    <div style="margin-top: 20px">
+        1. This contract is final agreement between us and will supersede all previous communications
+        and correspondence related to this contract.
+    </div>
+
+    <div style="margin-top: 20px">
+        2. In case of force majeure (strike, lockout, riot, war, explosion, civil disturbances, military act,
+        terrorist act, interruption to or lack of transportation, government regulations, action of a
+        court, act of God or pandemic), we shall be released from all our obligations to perform under
+        this contract.
+    </div>
+
+    <div style="margin-top: 20px">
+        3. Ownership of goods remains with seller until goods are paid for in full or bills of exchange
+        honored.
+    </div>
+
+    <div style="margin-top: 20px">
+        4. We will send the material and quality issues within 14 days from date of receipt of the
+        material after the required checking and testing if any contamination such as PP/PS/PET/PA or
+        etc founded will be claim from the seller. In case of any quality issue, we will provide the quality
+        issue along with the picture and samples via email.
+    </div>
+
+    <div style="margin-top: 20px">
+        5. This contract is subject to our general conditions of supplies sent separately by post/mail. By
+        accepting this contract, the buyer has explicitly confirms having received and seen the general
+        conditions of purchases. These general conditions form an integral part of the agreement.
+    </div>
+
+    <hr style="margin-top: 20px">
+
+    <div style="margin-top: 20px">
+        By signing of this contract, both parties below are fully accepted the term and conditions as
+        above.
+    </div>
+
+    <div style="font-weight: bold;margin-top: 40px;">
+        Thanks & best regards,
+    </div>
+
+    <table style="width: 100%;margin-top: 45px">
         <tr style="width: 50%; text-align: center">
             <td>THE BUYER</td>
             <td>THE SELLER</td>
         </tr>
 
-        <tr style="width: 50%; text-align: center">
+        <tr style="width: 50%; text-align: center;">
             @if($buyer)
-                <td>{{ $buyer->name }}</td>
-            @else
-                <td>AUSWASTE RECYCLING PTY. LTD</td>
+                <td style="padding-top: 95px;">{{ $buyer->name }}</td>
             @endif
 
             @if($seller)
-                <td>{{ $seller->name }}</td>
-
+                <td  style="padding-top:95px;">{{ $seller->name }}</td>
             @endif
         </tr>
     </table>
+</div>
 </body>
 
 </html>
