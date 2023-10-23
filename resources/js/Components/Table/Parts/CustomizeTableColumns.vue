@@ -4,7 +4,7 @@ import {ref, computed, inject, watch} from 'vue';
 const columns = inject('tableColumns');
 const update = inject('updateHeaders');
 
-const items = ref(columns.value);
+const items = ref(columns.value.map((item, index) => ({ ...item, position: index })));
 
 const selectedColumns = ref([...items.value]);
 
@@ -19,10 +19,13 @@ const toggle = () => {
     }
 };
 
-watch(selectedColumns, (oldValue,newValue) => {
-    console.log(oldValue)
-    console.log(newValue)
-    update(newValue);
+watch(selectedColumns, (value) => {
+
+    let sorted = value.sort(function(a, b) {
+        return a.position - b.position;
+    });
+
+    update(sorted);
 })
 </script>
 
