@@ -13,6 +13,11 @@ import AddNewLandTransportQuotes
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
 import CreateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/CreateSaleOrderModal.vue";
 import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationSaleOrderModal.vue";
+import UDialogLink from "@/Components/UComponent/UDialogLink.vue";
+import UMenu from "@/Components/UComponent/UMenuIcon.vue";
+import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
+import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
+import {ref, watch} from "vue";
 
 const headers = [
     {text: "Title", value: "title", sortable: true},
@@ -62,6 +67,10 @@ const searchItems = [
     {name: 'Payment Term', value: 'payment_terms.name'},
 ];
 
+const filterItems = ref({
+    etaRange : null,
+});
+
 const routes = {
     get: 'sale.order.get',
     export: '/sale-orders/export/excel',
@@ -74,8 +83,8 @@ const customTableSlots = [
     'item-buyer',
     'item-seller',
     'item-etas',
+    'header-etas'
 ];
-
 </script>
 
 <template>
@@ -88,6 +97,7 @@ const customTableSlots = [
         :routes="routes"
         :search-items="searchItems"
         :headers="headers"
+        v-model:filters="filterItems"
     >
         <template #header-table>
             <CreateSaleOrderModal/>
@@ -112,6 +122,25 @@ const customTableSlots = [
             <div v-for="eta in props.item.etas" class="d-flex justify-space-around">
                 <div>{{eta.quantity}} {{ props.item.unit_measure.name }} </div>
                 <div>{{eta.date}}</div>
+            </div>
+        </template>
+
+        <template #header-etas="header">
+            <div class="filter-column">
+                <div class="filter-column-header">
+                    <div>
+                        ETA
+                    </div>
+
+                    <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">
+                        <UDatePickerRange
+                            v-model="filterItems.etaRange"
+                        >
+                            Select Date Range
+                        </UDatePickerRange>
+                    </UMenuIcon>
+                </div>
+
             </div>
         </template>
 

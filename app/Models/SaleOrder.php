@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Parties\Party;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -63,6 +64,8 @@ class SaleOrder extends Model
 
     public static function getAllWithFilter(array $options)
     {
+//        dd($options);
+
         $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
             ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'sale_orders.port_discharge_id')
@@ -111,6 +114,17 @@ class SaleOrder extends Model
             foreach ($options['searchValue'] as $column => $value) {
                 $query->orWhere($column, 'LIKE', "%$value%");
             }
+        }
+
+        if (!empty($options['filters']['etaRange'])) {
+            $etaRange = $options['filters']['etaRange'];
+
+            $query->whereHas('etas', function ($subquery) use ($etaRange) {
+                $subquery->whereBetween('date', [
+                    Carbon::create($etaRange[0])->format('Y-m-d'),
+                    Carbon::create($etaRange[1])->format('Y-m-d')
+                ]);
+            });
         }
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
@@ -183,7 +197,7 @@ class SaleOrder extends Model
 
     public function blInstructions()
     {
-        return $this->belongsTo(BillOfLadingInstruction::class,'bl_instruction_id')->with([
+        return $this->belongsTo(BillOfLadingInstruction::class, 'bl_instruction_id')->with([
             'shipper',
             'consignee',
             'notifyParty',

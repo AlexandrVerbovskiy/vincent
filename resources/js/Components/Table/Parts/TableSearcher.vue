@@ -63,7 +63,9 @@ onMounted(() => {
             <v-expansion-panel-text>
                 <div class="table-searcher">
                     <div class="type-select">
+
                         <CustomizeTableColumns/>
+
                         <div class="table-check-box" v-if="checkbox">
                             <div style="font-family: 'Ubuntu', sans-serif; font-size: 14px;font-weight: bold">
                                 Selection:

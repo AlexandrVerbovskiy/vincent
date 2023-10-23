@@ -144,9 +144,13 @@ class SaleOrderController extends Controller
             $sellerBank->update($request->validated('seller_bank'));
             $sellerBank->save();
 
-            $billOfLadingInstruction = BillOfLadingInstruction::find($request->validated('bl_instructions.id'));
-            $billOfLadingInstruction->update($request->validated('bl_instructions'));
-            $billOfLadingInstruction->contractTerms()->detach();
+            if ($request->has('bl_instructions.id')){
+                $billOfLadingInstruction = BillOfLadingInstruction::find($request->validated('bl_instructions.id'));
+                $billOfLadingInstruction->update($request->validated('bl_instructions'));
+                $billOfLadingInstruction->contractTerms()->detach();
+            }else{
+                $billOfLadingInstruction = BillOfLadingInstruction::create($request->validated('bl_instructions'));
+            }
 
             foreach ($request->validated('contract_terms') as $contractTerm) {
                 $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
@@ -154,9 +158,13 @@ class SaleOrderController extends Controller
 
             $billOfLadingInstruction->save();
 
-            $note = Note::find($request->validated('note.id'));
-            $note->update(['other_note' => $request->validated('note.other_note')]);
-            $note->save();
+            $note = null;
+
+            if ($request->has('note.id')){
+                $note = Note::find($request->validated('note.id'));
+                $note->update(['other_note' => $request->validated('note.other_note')]);
+                $note->save();
+            }
 
             $saleOrder->update([
                 'title' => $request->validated('title'),
@@ -182,7 +190,7 @@ class SaleOrderController extends Controller
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'seller_bank_id' => $sellerBank->id,
                 'bl_instruction_id' => $billOfLadingInstruction->id,
-                'note_id' => $note->id,
+                'note_id' => $note ? $note->id : null ,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 

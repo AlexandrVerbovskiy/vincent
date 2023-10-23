@@ -4,6 +4,7 @@ import {provide, ref, watch} from "vue";
 import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
 import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
+import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 
 const props = defineProps({
     multiselect: {
@@ -24,6 +25,10 @@ const props = defineProps({
     searchItems: {
         type: Array,
         required: true,
+    },
+    filters: {
+        type: [ Object, null ],
+        default: {},
     },
     routes: {
         type: Object,
@@ -46,11 +51,14 @@ const timer = ref(false);
 const loading = ref(false);
 const itemsSelected = ref([]);
 const searchField = ref({});
+const filters = ref(props.filters)
 const searchValue = ref('');
 const checkBoxes = ref([]);
 const items = ref([]);
 
 const serverItemsLength = ref(0);
+
+const serverFilters = ref({});
 
 const serverOptions = ref({
     page: 1,
@@ -140,8 +148,16 @@ function searchSortByValue(objects, name) {
 }
 
 // watcher for filters
+watch(filters.value, (value) => {
+    serverFilters.value = value;
+    serverOptions.value.filters = value;
+    loadFromServer();
+})
+
 watch(serverOptions, (value) => {
     let sortByValue = searchSortByValue(props.headers, value.sortBy);
+
+    serverOptions.value.filters = serverFilters.value;
 
     if (sortByValue) {
         serverOptions.value.sortBy = sortByValue;
@@ -153,6 +169,7 @@ watch(serverOptions, (value) => {
         serverOptions.value.sortBy = 'id';
         serverOptions.value.sortType = 'desc';
     }
+
 
     loadFromServer();
 });
@@ -193,6 +210,9 @@ provide('updateHeaders', updateHeaders);
             :expected-types="expectedTypes"
         />
 
+<!--        <div class="table-top">-->
+<!--            <CustomizeTableColumns/>-->
+<!--        </div>-->
         <!--   With multiselect   -->
         <Vue3EasyDataTable
             v-if="multiselect"
@@ -207,10 +227,6 @@ provide('updateHeaders', updateHeaders);
             buttons-pagination
             show-index
         >
-            <template #header="header" style="display: flex;">
-                {{ header.text }}
-            </template>
-
             <template v-for="slotName in customSlots" v-slot:[slotName]="item">
                 <slot :name="slotName" :item="item"></slot>
             </template>

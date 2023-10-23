@@ -7,6 +7,31 @@
     font-family: "Ubuntu", sans-serif !important;
 }
 
+.table-top{
+    border: var(--easy-table-border);
+    background-color: white;
+    height: 40px;
+}
+
+.filter-icon{
+    font-size: 21px;
+}
+
+.filter-icon:hover{
+    cursor: pointer;
+    opacity: 60%;
+}
+
+.filter-column-header{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.filter-column{
+    width: 100%;
+}
+
 .button-link{
     color: #0b69c6
 }

@@ -19,6 +19,9 @@ import UDialogPersistent from "@/Components/Dialogs/UDialogPersistent.vue";
 import UDialogLink from "@/Components/UComponent/UDialogLink.vue";
 import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShipmentModal.vue";
 import CreateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/CreateShipmentModal.vue";
+import {ref} from "vue";
+import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
+import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 
 const headers = [
     {text: "Booking Number", value: "booking_number", sortable: true},
@@ -77,6 +80,10 @@ const searchItems = [
     {name: "Notify Party", value: "notify_party.name"},
 ];
 
+const filterItems = ref({
+    etaRange : null,
+});
+
 const routes = {
     get: 'shipment.get',
     export: '/shipments/export/excel',
@@ -89,6 +96,8 @@ const customTableSlots = [
     'item-shipper',
     'item-consignee',
     'item-notify_party',
+
+    'header-etas',
 ];
 
 </script>
@@ -103,6 +112,7 @@ const customTableSlots = [
         :routes="routes"
         :search-items="searchItems"
         :headers="headers"
+        v-model:filters="filterItems"
     >
         <template #header-table>
             <CreateShipmentModal/>
@@ -159,6 +169,25 @@ const customTableSlots = [
             <div v-for="eta in props.item.etas" class="d-flex justify-space-around">
                 <div>{{eta.quantity}}</div>
                 <div>{{eta.date}}</div>
+            </div>
+        </template>
+
+        <template #header-etas="header">
+            <div class="filter-column">
+                <div class="filter-column-header">
+                    <div>
+                        ETA
+                    </div>
+
+                    <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">
+                        <UDatePickerRange
+                            v-model="filterItems.etaRange"
+                        >
+                            Select Date Range
+                        </UDatePickerRange>
+                    </UMenuIcon>
+                </div>
+
             </div>
         </template>
 

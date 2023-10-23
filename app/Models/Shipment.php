@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Parties\Party;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -105,6 +106,18 @@ class Shipment extends Model
                 $query->orWhere($column, 'LIKE', "%$value%");
             }
         }
+
+        if (!empty($options['filters']['etaRange'])) {
+            $etaRange = $options['filters']['etaRange'];
+
+            $query->whereHas('etas', function ($subquery) use ($etaRange) {
+                $subquery->whereBetween('date', [
+                    Carbon::create($etaRange[0])->format('Y-m-d'),
+                    Carbon::create($etaRange[1])->format('Y-m-d')
+                ]);
+            });
+        }
+
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }

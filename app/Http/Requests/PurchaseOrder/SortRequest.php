@@ -28,6 +28,7 @@ class SortRequest extends FormRequest
             "sortType" => ['required', 'string'],
             "searchValue" => ['array'],
             "checkBoxes" => ['array'],
+            'filters' => ['array']
         ];
     }
 }
