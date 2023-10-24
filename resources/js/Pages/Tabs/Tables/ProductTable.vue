@@ -7,6 +7,8 @@ import CreateProductModal from "@/Pages/Tabs/Tables/Modal/Product/CreateProductM
 import OperationProductModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationProductModal.vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Type Commodity", value: "type_commodity", sortable: true},
     {text: "Product Code", value: "product_code", sortable: true},
     {text: "Vendor Product Code", value: "vendor_product_code", sortable: true},
@@ -20,7 +22,6 @@ const headers = [
     {text: "Unit Gross Weight", value: "unit_gross_weight", sortable: true},
     {text: "Purchasing Currency", value: "purchasing_currency.code"},
     {text: "Selling Currency", value: "selling_currency.code"},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Orders;
 
+use App\Models\Incoterm;
 use App\Services\DompdfService;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
@@ -88,19 +89,22 @@ class PurchaseOrderController extends Controller
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
+                'loading_prefix' => $request->validated('loading_prefix'),
                 'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
-                'incoterm_id' => $request->validated('incoterm.id'),
+                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
-                'loading_requirement' => $request->validated('loading_requirement'),
                 'note_id' => $noteId,
+                'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
-            foreach ($request->validated('ETA') as $eta) {
-                $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
-            }
+           if ($request->validated('ETA')){
+               foreach ($request->validated('ETA') as $eta) {
+                   $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+               }
+           }
 
             if ($request->validated('contract_terms')) {
                 foreach ($request->validated('contract_terms') as $contractTerm) {
@@ -167,20 +171,23 @@ class PurchaseOrderController extends Controller
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
+                'loading_prefix' => $request->validated('loading_prefix'),
                 'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
-                'incoterm_id' => $request->validated('incoterm.id'),
+                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
-                'loading_requirement' => $request->validated('loading_requirement'),
                 'note_id' => $noteID,
+                'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
             $purchaseOrder->etas()->detach();
 
-            foreach ($request->validated('ETA') as $eta) {
-                $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+            if ($request->validated('ETA')){
+                foreach ($request->validated('ETA') as $eta) {
+                    $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+                }
             }
 
             if ($request->validated('contract_terms')) {
@@ -219,8 +226,11 @@ class PurchaseOrderController extends Controller
         $now = Carbon::now();
         $date = Carbon::create($purchaseOrder->contract_date);
 
+        $fileNameHtml = "PO_$purchaseOrder->po_number" . '_' . $now->format('Y-m-d_H-i-s');
+        $filePath = "temp/pdf/$fileNameHtml.pdf";
+
         $data = [
-            'title' => 'purchase_order',
+            'title' => $fileNameHtml,
             'date' => $date->format("d F Y"),
             'seller' => $purchaseOrder->seller ?: null,
             'buyer' => $purchaseOrder->buyer ? : null,
@@ -237,15 +247,14 @@ class PurchaseOrderController extends Controller
             'payment' => $purchaseOrder->payment ?  $purchaseOrder->payment->name : "",
             'incoterm' => $purchaseOrder->incoterm ?  $purchaseOrder->incoterm->code : "",
             'loading' => $purchaseOrder->loading ?: "",
+            'loadingPrefix' => $purchaseOrder->loading_prefix,
             'latestShipment' => $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment)->format('d F Y'): "",
             'container' => $purchaseOrder->container ?: "",
             'contractTerms' => $purchaseOrder->contractTerms ?: null,
+            'additionalConditions' => $purchaseOrder->additional_conditions,
         ];
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);
-
-        $fileNameHtml = 'purchase_order_' . $now->format('Y-m-d_H-i-s');
-        $filePath = "temp/pdf/$fileNameHtml.pdf";
 
         $link = Storage::url($filePath);
 

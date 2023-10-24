@@ -12,6 +12,8 @@ import AddNewLandTransportQuotes
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Quote Number", value: "id"},
     {text: "Transport Company", value: "transport_company_name", sortable: true,width: 150},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true,width: 100},
@@ -30,7 +32,6 @@ const headers = [
     {text: "Total Rate After AU gst", value: "total_rate_after_au_gst",width: 110},
     {text: "Note", value: "note",width: 75},
     {text: "Supporting Document", value: "attachments",width: 75},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

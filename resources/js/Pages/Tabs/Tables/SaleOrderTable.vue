@@ -20,6 +20,8 @@ import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 import {ref, watch} from "vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Title", value: "title", sortable: true},
     {text: "Contract Number", value: "contract_number", sortable: true},
     {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name'},
@@ -31,7 +33,6 @@ const headers = [
     {text: "Unit Price", value: "unit_price", sortable: true},
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code'},
     {text: "Unit Measure", value: "unit_measure.name"},
-    {text: "Total Value", value: "total_value", sortable: true},
     {text: "Contract Value", value: "contract_value", sortable: true},
     {text: "Port Discharge", value: "port_discharge.name", sortable: true, sortBy: 'port_discharge.name'},
     {text: "Port Destination", value: "port_destination.name", sortable: true, sortBy: 'port_destination.name'},
@@ -44,7 +45,6 @@ const headers = [
     {text: "Loading Requirement", value: "loading_requirement"},
     {text: "Seller Bank", value: "seller_bank.bank_name"},
     {text: "Note", value: "note"},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [
@@ -58,7 +58,6 @@ const searchItems = [
     {name: 'Container', value: 'containers.name'},
     {name: 'Unit Price', value: 'sale_orders.unit_price'},
     {name: 'Currency', value: 'currencies.code'},
-    {name: 'Total Value', value: 'sale_orders.total_Value'},
     {name: 'Port Discharge', value: 'port_discharge.name'},
     {name: 'Port Destination', value: 'port_destination.name'},
     {name: 'Incoterm', value: 'incoterms.code'},

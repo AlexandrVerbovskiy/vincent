@@ -11,6 +11,8 @@ class Port extends Model
 
     protected $table = 'ports';
 
+    protected $with = ['country'];
+
     protected $fillable = [
         'name',
         'un_code',

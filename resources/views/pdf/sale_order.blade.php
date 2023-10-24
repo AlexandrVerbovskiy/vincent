@@ -97,9 +97,26 @@
         <div>• Port of Discharge 目的港: {{ $portDischarge }}</div>
         <div>• Packing 包装 : {{ $packing }}</div>
         <div>• Payment 付款条款: {{ $payment }}</div>
-        <div>• Payment terms : {{ $paymentTerm }}</div>
+        <div>• Payment terms :
+            <@foreach($deposits as $index => $deposit)
+                @if ($index === 0)
+                    <div style="margin-left: 45px">
+                        deposit: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}  {{ $paymentTerm }}
+                    </div>
+                @elseif($deposit > 0 && $index < count($deposits) - 1)
+                    <div style="margin-left: 45px">
+                        other: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}
+                    </div>
+                @else
+                    <div style="margin-left: 45px">
+                        balance: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}
+                    </div>
+                @endif
+
+            @endforeach
+        </div>
         <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
-        <div>• Loading 装柜要求 : {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
+        <div>• Loading 装柜要求 : {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
     </div>
 </div>
 
@@ -137,24 +154,49 @@
     <div style="margin-top: 35px">
         <div>• B/L INSTRUCTIOIN 提单要求 :</div>
 
-        <div>
+        @if($blInstructions->shipper)
+        <div style="margin-top: 10px">
             Shipper:
-            @if($blInstructions->shipper)
-                {{ $blInstructions->shipper->name }}
-            @endif
+                <div style="margin-left: 35px">
+                    <div>{{ $blInstructions->shipper->name }}</div>
+                    <div>{{ $blInstructions->shipper->email }}</div>
+                    <div>{{ $blInstructions->shipper->phone }}</div>
+                    <div>{{ $blInstructions->shipper->country->name }}, {{ $blInstructions->shipper->city->name }}</div>
+                </div>
         </div>
-        <div>
-            CONSIGNEE/NOTIFY PARTY :
-            @if($blInstructions->consignee)
-                {{ $blInstructions->consignee->name }}
-            @endif
+        @endif
 
-            @if($blInstructions->notify_party)
-                /{{ $blInstructions->notify_party->name }}
-            @endif
+        @if($blInstructions->consignee)
+        <div style="margin-top: 10px">
+            CONSIGNEE :
+                <div style="margin-left: 35px">
+                    <div>{{ $blInstructions->consignee->name }}</div>
+                    <div>{{ $blInstructions->consignee->email }}</div>
+                    <div>{{ $blInstructions->consignee->phone }}</div>
+                    <div>{{ $blInstructions->consignee->country->name }}, {{ $blInstructions->consignee->city->name }}</div>
+                </div>
         </div>
-        <div>BL DESCRIPTION : {{ $blInstructions->description }}</div>
-        <div>HS CODE : {{ $blInstructions->hs_code }}</div>
+        @endif
+
+        @if($blInstructions->notify_party)
+        <div style="margin-top: 10px">
+            NOTIFY PARTY :
+                <div style="margin-left: 35px">
+                    <div>{{ $blInstructions->notify_party->name }}</div>
+                    <div>{{ $blInstructions->notify_party->email }}</div>
+                    <div>{{ $blInstructions->notify_party->phone }}</div>
+                    <div>{{ $blInstructions->notify_party->country->name }}, {{ $blInstructions->notify_party->city->name }}</div>
+                </div>
+        </div>
+        @endif
+
+        <div style="margin-top: 10px">
+            BL DESCRIPTION : {{ $blInstructions->description }}
+        </div>
+
+        <div style="margin-top: 10px">
+            HS CODE : {{ $blInstructions->hs_code }}
+        </div>
     </div>
 
     {{--  contract terms  --}}
@@ -187,74 +229,77 @@
     </tr>
 </table>
 
-<div style="page-break-before: always;padding:35px">
+@if($additionalConditions)
+    <div style="page-break-before: always;padding:35px">
 
-    <div>
-        Refer Contract No: {{ $contractNumber }}
+        <div>
+            Refer Contract No: {{ $contractNumber }}
+        </div>
+
+        <div style="font-weight: bold; text-decoration: underline; margin-top: 20px">
+            ADDITIONAL CONDITIONS - The below conditions are integral part of this
+        </div>
+
+        <div style="margin-top: 20px">
+            1. This contract is final agreement between us and will supersede all previous communications
+            and correspondence related to this contract.
+        </div>
+
+        <div style="margin-top: 20px">
+            2. In case of force majeure (strike, lockout, riot, war, explosion, civil disturbances, military act,
+            terrorist act, interruption to or lack of transportation, government regulations, action of a
+            court, act of God or pandemic), we shall be released from all our obligations to perform under
+            this contract.
+        </div>
+
+        <div style="margin-top: 20px">
+            3. Ownership of goods remains with seller until goods are paid for in full or bills of exchange
+            honored.
+        </div>
+
+        <div style="margin-top: 20px">
+            4. We will send the material and quality issues within 14 days from date of receipt of the
+            material after the required checking and testing if any contamination such as PP/PS/PET/PA or
+            etc founded will be claim from the seller. In case of any quality issue, we will provide the quality
+            issue along with the picture and samples via email.
+        </div>
+
+        <div style="margin-top: 20px">
+            5. This contract is subject to our general conditions of supplies sent separately by post/mail. By
+            accepting this contract, the buyer has explicitly confirms having received and seen the general
+            conditions of purchases. These general conditions form an integral part of the agreement.
+        </div>
+
+        <hr style="margin-top: 20px">
+
+        <div style="margin-top: 20px">
+            By signing of this contract, both parties below are fully accepted the term and conditions as
+            above.
+        </div>
+
+        <div style="font-weight: bold;margin-top: 40px;">
+            Thanks & best regards,
+        </div>
+
+        <table style="width: 100%;margin-top: 45px">
+            <tr style="width: 50%; text-align: center">
+                <td>THE BUYER</td>
+                <td>THE SELLER</td>
+            </tr>
+
+            <tr style="width: 50%; text-align: center;">
+                @if($buyer)
+                    <td style="padding-top: 95px;">{{ $buyer->name }}</td>
+                @endif
+
+                @if($seller)
+                    <td  style="padding-top:95px;">{{ $seller->name }}</td>
+                @endif
+            </tr>
+        </table>
     </div>
+@endif
 
-    <div style="font-weight: bold; text-decoration: underline; margin-top: 20px">
-        ADDITIONAL CONDITIONS - The below conditions are integral part of this
-    </div>
-
-    <div style="margin-top: 20px">
-        1. This contract is final agreement between us and will supersede all previous communications
-        and correspondence related to this contract.
-    </div>
-
-    <div style="margin-top: 20px">
-        2. In case of force majeure (strike, lockout, riot, war, explosion, civil disturbances, military act,
-        terrorist act, interruption to or lack of transportation, government regulations, action of a
-        court, act of God or pandemic), we shall be released from all our obligations to perform under
-        this contract.
-    </div>
-
-    <div style="margin-top: 20px">
-        3. Ownership of goods remains with seller until goods are paid for in full or bills of exchange
-        honored.
-    </div>
-
-    <div style="margin-top: 20px">
-        4. We will send the material and quality issues within 14 days from date of receipt of the
-        material after the required checking and testing if any contamination such as PP/PS/PET/PA or
-        etc founded will be claim from the seller. In case of any quality issue, we will provide the quality
-        issue along with the picture and samples via email.
-    </div>
-
-    <div style="margin-top: 20px">
-        5. This contract is subject to our general conditions of supplies sent separately by post/mail. By
-        accepting this contract, the buyer has explicitly confirms having received and seen the general
-        conditions of purchases. These general conditions form an integral part of the agreement.
-    </div>
-
-    <hr style="margin-top: 20px">
-
-    <div style="margin-top: 20px">
-        By signing of this contract, both parties below are fully accepted the term and conditions as
-        above.
-    </div>
-
-    <div style="font-weight: bold;margin-top: 40px;">
-        Thanks & best regards,
-    </div>
-
-    <table style="width: 100%;margin-top: 45px">
-        <tr style="width: 50%; text-align: center">
-            <td>THE BUYER</td>
-            <td>THE SELLER</td>
-        </tr>
-
-        <tr style="width: 50%; text-align: center;">
-            @if($buyer)
-                <td style="padding-top: 95px;">{{ $buyer->name }}</td>
-            @endif
-
-            @if($seller)
-                <td  style="padding-top:95px;">{{ $seller->name }}</td>
-            @endif
-        </tr>
-    </table>
-</div>
 </body>
 
 </html>

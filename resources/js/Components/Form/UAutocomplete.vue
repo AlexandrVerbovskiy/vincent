@@ -1,6 +1,6 @@
 <script setup>
 import InputError from "@/Components/other/InputError.vue";
-import {ref, watch} from "vue";
+import {computed, ref, watch} from "vue";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -43,6 +43,10 @@ const props = defineProps({
     customTitle : {
         type: [Array,Boolean],
         default: false,
+    },
+    defaultItem:{
+        type: [Number,Boolean],
+        default: false,
     }
 
 });
@@ -59,6 +63,11 @@ watch(() => props.modelValue, (newValue) => {
 
 // auto-select-first element
 watch(() => props.items, (newItems) => {
+
+    if (props.defaultItem){
+        value.value = props.items.find(item => item.id === props.defaultItem)
+    }
+
     if (newItems && newItems.length > 0 && props.autoSelectFirst ) {
         value.value = newItems[0];
     }

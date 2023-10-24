@@ -12,12 +12,7 @@ const props = defineProps({
     error: [Object,String],
     items: {
         type: Object,
-        default: [
-            {
-                title: "",
-                date: "",
-            },
-        ],
+        default: [],
     },
 })
 

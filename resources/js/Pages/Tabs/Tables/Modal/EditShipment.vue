@@ -190,12 +190,8 @@ const updateETA = (value) => {
     form.ETA = value;
 }
 
-const filterRate = (searchCriteria) => {
-    let array = [];
-
-    if (model.value.shipping_line_quotes){
-        array = model.value.shipping_line_quotes;
-    }
+const filterRate =  (searchCriteria) => {
+    let array = models.value.shipping_line_quotes;
 
     function filterObjects(obj) {
         return searchCriteria.every(criteria => {
@@ -219,6 +215,7 @@ watch([
     () => form.port_loading,
     () => form.port_destination,
 ], (newValue) => {
+
     if(alertTimer){
         clearTimeout(alertTimer);
     }
@@ -232,30 +229,30 @@ watch([
 
     let hasNullValue = newValue.some((value) => value === null);
 
-    if (!hasNullValue) {
-        let quotes = filterRate(searchCriteria);
-        if (quotes.length){
-            rates.value = quotes;
-        }else {
-           alertTimer = setTimeout(function (){
-              show.value = true;
-               rates.value = [];
-               form.shipping_line_quote = null;
-           },3500);
-        }
+    if (!hasNullValue){
+        hasModels(searchCriteria)
     }
 });
 
-// watch(models,() => {
-//     let searchCriteria = [
-//         { key: 'container_type', value: form.container },
-//         { key: 'load_port_name', value: form.port_loading },
-//         { key: 'destination_port_name', value: form.port_destination },
-//         { key: 'shipping_company', value: form.shipping_company.name },
-//     ];
-//
-//     rates.value = filterRate(searchCriteria,form.shipping_company);
-// })
+let hasModels = (searchCriteria) => {
+    if (Object.keys(models.value).length > 0){
+        let quotes = filterRate(searchCriteria);
+
+        if (quotes.length){
+            rates.value = quotes;
+        }else{
+            alertTimer = setTimeout(function (){
+                show.value = true;
+                rates.value = [];
+                form.shipping_line_quote = null;
+            },3000);
+        }
+    }else {
+        setTimeout(hasModels,1000,searchCriteria)
+    }
+
+}
+
 </script>
 
 <template>

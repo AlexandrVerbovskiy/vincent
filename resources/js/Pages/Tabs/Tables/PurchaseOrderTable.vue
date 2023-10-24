@@ -20,6 +20,8 @@ import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 import {ref} from "vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "PO Number", value: "po_number", sortable: true},
     {text: "Contract Date", value: "contract_date", sortable: true},
     {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name'},
@@ -33,14 +35,13 @@ const headers = [
     {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name'},
     {text: "Latest Date Shipment", value: "latest_date_shipment", sortable: true},
     {text: "Origin Country", value: "origin_country.name", sortable: true,sortBy: 'countries.name'},
-    {text: "Loading", value: "loading", sortable: true},
-    {text: "Incoterm", value: "incoterm.code", sortable: true, sortBy: 'incoterms.code'},
+    {text: "Loading Requirement", value: "loading", sortable: true},
+    {text: "Incoterm", value: "incoterm.title", sortable: true, sortBy: 'incoterms.title'},
     {text: "Packing", value: "packing.name", width: 150, sortable: true, sortBy: 'packings.name'},
     {text: "Payment", value: "payment.name", width: 150,sortable: true, sortBy: 'payments.name'},
     {text: "Payment Term", value: "payment_term.name", width: 150,sortable: true, sortBy: 'payment_terms.name'},
     {text: "ETA", value: "etas", width: 200},
     {text: "Note", value: "note"},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

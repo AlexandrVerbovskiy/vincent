@@ -1,6 +1,6 @@
 <script setup>
 import InputError from "@/Components/other/InputError.vue";
-import {ref, watch} from "vue";
+import {onMounted, ref, watch} from "vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 
 const emits = defineEmits([
@@ -25,6 +25,10 @@ const props = defineProps({
     error: {
         type: [String, undefined],
         default: undefined,
+    },
+    defaultDate:{
+        type: [Object,Boolean],
+        default: false,
     }
 });
 
@@ -44,6 +48,12 @@ watch(value, () => {
 
 watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
+});
+
+onMounted(() => {
+    if (props.defaultDate) {
+        value.value = props.defaultDate;
+    }
 });
 </script>
 

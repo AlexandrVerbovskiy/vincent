@@ -33,17 +33,19 @@ class UpdateRequest extends FormRequest
             'currency' => ['array','nullable'],
             'unit_measure' => ['required','array'],
             'port_loading' => ['required','string'],
-            'incoterm' => ['array','nullable'],
+            'loading_prefix' => ['string','nullable'],
+            'incoterm' => ['string','nullable'],
             'packing' => ['required','string'],
             'payment' => ['required','string'],
             'payment_term' => ['required','string'],
-            'ETA' => ['required','array'],
+            'ETA' => ['array','nullable'],
             'loading' => ['numeric','nullable'],
             'contract_terms' => ['required','array'],
             'origin_country' => ['required','array'],
             'latest_date_shipment' => ['string','nullable'],
             'note' => ['array','nullable'],
             'attachments' => ['array','nullable'],
+            'additional_conditions' => ['boolean']
         ];
     }
 

@@ -8,6 +8,8 @@ import {provide} from "vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Partner Code", value: "partner_code", sortable: true},
     {text: "Name", value: "name", sortable: true, width: 150},
     {text: "City", value: "city_name", sortable: true, width: 150},
@@ -19,7 +21,6 @@ const headers = [
     {text: "Fax", value: "fax", width: 150},
     {text: "Sales Term", value: "sales_term", sortable: true},
     {text: "Party Type", value: "type_names", sortable: true},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

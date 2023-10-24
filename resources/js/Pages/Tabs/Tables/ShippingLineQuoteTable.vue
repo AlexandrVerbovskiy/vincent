@@ -7,6 +7,8 @@ import RateInformationModal from "@/Pages/Tabs/Tables/Parts/RateInformationModal
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Shipping Line Сode", value: "shipping_company.code", sortable: true, sortBy: 'shipping_companies.name'},
     {text: "Shipping Line Name", value: "shipping_company.name", sortable: true, sortBy: 'shipping_companies.name', width: 150},
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email'},
@@ -34,7 +36,6 @@ const headers = [
     {text: "Currency", value: "currency"},
     {text: "Amount", value: "amount"},
     {text: "Description", value: 'description'},
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

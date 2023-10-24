@@ -88,11 +88,10 @@ class SaleOrderController extends Controller
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
-                'total_value' => $request->validated('total_value'),
                 'contract_value' => $request->validated('contract_value'),
                 'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
-                'incoterm_id' => $request->validated('incoterm.id'),
+                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
@@ -144,19 +143,10 @@ class SaleOrderController extends Controller
             $sellerBank->update($request->validated('seller_bank'));
             $sellerBank->save();
 
-            if ($request->has('bl_instructions.id')){
-                $billOfLadingInstruction = BillOfLadingInstruction::find($request->validated('bl_instructions.id'));
-                $billOfLadingInstruction->update($request->validated('bl_instructions'));
-                $billOfLadingInstruction->contractTerms()->detach();
-            }else{
-                $billOfLadingInstruction = BillOfLadingInstruction::create($request->validated('bl_instructions'));
-            }
-
-            foreach ($request->validated('contract_terms') as $contractTerm) {
-                $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
-            }
-
-            $billOfLadingInstruction->save();
+            $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate(
+                $request->validated('bl_instructions'),
+                $request->validated('contract_terms')
+            );
 
             $note = null;
 
@@ -178,11 +168,10 @@ class SaleOrderController extends Controller
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
-                'total_value' => $request->validated('total_value'),
                 'contract_value' => $request->validated('contract_value'),
                 'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
-                'incoterm_id' => $request->validated('incoterm.id'),
+                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
@@ -235,8 +224,21 @@ class SaleOrderController extends Controller
         $now = Carbon::now();
         $date = Carbon::create($saleOrder->created_at);
 
+        $fileNameHtml = "SO_$saleOrder->contract_number" . '_' . $now->format('Y-m-d_H-i-s');
+        $filePath = "temp/pdf/$fileNameHtml.pdf";
+
+        $deposits = [];
+
+        if ($saleOrder->payment){
+            $regex = '/(\d+)/';
+
+            if (preg_match_all($regex, $saleOrder->payment->name, $matches)) {
+                $deposits = array_map('intval', $matches[0]);
+            }
+        }
+
         $data = [
-            'title' => 'sale_order',
+            'title' => $fileNameHtml,
             'date' => $date->format("d F Y"),
             'contractNumber' => $saleOrder->contract_number ?: "",
             'seller' => $saleOrder->seller ?: null,
@@ -253,18 +255,19 @@ class SaleOrderController extends Controller
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
             'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
+            'deposits' => $deposits,
+            'contractValue' => $saleOrder->contract_value,
             'shipmentSchedule' => $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule)->format('d F Y') : "",
             'loading' => $saleOrder->loading ?: "",
+            'loadingPrefix' => $saleOrder->loading_prefix ?: "",
             'paymentTerm' => $saleOrder->paymentTerm ? $saleOrder->paymentTerm->name : "",
             'container' => $saleOrder->container ? $saleOrder->container->name : "",
             'documents' => $saleOrder->documents,
             'blInstructions' => $saleOrder->blInstructions,
+            'additionalConditions' => $saleOrder->additional_conditions,
         ];
 
         $pdf = PDF::loadView('pdf.sale_order', $data);
-
-        $fileNameHtml = 'sale_order_' . $now->format('Y-m-d_H-i-s');
-        $filePath = "temp/pdf/$fileNameHtml.pdf";
 
         $link = Storage::url($filePath);
 

@@ -1,6 +1,6 @@
 <script setup>
 import InputError from "@/Components/other/InputError.vue";
-import {ref, watch} from "vue";
+import {onMounted, ref, watch} from "vue";
 
 const emits = defineEmits([
     'update:modelValue',
@@ -32,6 +32,14 @@ const props = defineProps({
     multiple:{
         type: Boolean,
         default: false,
+    },
+    customTitle : {
+        type: [Array,Boolean],
+        default: false,
+    },
+    defaultItem:{
+        type: [String, Boolean],
+        default: false,
     }
 });
 
@@ -44,10 +52,51 @@ watch(value, () => {
 watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
 });
+const getItemText = (item) => {
+    return props.customTitle.map(title => {
+
+        const keys = title.split('.');
+        let value = item;
+
+        for (const key of keys) {
+            if (value[key]){
+                value = value[key];
+            }
+        }
+        return value;
+    }).join('  -  ');
+}
+
+onMounted(()=>{
+    if (props.defaultItem && !props.modelValue){
+        value.value = props.defaultItem
+    }
+})
 </script>
 
 <template>
-    <div v-if="items">
+    <div v-if="customTitle">
+        <label class="form-input-label"><slot></slot></label>
+        <v-combobox
+            class="nifty-autocomplete"
+            v-model="value"
+            :items="items"
+            :item-title="getItemText"
+            :item-value="itemValue"
+            variant="outlined"
+            :return-object="returnObject"
+            :multiple="multiple"
+            clearable
+            hide-details
+            hide-selected
+        >
+        </v-combobox>
+        <InputError
+            class="mt-2"
+            :message="error"
+        />
+    </div>
+    <div v-else>
         <label class="form-input-label"><slot></slot></label>
         <v-combobox
             class="nifty-autocomplete"

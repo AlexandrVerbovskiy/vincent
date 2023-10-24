@@ -50,9 +50,11 @@ class PurchaseOrder extends Model
         'port_loading_id',
         'latest_date_shipment',
         'loading',
+        'loading_prefix',
         'note_id',
         //        attachments
         //        contract terms
+        'additional_conditions'
     ];
 
     public static function getAllWithFilter(array $options)

@@ -208,6 +208,7 @@ return [
         'Depot' => \App\Models\Depot::class,
         'VesselCodeLiner' => \App\Models\VesselCodeLiner::class,
         'ShippingLineQuote' => \App\Models\LogisticQuotes\ShippingLineQuote::class,
+        'LoadingPrefix' => \App\Models\LoadingPrefix::class,
     ])->toArray(),
 
 ];

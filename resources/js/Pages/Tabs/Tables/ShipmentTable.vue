@@ -24,6 +24,8 @@ import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "Booking Number", value: "booking_number", sortable: true},
     {text: "Shipping Line", value: "shipping_line_quote.shipping_company.name", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance
     {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name'},
@@ -50,7 +52,6 @@ const headers = [
     {text: "Consignee", value: "consignee", width: 100,sortable: true, sortBy: 'consignee.name'},
     {text: "Notify Party", value: "notify_party", width: 100,sortable: true, sortBy: 'notify_party.name'},
 
-    {text: "-/-", value: "operation"},
 ];
 
 const searchItems = [

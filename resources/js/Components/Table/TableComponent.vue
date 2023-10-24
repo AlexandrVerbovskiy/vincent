@@ -213,6 +213,7 @@ provide('updateHeaders', updateHeaders);
 <!--        <div class="table-top">-->
 <!--            <CustomizeTableColumns/>-->
 <!--        </div>-->
+
         <!--   With multiselect   -->
         <Vue3EasyDataTable
             v-if="multiselect"

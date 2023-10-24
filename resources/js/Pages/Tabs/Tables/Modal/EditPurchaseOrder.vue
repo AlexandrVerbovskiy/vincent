@@ -80,11 +80,13 @@ let form = useForm({
     payment_term: null,
     ETA: null,
     loading: null,
+    loading_prefix: null,
     contract_terms: null,
     note: {
         other_note: null,
     },
     attachments: null,
+    additional_conditions: false,
 });
 
 const submit = () => {
@@ -127,7 +129,8 @@ const open = () => {
         'Payment',
         'PaymentTerm',
         'Country',
-        'ContractTerm'
+        'ContractTerm',
+        'LoadingPrefix',
     ]);
     prepareForm();
 }
@@ -152,11 +155,18 @@ const prepareForm = () => {
         form.unit_price = props.item.unit_price;
         form.latest_date_shipment = props.item.latest_date_shipment;
         form.origin_country = props.item.origin_country;
-        form.incoterm = props.item.incoterm;
         form.ETA = props.item.etas;
         form.loading = props.item.loading;
+        form.loading_prefix = props.item.loading_prefix;
         form.contract_terms = props.item.contract_terms
 
+        if (props.item.additional_conditions){
+            form.additional_conditions = true;
+        }
+
+        if(props.item.incoterm){
+            form.incoterm = props.item.incoterm.title;
+        }
 
         if(props.item.packing){
             form.packing = props.item.packing.name;
@@ -230,7 +240,7 @@ const updateAttachment = (attachment) => {
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- PO Number -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-6"
                             v-model="form.po_number"
                             :error="form.errors.po_number"
                         >
@@ -239,9 +249,10 @@ const updateAttachment = (attachment) => {
 
                         <!-- Contract Date -->
                         <UDatePicker
-                            class="col-sm-4"
+                            class="col-sm-6"
                             v-model="form.contract_date"
                             :error="form.errors.contract_date"
+                            :default-date="new Date()"
                         >
                             Contract Date
                         </UDatePicker>
@@ -279,17 +290,6 @@ const updateAttachment = (attachment) => {
                             Commodity
                         </UCombobox>
 
-                        <!-- Quantity -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity"
-                            :error="form.errors.quantity"
-
-                        >
-                            Quantity
-                        </UInput>
-
                         <!-- Quantity Tolerance -->
                         <UInput
                             class="col-sm-4"
@@ -301,14 +301,15 @@ const updateAttachment = (attachment) => {
                             Quantity Tolerance (%)
                         </UInput>
 
-                        <!-- Unit Price -->
+                        <!-- Quantity -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
+                            v-model="form.quantity"
+                            :error="form.errors.quantity"
+
                         >
-                            Unit Price
+                            Quantity
                         </UInput>
 
                         <!-- Unit Measure -->
@@ -334,14 +335,49 @@ const updateAttachment = (attachment) => {
                             Currency
                         </UAutocomplete>
 
+                        <!-- Unit Price -->
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            v-model="form.unit_price"
+                            :error="form.errors.unit_price"
+                        >
+                            Unit Price
+                        </UInput>
+
+                        <!-- Origin Country -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.countries"
+                            :item-title="'name'"
+                            v-model="form.origin_country"
+                            :default-item="11"
+                            :error="form.errors.origin_country"
+                            return-object
+                        >
+                            Origin Country
+                        </UAutocomplete>
+
                         <!-- Port Loading -->
                         <UCombobox
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
                             v-model="form.port_loading"
                             :error="form.errors.port_loading"
                         >
                             Port Loading
+                        </UCombobox>
+
+                        <!-- Incoterm -->
+                        <UCombobox
+                            class="col-sm-4"
+                            :items="models.incoterms"
+                            :item-title="'title'"
+                            v-model="form.incoterm"
+                            :error="form.errors.incoterm"
+                        >
+                            Incoterm
                         </UCombobox>
 
                         <!-- Latest Date Shipment -->
@@ -352,40 +388,6 @@ const updateAttachment = (attachment) => {
                         >
                             Latest Date Shipment
                         </UDatePicker>
-
-                        <!-- Origin Country -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.countries"
-                            :item-title="'name'"
-                            v-model="form.origin_country"
-                            :error="form.errors.origin_country"
-                            return-object
-                        >
-                            Origin Country
-                        </UAutocomplete>
-
-                        <!-- Loading -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.loading"
-                            :error="form.errors.loading"
-                        >
-                            Loading
-                        </UInput>
-
-                        <!-- Incoterm -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                            return-object
-                        >
-                            Incoterm
-                        </UAutocomplete>
 
                         <!-- Packing -->
                         <UCombobox
@@ -426,15 +428,31 @@ const updateAttachment = (attachment) => {
                             Shipment Schedule
                         </UDatePicker>
 
+                        <!-- Loading Prefix -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.loading_prefixes"
+                            :item-title="'title'"
+                            v-model="form.loading_prefix"
+                            :default-item="'(empty)'"
+                        >
+                            Loading Prefix
+                        </UCombobox>
+
                         <!-- Loading Requirement -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            v-model="form.loading_requirement"
-                            :error="form.errors.loading_requirement"
+                            v-model="form.loading"
+                            :error="form.errors.loading"
                         >
                             Loading Requirement
                         </UInput>
+
+                        <v-checkbox
+                            label="Additional Conditions"
+                            v-model="form.additional_conditions"
+                        />
 
                         <hr>
                         <!-- ETA -->

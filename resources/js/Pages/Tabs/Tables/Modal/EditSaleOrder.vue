@@ -66,7 +66,6 @@ let form = useForm({
     unit_price: null,
     currency: null,
     unit_measure: null,
-    total_value: null,
     contract_value: null,
     port_discharge: null,
     port_destination: null,
@@ -77,6 +76,7 @@ let form = useForm({
     ETA: null,
     shipment_schedule: null,
     loading_requirement: null,
+    loading_prefix: null,
     seller_bank: {
         title: null,
         bank_name: null,
@@ -95,8 +95,8 @@ let form = useForm({
         other_note: null,
     },
     documents: null,
-    additional_conditions: false,
     contract_terms: null,
+    additional_conditions: false,
 });
 
 const submit = () => {
@@ -142,7 +142,8 @@ const open = () => {
         'SellerBank',
         'BLInstuction',
         'Document',
-        'ContractTerm'
+        'ContractTerm',
+        'LoadingPrefix'
     ]);
     prepareForm();
 }
@@ -166,17 +167,24 @@ const prepareForm = () => {
         form.unit_price = props.item.unit_price;
         form.currency = props.item.currency;
         form.unit_measure = props.item.unit_measure;
-        form.total_value = props.item.total_value;
         form.contract_value = props.item.contract_value;
-        form.incoterm = props.item.incoterm;
+
         form.packing = props.item.packing.name;
         form.payment = props.item.payment.name;
         form.payment_term = props.item.payment_term.name;
         form.ETA = props.item.etas;
         form.shipment_schedule = props.item.shipment_schedule;
         form.loading_requirement = props.item.loading_requirement;
+        form.loading_prefix = props.item.loading_prefix;
         form.seller_bank = props.item.seller_bank;
-        form.additional_conditions = props.item.additional_conditions;
+
+        if (props.item.additional_conditions){
+            form.additional_conditions = true;
+        }
+
+        if(props.item.incoterm){
+            form.incoterm = props.item.incoterm.title;
+        }
 
         if(props.item.port_discharge){
             form.port_discharge = props.item.port_discharge.name;
@@ -212,6 +220,29 @@ const prepareForm = () => {
 const updateETA = (value) => {
     form.ETA = value;
 }
+
+const depositRounded = (value) => {
+    return Math.round(value);
+}
+
+const updatePaymentDeposits = () => {
+    if (form.payment){
+        let inputString = [form.payment];
+
+        let regex = /(\d+)/g;
+
+        let resultArrays = inputString.map(inputString => {
+            const resultArray = [];
+            let match;
+            while ((match = regex.exec(inputString)) !== null) {
+                resultArray.push(parseInt(match[1], 10));
+            }
+            deposits.value = resultArray;
+        });
+    }
+}
+
+const deposits = ref([]);
 
 // seller bank watcher
 watch(() => form.seller_bank.title, (value) => {
@@ -249,6 +280,24 @@ watch(() => form.bl_instructions.notify_party, (value) => {
     if (value){
         form.bl_instructions.notify_party_id = value.id
     }
+})
+
+watch([
+    () => form.quantity,
+    () => form.unit_price
+],(values) => {
+    let hasNotNullValue = values.some((value) => value !== null);
+
+    if (hasNotNullValue){
+        form.contract_value = form.quantity * form.unit_price;
+    }
+})
+
+watch([
+    () => form.contract_value,
+    () => form.payment,
+], (value) => {
+    updatePaymentDeposits();
 })
 </script>
 
@@ -401,16 +450,6 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                             Unit Measure
                         </UAutocomplete>
 
-                        <!-- Total Value -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.total_value"
-                            :error="form.errors.total_value"
-                        >
-                            Total Value
-                        </UInput>
-
                         <!-- Contract Value -->
                         <UInput
                             class="col-sm-4"
@@ -442,16 +481,15 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                         </UCombobox>
 
                         <!-- Incoterm -->
-                        <UAutocomplete
+                        <UCombobox
                             class="col-sm-4"
                             :items="models.incoterms"
                             :item-title="'title'"
                             v-model="form.incoterm"
                             :error="form.errors.incoterm"
-                            return-object
                         >
                             Incoterm
-                        </UAutocomplete>
+                        </UCombobox>
 
                         <!-- Packing -->
                         <UCombobox
@@ -492,11 +530,42 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                             Shipment Schedule
                         </UDatePicker>
 
-                        <hr>
+                        <!-- Deposits -->
+                        <div
+                            class="col-sm-4"
+                            style="display: flex;flex-direction: column;align-items: center;justify-content: center;"
+                        >
+                            <div v-for="(deposit, index)  in deposits" class="d-flex">
+                                <div v-if="index === 0">
+                                    <div>deposit </div>
+                                </div>
+                                <div v-else-if="deposit > 0 && index < deposits.length - 1">
+                                    <div>other </div>
+                                </div>
+                                <div v-else>
+                                    <div>balance </div>
+                                </div>
+                                <div style="margin-left: 5px">
+                                    {{ deposit }}% as {{ form.currency ? form.currency.code : 'USD' }}
+                                    {{ depositRounded(form.contract_value / deposit) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading Prefix -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.loading_prefixes"
+                            :item-title="'title'"
+                            v-model="form.loading_prefix"
+                            :default-item="'(empty)'"
+                        >
+                            Loading Prefix
+                        </UCombobox>
 
                         <!-- Loading Requirement -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             v-model="form.loading_requirement"
                             :error="form.errors.loading_requirement"
@@ -596,6 +665,7 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                             Notify Party
                         </UAutocomplete>
 
+                        <!--  HS Code -->
                         <UInput
                             class="col-sm-4"
                             v-model="form.bl_instructions.hs_code"
@@ -628,6 +698,12 @@ watch(() => form.bl_instructions.notify_party, (value) => {
                         </UAutocomplete>
 
                         <hr>
+
+                        <v-checkbox
+                            :key="134"
+                            label="Additional Conditions"
+                            v-model="form.additional_conditions"
+                        />
 
                         <!-- Documents -->
                         <h3> Documents </h3>

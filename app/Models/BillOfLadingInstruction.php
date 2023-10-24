@@ -20,6 +20,35 @@ class BillOfLadingInstruction extends Model
         'notify_party_id',
     ];
 
+    public static function firstOrCreate(array $data, array $contractTerms): BillOfLadingInstruction
+    {
+        $model = [
+            'hs_code' => $data['hs_code'] ?: null,
+            'description' => $data['description'] ?: null,
+            'shipper_id' => $data['shipper'] ? $data['shipper']['id'] : null,
+            'consignee_id' => $data['consignee'] ? $data['consignee']['id'] : null,
+            'notify_party_id' => $data['notify_party'] ? $data['notify_party']['id'] : null,
+        ];
+
+        $billOfLadingInstruction = null;
+
+        if ($data['id']){
+            $billOfLadingInstruction = BillOfLadingInstruction::find($data['id']);
+            $billOfLadingInstruction->update($model);
+            $billOfLadingInstruction->contractTerms()->detach();
+        }else{
+            $billOfLadingInstruction = BillOfLadingInstruction::create($model);
+        }
+
+        foreach ($contractTerms as $contractTerm) {
+            $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
+        }
+
+        $billOfLadingInstruction->save();
+
+        return $billOfLadingInstruction;
+    }
+
     public function contractTerms()
     {
         return $this->belongsToMany(ContractTerm::class, 'bl_instruction_contract_term', 'bl_instruction_id', 'contract_term_id');
