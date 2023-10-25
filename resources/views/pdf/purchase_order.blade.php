@@ -96,9 +96,31 @@
         <div>• Unit price and value 单价和价值: {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}</div>
         <div>• Packing 包装: {{ $packing }}</div>
         <div>• Payment 付款条款: {{ $payment }}</div>
+        <div>• Payment terms :
+            <@foreach($deposits as $index => $deposit)
+                @if ($index === 0)
+                    <div style="margin-left: 45px">
+                        deposit: {{$deposit}}% {{ $currency }}
+                        {{ round($contractValue / $deposit) }}
+                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                    </div>
+                @elseif($deposit > 0 && $index < count($deposits) - 1)
+                    <div style="margin-left: 45px">
+                        other: {{$deposit}}% {{ $currency }}
+                        {{ round($contractValue / $deposit) }}
+                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                    </div>
+                @else
+                    <div style="margin-left: 45px">
+                        balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                    </div>
+                @endif
+
+            @endforeach
+        </div>
         <div>• Port of Loading 装货港: {{ $portLoading }} {{ $portLoadingCountry }}</div>
         <div>• Latest date of shipment 最晚装运日期: {{ $latestShipment }}</div>
-        <div>• Loading 装柜要求: {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per 40'FT. HQ</div>
+        <div>• Loading 装柜要求: {{ $loadingPrefix !== "(empty)" ?: null }} {{ $loading }} {{ $unitMeasure }} per 40'FT. HQ</div>
     </div>
 </div>
 

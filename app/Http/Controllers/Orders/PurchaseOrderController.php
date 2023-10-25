@@ -85,7 +85,6 @@ class PurchaseOrderController extends Controller
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
-                'total_value' => $request->validated('total_value'),
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
@@ -105,6 +104,12 @@ class PurchaseOrderController extends Controller
                    $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                }
            }
+
+            if ($request->has('payment_terms')){
+                foreach ($request->validated('payment_terms') as $paymentTerm) {
+                    $purchaseOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
+                }
+            }
 
             if ($request->validated('contract_terms')) {
                 foreach ($request->validated('contract_terms') as $contractTerm) {
@@ -156,7 +161,7 @@ class PurchaseOrderController extends Controller
                 $purchaseOrder->contractTerms()->attach($contractTerm['id']);
             }
 
-            $purchaseOrder = PurchaseOrder::create([
+            $purchaseOrder->update([
                 'po_number' => $request->validated('po_number'),
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
@@ -167,7 +172,6 @@ class PurchaseOrderController extends Controller
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
-                'total_value' => $request->validated('total_value'),
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
@@ -176,13 +180,14 @@ class PurchaseOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'note_id' => $noteID,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
             $purchaseOrder->etas()->detach();
+            $purchaseOrder->paymentTerms()->detach();
+            $purchaseOrder->contractTerms()->detach();
 
             if ($request->validated('ETA')){
                 foreach ($request->validated('ETA') as $eta) {
@@ -190,8 +195,14 @@ class PurchaseOrderController extends Controller
                 }
             }
 
+            if ($request->has('payment_terms')){
+                foreach ($request->validated('payment_terms') as $paymentTerm) {
+                    $purchaseOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
+                }
+            }
+
             if ($request->validated('contract_terms')) {
-                $purchaseOrder->contractTerms()->detach();
+
                 foreach ($request->validated('contract_terms') as $contractTerm) {
                     $purchaseOrder->contractTerms()->attach($contractTerm['id']);
                 }
@@ -229,6 +240,16 @@ class PurchaseOrderController extends Controller
         $fileNameHtml = "PO_$purchaseOrder->po_number" . '_' . $now->format('Y-m-d_H-i-s');
         $filePath = "temp/pdf/$fileNameHtml.pdf";
 
+        $deposits = [];
+
+        if ($purchaseOrder->payment){
+            $regex = '/(\d+)/';
+
+            if (preg_match_all($regex, $purchaseOrder->payment->name, $matches)) {
+                $deposits = array_map('intval', $matches[0]);
+            }
+        }
+
         $data = [
             'title' => $fileNameHtml,
             'date' => $date->format("d F Y"),
@@ -251,6 +272,9 @@ class PurchaseOrderController extends Controller
             'latestShipment' => $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment)->format('d F Y'): "",
             'container' => $purchaseOrder->container ?: "",
             'contractTerms' => $purchaseOrder->contractTerms ?: null,
+            'paymentTerms' => $purchaseOrder->paymentTerms->isEmpty() ? null : $purchaseOrder->paymentTerms,
+            'contractValue' => $purchaseOrder->contract_value,
+            'deposits' => $deposits,
             'additionalConditions' => $purchaseOrder->additional_conditions,
         ];
 

@@ -101,22 +101,26 @@
             <@foreach($deposits as $index => $deposit)
                 @if ($index === 0)
                     <div style="margin-left: 45px">
-                        deposit: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}  {{ $paymentTerm }}
+                        deposit: {{$deposit}}% {{ $currency }}
+                        {{ round($contractValue / $deposit) }}
+                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                     </div>
                 @elseif($deposit > 0 && $index < count($deposits) - 1)
                     <div style="margin-left: 45px">
-                        other: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}
+                        other: {{$deposit}}% {{ $currency }}
+                        {{ round($contractValue / $deposit) }}
+                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                     </div>
                 @else
                     <div style="margin-left: 45px">
-                        balance: {{$deposit}}% as {{ $currency }} {{ round($contractValue / $deposit) }}
+                        balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                     </div>
                 @endif
 
             @endforeach
         </div>
         <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
-        <div>• Loading 装柜要求 : {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
+        <div>• Loading 装柜要求 : {{ $loadingPrefix === "(empty)" ? null : $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
     </div>
 </div>
 

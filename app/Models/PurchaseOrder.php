@@ -24,7 +24,6 @@ class PurchaseOrder extends Model
         'incoterm_id',
         'packing_id',
         'payment_id',
-        'payment_term_id',
         'note_id',
         'created_at',
         'updated_at',
@@ -45,7 +44,8 @@ class PurchaseOrder extends Model
         'incoterm_id',
         'packing_id',
         'payment_id',
-        'payment_term_id',
+        'contract_value',
+        //        payment terms
         //        ETA
         'port_loading_id',
         'latest_date_shipment',
@@ -68,7 +68,6 @@ class PurchaseOrder extends Model
             ->leftJoin('incoterms', 'incoterms.id', '=', 'purchase_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'purchase_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'purchase_orders.payment_id')
-            ->leftJoin('payment_terms', 'payment_terms.id', '=', 'purchase_orders.payment_term_id')
             ->select(
                 'purchase_orders.*',
                 'buyer.name as buyer_name',
@@ -78,7 +77,6 @@ class PurchaseOrder extends Model
                 'commodities.name as commodity_name',
                 'currencies.code as currency_code',
                 'payments.name as payment_name',
-                'payment_terms.name as payment_term_name',
             )
             ->groupBy('purchase_orders.id')
             ->with(
@@ -92,7 +90,7 @@ class PurchaseOrder extends Model
                 'incoterm',
                 'packing',
                 'payment',
-                'paymentTerm',
+                'paymentTerms',
                 'note',
                 'etas',
                 'attachments',
@@ -174,9 +172,9 @@ class PurchaseOrder extends Model
         return $this->belongsTo(Payment::class);
     }
 
-    public function paymentTerm()
+    public function paymentTerms()
     {
-        return $this->belongsTo(PaymentTerm::class);
+        return $this->belongsToMany(PaymentTerm::class, 'purchase_order_payment_term', 'purchase_order_id', 'payment_term_id');
     }
 
     public function etas()

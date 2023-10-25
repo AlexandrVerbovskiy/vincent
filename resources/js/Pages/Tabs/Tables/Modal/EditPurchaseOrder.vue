@@ -77,7 +77,8 @@ let form = useForm({
     packing: null,
     payment: null,
     origin_country: null,
-    payment_term: null,
+    contract_value: null,
+    payment_terms: null,
     ETA: null,
     loading: null,
     loading_prefix: null,
@@ -158,7 +159,14 @@ const prepareForm = () => {
         form.ETA = props.item.etas;
         form.loading = props.item.loading;
         form.loading_prefix = props.item.loading_prefix;
-        form.contract_terms = props.item.contract_terms
+
+        if (props.item.contract_terms){
+            form.contract_terms = props.item.contract_terms;
+        }
+
+        if (props.item.payment_terms){
+            form.payment_terms = props.item.payment_terms.map(term => term.name);
+        }
 
         if (props.item.additional_conditions){
             form.additional_conditions = true;
@@ -175,11 +183,6 @@ const prepareForm = () => {
 
         if(props.item.payment){
             form.payment = props.item.payment.name;
-
-        }
-
-        if(props.item.payment_term){
-            form.payment_term = props.item.payment_term.name;
 
         }
 
@@ -204,6 +207,50 @@ const updateETA = (value) => {
 const updateAttachment = (attachment) => {
     form.attachments = attachment;
 }
+
+const depositRounded = (value) => {
+    return Math.round(value);
+}
+
+const updatePaymentDeposits = () => {
+    if (form.payment) {
+        let inputString = [form.payment];
+
+        let regex = /(\d+)/g;
+
+        let resultArrays = inputString.map(inputString => {
+            const resultArray = [];
+            let match;
+            while ((match = regex.exec(inputString)) !== null) {
+                resultArray.push(parseInt(match[1], 10));
+            }
+            deposits.value = resultArray;
+        });
+    }
+}
+
+const deposits = ref([]);
+
+// update contract value
+watch([
+    () => form.quantity,
+    () => form.unit_price
+], (values) => {
+    let hasNotNullValue = values.some((value) => value !== null);
+
+    if (hasNotNullValue) {
+        form.contract_value = form.quantity * form.unit_price;
+    }
+})
+
+// update depostis
+watch([
+    () => form.contract_value,
+    () => form.payment,
+    () => form.payment_terms,
+], (value) => {
+    updatePaymentDeposits();
+})
 </script>
 
 <template>
@@ -363,6 +410,7 @@ const updateAttachment = (attachment) => {
                             class="col-sm-4"
                             :items="models.ports"
                             :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.port_loading"
                             :error="form.errors.port_loading"
                         >
@@ -409,14 +457,16 @@ const updateAttachment = (attachment) => {
                             Payment
                         </UCombobox>
 
-                        <!-- Payment Term -->
+                        <!-- Payment Terms -->
                         <UCombobox
                             class="col-sm-4"
                             :items="models.payment_terms"
-                            v-model="form.payment_term"
-                            :error="form.errors.payment_term"
+                            v-model="form.payment_terms"
+                            :error="form.errors.payment_terms"
+                            multiple
+                            trim-selected-title
                         >
-                            Payment Term
+                            Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
                         </UCombobox>
 
                         <!-- Shipment Schedule -->
@@ -427,6 +477,29 @@ const updateAttachment = (attachment) => {
                         >
                             Shipment Schedule
                         </UDatePicker>
+
+                        <!-- Deposits -->
+                        <div
+                            class="col-sm-8"
+                            style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
+                        >
+                            <div v-for="(deposit, index)  in deposits" class="d-flex">
+                                <div v-if="index === 0">
+                                    <div>deposit</div>
+                                </div>
+                                <div v-else-if="deposit > 0 && index < deposits.length - 1">
+                                    <div>other</div>
+                                </div>
+                                <div v-else>
+                                    <div>balance</div>
+                                </div>
+                                <div style="margin-left: 5px">
+                                    {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
+                                    {{ depositRounded(form.contract_value / deposit) }}
+                                    {{ form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null  }}
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Loading Prefix -->
                         <UCombobox

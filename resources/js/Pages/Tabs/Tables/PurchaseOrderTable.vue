@@ -39,7 +39,6 @@ const headers = [
     {text: "Incoterm", value: "incoterm.title", sortable: true, sortBy: 'incoterms.title'},
     {text: "Packing", value: "packing.name", width: 150, sortable: true, sortBy: 'packings.name'},
     {text: "Payment", value: "payment.name", width: 150,sortable: true, sortBy: 'payments.name'},
-    {text: "Payment Term", value: "payment_term.name", width: 150,sortable: true, sortBy: 'payment_terms.name'},
     {text: "ETA", value: "etas", width: 200},
     {text: "Note", value: "note"},
 ];
@@ -57,7 +56,6 @@ const searchItems = [
     {name: 'Incoterm', value: 'incoterms.code'},
     {name: 'Packing', value: 'packings.name'},
     {name: 'Payment', value: 'payments.name'},
-    {name: 'Payment Term', value: 'payment_terms.name'},
 ];
 
 const filterItems = ref({

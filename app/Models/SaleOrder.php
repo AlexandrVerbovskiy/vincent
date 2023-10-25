@@ -25,7 +25,6 @@ class SaleOrder extends Model
         'incoterm_id',
         'packing_id',
         'payment_id',
-        'payment_term_id',
         'seller_bank_id',
         'note_id',
         'updated_at',
@@ -51,11 +50,12 @@ class SaleOrder extends Model
         'incoterm_id',
         'packing_id',
         'payment_id',
-        'payment_term_id',
+        //        payment terms
         //        ETA
-        // documents
+        //        documents
         'shipment_schedule',
         'loading_requirement',
+        'loading_prefix',
         'seller_bank_id',
         'bl_instruction_id',
         'note_id',
@@ -76,7 +76,6 @@ class SaleOrder extends Model
             ->leftJoin('incoterms', 'incoterms.id', '=', 'sale_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'sale_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'sale_orders.payment_id')
-            ->leftJoin('payment_terms', 'payment_terms.id', '=', 'sale_orders.payment_term_id')
             ->select(
                 'sale_orders.*',
                 'buyer.name as buyer_name',
@@ -87,7 +86,6 @@ class SaleOrder extends Model
                 'containers.name as container_name',
                 'currencies.code as currency_code',
                 'payments.name as payment_name',
-                'payment_terms.name as payment_term_name',
             )
             ->groupBy('sale_orders.id')
             ->with(
@@ -102,7 +100,7 @@ class SaleOrder extends Model
                 'incoterm',
                 'packing',
                 'payment',
-                'paymentTerm',
+                'paymentTerms',
                 'sellerBank',
                 'blInstructions',
                 'note',
@@ -185,9 +183,9 @@ class SaleOrder extends Model
         return $this->belongsTo(Payment::class);
     }
 
-    public function paymentTerm()
+    public function paymentTerms()
     {
-        return $this->belongsTo(PaymentTerm::class);
+        return $this->belongsToMany(PaymentTerm::class, 'sale_order_payment_term', 'sale_order_id', 'payment_term_id');
     }
 
     public function sellerBank()

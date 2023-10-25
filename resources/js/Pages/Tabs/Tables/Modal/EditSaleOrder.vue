@@ -72,7 +72,7 @@ let form = useForm({
     incoterm: null,
     packing: null,
     payment: null,
-    payment_term: null,
+    payment_terms: null,
     ETA: null,
     shipment_schedule: null,
     loading_requirement: null,
@@ -171,33 +171,37 @@ const prepareForm = () => {
 
         form.packing = props.item.packing.name;
         form.payment = props.item.payment.name;
-        form.payment_term = props.item.payment_term.name;
+
         form.ETA = props.item.etas;
         form.shipment_schedule = props.item.shipment_schedule;
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank = props.item.seller_bank;
 
-        if (props.item.additional_conditions){
+        if (props.item.payment_terms){
+            form.payment_terms = props.item.payment_terms.map(term => term.name);
+        }
+
+        if (props.item.additional_conditions) {
             form.additional_conditions = true;
         }
 
-        if(props.item.incoterm){
+        if (props.item.incoterm) {
             form.incoterm = props.item.incoterm.title;
         }
 
-        if(props.item.port_discharge){
+        if (props.item.port_discharge) {
             form.port_discharge = props.item.port_discharge.name;
         }
 
-        if (props.item.port_destination){
+        if (props.item.port_destination) {
             form.port_destination = props.item.port_destination.name;
         }
 
-        if (props.item.bl_instructions){
+        if (props.item.bl_instructions) {
             form.bl_instructions = {
                 id: props.item.bl_instructions.id,
-                hs_code:  props.item.bl_instructions.hs_code,
+                hs_code: props.item.bl_instructions.hs_code,
                 description: props.item.bl_instructions.description,
                 shipper: props.item.bl_instructions.shipper,
                 consignee: props.item.bl_instructions.consignee,
@@ -207,11 +211,11 @@ const prepareForm = () => {
             form.contract_terms = props.item.bl_instructions.contract_terms;
         }
 
-        if (props.item.documents){
+        if (props.item.documents) {
             form.documents = props.item.documents;
         }
 
-        if (props.item.note){
+        if (props.item.note) {
             form.note = props.item.note;
         }
     }
@@ -226,7 +230,7 @@ const depositRounded = (value) => {
 }
 
 const updatePaymentDeposits = () => {
-    if (form.payment){
+    if (form.payment) {
         let inputString = [form.payment];
 
         let regex = /(\d+)/g;
@@ -267,17 +271,17 @@ watch(() => form.seller_bank.title, (value) => {
 })
 
 watch(() => form.bl_instructions.shipper, (value) => {
-    if (value){
+    if (value) {
         form.bl_instructions.shipper_id = value.id
     }
 })
 watch(() => form.bl_instructions.consignee, (value) => {
-    if (value){
+    if (value) {
         form.bl_instructions.consignee_id = value.id
     }
 })
 watch(() => form.bl_instructions.notify_party, (value) => {
-    if (value){
+    if (value) {
         form.bl_instructions.notify_party_id = value.id
     }
 })
@@ -285,10 +289,10 @@ watch(() => form.bl_instructions.notify_party, (value) => {
 watch([
     () => form.quantity,
     () => form.unit_price
-],(values) => {
+], (values) => {
     let hasNotNullValue = values.some((value) => value !== null);
 
-    if (hasNotNullValue){
+    if (hasNotNullValue) {
         form.contract_value = form.quantity * form.unit_price;
     }
 })
@@ -296,6 +300,7 @@ watch([
 watch([
     () => form.contract_value,
     () => form.payment,
+    () => form.payment_terms,
 ], (value) => {
     updatePaymentDeposits();
 })
@@ -464,6 +469,8 @@ watch([
                         <UCombobox
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.port_discharge"
                             :error="form.errors.port_discharge"
                         >
@@ -474,6 +481,8 @@ watch([
                         <UCombobox
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.port_destination"
                             :error="form.errors.port_destination"
                         >
@@ -511,14 +520,16 @@ watch([
                             Payment
                         </UCombobox>
 
-                        <!-- Payment Term -->
+                        <!-- Payment Terms -->
                         <UCombobox
                             class="col-sm-4"
                             :items="models.payment_terms"
-                            v-model="form.payment_term"
-                            :error="form.errors.payment_term"
+                            v-model="form.payment_terms"
+                            :error="form.errors.payment_terms"
+                            multiple
+                            trim-selected-title
                         >
-                            Payment Term
+                            Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
                         </UCombobox>
 
                         <!-- Shipment Schedule -->
@@ -532,22 +543,23 @@ watch([
 
                         <!-- Deposits -->
                         <div
-                            class="col-sm-4"
-                            style="display: flex;flex-direction: column;align-items: center;justify-content: center;"
+                            class="col-sm-8"
+                            style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
                         >
                             <div v-for="(deposit, index)  in deposits" class="d-flex">
                                 <div v-if="index === 0">
-                                    <div>deposit </div>
+                                    <div>deposit</div>
                                 </div>
                                 <div v-else-if="deposit > 0 && index < deposits.length - 1">
-                                    <div>other </div>
+                                    <div>other</div>
                                 </div>
                                 <div v-else>
-                                    <div>balance </div>
+                                    <div>balance</div>
                                 </div>
                                 <div style="margin-left: 5px">
-                                    {{ deposit }}% as {{ form.currency ? form.currency.code : 'USD' }}
+                                    {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
                                     {{ depositRounded(form.contract_value / deposit) }}
+                                    {{ form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null  }}
                                 </div>
                             </div>
                         </div>

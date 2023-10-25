@@ -64,8 +64,6 @@ class PartyController extends Controller
         $buyer->attachStreets($buyer['street_names']);
         $buyer->types()->attach(1);
 
-        dd($buyer->toArray());
-
         $data = $request->validated();
         $data['other_information'] = htmlspecialchars($data['other_information']);
 

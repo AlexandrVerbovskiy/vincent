@@ -1,6 +1,6 @@
 <script setup>
 import InputError from "@/Components/other/InputError.vue";
-import {onMounted, ref, watch} from "vue";
+import {computed, onMounted, ref, watch} from "vue";
 
 const emits = defineEmits([
     'update:modelValue',
@@ -37,21 +37,32 @@ const props = defineProps({
         type: [Array,Boolean],
         default: false,
     },
+    customTitleUpperCase:{
+        type: Boolean,
+        default: false,
+    },
     defaultItem:{
         type: [String, Boolean],
+        default: false,
+    },
+    trimSelectedTitle:{
+        type: Boolean,
         default: false,
     }
 });
 
-let value = ref(props.modelValue);
+const value = ref(props.modelValue);
 
-watch(value, () => {
+// watcher on update modal value
+watch(value, (newValue) => {
     emits('update:modelValue', value.value);
 })
 
 watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
 });
+//
+
 const getItemText = (item) => {
     return props.customTitle.map(title => {
 
@@ -63,6 +74,11 @@ const getItemText = (item) => {
                 value = value[key];
             }
         }
+
+        if (props.customTitleUpperCase) {
+            value = value.toUpperCase();
+        }
+
         return value;
     }).join('  -  ');
 }
@@ -86,9 +102,9 @@ onMounted(()=>{
             variant="outlined"
             :return-object="returnObject"
             :multiple="multiple"
+            :hide-selected="multiple ? false : true"
             clearable
             hide-details
-            hide-selected
         >
         </v-combobox>
         <InputError
@@ -100,6 +116,7 @@ onMounted(()=>{
         <label class="form-input-label"><slot></slot></label>
         <v-combobox
             class="nifty-autocomplete"
+            no-filter
             v-model="value"
             :items="items"
             :item-title="itemTitle"
@@ -107,10 +124,13 @@ onMounted(()=>{
             variant="outlined"
             clearable
             hide-details
-            hide-selected
             :return-object="returnObject"
+            :hide-selected="multiple ? false : true"
             :multiple="multiple"
         >
+            <template v-if="value && trimSelectedTitle" v-slot:selection="{ item }">
+                {{ item.title.length > 15 ? item.title.trim().slice(0, 15) + '... ' : item.title }}
+            </template>
         </v-combobox>
         <InputError
             class="mt-2"
