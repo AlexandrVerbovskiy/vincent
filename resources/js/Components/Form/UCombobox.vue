@@ -80,7 +80,7 @@ const getItemText = (item) => {
         }
 
         return value;
-    }).join('  -  ');
+    }).join(', ');
 }
 
 onMounted(()=>{

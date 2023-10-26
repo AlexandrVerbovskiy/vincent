@@ -62,7 +62,7 @@
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }} , {{$buyer->city->name}}</div>
+                        <div>{{ $street->name }}, {{$buyer->city->name}}</div>
                     @endforeach
                     <div>{{ $buyer->country->name }}</div>
 
@@ -93,8 +93,8 @@
         <div>• Commodity 商品名称 : {{ $commodity }}</div>
         <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }}</div>
         <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
-            - {{ $portDestination }}</div>
-        <div>• Port of Discharge 目的港: {{ $portDischarge }}</div>
+            - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
+        <div>• Port of Discharge 目的港: {{ $portDischarge }}, {{ $portDischargeCountry }}</div>
         <div>• Packing 包装 : {{ $packing }}</div>
         <div>• Payment 付款条款: {{ $payment }}</div>
         <div>• Payment terms :

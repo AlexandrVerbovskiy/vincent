@@ -29,7 +29,7 @@ defineProps({});
                                          height="40">
                                 </Link>
 
-                                <BrandLink :title="`AusWaste`"></BrandLink>
+                                <BrandLink/>
                             </div>
                         </div>
 

@@ -264,7 +264,7 @@ class PurchaseOrderController extends Controller
             'unitPrice' => $purchaseOrder->unit_price ?: "",
             'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name: "",
             'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name: "",
-            'portLoadingCountry' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->country->name: "",
+            'portLoadingCountry' => $purchaseOrder->portLoading ? strtoupper($purchaseOrder->portLoading->country->name) : "",
             'payment' => $purchaseOrder->payment ?  $purchaseOrder->payment->name : "",
             'incoterm' => $purchaseOrder->incoterm ?  $purchaseOrder->incoterm->code : "",
             'loading' => $purchaseOrder->loading ?: "",

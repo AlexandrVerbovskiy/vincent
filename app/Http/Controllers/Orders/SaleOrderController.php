@@ -269,6 +269,8 @@ class SaleOrderController extends Controller
             'packing' => $saleOrder->packing ? $saleOrder->packing->name : "",
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
             'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
+            'portDischargeCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
+            'portDestinationCountry' => $saleOrder->portDischarge ? strtoupper($saleOrder->portDischarge->country->name) : "",
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
             'deposits' => $deposits,
             'contractValue' => $saleOrder->contract_value,

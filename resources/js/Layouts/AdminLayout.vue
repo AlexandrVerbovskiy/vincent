@@ -29,7 +29,7 @@ defineProps({
                                     <img src="/images/auswaste_logo_copy.png" alt="Nifty Logo" class="Nifty logo" width="40" height="40">
                                 </Link>
 
-                                <BrandLink :title="`AusWaste`"></BrandLink>
+                                <BrandLink/>
                             </div>
                         </div>
 

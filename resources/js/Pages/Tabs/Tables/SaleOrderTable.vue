@@ -132,6 +132,7 @@ const customTableSlots = [
                     <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">
                         <UDatePickerRange
                             v-model="filterItems.etaRange"
+                            with-header
                         >
                             Select Date Range
                         </UDatePickerRange>

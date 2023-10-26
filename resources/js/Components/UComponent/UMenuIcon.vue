@@ -12,6 +12,7 @@ const props = defineProps({
     <div class="text-center">
         <v-menu
             location="start"
+            :close-on-content-click="false"
         >
             <template v-slot:activator="{ props }">
                 <span

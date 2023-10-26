@@ -17,7 +17,7 @@ import CreatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseO
 import OperationPurchaseOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPurchaseOrderModal.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
-import {ref} from "vue";
+import {ref, watch} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -76,6 +76,10 @@ const customTableSlots = [
     'item-etas',
     'header-etas'
 ];
+
+watch(filterItems, (newValue)=>{
+    console.log(newValue)
+})
 </script>
 
 <template>
@@ -126,6 +130,7 @@ const customTableSlots = [
                     <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">
                         <UDatePickerRange
                             v-model="filterItems.etaRange"
+                            with-header
                         >
                             Select Date Range
                         </UDatePickerRange>

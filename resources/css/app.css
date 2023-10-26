@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 * {
     font-size: 14px;
     font-family: "Ubuntu", sans-serif !important;

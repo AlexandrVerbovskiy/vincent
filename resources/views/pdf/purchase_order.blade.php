@@ -62,7 +62,7 @@
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }} , {{$buyer->city->name}}</div>
+                        <div>{{ $street->name }}, {{$buyer->city->name}}</div>
                     @endforeach
                     <div>{{ $buyer->country->name }}</div>
 
@@ -118,7 +118,7 @@
 
             @endforeach
         </div>
-        <div>• Port of Loading 装货港: {{ $portLoading }} {{ $portLoadingCountry }}</div>
+        <div>• Port of Loading 装货港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div>• Latest date of shipment 最晚装运日期: {{ $latestShipment }}</div>
         <div>• Loading 装柜要求: {{ $loadingPrefix !== "(empty)" ?: null }} {{ $loading }} {{ $unitMeasure }} per 40'FT. HQ</div>
     </div>

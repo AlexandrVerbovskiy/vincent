@@ -11,9 +11,9 @@ const props = defineProps({
     modelValue: {
         type: [Object, String],
         validator: (value) => {
-            if (value){
+            if (value) {
                 return new Date(value);
-            }else {
+            } else {
                 return new Date()
             }
         }
@@ -26,8 +26,8 @@ const props = defineProps({
         type: [String, undefined],
         default: undefined,
     },
-    defaultDate:{
-        type: [Object,Boolean],
+    defaultDate: {
+        type: [Object, Boolean],
         default: false,
     }
 });

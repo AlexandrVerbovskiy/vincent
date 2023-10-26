@@ -4,6 +4,7 @@ import {Link} from "@inertiajs/vue3";
 defineProps({
     title: {
         type: String,
+        default: 'AusWaste Digital Assistant',
     }
 });
 </script>
@@ -12,7 +13,7 @@ defineProps({
     <Link
         :href="route('home')"
         class="stretched-lin"
-        style="text-decoration: none"
+        style="text-decoration: none; width: 300px"
     >
         <div class="brand-title">{{ title }}</div>
     </Link>

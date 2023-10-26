@@ -1,10 +1,9 @@
 <script setup>
 import Vue3EasyDataTable from "vue3-easy-data-table";
 import {provide, ref, watch} from "vue";
-import HeaderTable from "@/Pages/Admin/Tables/HeaderTable.vue";
+import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
 import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
-import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 
 const props = defineProps({
     multiselect: {
@@ -191,14 +190,14 @@ provide('updateHeaders', updateHeaders);
 </script>
 
 <template>
-    <HeaderTable :title="tableTitle">
+    <HeaderTab :title="tableTitle">
         <ExportTableButton
             v-model:server-options="serverOptions"
             :routes="routes"
             :table-title="tableTitle"
         />
         <slot name="header-table"></slot>
-    </HeaderTable>
+    </HeaderTab>
 
     <div class="custom-table">
         <TableSearcher
