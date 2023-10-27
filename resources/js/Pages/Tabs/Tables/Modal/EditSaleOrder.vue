@@ -12,6 +12,7 @@ import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
+const routes = inject('routes');
 
 const {models, getModels} = useModels();
 
@@ -20,14 +21,8 @@ const props = defineProps({
         type: Object,
     },
     action: {
-        method: {
-            type: String,
-            required: true,
-        },
-        route: {
-            type: String,
-            required: true,
-        },
+        type: String,
+        required: true,
     },
     button: {
         title: {
@@ -98,18 +93,16 @@ let form = useForm({
     contract_terms: null,
     additional_conditions: false,
 });
-
 const submit = () => {
-    switch (props.action.method) {
-        case 'post':
+    switch (props.action) {
+        case 'create':
             return post();
-        case 'put':
+        case 'update':
             return put();
     }
 }
-
 const post = () => {
-    form.post(route(props.action.route), {
+    form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
             dialog.value = false;
@@ -117,9 +110,8 @@ const post = () => {
         }
     });
 };
-
 const put = () => {
-    form.post(route(props.action.route, {id: props.item.id}), {
+    form.post(route(routes.update, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();

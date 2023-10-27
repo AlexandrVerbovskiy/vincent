@@ -52,7 +52,7 @@ defineProps({
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
                             <slot name="delete">
-                                <DeleteButton :path="`purchase.order.delete`" :id="item.id"/>
+                                <DeleteButton :id="item.id"/>
                             </slot>
                         </div>
                     </div>

@@ -8,7 +8,7 @@ defineProps({
     item: {
         type: Object,
         required: true,
-    }
+    },
 })
 
 </script>
@@ -40,7 +40,7 @@ defineProps({
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
                             <slot name="delete">
-                                <DeleteButton :path="`shipping.line.quote.delete`" :id="item.id"></DeleteButton>
+                                <DeleteButton :id="item.id"></DeleteButton>
                             </slot>
                         </div>
                     </div>

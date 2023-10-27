@@ -14,6 +14,7 @@ use App\Http\Requests\LogisticQuotes\LandTransportQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
 use App\Models\LogisticQuotes\LandTransportQuote;
+use App\Models\Note;
 use App\Models\Setting;
 use App\Models\TransportCompany;
 use Illuminate\Http\Request;
@@ -66,6 +67,10 @@ class LandTransportQuoteController extends Controller
             'name' => $request->validated('transport_company'),
         ])->id;
 
+        if ($request->validated('note.other_note') ){
+            $data['note_id'] = Note::create($request->validated('note'))->id;
+        }
+
         $landTransportQuote = LandTransportQuote::create($data);
 
         Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
@@ -94,8 +99,21 @@ class LandTransportQuoteController extends Controller
      */
     public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote)
     {
-        DB::transaction(function () use ($landTransportQuote, $request) {
-            $landTransportQuote->updateWithNote($request->validated());
+        $data = $request->validated();
+
+        DB::transaction(function () use ($landTransportQuote, $request,$data) {
+
+            $data['transport_company_id'] = TransportCompany::firstOrCreate([
+                'name' => $request->validated('transport_company'),
+            ])->id;
+
+            if ($request->has('note.id') && $request->validated('note.other_note')){
+                $note = Note::find($request->validated('note.id'));
+                $note->update(['other_note' => $request->validated('note.other_note')]);
+            }
+
+            $landTransportQuote->update($data);
+
             Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
         });
 

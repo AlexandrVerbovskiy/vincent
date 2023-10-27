@@ -11,6 +11,7 @@ import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
+const routes = inject('routes');
 
 const {cities, getCitiesByCountry} = useCities();
 const {countries, getCountries} = useCountries();
@@ -24,14 +25,8 @@ const props = defineProps({
         }
     },
     action: {
-        method: {
-            type: String,
-            required: true,
-        },
-        route: {
-            type: String,
-            required: true,
-        },
+        type: String,
+        required: true,
     },
     button: {
         title: {
@@ -80,16 +75,16 @@ const form = useForm({
 });
 
 const submit = () => {
-    switch (props.action.method) {
-        case 'post':
+    switch (props.action) {
+        case 'create':
             return post();
-        case 'put':
+        case 'update':
             return put();
     }
 }
 
 const post = () => {
-    form.post(route(props.action.route), {
+    form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
             selectedCountryID.value = '';
@@ -100,7 +95,7 @@ const post = () => {
 };
 
 const put = () => {
-    form.post(route(props.action.route, {id: props.item.id}), {
+    form.post(route(routes.update, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();
@@ -119,7 +114,7 @@ const open = () => {
 }
 
 const close = () => {
-    if (props.action.method === 'post') {
+    if (props.action.method === 'create') {
         selectedCountryID.value = '';
         selectedCityID.value = '';
     }

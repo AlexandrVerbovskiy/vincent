@@ -15,6 +15,7 @@ import ExpansionPanel from "@/Components/ExpansionPanels/ExpansionPanel.vue";
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const settings = inject('settings');
+const routes = inject('routes');
 
 const {models, getModels} = useModels();
 
@@ -23,14 +24,8 @@ const props = defineProps({
         type: Object,
     },
     action: {
-        method: {
-            type: String,
-            required: true,
-        },
-        route: {
-            type: String,
-            required: true,
-        },
+        type: String,
+        required: true,
     },
     button: {
         title: {
@@ -79,23 +74,22 @@ const form = useForm({
     total_rate_before_au_gst: null,
     total_rate_after_au_gst: null,
     note: {
-        id: null,
-        text: null,
+        other_note: null,
     },
     attachments: [],
 });
 
 const submit = () => {
-    switch (props.action.method) {
-        case 'post':
+    switch (props.action) {
+        case 'create':
             return post();
-        case 'put':
+        case 'update':
             return put();
     }
 }
 
 const post = () => {
-    form.post(route(props.action.route), {
+    form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
             dialog.value = false;
@@ -105,7 +99,7 @@ const post = () => {
 };
 
 const put = () => {
-    form.post(route(props.action.route, {id: props.item.id}), {
+    form.post(route(routes.update, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();
@@ -145,8 +139,7 @@ const prepareForm = () => {
         form.total_rate_after_au_gst = props.item.total_rate_before_au_gst * totalRateCoefficient;
 
         if (props.item.note) {
-            form.note.id = props.item.note.id;
-            form.note.text = props.item.note.other_note;
+            form.note =  props.item.note
         }
 
         if (props.item.transport_company) {
@@ -377,19 +370,15 @@ watchEffect(() => {
                         </ExpansionPanel>
 
                         <!-- note -->
-                        <div class="col-sm-12">
-                            <label class="form-input-label">Note</label>
-                            <textarea
-                                style="min-height: 130px"
-                                v-model="form.note.text"
-                                type="text" class="form-control"
-                                placeholder="Note"
-                            ></textarea>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors['item.note']"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-12"
+                            :type="'textarea'"
+                            v-model="form.note.other_note"
+                            :error="form.errors['item.note']"
+                        >
+                            Note
+                        </UInput>
+
                         <hr>
 
                         <!-- Supporting Document -->

@@ -10,9 +10,11 @@ import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
+import { throttle } from "lodash";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
+const routes = inject('routes');
 
 const {models, getModels} = useModels();
 
@@ -21,14 +23,8 @@ const props = defineProps({
         type: Object,
     },
     action: {
-        method: {
-            type: String,
-            required: true,
-        },
-        route: {
-            type: String,
-            required: true,
-        },
+        type: String,
+        required: true,
     },
     button: {
         title: {
@@ -94,16 +90,16 @@ let form = useForm({
 });
 
 const submit = () => {
-    switch (props.action.method) {
-        case 'post':
+    switch (props.action) {
+        case 'create':
             return post();
-        case 'put':
+        case 'update':
             return put();
     }
 }
 
 const post = () => {
-    form.post(route(props.action.route), {
+    form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
             dialog.value = false;
@@ -113,7 +109,7 @@ const post = () => {
 };
 
 const put = () => {
-    form.post(route(props.action.route, {id: props.item.id}), {
+    form.post(route(routes.update, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();
@@ -205,7 +201,11 @@ const filterRate =  (searchCriteria) => {
     return array.filter(filterObjects);
 }
 
-let alertTimer = false;
+const alertThrottleMessage = throttle(function() {
+    show.value = true;
+    rates.value = [];
+    form.shipping_line_quote = null;
+}, 5000);
 
 const show = ref(false);
 
@@ -215,10 +215,6 @@ watch([
     () => form.port_loading,
     () => form.port_destination,
 ], (newValue) => {
-
-    if(alertTimer){
-        clearTimeout(alertTimer);
-    }
 
     let searchCriteria = [
         { key: 'container_type', value: form.container },
@@ -241,11 +237,7 @@ let hasModels = (searchCriteria) => {
         if (quotes.length){
             rates.value = quotes;
         }else{
-            alertTimer = setTimeout(function (){
-                show.value = true;
-                rates.value = [];
-                form.shipping_line_quote = null;
-            },3000);
+            alertThrottleMessage()
         }
     }else {
         setTimeout(hasModels,1000,searchCriteria)

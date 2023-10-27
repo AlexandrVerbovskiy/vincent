@@ -7,17 +7,12 @@ const button = ref({
     headerModal:'Add New Partner',
     classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });
-
-const action = {
-    method:'post',
-    route:'partner.store',
-}
 </script>
 
 <template>
     <EditPartner
         :button="button"
-        :action="action"
+        :action="'create'"
     >
         <template #button-icon>
             <i class="demo-psi-add fs-5"></i>

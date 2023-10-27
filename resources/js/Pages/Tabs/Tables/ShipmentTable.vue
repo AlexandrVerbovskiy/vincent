@@ -1,25 +1,9 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import OperationLandTransportQuoteModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationLandTransportQuoteModal.vue";
-import CreateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
-import ItemModal from "@/Pages/Tabs/Tables/Parts/ItemModal.vue";
-import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
-import LandTransportQuoteNoteModal from "@/Pages/Tabs/Tables/Parts/Notes/LandTransportQuoteNoteModal.vue";
-import ImportLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
-import AddNewLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
-import CreateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/CreateSaleOrderModal.vue";
-import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationSaleOrderModal.vue";
-import CreatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/CreatePurchaseOrderModal.vue";
-import OperationPurchaseOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPurchaseOrderModal.vue";
-import UDialogPersistent from "@/Components/Dialogs/UDialogPersistent.vue";
-import UDialogLink from "@/Components/UComponent/UDialogLink.vue";
 import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShipmentModal.vue";
 import CreateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/CreateShipmentModal.vue";
-import {ref} from "vue";
+import {ref,provide} from "vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 
@@ -87,6 +71,9 @@ const filterItems = ref({
 
 const routes = {
     get: 'shipment.get',
+    store: 'shipment.store',
+    delete: 'shipment.delete',
+    update: 'shipment.update',
     export: '/shipments/export/excel',
 };
 
@@ -101,6 +88,7 @@ const customTableSlots = [
     'header-etas',
 ];
 
+provide('routes',routes);
 </script>
 
 <template>
@@ -110,7 +98,6 @@ const customTableSlots = [
         :multiselect="false"
         :table-title="`SHIPMENTS`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
         v-model:filters="filterItems"

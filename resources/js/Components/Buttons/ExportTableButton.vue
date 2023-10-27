@@ -1,12 +1,10 @@
 <script setup>
-import {defineProps, ref} from 'vue';
+import {defineProps, inject} from 'vue';
+
+const routes = inject('routes');
 
 const props = defineProps({
     serverOptions: {
-        type: Object,
-        required: true,
-    },
-    routes: {
         type: Object,
         required: true,
     },
@@ -17,7 +15,7 @@ const props = defineProps({
 })
 
 const exportExcel = () => {
-    let url = `${props.routes.export}`;
+    let url = `${routes.export}`;
 
     axios.post(url, props.serverOptions, {
         responseType: 'blob', // Указываем, что ожидаем ответ в виде Blob

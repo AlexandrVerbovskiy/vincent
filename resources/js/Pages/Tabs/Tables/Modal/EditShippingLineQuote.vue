@@ -5,15 +5,13 @@ import {useForm} from "@inertiajs/vue3";
 
 import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css'
-import useCurrencies from "@/Components/composables/currencies.js";
-import useCountries from "@/Components/composables/countries.js";
-import useCommodities from "@/Components/composables/commodities.js";
 import useModels from "@/Components/composables/models.js";
 import UInput from "@/Components/Form/UInput.vue";
 import UCombobox from "@/Components/Form/UCombobox.vue";
 import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 
 const loadFromServer = inject("loadFromServer");
+const routes = inject('routes');
 const expectedTypes = inject('expectedTypes', null);
 const {models, getModels} = useModels();
 
@@ -29,14 +27,8 @@ const props = defineProps({
         }
     },
     action: {
-        method: {
-            type: String,
-            required: true,
-        },
-        route: {
-            type: String,
-            required: true,
-        },
+        type: String,
+        required: true,
     },
     button: {
         title: {
@@ -97,16 +89,16 @@ const form = useForm({
 });
 
 const submit = () => {
-    switch (props.action.method) {
-        case 'post':
+    switch (props.action) {
+        case 'create':
             return post();
-        case 'put':
+        case 'update':
             return put();
     }
 }
 
 const post = () => {
-    form.post(route(props.action.route), {
+    form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
             shippingCompany.value = null;
@@ -117,7 +109,7 @@ const post = () => {
 };
 
 const put = () => {
-    form.post(route(props.action.route, {id: props.item.id}), {
+    form.post(route(routes.update, {id: props.item.id}), {
         onSuccess: () => {
             dialog.value = false;
             loadFromServer();
@@ -126,7 +118,12 @@ const put = () => {
 };
 
 const open = () => {
-    getModels(['Country', 'Currency', 'Commodity', 'ShippingCompany']);
+    getModels([
+        'Country',
+        'Currency',
+        'Commodity',
+        'ShippingCompany'
+    ]);
     prepareForm();
 }
 
@@ -210,7 +207,6 @@ watch(rateStartDate, (value) => {
         persistent
         width="1000px"
     >
-
         <template v-slot:activator="{ props }">
             <button
                 @click="open"

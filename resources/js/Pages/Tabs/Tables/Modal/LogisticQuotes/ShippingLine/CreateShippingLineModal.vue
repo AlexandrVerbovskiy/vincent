@@ -7,17 +7,12 @@ const button = ref({
     headerModal:'Add New Shipping Line Quote',
     classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });
-
-const action = {
-    method:'post',
-    route:'shipping.line.quote.store',
-}
 </script>
 
 <template>
     <EditShippingLineQuote
         :button="button"
-        :action="action"
+        :action="'create'"
     >
         <template #button-icon>
             <i class="demo-psi-add fs-5"></i>

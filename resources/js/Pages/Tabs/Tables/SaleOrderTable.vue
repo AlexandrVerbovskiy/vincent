@@ -1,23 +1,12 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import OperationLandTransportQuoteModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationLandTransportQuoteModal.vue";
-import CreateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
-import ItemModal from "@/Pages/Tabs/Tables/Parts/ItemModal.vue";
-import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import LandTransportQuoteNoteModal from "@/Pages/Tabs/Tables/Parts/Notes/LandTransportQuoteNoteModal.vue";
-import ImportLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
-import AddNewLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
 import CreateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/CreateSaleOrderModal.vue";
 import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationSaleOrderModal.vue";
-import UDialogLink from "@/Components/UComponent/UDialogLink.vue";
-import UMenu from "@/Components/UComponent/UMenuIcon.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
-import {ref, watch} from "vue";
+import {ref,provide} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -32,7 +21,7 @@ const headers = [
     {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name'},
     {text: "Unit Price", value: "unit_price", sortable: true},
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code'},
-    {text: "Unit Measure", value: "unit_measure.name"},
+    {text: "Unit of Measure", value: "unit_measure.name"},
     {text: "Contract Value", value: "contract_value", sortable: true},
     {text: "Port Discharge", value: "port_discharge.name", sortable: true, sortBy: 'port_discharge.name'},
     {text: "Port Destination", value: "port_destination.name", sortable: true, sortBy: 'port_destination.name'},
@@ -70,6 +59,9 @@ const filterItems = ref({
 
 const routes = {
     get: 'sale.order.get',
+    store: 'sale.order.store',
+    delete: 'sale.order.delete',
+    update: 'sale.order.update',
     export: '/sale-orders/export/excel',
 };
 
@@ -82,6 +74,8 @@ const customTableSlots = [
     'item-etas',
     'header-etas'
 ];
+
+provide('routes',routes);
 </script>
 
 <template>
@@ -91,7 +85,6 @@ const customTableSlots = [
         :multiselect="false"
         :table-title="`SALE ORDERS`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
         v-model:filters="filterItems"

@@ -22,6 +22,8 @@ class BillOfLadingInstruction extends Model
 
     public static function firstOrCreate(array $data, array $contractTerms): BillOfLadingInstruction
     {
+        $billOfLadingInstruction = null;
+
         $model = [
             'hs_code' => $data['hs_code'] ?: null,
             'description' => $data['description'] ?: null,
@@ -30,9 +32,7 @@ class BillOfLadingInstruction extends Model
             'notify_party_id' => $data['notify_party'] ? $data['notify_party']['id'] : null,
         ];
 
-        $billOfLadingInstruction = null;
-
-        if ($data['id']){
+        if (array_key_exists('id',$data)){
             $billOfLadingInstruction = BillOfLadingInstruction::find($data['id']);
             $billOfLadingInstruction->update($model);
             $billOfLadingInstruction->contractTerms()->detach();

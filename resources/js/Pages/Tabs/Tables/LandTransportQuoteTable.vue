@@ -10,6 +10,7 @@ import ImportLandTransportQuotes
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
 import AddNewLandTransportQuotes
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
+import {provide} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -40,6 +41,10 @@ const searchItems = [
 
 const routes = {
     get: 'land.transport.quote.get',
+    store: 'land.transport.quote.store',
+    delete: 'land.transport.quote.delete',
+    update: 'land.transport.quote.update',
+    import: 'land.transport.quote.import',
     export: '/land-transport-quote/export/excel',
 };
 
@@ -53,6 +58,7 @@ const customTableSlots = [
     'header-item.total_rate_after_au_gst',
 ];
 
+provide('routes',routes)
 </script>
 
 <template>
@@ -62,7 +68,6 @@ const customTableSlots = [
         :multiselect="false"
         :table-title="`Land Transport Quote`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
     >

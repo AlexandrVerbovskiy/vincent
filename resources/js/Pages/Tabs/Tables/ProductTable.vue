@@ -5,6 +5,7 @@ import CreatePartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreatePartyModal.v
 import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationModal.vue";
 import CreateProductModal from "@/Pages/Tabs/Tables/Modal/Product/CreateProductModal.vue";
 import OperationProductModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationProductModal.vue";
+import {provide} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -39,6 +40,9 @@ const searchItems = [
 
 const routes = {
     get: 'product.get',
+    store: 'product.store',
+    delete: 'product.delete',
+    update: 'product.update',
     export: '/products/export/excel',
 };
 
@@ -46,6 +50,7 @@ const customTableSlots = [
     'item-operation',
 ];
 
+provide('routes',routes);
 </script>
 
 <template>
@@ -55,7 +60,6 @@ const customTableSlots = [
         :multiselect="false"
         :table-title="`Products`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
     >

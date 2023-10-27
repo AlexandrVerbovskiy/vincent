@@ -14,18 +14,13 @@ const button = ref({
     styles:'font-size: 24px;',
     classes:'mdi mdi-text-box-edit-outline hover-item',
 });
-
-const action = {
-    method:'put',
-    route:'partner.update',
-}
 </script>
 
 <template>
     <EditPartner
         :item="item"
         :button="button"
-        :action="action"
+        :action="'update'"
     ></EditPartner>
 </template>
 

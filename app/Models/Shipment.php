@@ -67,7 +67,6 @@ class Shipment extends Model
     {
         $query = self::leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
             ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
-            ->leftJoin('rate_informations', 'rate_informations.id', '=', 'shipping_line_quotes.rate_information_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipments.container_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'shipments.commodity_id')
             ->leftJoin('countries', 'countries.id', '=', 'shipments.origin_place_id')

@@ -34,6 +34,9 @@ const searchItems = [
 
 const routes = {
     get: 'party.get',
+    store: 'party.store',
+    delete: 'party.delete',
+    update: 'party.update',
     export: '/parties/export/excel',
 };
 
@@ -52,6 +55,7 @@ const expectedTypes = [
     'notify party',
 ];
 
+provide('routes',routes)
 provide('expectedTypes', expectedTypes);
 </script>
 
@@ -63,7 +67,6 @@ provide('expectedTypes', expectedTypes);
         :checkbox="true"
         :table-title="`Parties`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
         :expected-types="expectedTypes"

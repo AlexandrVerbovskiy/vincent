@@ -3,14 +3,13 @@ import {inject, provide, ref} from "vue";
 import {useForm} from "@inertiajs/vue3";
 
 const loadFromServer = inject("loadFromServer");
+const routes = inject('routes');
 
 const props = defineProps({
-    path: String,
     id: {
         type: Number,
         required: true,
     },
-    loadFromServer: Function,
 })
 
 let form = useForm({
@@ -19,7 +18,7 @@ let form = useForm({
 
 const destroy = (id) => {
     if (confirm("Are you sure you want to Delete")) {
-        form.delete(route(props.path, {id}), {
+        form.delete(route(routes.delete, {id}), {
             onSuccess: () => {
                 loadFromServer();
             }

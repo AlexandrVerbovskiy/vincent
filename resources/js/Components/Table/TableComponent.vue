@@ -1,9 +1,11 @@
 <script setup>
 import Vue3EasyDataTable from "vue3-easy-data-table";
-import {provide, ref, watch} from "vue";
+import {inject, provide, ref, watch} from "vue";
 import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
 import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
+
+const routes = inject('routes');
 
 const props = defineProps({
     multiselect: {
@@ -28,10 +30,6 @@ const props = defineProps({
     filters: {
         type: [ Object, null ],
         default: {},
-    },
-    routes: {
-        type: Object,
-        required: true,
     },
     customSlots: {
         type: Array,
@@ -79,7 +77,7 @@ const loadFromServer = async () => {
     loading.value = true;
 
     try {
-        let response = await axios.post(route(props.routes.get), serverOptions.value);
+        let response = await axios.post(route(routes.get), serverOptions.value);
         items.value = response.data.data;
         serverItemsLength.value = response.data.total;
     } catch (error) {
@@ -193,7 +191,6 @@ provide('updateHeaders', updateHeaders);
     <HeaderTab :title="tableTitle">
         <ExportTableButton
             v-model:server-options="serverOptions"
-            :routes="routes"
             :table-title="tableTitle"
         />
         <slot name="header-table"></slot>

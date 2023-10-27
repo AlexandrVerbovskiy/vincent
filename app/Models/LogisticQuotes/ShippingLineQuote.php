@@ -2,7 +2,6 @@
 
 namespace App\Models\LogisticQuotes;
 
-use App\Models\RateInformation;
 use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -63,11 +62,6 @@ class ShippingLineQuote extends Model
         }
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
-    }
-
-    public function rateInformation()
-    {
-        return $this->belongsTo(RateInformation::class);
     }
     public function shippingCompany()
     {

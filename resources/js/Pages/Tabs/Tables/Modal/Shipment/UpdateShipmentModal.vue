@@ -15,18 +15,13 @@ const button = ref({
     styles:'font-size: 24px;',
     classes:'mdi mdi-text-box-edit-outline hover-item',
 });
-
-const action = {
-    method:'put',
-    route:'shipment.update',
-}
 </script>
 
 <template>
     <EditShipment
         :item="item"
         :button="button"
-        :action="action"
+        :action="'update'"
     />
 </template>
 

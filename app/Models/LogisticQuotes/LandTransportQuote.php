@@ -72,26 +72,4 @@ class LandTransportQuote extends Model
     {
         return $this->belongsTo(TransportCompany::class, 'transport_company_id', 'id');
     }
-
-    public function updateWithNote(array $data)
-    {
-        $note = Note::firstOrCreate(
-            [
-                'id' => $data['note']['id']
-            ],
-            [
-                'other_note' => $data['note']['text']
-            ]
-        );
-
-        if(!$note->wasRecentlyCreated){
-            $note->update([
-                'other_note' => $data['note']['text'],
-            ]);
-        }else{
-            $this->note_id = $note->id;
-        }
-
-        return $this->update($data);
-    }
 }

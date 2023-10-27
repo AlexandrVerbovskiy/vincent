@@ -1,23 +1,12 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import OperationLandTransportQuoteModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationLandTransportQuoteModal.vue";
-import CreateLandTransportQuoteModal
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
-import ItemModal from "@/Pages/Tabs/Tables/Parts/ItemModal.vue";
-import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import LandTransportQuoteNoteModal from "@/Pages/Tabs/Tables/Parts/Notes/LandTransportQuoteNoteModal.vue";
-import ImportLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
-import AddNewLandTransportQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/AddNewLandTransportQuotes.vue";
-import CreateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/CreateSaleOrderModal.vue";
-import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationSaleOrderModal.vue";
 import CreatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/CreatePurchaseOrderModal.vue";
 import OperationPurchaseOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPurchaseOrderModal.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
-import {ref, watch} from "vue";
+import {provide, ref, watch} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -31,7 +20,7 @@ const headers = [
     {text: "Quantity Tolerance", value: "quantity_tolerance", sortable: true},
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code'},
     {text: "Unit Price", value: "unit_price"},
-    {text: "Unit Measure", value: "unit_measure.name"},
+    {text: "Unit of Measure", value: "unit_measure.name"},
     {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name'},
     {text: "Latest Date Shipment", value: "latest_date_shipment", sortable: true},
     {text: "Origin Country", value: "origin_country.name", sortable: true,sortBy: 'countries.name'},
@@ -64,6 +53,9 @@ const filterItems = ref({
 
 const routes = {
     get: 'purchase.order.get',
+    store: 'purchase.order.store',
+    delete: 'purchase.order.delete',
+    update: 'purchase.order.update',
     export: '/purchase-orders/export/excel',
 };
 
@@ -77,9 +69,7 @@ const customTableSlots = [
     'header-etas'
 ];
 
-watch(filterItems, (newValue)=>{
-    console.log(newValue)
-})
+provide('routes',routes);
 </script>
 
 <template>
@@ -89,7 +79,6 @@ watch(filterItems, (newValue)=>{
         :multiselect="false"
         :table-title="`PURCHASE ORDERS`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
         v-model:filters="filterItems"

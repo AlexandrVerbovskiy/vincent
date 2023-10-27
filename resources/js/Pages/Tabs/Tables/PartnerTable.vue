@@ -35,6 +35,9 @@ const searchItems = [
 
 const routes = {
     get: 'partner.get',
+    store: 'partner.store',
+    delete: 'partner.delete',
+    update: 'partner.update',
     export: '/partners/export/excel',
 };
 
@@ -51,6 +54,7 @@ const checkbox = [
     'shipping lines',
 ];
 
+provide('routes',routes);
 provide('expectedTypes', checkbox);
 </script>
 
@@ -63,7 +67,6 @@ provide('expectedTypes', checkbox);
         :expected-types="checkbox"
         :table-title="`Partners`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
     >
@@ -85,7 +88,7 @@ provide('expectedTypes', checkbox);
                     <UpdatePartner :item="item.item"></UpdatePartner>
                 </template>
                 <template #delete>
-                    <DeleteButton :path="`partner.delete`" :id="item.item.id"></DeleteButton>
+                    <DeleteButton :id="item.item.id"></DeleteButton>
                 </template>
             </OperationModal>
         </template>

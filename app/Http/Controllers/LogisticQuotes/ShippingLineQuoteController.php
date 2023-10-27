@@ -106,10 +106,7 @@ class ShippingLineQuoteController extends Controller
      */
     public function delete(DeleteRequest $request, ShippingLineQuote $shippingLine)
     {
-        DB::transaction(function () use ($shippingLine) {
-            $shippingLine->rateInformation->delete();
-            $shippingLine->delete();
-        });
+        $shippingLine->delete();
 
         return redirect()->back()->with('message', __('shippingLine.deleted'));
     }

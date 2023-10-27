@@ -11,6 +11,7 @@ import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
 
 const {models, getModels} = useModels();
 const loadFromServer = inject("loadFromServer");
+const routes = inject('routes');
 
 const saveButton = ref('Get Headers');
 
@@ -49,7 +50,7 @@ const submit = () => {
             }
         });
     } else {
-        form.post(route('land.transport.quote.import'), {
+        form.post(route(routes.import), {
             onSuccess: () => {
                 form.reset();
                 closeDialog.value = true;

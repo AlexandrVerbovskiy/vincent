@@ -7,17 +7,12 @@ const button = ref({
     headerModal:'Add New Party',
     classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
 });
-
-const action = {
-    method:'post',
-    route:'party.store',
-}
 </script>
 
 <template>
     <EditParty
         :button="button"
-        :action="action"
+        :action="'create'"
     >
         <template #button-icon>
             <i class="demo-psi-add fs-5"></i>

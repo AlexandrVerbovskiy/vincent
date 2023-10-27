@@ -37,7 +37,10 @@ class StoreRequest extends FormRequest
             'other_fee' => ['numeric','nullable'],
             'total_rate_before_au_gst' => ['numeric','nullable'],
             'total_rate_after_au_gst' => ['numeric','nullable'],
-            'note.text' => ['string', 'nullable', 'max:10000'],
+
+            'note' => ['array','nullable'],
+            'note.other_note' => ['string', 'nullable', 'max:10000'],
+            'note.id' => ['numeric', 'nullable'],
         ];
     }
 

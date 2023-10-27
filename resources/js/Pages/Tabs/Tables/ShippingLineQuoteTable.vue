@@ -5,6 +5,9 @@ import OperationShippingLineModal from "@/Pages/Tabs/Tables/Parts/Operation/Oper
 import CreateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/CreateShippingLineModal.vue";
 import RateInformationModal from "@/Pages/Tabs/Tables/Parts/RateInformationModal.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
+import AddNewShippingLineQuotes
+    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/AddNewShippingLineQuotes.vue";
+import {provide} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -53,6 +56,9 @@ const searchItems = [
 
 const routes = {
     get: 'shipping.line.quote.get',
+    update: 'shipping.line.quote.update',
+    delete: 'shipping.line.quote.delete',
+    store: 'shipping.line.quote.store',
     export: '/shipping-line-quotes/export/excel',
 };
 
@@ -61,6 +67,7 @@ const customTableSlots = [
     'item-description'
 ];
 
+provide('routes',routes)
 </script>
 
 <template>
@@ -70,21 +77,27 @@ const customTableSlots = [
         :multiselect="false"
         :table-title="`Shipping Line Quote`"
         :custom-slots="customTableSlots"
-        :routes="routes"
         :search-items="searchItems"
         :headers="headers"
     >
         <template #header-table>
-            <CreateShippingLineModal></CreateShippingLineModal>
+            <CreateShippingLineModal/>
+<!--            <AddNewShippingLineQuotes/>-->
         </template>
 
         <template #item-description="props">
-            <InfoModal v-if="props.item.shipping_company.description" :text="props.item.shipping_company.description"
-                       :title="`Description`"></InfoModal>
+            <InfoModal
+                v-if="props.item.shipping_company.description"
+                :text="props.item.shipping_company.description"
+                :title="`Description`"
+            />
         </template>
 
         <template #item-operation="props">
-            <OperationShippingLineModal :item="props.item"></OperationShippingLineModal>
+            <OperationShippingLineModal
+                :routes="routes"
+                :item="props.item"
+            />
         </template>
     </TableComponent>
 </template>
