@@ -128,6 +128,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/shipping-line-quotes', [ShippingLineQuoteController::class, 'store'])->name('shipping.line.quote.store');
     Route::delete('/shipping-line-quotes/{shippingLine}', [ShippingLineQuoteController::class, 'delete'])->name('shipping.line.quote.delete');
     Route::post('/shipping-line-quotes/update/{shippingLine}', [ShippingLineQuoteController::class, 'update'])->name('shipping.line.quote.update');
+    Route::post('/shipping-line-quotes/import', [ShippingLineQuoteController::class, 'import'])->name('shipping.line.quote.import');
+
 
     // sale order
     Route::get('/sale-orders', [SaleOrderController::class, 'index'])->name('sale.order.index');

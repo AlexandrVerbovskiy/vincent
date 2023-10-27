@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\LogisticQuotes\landTransportQuote;
+namespace App\Http\Requests\LogisticQuotes\LandTransportQuote;
 
 use Illuminate\Foundation\Http\FormRequest;
 

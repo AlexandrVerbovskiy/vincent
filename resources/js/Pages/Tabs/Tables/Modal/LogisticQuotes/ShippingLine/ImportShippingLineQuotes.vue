@@ -24,14 +24,29 @@ const form = useForm({
     header_offset: null,
     validity: null,
     default_currency: 'USD',
+
     headers: {
         shipping_company: null,
 
         amount: null,
-
+        quote_contract_reference: null,
+        routing_party: null,
+        origin_country: null,
+        load_port_code: null,
+        load_port_name: null,
+        transshipment_port_code: null,
+        transshipment_port_name: null,
+        destination_port_code: null,
+        destination_port_name: null,
+        destination_country: null,
+        free_time_port_of_loading: null,
+        commodity: null,
+        container_size: null,
+        container_type: null,
+        rate_types: null,
+        per_container_shipment: null
     }
 })
-
 const submit = () => {
     if (saveButton.value === 'Get Headers') {
         form.post(route('get.headers.excel'), {
@@ -41,7 +56,7 @@ const submit = () => {
             }
         });
     } else {
-        form.post(route('land.transport.quote.import'), {
+        form.post(route('shipping.line.quote.import'), {
             onSuccess: () => {
                 form.reset();
                 closeDialog.value = true;
@@ -116,85 +131,142 @@ const openForm = () => {
                             Default Currency
                         </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
                             v-model="form.headers.amount"
                             :items="currentHeaders"
                         >
                             Amount
-                        </UCombobox>
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.suburb"
+                            v-model="form.headers.quote_contract_reference"
                             :items="currentHeaders"
                         >
-                            Suburb
-                        </UCombobox>
+                            Quote Contract Reference
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.equipment"
+                            v-model="form.headers.routing_party"
                             :items="currentHeaders"
                         >
-                            Equipment
-                        </UCombobox>
+                            Routing Party
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.transport_rate"
+                            v-model="form.headers.origin_country"
                             :items="currentHeaders"
                         >
-                            Transport Rate
-                        </UCombobox>
+                            Origin Country
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.wharf_fee"
+                            v-model="form.headers.load_port_code"
                             :items="currentHeaders"
                         >
-                            Wharf Fee
-                        </UCombobox>
+                            Load Port Code
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.fuel_surcharge"
+                            v-model="form.headers.load_port_name"
                             :items="currentHeaders"
                         >
-                            Fuel Surcharge
-                        </UCombobox>
+                            Load Port Name
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.energy_surcharge"
+                            v-model="form.headers.transshipment_port_code"
                             :items="currentHeaders"
                         >
-                            Energy Surcharge
-                        </UCombobox>
+                            Transshipment Port Code
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.booking_fee"
+                            v-model="form.headers.transshipment_port_name"
                             :items="currentHeaders"
                         >
-                            Booking Fee
-                        </UCombobox>
+                            Transshipment Port Name
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.container_chain_fee"
+                            v-model="form.headers.destination_port_code"
                             :items="currentHeaders"
                         >
-                            Container Chain Fee
-                        </UCombobox>
+                            Destination Port Code
+                        </UAutocomplete>
 
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.other_fee"
+                            v-model="form.headers.destination_port_name"
                             :items="currentHeaders"
                         >
-                            Other Fee
-                        </UCombobox>
+                            Destination Port Name
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.destination_country"
+                            :items="currentHeaders"
+                        >
+                            Destination Country
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.free_time_port_of_loading"
+                            :items="currentHeaders"
+                        >
+                            Free Time Port of Loading
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.commodity"
+                            :items="currentHeaders"
+                            :error="form.errors['headers.commodity']"
+                        >
+                            Commodity
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.container_size"
+                            :items="currentHeaders"
+                        >
+                            Container Size
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.container_type"
+                            :items="currentHeaders"
+                        >
+                            Container Type
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.rate_types"
+                            :items="currentHeaders"
+                        >
+                            Rate Types
+                        </UAutocomplete>
+
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.per_container_shipment"
+                            :items="currentHeaders"
+                        >
+                            Per Container Shipment
+                        </UAutocomplete>
                     </div>
 
                     <div v-else>

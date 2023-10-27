@@ -81,13 +81,13 @@ provide('routes',routes)
         :headers="headers"
     >
         <template #header-table>
-            <CreateShippingLineModal/>
-<!--            <AddNewShippingLineQuotes/>-->
+<!--            <CreateShippingLineModal/>-->
+            <AddNewShippingLineQuotes/>
         </template>
 
         <template #item-description="props">
             <InfoModal
-                v-if="props.item.shipping_company.description"
+                v-if="props.item.shipping_company && props.item.shipping_company.description"
                 :text="props.item.shipping_company.description"
                 :title="`Description`"
             />

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
+use App\Actions\Import\CheckImportValueAction;
+use App\Actions\Import\PrepareSheetToImportAction;
 use App\Exports\Excel\ShippingLineQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\DeleteRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\ImportRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
@@ -116,5 +119,31 @@ class ShippingLineQuoteController extends Controller
         $fileName = 'shipping_lines_' . now() . '.xlsx';
 
         return Excel::download(new ShippingLineQuoteExport($request->input()), $fileName);
+    }
+
+    public function import(ImportRequest $request)
+    {
+
+        $offset = $request->validated('header_offset');
+        $file = $request->file('file')[0]->getRealPath();
+
+        $data = PrepareSheetToImportAction::run($file, $offset);
+
+        foreach ($data as $item) {
+            $mergedArray = [];
+            $mergedArray['rate_start_date'] = $request->validated('validity')[0];
+            $mergedArray['rate_end_date'] = $request->validated('validity')[0];
+            $mergedArray['shipping_company_id'] = ShippingCompany::firstOrCreate(['name' => $request->validated('headers.shipping_company')])->id;
+
+            foreach ($request->validated('headers') as $header => $currentHeader) {
+                if (array_key_exists($currentHeader, $item)) {
+                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $request->validated('default_currency'));
+                }
+            }
+
+            $shippingLineQuote = ShippingLineQuote::create($mergedArray);
+        };
+
+        return redirect()->back()->with('message', __('landTransportQuote.imported'));
     }
 }
