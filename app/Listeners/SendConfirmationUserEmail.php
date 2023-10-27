@@ -27,8 +27,7 @@ class SendConfirmationUserEmail
     {
         $user = $event->user;
         $token = $user->token_email;
-        $link = config('app.url') . "users/email/approve?token=$token";
 
-        SendMailJob::dispatch(new UserEmailConfirmation($link));
+        SendMailJob::dispatch(new UserEmailConfirmation($token),$user->email);
     }
 }

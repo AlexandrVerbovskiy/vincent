@@ -2,7 +2,7 @@
     Hello!
 
     Please click the button below to verify your email address.
-<x-mail::button :url="$url">
+<x-mail::button :url="url('/users/email/approve?token=' . $token)">
     Verify Email Address
 </x-mail::button>
 

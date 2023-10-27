@@ -16,13 +16,15 @@ class SendMailJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     private object $mail;
+    private string|null $email;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(Mailable $mail)
+    public function __construct(Mailable $mail,string $email = null)
     {
         $this->mail = $mail;
+        $this->email = $email;
     }
 
     /**
@@ -30,6 +32,10 @@ class SendMailJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Mail::to(config('mail.app'))->send($this->mail);
+        if (!$this->email){
+            $this->email = config('mail.app');
+        }
+
+        Mail::to($this->email)->send($this->mail);
     }
 }

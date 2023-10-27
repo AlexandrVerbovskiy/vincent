@@ -13,14 +13,14 @@ class UserEmailConfirmation extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private string $url;
+    private string $token;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(string $url)
+    public function __construct(string $token)
     {
-        $this->url = $url;
+        $this->token = $token;
     }
 
     /**
@@ -41,7 +41,7 @@ class UserEmailConfirmation extends Mailable
         return new Content(
             markdown: 'emails.user.email.confirmation',
             with: [
-                'url' => $this->url,
+                'token' => $this->token,
             ]
         );
     }

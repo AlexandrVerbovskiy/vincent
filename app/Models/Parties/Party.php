@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 class Party extends Model
 {
     use HasFactory;
-
     protected $table = 'parties';
 
     protected $hidden = [
