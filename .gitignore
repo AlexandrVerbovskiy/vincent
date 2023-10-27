@@ -10,6 +10,7 @@
 /storage/logs/*
 /storage/fonts/*
 /vendor
+.package-lock.json
 .env
 .env.backup
 .env.production
