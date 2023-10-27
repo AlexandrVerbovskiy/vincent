@@ -53,6 +53,14 @@ const submit = () => {
             onSuccess: (response) => {
                 currentHeaders.value = response.props.data;
                 saveButton.value = 'Save';
+
+                for (let key in form.headers) {
+                    let header = key.replace(/_/g, ' ').toLowerCase(); // Заменить "_" на пробелы и привести к нижнему регистру
+                    let matchingHeader = currentHeaders.value.find(item => item.toLowerCase() === header);
+                    if (matchingHeader) {
+                        form.headers[key] = matchingHeader;
+                    }
+                }
             }
         });
     } else {
