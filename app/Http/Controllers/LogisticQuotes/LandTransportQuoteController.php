@@ -142,18 +142,15 @@ class LandTransportQuoteController extends Controller
         $file = $request->file('file')[0]->getRealPath();
         $rateStartDate = $request->validated('validity')[0];
         $rateStartEnd = $request->validated('validity')[0];
-        $transportCompanyName = $request->validated('headers.transport_company');
         $defaultCurrency = $request->validated('default_currency');
-
-        $transportCompanyId = TransportCompany::firstOrCreate(['name' => $transportCompanyName])->id;
-
         $data = PrepareSheetToImportAction::run($file, $offset);
 
         foreach ($data as $item) {
+
             $mergedArray = [];
             $mergedArray['rate_start_date'] = $rateStartDate;
             $mergedArray['rate_end_date'] = $rateStartEnd;
-            $mergedArray['transport_company_id'] = $transportCompanyId;
+            $mergedArray['transport_company_id'] = TransportCompany::firstOrCreate(['name' => $item['Transport Company']])->id;
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
                 if (array_key_exists($currentHeader, $item)) {

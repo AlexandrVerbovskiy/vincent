@@ -77,7 +77,7 @@ const updateHeaders = (array, objectToRemove) => {
 }
 
 const openForm = () => {
-    getModels(['TransportCompany', 'Currency'])
+    getModels(['Currency'])
 }
 </script>
 
@@ -98,7 +98,7 @@ const openForm = () => {
                         <UCombobox
                             class="col-sm-12"
                             v-model="form.headers.transport_company"
-                            :items="models.transport_companies"
+                            :items="currentHeaders"
                             :error="form.errors['headers.transport_company']"
                         >
                             Transport Company

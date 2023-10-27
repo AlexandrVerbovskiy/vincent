@@ -1,13 +1,12 @@
 <script setup>
-import {Head, Link, useForm} from '@inertiajs/vue3';
+import {Head} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
-import ScrollableSelect from "@/Pages/Admin/Modal/ScrollableRoleSelect.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import CreateNewUserModal from "@/Pages/Admin/Modal/CreateNewUserModal.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
 import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
-import {ref, watch} from "vue";
+import {ref, provide} from "vue";
 import UpdateUserModal from "@/Pages/Admin/Modal/UpdateUserModal.vue";
 
 const props = defineProps({
@@ -53,6 +52,8 @@ const itemsSelected = ref([]);
 function handleItemsSelectedChange(newValue) {
     itemsSelected.value = newValue;
 }
+
+provide('routes',routes)
 </script>
 
 <template>
@@ -63,7 +64,6 @@ function handleItemsSelectedChange(newValue) {
             :table-title="`users`"
             :headers="headers"
             :custom-slots="customTableSlots"
-            :routes="routes"
             :search-items="searchItems"
             :onItemsSelectedChange="handleItemsSelectedChange"
         >
