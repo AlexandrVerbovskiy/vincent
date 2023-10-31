@@ -10,27 +10,31 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 const headers = [
     {text: "-/-", value: "operation"},
 
-    {text: "Partner Code", value: "partner_code", sortable: true},
+    {text: "Partner Code", value: "partner_code", sortable: true, width: 150},
     {text: "Name", value: "name", sortable: true, width: 150},
-    {text: "City", value: "city_name", sortable: true, width: 150},
-    {text: "Country", value: "country_name", sortable: true, width: 150},
-    {text: "Post Code", value: "post_code", sortable: true},
+    {text: "City", value: "city.name", sortable: true,sortBy: 'cities.name', width: 150},
+    {text: "Country", value: "country.name", sortable: true, sortBy: 'countries.name',width: 150},
+    {text: "Post Code", value: "post_code", sortable: true, width: 150},
     {text: "Street", value: "street_names", sortable: true, width: 150},
     {text: "Email", value: "email", sortable: true, width: 250},
     {text: "Phone", value: "phone", sortable: true, width: 150},
     {text: "Fax", value: "fax", width: 150},
-    {text: "Sales Term", value: "sales_term", sortable: true},
-    {text: "Party Type", value: "type_names", sortable: true},
+    {text: "Sales Term", value: "sales_term", sortable: true, width: 150},
+    {text: "Party Type", value: "type_names",sortBy: 'types.title', sortable: true, width: 150},
 ];
 
 const searchItems = [
-    {name: 'partner code', value: 'partners.partner_code'},
-    {name: 'name', value: 'partners.name'},
-    {name: 'city', value: 'cities.name'},
-    {name: 'country', value: 'countries.name'},
-    {name: 'street', value: 'streets.name'},
-    {name: 'email', value: 'partners.email'},
-    {name: 'sales term', value: 'partners.sales_term'},
+    {name: 'Partner Code', value: 'partner_code'},
+    {name: 'Name', value: 'partner.name'},
+    {name: 'City', value: 'city.name'},
+    {name: 'Country', value: 'country.name'},
+    {name: 'Post Code', value: 'post_code'},
+    {name: 'Street', value: 'streets.name'},
+    {name: 'Email', value: 'email'},
+    {name: 'Phone', value: 'phone'},
+    {name: 'Fax', value: 'fax'},
+    {name: 'Sales Term', value: 'sales_term'},
+    {name: 'Party Type', value: 'types.title'},
 ];
 
 const routes = {

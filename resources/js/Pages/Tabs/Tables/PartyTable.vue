@@ -11,25 +11,27 @@ const headers = [
 
     {text: "Code", value: "code", sortable: true},
     {text: "Name", value: "name", sortable: true, width: 150},
-    {text: "City", value: "city_name", sortable: true, width: 150},
-    {text: "Country", value: "country_name", sortable: true, width: 150},
-    {text: "Post Code", value: "post_code", sortable: true},
+    {text: "City", value: "city.name", sortable: true, sortBy: 'cities.name', width: 150},
+    {text: "Country", value: "country.name", sortable: true, sortBy: 'countries.name', width: 150},
+    {text: "Post Code", value: "post_code", sortable: true,width: 150},
     {text: "Street", value: "street_names", sortable: true, width: 150},
     {text: "Email", value: "email", sortable: true, width: 250},
     {text: "Phone", value: "phone", sortable: true, width: 150},
     {text: "Fax", value: "fax", width: 150},
-    {text: "Sales Term", value: "sales_term", sortable: true},
-    {text: "Party Type", value: "type_names", sortable: true},
+    {text: "Sales Term", value: "sales_term", sortable: true,width: 150},
+    {text: "Party Type", value: "type_names", sortable: true,width: 150},
 ];
 
 const searchItems = [
-    {name: 'code', value: 'parties.code'},
-    {name: 'name', value: 'parties.name'},
-    {name: 'city', value: 'cities.name'},
-    {name: 'country', value: 'countries.name'},
-    {name: 'street', value: 'streets.name'},
-    {name: 'email', value: 'parties.email'},
-    {name: 'sales term', value: 'parties.sales_term'},
+    {name: 'Code', value: 'party.code'},
+    {name: 'Name', value: 'party.name'},
+    {name: 'City', value: 'city.name'},
+    {name: 'Country', value: 'country.name'},
+    {name: 'Street', value: 'streets.name'},
+    {name: 'Email', value: 'email'},
+    {name: 'Phone', value: 'phone'},
+    {name: 'Fax', value: 'fax'},
+    {name: 'Sales term', value: 'sales_term'},
 ];
 
 const routes = {

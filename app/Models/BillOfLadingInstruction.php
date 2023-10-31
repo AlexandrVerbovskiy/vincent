@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\Parties\Party;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Http\Requests\SaleOrder\StoreRequest;
 
 class BillOfLadingInstruction extends Model
 {
@@ -20,15 +22,17 @@ class BillOfLadingInstruction extends Model
         'notify_party_id',
     ];
 
-    public static function firstOrCreate(array|null $data, array|null $contractTerms): BillOfLadingInstruction | null
+    public static function firstOrCreate(StoreRequest|UpdateRequest $request): BillOfLadingInstruction | null
     {
-        if ($data){
+        $data = $request->validated('bl_instructions');
+
+        if ($request->validated('bl_instructions')){
             $model = [
-                'hs_code' => $data['hs_code'] ?: null,
-                'description' => $data['description'] ?: null,
-                'shipper_id' => $data['shipper'] ? $data['shipper']['id'] : null,
-                'consignee_id' => $data['consignee'] ? $data['consignee']['id'] : null,
-                'notify_party_id' => $data['notify_party'] ? $data['notify_party']['id'] : null,
+                'hs_code' => $request->validated('bl_instructions.hs_code'),
+                'description' => $request->validated('bl_instructions.description'),
+                'shipper_id' => $request->validated('bl_instructions.shipper.id'),
+                'consignee_id' => $request->validated('bl_instructions.consignee.id'),
+                'notify_party_id' => $request->validated('bl_instructions.notify_party.id'),
             ];
 
             if (array_key_exists('id',$data)){
@@ -39,8 +43,8 @@ class BillOfLadingInstruction extends Model
                 $billOfLadingInstruction = BillOfLadingInstruction::create($model);
             }
 
-            if ($contractTerms){
-                foreach ($contractTerms as $contractTerm) {
+            if ($request->filled('contract_terms')){
+                foreach ($request->validated('contract_terms') as $contractTerm) {
                     $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
                 }
             }

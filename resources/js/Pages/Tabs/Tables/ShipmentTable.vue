@@ -38,23 +38,23 @@ const headers = [
 
 ];
 
+// name (is shown) value( 1.booking_number (column in table) 2. shippingCompany.name (model relation . table column))
 const searchItems = [
     {name: "Booking Number", value: "booking_number"},
-    {name: "Shipping Line", value: "shipping_companies.name"},
-    {name: "Container", value: "containers.name"},
+    {name: "Shipping Line", value: "shippingLineQuote.shippingCompany.name"},
+    {name: "Container", value: "container.name"},
     {name: "Containers Number", value: "containers_number"},
     {name: "Booking Status", value: "booking_status"},
-    {name: "Commodity", value: "commodities.name"},
+    {name: "Commodity", value: "commodity.name"},
 
-    {name: "Origin Place", value: "origin_place.name"},
-    {name: "Port Loading", value: "ports.name"},
-    {name: "First Discharge Port", value: "ports.name"},
-    {name: "Port Destination", value: "ports.name"},
-    {name: "Empty Depot", value: "depots.name"},
-    {name: "Terminal", value: "terminals.name"},
+    {name: "Origin Place", value: "originPlace.name"},
+    {name: "Port Loading", value: "portLoading.name"},
+    {name: "First Discharge Port", value: "firstDischargePort.name"},
+    {name: "Port Destination", value: "portDestination.name"},
+    {name: "Terminal", value: "terminal.name"},
 
-    {name: "Vessel Name", value: "vessel_code_liners.name"},
-    {name: "LLOYDS/IMO NO", value: "vessel_code_liners.imo"},
+    {name: "Vessel Name", value: "vessel.name"},
+    {name: "LLOYDS/IMO NO", value: "vessel.imo"},
     {name: "SI Cutoff", value: "si_cutoff"},
     {name: "VGM Cutoff", value: "vgm_cutoff"},
     {name: "FCL Cutoff", value: "fcl_cutoff"},
@@ -62,9 +62,10 @@ const searchItems = [
     {name: "Estimated Departure Date", value: "estimated_departure_date"},
     {name: "Shipper", value: "shipper.name"},
     {name: "Consignee", value: "consignee.name"},
-    {name: "Notify Party", value: "notify_party.name"},
+    {name: "Notify Party", value: "notifyParty.name"},
 ];
 
+// specific filter columns
 const filterItems = ref({
     etaRange : null,
 });

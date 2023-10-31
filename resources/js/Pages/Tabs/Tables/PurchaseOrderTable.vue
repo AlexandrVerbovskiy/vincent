@@ -11,40 +11,48 @@ import {provide, ref, watch} from "vue";
 const headers = [
     {text: "-/-", value: "operation"},
 
-    {text: "PO Number", value: "po_number", sortable: true},
-    {text: "Contract Date", value: "contract_date", sortable: true},
-    {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name'},
-    {text: "Seller", value: "seller", sortable: true, sortBy: 'seller.name'},
-    {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name'},
-    {text: "Quantity", value: "quantity", sortable: true},
-    {text: "Quantity Tolerance", value: "quantity_tolerance", sortable: true},
-    {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code'},
-    {text: "Unit Price", value: "unit_price"},
-    {text: "Unit of Measure", value: "unit_measure.name"},
-    {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name'},
-    {text: "Latest Date Shipment", value: "latest_date_shipment", sortable: true},
-    {text: "Origin Country", value: "origin_country.name", sortable: true,sortBy: 'countries.name'},
-    {text: "Loading Requirement", value: "loading", sortable: true},
+    {text: "PO Number", value: "po_number", sortable: true,width: 150},
+    {text: "Contract Date", value: "contract_date", sortable: true,width: 150},
+    {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name',width: 150},
+    {text: "Seller", value: "seller", sortable: true, sortBy: 'seller.name',width: 150},
+    {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name',width: 150},
+    {text: "Quantity", value: "quantity", sortable: true,width: 150},
+    {text: "Quantity Tolerance (%)", value: "quantity_tolerance", sortable: true,width: 150},
+    {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code',width: 150},
+    {text: "Unit Price", value: "unit_price",width: 150,sortable: true},
+    {text: "Unit of Measure", value: "unit_measure.name",width: 150,sortable: true, sortBy: 'unit_measures.name'},
+    {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name',width: 150},
+    {text: "Latest Date Shipment", value: "latest_date_shipment", sortable: true,width: 150},
+    {text: "Origin Country", value: "origin_country.name", sortable: true,sortBy: 'countries.name',width: 150},
+    {text: "Loading Requirement", value: "loading", sortable: true,width: 150},
     {text: "Incoterm", value: "incoterm.title", sortable: true, sortBy: 'incoterms.title'},
-    {text: "Packing", value: "packing.name", width: 150, sortable: true, sortBy: 'packings.name'},
-    {text: "Payment", value: "payment.name", width: 150,sortable: true, sortBy: 'payments.name'},
+    {text: "Packing", value: "packing.name", sortable: true, sortBy: 'packings.name', width: 150},
+    {text: "Payment", value: "payment.name",sortable: true, sortBy: 'payments.name', width: 150},
     {text: "ETA", value: "etas", width: 200},
     {text: "Note", value: "note"},
 ];
 
 const searchItems = [
-    {name: 'Contract Date', value: 'purchase_orders.contract_number'},
+    {name: 'PO Number', value: 'po_number'},
+    {name: 'Contract Date', value: 'contract_date'},
     {name: 'Buyer', value: 'buyer.name'},
     {name: 'Seller', value: 'seller.name'},
-    {name: 'Commodity', value: 'commodities.name'},
-    {name: 'Quantity', value: 'purchase_orders.quantity'},
-    {name: 'Quantity Tolerance', value: 'purchase_orders.quantity_tolerance'},
-    {name: 'Currency', value: 'currencies.code'},
-    {name: 'Port Loadind', value: 'port_loading.name'},
-    {name: "Origin Country", value: "countries.name"},
-    {name: 'Incoterm', value: 'incoterms.code'},
-    {name: 'Packing', value: 'packings.name'},
-    {name: 'Payment', value: 'payments.name'},
+    {name: 'Commodity', value: 'commodity.name'},
+    {name: 'Quantity', value: 'quantity'},
+    {name: 'Quantity Tolerance', value: 'quantity_tolerance'},
+    {name: 'Currency', value: 'currency.code'},
+
+    {name: 'Unit Price', value: 'unit_price'},
+    {name: 'Unit Measure', value: 'unitMeasure.name'},
+
+    {name: 'Port Loadind', value: 'portLoading.name'},
+    {name: 'Latest Date Shipment', value: 'latest_date_shipment'},
+    {name: "Origin Country", value: "originCountry.name"},
+    {name: "Loading Requirement", value: "loading"},
+
+    {name: 'Incoterm', value: 'incoterm.title'},
+    {name: 'Packing', value: 'packing.name'},
+    {name: 'Payment', value: 'payment.name'},
 ];
 
 const filterItems = ref({
@@ -95,11 +103,11 @@ provide('routes',routes);
         </template>
 
         <template #item-buyer="props">
-            {{ props.item.buyer.name }}
+            <div v-if="props.item.buyer"> {{ props.item.buyer.name }}</div>
         </template>
 
         <template #item-seller="props">
-            {{ props.item.seller.name }}
+            <div v-if="props.item.seller"> {{ props.item.seller.name }}</div>
         </template>
 
         <template #item-etas="props">

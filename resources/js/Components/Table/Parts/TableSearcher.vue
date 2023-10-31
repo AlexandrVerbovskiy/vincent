@@ -7,9 +7,6 @@ const props = defineProps({
     searchItems: {
         type: Object,
     },
-    onUpdateSearchValue: {
-        type: Function,
-    },
     onUpdateSearchField: {
         type: Function,
     },
@@ -107,16 +104,16 @@ onMounted(() => {
                                 </template>
                             </v-autocomplete>
                         </div>
-                        <div class="input-searcher">
-                            <input
-                                type="text"
-                                @input="updateSearchValue"
-                                v-model="searchValue"
-                                placeholder="Search in table..."
-                                class="form-control"
-                                autocomplete="off"
-                            >
-                        </div>
+<!--                        <div class="input-searcher">-->
+<!--                            <input-->
+<!--                                type="text"-->
+<!--                                @input="updateSearchValue"-->
+<!--                                v-model="searchValue"-->
+<!--                                placeholder="Search in table..."-->
+<!--                                class="form-control"-->
+<!--                                autocomplete="off"-->
+<!--                            >-->
+<!--                        </div>-->
                     </div>
                 </div>
             </v-expansion-panel-text>

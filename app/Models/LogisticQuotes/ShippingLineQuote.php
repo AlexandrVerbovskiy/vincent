@@ -2,6 +2,7 @@
 
 namespace App\Models\LogisticQuotes;
 
+use App\Models\Shipment;
 use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -46,23 +47,52 @@ class ShippingLineQuote extends Model
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
-            ->select(
-                'shipping_line_quotes.*',
-                'shipping_companies.name',
-                'shipping_companies.phone',
-                'shipping_companies.email',
-            )
+            ->select( 'shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
             ->with('shippingCompany');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
-                $query->orWhere($column, 'LIKE', "%$value%");
+                if (str_contains($column, '.')) {
+                    // Split the column by dot and get the table and field names
+                    $relations = explode('.', $column);
+
+                    //  if model has not relation has not
+                    if (count($relations) <= 2){
+                        $relation = $relations[0];
+                        $field = $relations[1];
+
+                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
+                            $query->where($field, 'LIKE', "%$value%");
+                        });
+                    }else{
+                        for($i = 0; $i < count($relations) - 2; $i++){
+                            $currentRelation = $relations[$i];
+                            $nextRelation = $relations[$i + 1];
+                            $field = $relations[count($relations) - 1];
+
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
+                                    $query->where($field, 'LIKE', "%$value%");
+                                });
+                            });
+                        }
+                    }
+                } else {
+                    // If there's no dot in the column name, perform a regular OR condition
+                    $query->orWhere($column, 'LIKE', "%$value%");
+                }
             }
         }
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
+
+    public function shipment()
+    {
+        return $this->belongsTo(Shipment::class);
+    }
+
     public function shippingCompany()
     {
         return $this->belongsTo(ShippingCompany::class);

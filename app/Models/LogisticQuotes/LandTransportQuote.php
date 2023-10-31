@@ -42,20 +42,50 @@ class LandTransportQuote extends Model
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('transport_companies', 'transport_companies.id', '=', 'land_transport_quotes.transport_company_id')
-            ->select(
-                'land_transport_quotes.*',
-                'transport_companies.name as transport_company_name',
-            )
+            ->select('land_transport_quotes.*')
             ->groupBy('land_transport_quotes.id')
             ->with('attachments', 'note', 'transportCompany');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
-                $query->orWhere($column, 'LIKE', "%$value%");
+                if (str_contains($column, '.')) {
+                    // Split the column by dot and get the table and field names
+                    $relations = explode('.', $column);
+
+                    //  if model has not relation has not
+                    if (count($relations) <= 2){
+                        $relation = $relations[0];
+                        $field = $relations[1];
+
+                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
+                            $query->where($field, 'LIKE', "%$value%");
+                        });
+                    }else{
+                        for($i = 0; $i < count($relations) - 2; $i++){
+                            $currentRelation = $relations[$i];
+                            $nextRelation = $relations[$i + 1];
+                            $field = $relations[count($relations) - 1];
+
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
+                                    $query->where($field, 'LIKE', "%$value%");
+                                });
+                            });
+                        }
+                    }
+                } else {
+                    // If there's no dot in the column name, perform a regular OR condition
+                    $query->orWhere($column, 'LIKE', "%$value%");
+                }
             }
         }
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public function landTransportQuote()
+    {
+        return $this->hasMany(LandTransportQuote::class,'id','id');
     }
 
     public function attachments()

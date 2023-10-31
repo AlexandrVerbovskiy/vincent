@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Shipments;
 
-use App\Exports\Excel\PurchaseOrderExport;
 use App\Exports\Excel\ShipmentExport;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Shipment\DeleteRequest;
 use App\Http\Requests\Shipment\SortRequest;
 use App\Http\Requests\Shipment\StoreRequest;

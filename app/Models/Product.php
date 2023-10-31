@@ -33,16 +33,43 @@ class Product extends Model
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('countries', 'countries.id', '=', 'products.origin_country_id')
-            ->select(
-                'products.*',
-                'countries.name as country_name',
-            )
+            ->leftJoin('currencies as purchase_currency', 'purchase_currency.id', '=', 'products.purchasing_currency_id')
+            ->leftJoin('currencies  as sale_currency', 'sale_currency.id', '=', 'products.selling_currency_id')
+            ->select('products.*')
             ->groupBy('products.id')
             ->with('country', 'attachments','purchasingCurrency','sellingCurrency');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
-                $query->orWhere($column, 'LIKE', "%$value%");
+                if (str_contains($column, '.')) {
+                    // Split the column by dot and get the table and field names
+                    $relations = explode('.', $column);
+
+                    //  if model has not relation has not
+                    if (count($relations) <= 2){
+                        $relation = $relations[0];
+                        $field = $relations[1];
+
+                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
+                            $query->where($field, 'LIKE', "%$value%");
+                        });
+                    }else{
+                        for($i = 0; $i < count($relations) - 2; $i++){
+                            $currentRelation = $relations[$i];
+                            $nextRelation = $relations[$i + 1];
+                            $field = $relations[count($relations) - 1];
+
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
+                                    $query->where($field, 'LIKE', "%$value%");
+                                });
+                            });
+                        }
+                    }
+                } else {
+                    // If there's no dot in the column name, perform a regular OR condition
+                    $query->orWhere($column, 'LIKE', "%$value%");
+                }
             }
         }
 

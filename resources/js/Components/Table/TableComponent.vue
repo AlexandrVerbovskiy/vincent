@@ -45,6 +45,7 @@ const updated = ref(null);
 const tableColumns = ref(props.headers);
 
 const timer = ref(false);
+
 const loading = ref(false);
 const itemsSelected = ref([]);
 const searchField = ref({});
@@ -86,15 +87,7 @@ const loadFromServer = async () => {
 
     loading.value = false;
 };
-const onSearchValueUpdated = (newValue) => {
-    searchValue.value = newValue;
 
-    if (timer.value) {
-        clearTimeout(timer.value)
-    }
-
-    timer.value = setTimeout(loadFromServer, 2000)
-};
 const onSearchFieldUpdated = (newValue) => {
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
         searchField.value = newValue;
@@ -130,10 +123,6 @@ const updateHeaders = (val) => {
     tableColumns.value = val;
 }
 
-const clearSelectedItems = () => {
-    itemsSelected.value = [];
-}
-
 function searchSortByValue(objects, name) {
     for (let i = 0; i < objects.length; i++) {
         if (objects[i].value === name) {
@@ -143,6 +132,15 @@ function searchSortByValue(objects, name) {
 
     return false;
 }
+
+// watcher for search value
+watch(searchValue,() => {
+    if (timer.value) {
+        clearTimeout(timer.value)
+    }
+
+    timer.value = setTimeout(loadFromServer, 2000)
+})
 
 // watcher for filters
 watch(filters.value, (value) => {
@@ -167,7 +165,6 @@ watch(serverOptions, (value) => {
         serverOptions.value.sortType = 'desc';
     }
 
-
     loadFromServer();
 });
 
@@ -182,7 +179,6 @@ watch(itemsSelected, (value) => {
 loadFromServer();
 
 provide('loadFromServer', loadFromServer);
-provide('clearSelectedItems', clearSelectedItems);
 provide('tableColumns', tableColumns);
 provide('updateHeaders', updateHeaders);
 </script>
@@ -201,14 +197,22 @@ provide('updateHeaders', updateHeaders);
             :checkbox="checkbox"
             :search-items="searchItems"
             :on-update-search-field="onSearchFieldUpdated"
-            :on-update-search-value="onSearchValueUpdated"
             :on-update-checkboxes-value="onUpdatedCheckboxes"
             :expected-types="expectedTypes"
         />
 
-<!--        <div class="table-top">-->
+        <div class="table-top">
 <!--            <CustomizeTableColumns/>-->
-<!--        </div>-->
+            <div class="input-searcher">
+                <input
+                    type="text"
+                    v-model="searchValue"
+                    placeholder="Search in table..."
+                    class="form-control"
+                    autocomplete="off"
+                >
+            </div>
+        </div>
 
         <!--   With multiselect   -->
         <Vue3EasyDataTable

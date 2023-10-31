@@ -11,7 +11,6 @@ use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\BillOfLadingInstruction;
 use App\Models\Commodity;
 use App\Models\Container;
-use App\Models\Document;
 use App\Models\EstimatedTimeAccomplishment;
 use App\Models\Incoterm;
 use App\Models\Note;
@@ -21,21 +20,13 @@ use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\SaleOrder;
 use App\Models\SellerBank;
-use App\Services\DompdfService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
-use Dompdf\Dompdf;
-use Dompdf\Options;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
-use mysql_xdevapi\Exception;
-use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\PhpWord;
-use PhpOffice\PhpWord\SimpleType\Jc;
 
 class SaleOrderController extends Controller
 {
@@ -72,10 +63,7 @@ class SaleOrderController extends Controller
     public function store(StoreRequest $request)
     {
         DB::transaction(function () use ($request) {
-            $blInstruction = BillOfLadingInstruction::firstOrCreate(
-                $request->validated('bl_instructions'),
-                $request->validated('contract_terms'),
-            );
+            $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $saleOrder = SaleOrder::create([
                 'title' => $request->validated('title'),
@@ -150,10 +138,7 @@ class SaleOrderController extends Controller
             $sellerBank->update($request->validated('seller_bank'));
             $sellerBank->save();
 
-            $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate(
-                $request->validated('bl_instructions'),
-                $request->validated('contract_terms')
-            );
+            $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $note = null;
 
