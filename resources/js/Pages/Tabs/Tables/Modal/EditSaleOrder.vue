@@ -79,13 +79,7 @@ let form = useForm({
         account_number: null,
         address: null,
     },
-    bl_instructions: {
-        hs_code: null,
-        description: null,
-        shipper: null,
-        consignee: null,
-        notify_party: null,
-    },
+    bl_instructions: {},
     note: {
         other_note: null,
     },

@@ -30,23 +30,23 @@ class UpdateRequest extends FormRequest
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
             'unit_price' => ['numeric','nullable'],
-            'currency' => ['array','nullable'],
+            'currency' => ['required','array'],
             'unit_measure' => ['required','array'],
             'port_loading' => ['required','string'],
-            'loading_prefix' => ['string','nullable'],
-            'incoterm' => ['string','nullable'],
+            'incoterm' => ['required','string'],
             'packing' => ['required','string'],
             'payment' => ['required','string'],
             'payment_terms' => ['array','nullable'],
             'ETA' => ['array','nullable'],
             'loading' => ['numeric','nullable'],
-            'contract_terms' => ['required','array'],
+            'loading_prefix' => ['string','nullable'],
+            'contract_terms' => ['array','nullable'],
             'contract_value' => ['numeric','nullable'],
             'origin_country' => ['required','array'],
             'latest_date_shipment' => ['string','nullable'],
             'note' => ['array','nullable'],
             'attachments' => ['array','nullable'],
-            'additional_conditions' => ['boolean']
+            'additional_conditions' => ['boolean'],
         ];
     }
 

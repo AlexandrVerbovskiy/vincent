@@ -100,12 +100,12 @@ provide('routes',routes);
             />
         </template>
 
-        <template #item-buyer="props">
-            {{ props.item.buyer.name }}
+        <template #item-buyer="props" >
+            <div v-if="props.item.buyer">{{ props.item.buyer.name }}</div>
         </template>
 
         <template #item-seller="props">
-            {{ props.item.seller.name }}
+            <div  v-if="props.item.seller">{{ props.item.seller.name }}</div>
         </template>
 
         <template #item-etas="props">

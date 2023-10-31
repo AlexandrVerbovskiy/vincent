@@ -28,9 +28,11 @@ use Dompdf\Dompdf;
 use Dompdf\Options;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
+use mysql_xdevapi\Exception;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\SimpleType\Jc;
@@ -70,11 +72,10 @@ class SaleOrderController extends Controller
     public function store(StoreRequest $request)
     {
         DB::transaction(function () use ($request) {
-            $blInstruction = BillOfLadingInstruction::firstOrCreate($request->validated('bl_instructions'));
-
-            foreach ($request->validated('contract_terms') as $contractTerm) {
-                $blInstruction->contractTerms()->attach($contractTerm['id']);
-            }
+            $blInstruction = BillOfLadingInstruction::firstOrCreate(
+                $request->validated('bl_instructions'),
+                $request->validated('contract_terms'),
+            );
 
             $saleOrder = SaleOrder::create([
                 'title' => $request->validated('title'),
@@ -94,13 +95,12 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-//                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
-                'bl_instruction_id' => $blInstruction->id,
-                'note_id' => Note::create(['other_note' => $request->validated('note.other_note')])->id,
+                'bl_instruction_id' => $blInstruction? $blInstruction->id : null,
+                'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
@@ -108,7 +108,7 @@ class SaleOrderController extends Controller
                 $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
             }
 
-            if ($request->has('payment_terms')){
+            if ($request->filled('payment_terms')){
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }
@@ -181,7 +181,6 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-//                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
@@ -198,7 +197,7 @@ class SaleOrderController extends Controller
                 $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
             }
 
-            if ($request->has('payment_terms')){
+            if ($request->filled('payment_terms')){
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }

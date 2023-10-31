@@ -20,33 +20,37 @@ class BillOfLadingInstruction extends Model
         'notify_party_id',
     ];
 
-    public static function firstOrCreate(array $data, array $contractTerms): BillOfLadingInstruction
+    public static function firstOrCreate(array|null $data, array|null $contractTerms): BillOfLadingInstruction | null
     {
-        $billOfLadingInstruction = null;
+        if ($data){
+            $model = [
+                'hs_code' => $data['hs_code'] ?: null,
+                'description' => $data['description'] ?: null,
+                'shipper_id' => $data['shipper'] ? $data['shipper']['id'] : null,
+                'consignee_id' => $data['consignee'] ? $data['consignee']['id'] : null,
+                'notify_party_id' => $data['notify_party'] ? $data['notify_party']['id'] : null,
+            ];
 
-        $model = [
-            'hs_code' => $data['hs_code'] ?: null,
-            'description' => $data['description'] ?: null,
-            'shipper_id' => $data['shipper'] ? $data['shipper']['id'] : null,
-            'consignee_id' => $data['consignee'] ? $data['consignee']['id'] : null,
-            'notify_party_id' => $data['notify_party'] ? $data['notify_party']['id'] : null,
-        ];
+            if (array_key_exists('id',$data)){
+                $billOfLadingInstruction = BillOfLadingInstruction::find($data['id']);
+                $billOfLadingInstruction->update($model);
+                $billOfLadingInstruction->contractTerms()->detach();
+            }else{
+                $billOfLadingInstruction = BillOfLadingInstruction::create($model);
+            }
 
-        if (array_key_exists('id',$data)){
-            $billOfLadingInstruction = BillOfLadingInstruction::find($data['id']);
-            $billOfLadingInstruction->update($model);
-            $billOfLadingInstruction->contractTerms()->detach();
-        }else{
-            $billOfLadingInstruction = BillOfLadingInstruction::create($model);
+            if ($contractTerms){
+                foreach ($contractTerms as $contractTerm) {
+                    $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
+                }
+            }
+
+            $billOfLadingInstruction->save();
+
+            return $billOfLadingInstruction;
         }
 
-        foreach ($contractTerms as $contractTerm) {
-            $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
-        }
-
-        $billOfLadingInstruction->save();
-
-        return $billOfLadingInstruction;
+        return null;
     }
 
     public function contractTerms()

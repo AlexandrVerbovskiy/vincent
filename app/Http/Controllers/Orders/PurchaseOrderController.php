@@ -93,7 +93,6 @@ class PurchaseOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'payment_term_id' => PaymentTerm::firstOrCreate(['name' => $request->validated('payment_term')])->id,
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'note_id' => $noteId,
                 'additional_conditions' => $request->validated('additional_conditions'),
@@ -105,7 +104,7 @@ class PurchaseOrderController extends Controller
                }
            }
 
-            if ($request->has('payment_terms')){
+            if ($request->filled('payment_terms')){
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $purchaseOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }
