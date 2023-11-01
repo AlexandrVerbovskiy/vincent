@@ -52,7 +52,6 @@ const format = (value) => {
 }
 
 watch(value, () => {
-    console.log(value)
     emits('update:modelValue', value.value);
 })
 

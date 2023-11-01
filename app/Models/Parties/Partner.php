@@ -88,18 +88,14 @@ class Partner extends Model
             }
 
             if (!empty($options['checkBoxes'])) {
-                foreach ($options['checkBoxes'] as $column => $condition) {
-                    if ($condition === true){
-                        $query->where("types.title",'LIKE',"%$column%");
-                    }
+                foreach ($options['checkBoxes'] as $value) {
+                    $query->orWhere("types.title",'LIKE',"%$value%");
                 }
             }
         }else{
-            if (!empty($options['checkBoxes']) && in_array(true, $options['checkBoxes'])) {
-                foreach ($options['checkBoxes'] as $column => $condition) {
-                    if ($condition){
-                        $query->orWhere("types.title",'LIKE',"%$column%");
-                    }
+            if (!empty($options['checkBoxes'])) {
+                foreach ($options['checkBoxes'] as $value) {
+                    $query->orWhere("types.title",'LIKE',"%$value%");
                 }
             }
         }

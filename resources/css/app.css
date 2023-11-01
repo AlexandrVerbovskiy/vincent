@@ -11,7 +11,7 @@
 .table-top{
     border: var(--easy-table-border);
     background-color: white;
-    height: 40px;
+    min-height: 40px;
 }
 
 .filter-icon{

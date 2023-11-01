@@ -1,11 +1,13 @@
 <script setup>
 import Vue3EasyDataTable from "vue3-easy-data-table";
-import {inject, provide, ref, watch} from "vue";
+import {inject, onMounted, provide, ref, watch} from "vue";
 import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
-import TableSearcher from "@/Components/Table/Parts/TableSearcher.vue";
+import TableConfig from "@/Components/Table/Parts/TableConfig.vue";
 import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
+import useTypes from "@/Components/composables/types.js";
 
 const routes = inject('routes');
+const {types, getTypes} = useTypes();
 
 const props = defineProps({
     multiselect: {
@@ -40,6 +42,7 @@ const props = defineProps({
     checkbox: Boolean,
     expectedTypes: Array,
 });
+
 const updated = ref(null);
 
 const tableColumns = ref(props.headers);
@@ -96,10 +99,7 @@ const onSearchFieldUpdated = (newValue) => {
         searchField.value = newValue;
     }
 };
-const onUpdatedCheckboxes = (newValue) => {
-    checkBoxes.value = newValue;
-    loadFromServer();
-};
+
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
     let allFields = props.searchItems.map(item => item.value);
@@ -133,6 +133,12 @@ function searchSortByValue(objects, name) {
     return false;
 }
 
+// watcher for checkbox change
+watch(checkBoxes, (newValue) => {
+    checkBoxes.value = newValue;
+    loadFromServer();
+});
+
 // watcher for search value
 watch(searchValue,() => {
     if (timer.value) {
@@ -141,7 +147,6 @@ watch(searchValue,() => {
 
     timer.value = setTimeout(loadFromServer, 2000)
 })
-
 // watcher for filters
 watch(filters.value, (value) => {
     serverFilters.value = value;
@@ -149,6 +154,7 @@ watch(filters.value, (value) => {
     loadFromServer();
 })
 
+// watcher for change server options ( filtering or sorting)
 watch(serverOptions, (value) => {
     let sortByValue = searchSortByValue(props.headers, value.sortBy);
 
@@ -175,8 +181,11 @@ watch(itemsSelected, (value) => {
     }
 }, {immediate: true});
 
-// initial load
-loadFromServer();
+onMounted(() => {
+    // initial load
+    loadFromServer();
+    getTypes(props.expectedTypes);
+})
 
 provide('loadFromServer', loadFromServer);
 provide('tableColumns', tableColumns);
@@ -193,23 +202,35 @@ provide('updateHeaders', updateHeaders);
     </HeaderTab>
 
     <div class="custom-table">
-        <TableSearcher
+        <TableConfig
             :checkbox="checkbox"
             :search-items="searchItems"
             :on-update-search-field="onSearchFieldUpdated"
-            :on-update-checkboxes-value="onUpdatedCheckboxes"
             :expected-types="expectedTypes"
         />
 
-        <div class="table-top">
-<!--            <CustomizeTableColumns/>-->
-            <div class="input-searcher">
+        <div class="table-top d-flex">
+            <div v-if="checkbox" class="d-flex">
+                <v-checkbox
+                    color="indigo"
+                    v-for="type in types"
+                    :key="type.id"
+                    v-model="checkBoxes"
+                    :value="type.title"
+                    hide-details
+                >
+                    <template v-slot:label>
+                        <span style="color: black">{{type.title}}</span>
+                    </template>
+                </v-checkbox>
+            </div>
+
+            <div class="input-searcher ml-auto p-2">
                 <input
                     type="text"
                     v-model="searchValue"
                     placeholder="Search in table..."
                     class="form-control"
-                    autocomplete="off"
                 >
             </div>
         </div>
