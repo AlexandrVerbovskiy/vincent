@@ -13,6 +13,7 @@ const headers = [
 
     {text: "Title", value: "title", sortable: true,width: 150},
     {text: "Contract Number", value: "contract_number", sortable: true,width: 150},
+    {text: "Contract Date", value: "contract_date", sortable: true,width: 150},
     {text: "Buyer", value: "buyer", sortable: true, sortBy: 'buyer.name',width: 150},
     {text: "Seller", value: "seller", sortable: true, sortBy: 'seller.name',width: 150},
     {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name',width: 150},
@@ -23,8 +24,8 @@ const headers = [
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code',width: 150},
     {text: "Unit of Measure", value: "unit_measure.name", sortable: true,sortBy: 'unit_measures.name',width: 150},
     {text: "Contract Value", value: "contract_value", sortable: true,width: 150},
-    {text: "Port Discharge", value: "port_discharge.name", sortable: true, sortBy: 'port_discharge.name',width: 150},
     {text: "Port Destination", value: "port_destination.name", sortable: true, sortBy: 'port_destination.name',width: 150},
+    {text: "Port Loading", value: "port_loading.name", sortable: true, sortBy: 'port_loading.name',width: 150},
     {text: "Incoterm", value: "incoterm.code", sortable: true, sortBy: 'incoterms.code'},
     {text: "Packing", value: "packing.name", sortable: true, sortBy: 'packings.name', width: 150,},
     {text: "Payment", value: "payment.name",sortable: true, sortBy: 'payments.name', width: 150,},
@@ -49,8 +50,8 @@ const searchItems = [
     {name: 'Unit Measure', value: 'unitMeasure.name'},
     {name: 'Contract Value', value: 'contract_value'},
 
-    {name: 'Port Discharge', value: 'portDischarge.name'},
     {name: 'Port Destination', value: 'portDestination.name'},
+    {name: 'Port Loading', value: 'portLoading.name'},
     {name: 'Incoterm', value: 'incoterm.code'},
     {name: 'Packing', value: 'packing.name'},
     {name: 'Payment', value: 'payment.name'},

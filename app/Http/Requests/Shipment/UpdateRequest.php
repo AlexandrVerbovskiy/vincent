@@ -26,7 +26,7 @@ class UpdateRequest extends FormRequest
             'shipping_line_quote' => ['required','array'],
             'shipping_company' => ['required','array'],
             'container' => ['required','string'],
-            'containers_number' => ['string','nullable'],
+            'containers_number' => ['numeric','nullable'],
             'booking_status' => ['string','nullable'],
             'commodity' => ['required','string'],
             'origin_place' => ['required','array'],

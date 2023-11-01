@@ -3,6 +3,7 @@ import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 import NoteModal from "@/Pages/Tabs/Tables/Parts/Notes/NoteModal.vue";
+import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 
 defineProps({
     item: {
@@ -42,6 +43,11 @@ defineProps({
                                 :note="item.note"
                                 :attachments="item.attachments"
                             />
+                        </div>
+
+                        <div class="operation-item" v-if="item.attachments.length > 0">
+                            <div style="margin-right: 11px;">Attachments</div>
+                            <AttachmentsModal :attachments="item.attachments"></AttachmentsModal>
                         </div>
 
                         <div class="operation-item">

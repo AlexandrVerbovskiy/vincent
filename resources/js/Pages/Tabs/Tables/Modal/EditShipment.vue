@@ -348,13 +348,14 @@ let hasModels = (searchCriteria) => {
                             Container
                         </UAutocomplete>
 
-                        <!-- Containers Number -->
+                        <!-- Number of Containers -->
                         <UInput
                             class="col-sm-4"
+                            :type="'number'"
                             v-model="form.containers_number"
                             :error="form.errors.containers_number"
                         >
-                            Containers Number
+                            Number of Containers
                         </UInput>
 
                         <!-- Port Loading -->

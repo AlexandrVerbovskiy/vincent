@@ -209,6 +209,7 @@ return [
         'VesselCodeLiner' => \App\Models\VesselCodeLiner::class,
         'ShippingLineQuote' => \App\Models\LogisticQuotes\ShippingLineQuote::class,
         'LoadingPrefix' => \App\Models\LoadingPrefix::class,
+        'LoadingSuffix' => \App\Models\LoadingSuffix::class,
     ])->toArray(),
 
 ];

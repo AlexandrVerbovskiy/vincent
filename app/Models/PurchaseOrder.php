@@ -51,6 +51,7 @@ class PurchaseOrder extends Model
         'latest_date_shipment',
         'loading',
         'loading_prefix',
+        'loading_suffix',
         'note_id',
         //        attachments
         //        contract terms

@@ -39,7 +39,7 @@
         <hr>
 
         <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
-            <div>CONTRACT</div>
+            <div>{{$saleOrderTitle}}</div>
         </div>
 
         <div style="font-weight: bold;margin-top: 10px">
@@ -94,7 +94,8 @@
         <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }}</div>
         <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
             - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
-        <div>• Port of Discharge 目的港: {{ $portDischarge }}, {{ $portDischargeCountry }}</div>
+        <div>• Port of Destination 目的港: {{ $portDestination }}, {{ $portDestinationCountry }}</div>
+        <div>• Port of Loading 起运港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div>• Packing 包装 : {{ $packing }}</div>
         <div>• Payment 付款条款: {{ $payment }}</div>
         <div>• Payment terms :
@@ -105,15 +106,15 @@
                         {{ round($contractValue / $deposit) }}
                         {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                     </div>
-                @elseif($deposit > 0 && $index < count($deposits) - 1)
+                @elseif($index > 0 && $index < count($deposits) - 1)
                     <div style="margin-left: 45px">
                         other: {{$deposit}}% {{ $currency }}
                         {{ round($contractValue / $deposit) }}
                         {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                     </div>
-                @else
+                @elseif(isset($paymentTerms[$index]))
                     <div style="margin-left: 45px">
-                        balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                        balance: {{ $paymentTerms[$index]->name }}
                     </div>
                 @endif
 
@@ -124,13 +125,14 @@
     </div>
 </div>
 
-{{--  other terms  --}}
-<div style="margin-top: 35px">
-    <div>Other Terms :</div>
-</div>
 
 {{--  documents  --}}
 @if(count($documents) >= 1)
+    {{--  other terms  --}}
+    <div style="margin-top: 35px">
+        <div>Other Terms :</div>
+    </div>
+
     <div style="margin-top: 35px">
         <div>• Documents 文档要求 :</div>
         @foreach($documents as $index => $document )
@@ -241,7 +243,7 @@
         </div>
 
         <div style="font-weight: bold; text-decoration: underline; margin-top: 20px">
-            ADDITIONAL CONDITIONS - The below conditions are integral part of this
+            ADDITIONAL CONDITIONS - The below conditions are integral part of this contract
         </div>
 
         <div style="margin-top: 20px">

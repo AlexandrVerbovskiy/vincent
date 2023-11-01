@@ -40,6 +40,7 @@ class UpdateRequest extends FormRequest
             'ETA' => ['array','nullable'],
             'loading' => ['numeric','nullable'],
             'loading_prefix' => ['string','nullable'],
+            'loading_suffix' => ['string','nullable'],
             'contract_terms' => ['array','nullable'],
             'contract_value' => ['numeric','nullable'],
             'origin_country' => ['required','array'],

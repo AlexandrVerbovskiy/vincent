@@ -77,6 +77,7 @@ let form = useForm({
     ETA: null,
     loading: null,
     loading_prefix: null,
+    loading_suffix: null,
     contract_terms: null,
     note: {
         other_note: null,
@@ -127,6 +128,7 @@ const open = () => {
         'Country',
         'ContractTerm',
         'LoadingPrefix',
+        'LoadingSuffix',
     ]);
     prepareForm();
 }
@@ -154,6 +156,7 @@ const prepareForm = () => {
         form.ETA = props.item.etas;
         form.loading = props.item.loading;
         form.loading_prefix = props.item.loading_prefix;
+        form.loading_suffix = props.item.loading_suffix;
 
         if (props.item.contract_terms){
             form.contract_terms = props.item.contract_terms;
@@ -401,7 +404,7 @@ watch([
                         </UAutocomplete>
 
                         <!-- Port Loading -->
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
                             :custom-title="['name','country.name']"
@@ -410,7 +413,7 @@ watch([
                             :error="form.errors.port_loading"
                         >
                             Port Loading
-                        </UCombobox>
+                        </UAutocomplete>
 
                         <!-- Incoterm -->
                         <UCombobox
@@ -502,7 +505,6 @@ watch([
                             :items="models.loading_prefixes"
                             :item-title="'title'"
                             v-model="form.loading_prefix"
-                            :default-item="'(empty)'"
                         >
                             Loading Prefix
                         </UCombobox>
@@ -516,6 +518,16 @@ watch([
                         >
                             Loading Requirement
                         </UInput>
+
+                        <!-- Loading Suffix -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.loading_suffixes"
+                            v-model="form.loading_suffix"
+                            :error="form.errors.loading_suffix"
+                        >
+                            Loading Suffix
+                        </UCombobox>
 
                         <v-checkbox
                             label="Additional Conditions"

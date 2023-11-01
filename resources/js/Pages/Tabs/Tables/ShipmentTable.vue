@@ -13,6 +13,7 @@ const headers = [
     {text: "Booking Number", value: "booking_number", sortable: true},
     {text: "Shipping Line", value: "shipping_line_quote.shipping_company.name", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance
     {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name'},
+    {text: "Number of Containers", value: "containers_number", sortable: true,width: 100},
     {text: "Booking Status", value: "booking_status", sortable: true},
     {text: "Commodity", value: "commodity.name", sortable: true, sortBy: 'commodities.name'},
     {text: "Estimated Departure Date", value: "estimated_departure_date", sortable: true,width: 100},
@@ -43,7 +44,7 @@ const searchItems = [
     {name: "Booking Number", value: "booking_number"},
     {name: "Shipping Line", value: "shippingLineQuote.shippingCompany.name"},
     {name: "Container", value: "container.name"},
-    {name: "Containers Number", value: "containers_number"},
+    {name: "Number of Containers", value: "containers_number"},
     {name: "Booking Status", value: "booking_status"},
     {name: "Commodity", value: "commodity.name"},
 

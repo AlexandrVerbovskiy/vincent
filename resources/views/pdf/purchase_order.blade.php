@@ -118,9 +118,9 @@
 
             @endforeach
         </div>
-        <div>• Port of Loading 装货港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
+        <div>• Port of Loading 起运港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div>• Latest date of shipment 最晚装运日期: {{ $latestShipment }}</div>
-        <div>• Loading 装柜要求: {{ $loadingPrefix !== "(empty)" ?: null }} {{ $loading }} {{ $unitMeasure }} per 40'FT. HQ</div>
+        <div>• Loading 装柜要求: {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
     </div>
 </div>
 
@@ -168,7 +168,7 @@
         </div>
 
         <div style="font-weight: bold; text-decoration: underline; margin-top: 20px">
-            ADDITIONAL CONDITIONS - The below conditions are integral part of this
+            ADDITIONAL CONDITIONS - The below conditions are integral part of this contract
         </div>
 
         <div style="margin-top: 20px">

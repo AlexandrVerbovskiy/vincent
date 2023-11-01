@@ -24,24 +24,27 @@ class UpdateRequest extends FormRequest
         return [
             'title' => ['required','string'],
             'contract_number' => ['string','nullable'],
+            'contract_date' => ['string','nullable'],
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
             'commodity' => ['required','string'],
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
             'container' => ['required','string'],
+            'containers_quantity' => ['numeric','nullable'],
             'unit_price' => ['numeric','nullable'],
             'currency' => ['array','nullable'],
             'unit_measure' => ['required','array'],
             'contract_value' => ['numeric','nullable'],
-            'port_discharge' => ['required','string',],
-            'port_destination' => ['required','string',],
+//            'port_discharge' => ['required','string'],
+            'port_destination' => ['required','string'],
+            'port_loading' => ['required','string'],
             'incoterm' => ['required','string'],
             'packing' => ['required','string'],
             'payment' => ['required','string'],
             'payment_terms' => ['array','nullable'],
-            'ETA' => ['required','array'],
-            'shipment_schedule' => ['required','string'],
+            'ETA' => ['array','nullable'],
+            'shipment_schedule' => ['string','nullable'],
             'loading_requirement' => ['required','numeric'],
             'loading_prefix' => ['string','nullable'],
             'seller_bank' => ['array'],
@@ -63,13 +66,6 @@ class UpdateRequest extends FormRequest
             'note.id' => ['numeric','nullable'],
             'additional_conditions' => ['boolean'],
             'documents' => ['array','nullable'],
-        ];
-    }
-
-    public function messages()
-    {
-        return [
-            'ETA' => 'Estimated time accomplishments field is required.',
         ];
     }
 }

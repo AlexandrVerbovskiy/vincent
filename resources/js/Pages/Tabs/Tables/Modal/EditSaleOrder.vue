@@ -52,18 +52,21 @@ const dialog = ref(false);
 let form = useForm({
     title: null,
     contract_number: null,
+    contract_date: null,
     buyer: null,
     seller: null,
     commodity: null,
     quantity: null,
     quantity_tolerance: null,
     container: null,
+    containers_quantity: null,
     unit_price: null,
     currency: null,
     unit_measure: null,
     contract_value: null,
     port_discharge: null,
     port_destination: null,
+    port_loading: null,
     incoterm: null,
     packing: null,
     payment: null,
@@ -144,6 +147,8 @@ const prepareForm = () => {
     if (props.item) {
         form.title = props.item.title;
         form.contract_number = props.item.contract_number;
+        form.contract_date = props.item.contract_date;
+        form.containers_quantity = props.item.containers_quantity;
         form.buyer = props.item.buyer;
         form.seller = props.item.seller;
         form.commodity = props.item.commodity.name;
@@ -182,6 +187,10 @@ const prepareForm = () => {
 
         if (props.item.port_destination) {
             form.port_destination = props.item.port_destination.name;
+        }
+
+        if (props.item.port_loading) {
+            form.port_loading = props.item.port_loading.name;
         }
 
         if (props.item.bl_instructions) {
@@ -342,6 +351,16 @@ watch([
                             Contract Number
                         </UInput>
 
+                        <!-- Contract Date -->
+                        <UDatePicker
+                            class="col-sm-4"
+                            v-model="form.contract_date"
+                            :error="form.errors.contract_date"
+                            :default-date="new Date()"
+                        >
+                            Contract Date
+                        </UDatePicker>
+
                         <!-- Buyer -->
                         <UAutocomplete
                             class="col-sm-4"
@@ -360,6 +379,7 @@ watch([
                             v-model="form.seller"
                             :error="form.errors.seller"
                             return-object
+                            auto-select-first
                         >
                             Seller
                         </UAutocomplete>
@@ -374,6 +394,17 @@ watch([
                             Commodity
                         </UCombobox>
 
+                        <!-- Quantity Tolerance -->
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            v-model="form.quantity_tolerance"
+                            :error="form.errors.quantity_tolerance"
+
+                        >
+                            Quantity Tolerance (%)
+                        </UInput>
+
                         <!-- Quantity -->
                         <UInput
                             class="col-sm-4"
@@ -385,15 +416,25 @@ watch([
                             Quantity
                         </UInput>
 
-                        <!-- Quantity Tolerance -->
+                        <!-- Unit Measure -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.unit_measures"
+                            v-model="form.unit_measure"
+                            :error="form.errors.unit_measure"
+                            return-object
+                        >
+                            Unit Measure
+                        </UAutocomplete>
+
+                        <!-- Number of Containers -->
                         <UInput
                             class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity_tolerance"
-                            :error="form.errors.quantity_tolerance"
-
+                            :type="'number'"
+                            v-model="form.containers_quantity"
+                            :error="form.errors.containers_quantity"
                         >
-                            Quantity Tolerance (%)
+                            Number of Containers
                         </UInput>
 
                         <!-- Container -->
@@ -407,16 +448,16 @@ watch([
                             Container
                         </UCombobox>
 
-                        <!-- Unit Price -->
-                        <UInput
+                        <!-- Incoterm -->
+                        <UCombobox
                             class="col-sm-4"
-                            type="number"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
-
+                            :items="models.incoterms"
+                            :item-title="'title'"
+                            v-model="form.incoterm"
+                            :error="form.errors.incoterm"
                         >
-                            Unit Price
-                        </UInput>
+                            Incoterm
+                        </UCombobox>
 
                         <!-- Currency -->
                         <UAutocomplete
@@ -430,16 +471,16 @@ watch([
                             Currency
                         </UAutocomplete>
 
-                        <!-- Unit Measure -->
-                        <UAutocomplete
+                        <!-- Unit Price -->
+                        <UInput
                             class="col-sm-4"
-                            :items="models.unit_measures"
-                            v-model="form.unit_measure"
-                            :error="form.errors.unit_measure"
-                            return-object
+                            type="number"
+                            v-model="form.unit_price"
+                            :error="form.errors.unit_price"
+
                         >
-                            Unit Measure
-                        </UAutocomplete>
+                            Unit Price
+                        </UInput>
 
                         <!-- Contract Value -->
                         <UInput
@@ -451,20 +492,21 @@ watch([
                             Contract Value
                         </UInput>
 
-                        <!-- Port Discharge -->
-                        <UCombobox
+
+                        <!-- Port Loading -->
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
                             :custom-title="['name','country.name']"
                             custom-title-upper-case
-                            v-model="form.port_discharge"
-                            :error="form.errors.port_discharge"
+                            v-model="form.port_loading"
+                            :error="form.errors.port_loading"
                         >
-                            Port Discharge
-                        </UCombobox>
+                            Port Loading
+                        </UAutocomplete>
 
                         <!-- Port Destination -->
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
                             :custom-title="['name','country.name']"
@@ -473,18 +515,19 @@ watch([
                             :error="form.errors.port_destination"
                         >
                             Port Destination
-                        </UCombobox>
+                        </UAutocomplete>
 
-                        <!-- Incoterm -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                        >
-                            Incoterm
-                        </UCombobox>
+<!--                        &lt;!&ndash; Port Discharge &ndash;&gt;-->
+<!--                        <UAutocomplete-->
+<!--                            class="col-sm-4"-->
+<!--                            :items="models.ports"-->
+<!--                            :custom-title="['name','country.name']"-->
+<!--                            custom-title-upper-case-->
+<!--                            v-model="form.port_discharge"-->
+<!--                            :error="form.errors.port_discharge"-->
+<!--                        >-->
+<!--                            Port Discharge-->
+<!--                        </UAutocomplete>-->
 
                         <!-- Packing -->
                         <UCombobox

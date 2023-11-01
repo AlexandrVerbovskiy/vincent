@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Orders;
 
 use App\Models\Incoterm;
+use App\Models\LoadingPrefix;
+use App\Models\LoadingSuffix;
 use App\Services\DompdfService;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
@@ -74,6 +76,9 @@ class PurchaseOrderController extends Controller
         }
 
         DB::transaction(function () use ($request, $noteId) {
+            $loadingPrefix = $request->validated('loading_prefix');
+            $loadingSuffix = $request->validated('loading_suffix');
+
             $purchaseOrder = PurchaseOrder::create([
                 'po_number' => $request->validated('po_number'),
                 'contract_date' => $request->validated('contract_date'),
@@ -88,7 +93,8 @@ class PurchaseOrderController extends Controller
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
-                'loading_prefix' => $request->validated('loading_prefix'),
+                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+                'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
                 'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
@@ -145,6 +151,8 @@ class PurchaseOrderController extends Controller
     {
         DB::transaction(function () use ($request, $purchaseOrder) {
             $noteID = null;
+            $loadingPrefix = $request->validated('loading_prefix');
+            $loadingSuffix = $request->validated('loading_suffix');
 
             if ($request->validated('note.id')) {
                 $note = Note::find($request->validated('note.id'));
@@ -174,7 +182,8 @@ class PurchaseOrderController extends Controller
                 'contract_value' => $request->validated('contract_value'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'loading' => $request->validated('loading'),
-                'loading_prefix' => $request->validated('loading_prefix'),
+                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+                'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
                 'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
@@ -268,6 +277,7 @@ class PurchaseOrderController extends Controller
             'incoterm' => $purchaseOrder->incoterm ?  $purchaseOrder->incoterm->code : "",
             'loading' => $purchaseOrder->loading ?: "",
             'loadingPrefix' => $purchaseOrder->loading_prefix,
+            'loadingSuffix' => $purchaseOrder->loading_suffix,
             'latestShipment' => $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment)->format('d F Y'): "",
             'container' => $purchaseOrder->container ?: "",
             'contractTerms' => $purchaseOrder->contractTerms ?: null,

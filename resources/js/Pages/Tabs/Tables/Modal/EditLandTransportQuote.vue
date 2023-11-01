@@ -57,6 +57,7 @@ const totalRateBeforeAuGst = computed(() => form.total_rate_before_au_gst);
 const totalRateCoefficient = Number(settings.TOTAL_RATE_COEFFICIENT);
 
 const form = useForm({
+    quote_number: null,
     transport_company: null,
     rate_start_date: null,
     rate_end_date: null,

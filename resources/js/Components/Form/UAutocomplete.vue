@@ -40,8 +40,12 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    customTitleUpperCase:{
+        type: Boolean,
+        default: false,
+    },
     customTitle : {
-        type: [Array,Boolean],
+        type: [Object,Boolean],
         default: false,
     },
     defaultItem:{
@@ -75,15 +79,21 @@ watch(() => props.items, (newItems) => {
 
 const getItemText = (item) => {
     return props.customTitle.map(title => {
-        const keys = title.split('.');
+        let keys = title.split('.');
         let value = item;
 
-        for (const key of keys) {
-            value = value[key];
+        for (let key of keys) {
+            if (value[key]){
+                value = value[key];
+            }
+        }
+
+        if (props.customTitleUpperCase && value) {
+            value = value.toUpperCase();
         }
 
         return value;
-    }).join('  -  ');
+    }).join(', ');
 }
 </script>
 

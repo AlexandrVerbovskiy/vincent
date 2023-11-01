@@ -22,6 +22,7 @@ class SaleOrder extends Model
         'unit_measure_id',
         'port_discharge_id',
         'port_destination_id',
+        'port_loading_id',
         'incoterm_id',
         'packing_id',
         'payment_id',
@@ -34,12 +35,14 @@ class SaleOrder extends Model
         'heading',
         'title',
         'contract_number',
+        'contract_date',
         'buyer_id',
         'seller_id',
         'commodity_id',
         'quantity',
         'quantity_tolerance',
         'container_id',
+        'containers_quantity',
         'unit_price',
         'currency_id',
         'unit_measure_id',
@@ -47,6 +50,7 @@ class SaleOrder extends Model
         'contract_value',
         'port_discharge_id',
         'port_destination_id',
+        'port_loading_id',
         'incoterm_id',
         'packing_id',
         'payment_id',
@@ -70,6 +74,7 @@ class SaleOrder extends Model
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
             ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'sale_orders.port_discharge_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
+            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'sale_orders.commodity_id')
             ->leftJoin('containers', 'containers.id', '=', 'sale_orders.container_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'sale_orders.currency_id')
@@ -88,6 +93,7 @@ class SaleOrder extends Model
                 'unitMeasure',
                 'portDischarge',
                 'portDestination',
+                'portLoading',
                 'incoterm',
                 'packing',
                 'payment',
@@ -188,6 +194,11 @@ class SaleOrder extends Model
     }
 
     public function portDestination()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function portLoading()
     {
         return $this->belongsTo(Port::class);
     }

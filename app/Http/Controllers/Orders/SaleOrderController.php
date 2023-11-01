@@ -68,18 +68,21 @@ class SaleOrderController extends Controller
             $saleOrder = SaleOrder::create([
                 'title' => $request->validated('title'),
                 'contract_number' => $request->validated('contract_number'),
+                'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+                'containers_quantity' => $request->validated('containers_quantity'),
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
                 'contract_value' => $request->validated('contract_value'),
-                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
+//                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
+                'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
@@ -92,8 +95,10 @@ class SaleOrderController extends Controller
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
-            foreach ($request->validated('ETA') as $eta) {
-                $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+            if ($request->validated('ETA')){
+                foreach ($request->validated('ETA') as $eta) {
+                    $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+                }
             }
 
             if ($request->filled('payment_terms')){
@@ -151,18 +156,21 @@ class SaleOrderController extends Controller
             $saleOrder->update([
                 'title' => $request->validated('title'),
                 'contract_number' => $request->validated('contract_number'),
+                'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+                'containers_quantity' => $request->validated('containers_quantity'),
                 'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
                 'contract_value' => $request->validated('contract_value'),
-                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
+//                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
+                'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
@@ -170,7 +178,7 @@ class SaleOrderController extends Controller
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => $sellerBank->id,
-                'bl_instruction_id' => $billOfLadingInstruction->id,
+                'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
                 'note_id' => $note ? $note->id : null ,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
@@ -178,8 +186,10 @@ class SaleOrderController extends Controller
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
 
-            foreach ($request->validated('ETA') as $eta) {
-                $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+            if ($request->validated('ETA')){
+                foreach ($request->validated('ETA') as $eta) {
+                    $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
+                }
             }
 
             if ($request->filled('payment_terms')){
@@ -238,8 +248,10 @@ class SaleOrderController extends Controller
 
         $data = [
             'title' => $fileNameHtml,
+            'saleOrderTitle' => $saleOrder->title ?: null,
             'date' => $date->format("d F Y"),
             'contractNumber' => $saleOrder->contract_number ?: "",
+            'contractDate' => $saleOrder->contract_date ?: "",
             'seller' => $saleOrder->seller ?: null,
             'buyer' => $saleOrder->buyer ?: null,
             'sellerBank' => $saleOrder->sallerBank ?: null,
@@ -252,8 +264,10 @@ class SaleOrderController extends Controller
             'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
             'packing' => $saleOrder->packing ? $saleOrder->packing->name : "",
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
-            'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
-            'portDischargeCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
+//            'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
+            'portLoading' => $saleOrder->portLoading ? $saleOrder->portLoading->name : "",
+            'portLoadingCountry' => $saleOrder->portLoading ? strtoupper($saleOrder->portLoading->country->name) : "",
+//            'portDischargeCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
             'portDestinationCountry' => $saleOrder->portDischarge ? strtoupper($saleOrder->portDischarge->country->name) : "",
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
             'deposits' => $deposits,

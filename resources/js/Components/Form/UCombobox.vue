@@ -33,14 +33,6 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    customTitle : {
-        type: [Array,Boolean],
-        default: false,
-    },
-    customTitleUpperCase:{
-        type: Boolean,
-        default: false,
-    },
     defaultItem:{
         type: [String, Boolean],
         default: false,
@@ -54,7 +46,7 @@ const props = defineProps({
 const value = ref(props.modelValue);
 
 // watcher on update modal value
-watch(value, (newValue) => {
+watch(value, () => {
     emits('update:modelValue', value.value);
 })
 
@@ -62,26 +54,6 @@ watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
 });
 //
-
-const getItemText = (item) => {
-    return props.customTitle.map(title => {
-
-        const keys = title.split('.');
-        let value = item;
-
-        for (const key of keys) {
-            if (value[key]){
-                value = value[key];
-            }
-        }
-
-        if (props.customTitleUpperCase) {
-            value = value.toUpperCase();
-        }
-
-        return value;
-    }).join(', ');
-}
 
 onMounted(()=>{
     if (props.defaultItem && !props.modelValue){
@@ -91,28 +63,7 @@ onMounted(()=>{
 </script>
 
 <template>
-    <div v-if="customTitle">
-        <label class="form-input-label"><slot></slot></label>
-        <v-combobox
-            class="nifty-autocomplete"
-            v-model="value"
-            :items="items"
-            :item-title="getItemText"
-            :item-value="itemValue"
-            variant="outlined"
-            :return-object="returnObject"
-            :multiple="multiple"
-            :hide-selected="multiple ? false : true"
-            clearable
-            hide-details
-        >
-        </v-combobox>
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
-    </div>
-    <div v-else>
+    <div>
         <label class="form-input-label"><slot></slot></label>
         <v-combobox
             class="nifty-autocomplete"
