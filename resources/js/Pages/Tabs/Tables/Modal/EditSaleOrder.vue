@@ -599,7 +599,6 @@ watch([
                             :items="models.loading_prefixes"
                             :item-title="'title'"
                             v-model="form.loading_prefix"
-                            :default-item="'(empty)'"
                         >
                             Loading Prefix
                         </UCombobox>
