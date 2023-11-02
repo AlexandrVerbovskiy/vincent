@@ -50,6 +50,8 @@ class UpdateRequest extends FormRequest
             'per_container_shipment' => ['string','nullable','max:255'],
             'currency' => ['string','nullable','max:255'],
             'amount' => ['numeric','nullable'],
+
+            'charge_unit' => ['string','nullable'],
         ];
     }
 

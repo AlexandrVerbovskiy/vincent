@@ -40,6 +40,7 @@ const headers = [
     {text: "Per Container Shipment", value: "per_container_shipment", sortable: true, width: 150},
     {text: "Currency", value: "currency", sortable: true, width: 150},
     {text: "Amount", value: "amount", sortable: true, width: 150},
+    {text: "Charge Unit", value: "charge_unit.name", sortable: true,sortBy: 'charge_units.name' ,width: 150},
     {text: "Description", value: 'description'},
 ];
 
@@ -69,6 +70,7 @@ const searchItems = [
     {name: 'Per Container Shipment', value: 'per_container_shipment'},
     {name: 'Currency', value: 'currency'},
     {name: 'Amount', value: 'amount'},
+    {name: 'Charge Unit', value: 'chargeUnit.name'},
 ];
 
 const routes = {

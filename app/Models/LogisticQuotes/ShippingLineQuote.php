@@ -2,6 +2,7 @@
 
 namespace App\Models\LogisticQuotes;
 
+use App\Models\ChargeUnit;
 use App\Models\Shipment;
 use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,14 +43,16 @@ class ShippingLineQuote extends Model
         'per_container_shipment',
         'currency',
         'amount',
+        'charge_unit_id',
     ];
 
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
+            ->leftJoin('charge_units', 'charge_units.id', '=', 'shipping_line_quotes.charge_unit_id')
             ->select( 'shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
-            ->with('shippingCompany');
+            ->with('shippingCompany','chargeUnit');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -96,5 +99,10 @@ class ShippingLineQuote extends Model
     public function shippingCompany()
     {
         return $this->belongsTo(ShippingCompany::class);
+    }
+
+    public function chargeUnit()
+    {
+        return $this->belongsTo(ChargeUnit::class);
     }
 }

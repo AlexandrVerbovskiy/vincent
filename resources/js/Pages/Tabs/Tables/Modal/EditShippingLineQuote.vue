@@ -86,6 +86,7 @@ const form = useForm({
         phone: '',
         description: '',
     },
+    charge_unit: null,
 });
 
 const submit = () => {
@@ -122,7 +123,8 @@ const open = () => {
         'Country',
         'Currency',
         'Commodity',
-        'ShippingCompany'
+        'ShippingCompany',
+        'ChargeUnit',
     ]);
     prepareForm();
 }
@@ -156,6 +158,10 @@ const prepareForm = () => {
         form.amount = props.item.amount;
 
         form.commodity = props.item.commodity;
+
+        if (props.item.charge_unit) {
+            form.charge_unit = props.item.charge_unit.name;
+        }
 
         // Shipping Line CMP
         if (props.item.shipping_company) {
@@ -528,8 +534,9 @@ watch(rateStartDate, (value) => {
                                 :message="form.errors.per_container_shipment"
                             />
                         </div>
+
                         <!-- Currency -->
-                        <div class="col-sm-3">
+                        <div class="col-sm-6">
                             <label class="form-input-label">Currency</label>
                             <v-autocomplete
                                 class="nifty-autocomplete"
@@ -547,6 +554,7 @@ watch(rateStartDate, (value) => {
                                 :message="form.errors.currency"
                             />
                         </div>
+
                         <!-- Amount -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Amount</label>
@@ -562,8 +570,16 @@ watch(rateStartDate, (value) => {
                                 :message="form.errors.amount"
                             />
                         </div>
-                        <hr>
 
+                        <!-- Charge Unit -->
+                        <UCombobox
+                            class="col-sm-6"
+                            v-model="form.charge_unit"
+                            :items="models.charge_units"
+                            :error="form.errors.charge_unit"
+                        >
+                            Charge Unit
+                        </UCombobox>
                     </div>
                 </v-card-text>
 

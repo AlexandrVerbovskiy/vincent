@@ -11,6 +11,7 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\ImportRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
+use App\Models\ChargeUnit;
 use App\Models\Commodity;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\RateInformation;
@@ -59,6 +60,9 @@ class ShippingLineQuoteController extends Controller
 
         DB::transaction(function () use ($request, $data) {
             $data['shipping_company_id'] = ShippingCompany::firstOrCreate($request->validated(['shipping_company']))->id;
+            $data['charge_unit_id'] = $request->validated(['charge_unit']) ?
+                ChargeUnit::firstOrCreate(['name' => $request->validated(['charge_unit'])])->id :
+                null;
 
             ShippingLineQuote::create($data);
         });
@@ -97,6 +101,10 @@ class ShippingLineQuoteController extends Controller
                 ],
                 $request->validated(['shipping_company'])
             )->id;
+
+            $data['charge_unit_id'] = $request->validated(['charge_unit']) ?
+                ChargeUnit::firstOrCreate(['name' => $request->validated(['charge_unit'])])->id :
+                null;
 
             $shippingLine->update($data);
         });

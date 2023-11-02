@@ -210,6 +210,7 @@ return [
         'ShippingLineQuote' => \App\Models\LogisticQuotes\ShippingLineQuote::class,
         'LoadingPrefix' => \App\Models\LoadingPrefix::class,
         'LoadingSuffix' => \App\Models\LoadingSuffix::class,
+        'ChargeUnit' => \App\Models\ChargeUnit::class,
     ])->toArray(),
 
 ];

@@ -16,6 +16,7 @@ class ReSeeder extends Seeder
         $this->call(ContainersSeeder::class);
         $this->call(StreetsSeeder::class);
         $this->call(LoadingPrefixesSeeder::class);
+        $this->call(ChargeUnitsSeeder::class);
 
         $this->call(PartiesSeeder::class);
         $this->call(ShippingLinesSeeder::class);
