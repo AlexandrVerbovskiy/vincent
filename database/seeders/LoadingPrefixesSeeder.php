@@ -20,9 +20,6 @@ class LoadingPrefixesSeeder extends Seeder
 
         $prefixes = [
             [
-                'title' => '(empty)'
-            ],
-            [
                 'title' => 'Avg'
             ],
             [

@@ -73,7 +73,6 @@ onMounted(() => {
             auto-apply
             :format="format"
             :text-input="textInputOptions"
-            selectOnFocus
         />
 
         <InputError
