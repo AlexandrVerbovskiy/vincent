@@ -475,12 +475,14 @@ let hasModels = (searchCriteria) => {
                         </UDatePicker>
 
                         <hr>
+
                         <!-- Rate -->
                         <UAutocomplete
                             v-model="form.shipping_line_quote"
                             :items="rates"
                             :custom-title="['shipping_company.name','load_port_name','destination_port_name','amount']"
                             return-object
+                            :error="form.errors.shipping_line_quote"
                         >
                             Rate
                         </UAutocomplete>

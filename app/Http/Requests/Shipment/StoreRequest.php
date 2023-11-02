@@ -50,4 +50,11 @@ class StoreRequest extends FormRequest
             'notify_party' => ['array','nullable'],
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( loading port + destination port + shipping company + container ) with the shipping line quote that exists',
+        ];
+    }
 }
