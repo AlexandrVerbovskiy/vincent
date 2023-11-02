@@ -121,6 +121,7 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
+        form.quote_number = props.item.quote_number;
         form.rate_start_date = props.item.rate_start_date;
         form.rate_end_date = props.item.rate_end_date;
         form.supporting_documents = props.item.supporting_documents;
@@ -216,9 +217,18 @@ watchEffect(() => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
+                        <!-- Quote Number -->
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.quote_number"
+                            :error="form.errors.quote_number"
+                        >
+                            Quote Number
+                        </UInput>
+
                         <!-- Transport Company -->
                         <UCombobox
-                            class="col-sm-12"
+                            class="col-sm-6"
                             v-model="form.transport_company"
                             :items="models.transport_companies"
                             :error="form.errors.transport_company"

@@ -22,6 +22,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'quote_number' => ['string','nullable'],
             'rate_start_date' => ['required','date'],
             'rate_end_date' => ['required','date'],
             'transport_company' => ['required','string','max:255'],

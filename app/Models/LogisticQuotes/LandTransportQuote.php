@@ -18,6 +18,7 @@ class LandTransportQuote extends Model
         'note_id',
         'transport_company_id',
 
+        'quote_number',
         'rate_start_date',
         'rate_end_date',
         'site',

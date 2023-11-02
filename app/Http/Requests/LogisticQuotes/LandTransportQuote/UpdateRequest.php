@@ -22,10 +22,11 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'transport_company' => ['string', 'nullable', 'max:255'],
+            'quote_number' => ['string','nullable'],
             'rate_start_date' => ['required','date'],
             'rate_end_date' => ['required','date'],
 
+            'transport_company' => ['string', 'nullable', 'max:255'],
             'site' => ['string','nullable','max:255'],
             'suburb' => ['string','nullable','max:255'],
             'equipment' => ['string','nullable','max:255'],

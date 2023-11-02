@@ -15,13 +15,15 @@ import {provide} from "vue";
 const headers = [
     {text: "-/-", value: "operation"},
 
-    {text: "Quote Number", value: "id"},
+    {text: "Quote Number", value: "quote_number"},
     {text: "Transport Company", value: "transport_company.name", sortable: true, sortBy: 'transport_companies.name', width: 150},
     {text: "Rate Start Date", value: "rate_start_date", sortable: true,width: 100},
     {text: "Rate End Date", value: "rate_end_date", sortable: true,width: 100},
     {text: "Site", value: "site",sortable: true},
     {text: "Suburb", value: "suburb",sortable: true},
     {text: "Equipment", value: "equipment",sortable: true},
+    {text: "Total Rate Before AU gst", value: "total_rate_before_au_gst",sortable: true,width: 110},
+    {text: "Total Rate After AU gst", value: "total_rate_after_au_gst",sortable: true,width: 110},
     {text: "Transport Rate", value: "transport_rate",sortable: true},
     {text: "Wharf Fee", value: "wharf_fee",sortable: true},
     {text: "Fuel Surcharge", value: "fuel_surcharge",sortable: true},
@@ -29,14 +31,12 @@ const headers = [
     {text: "Booking Fee", value: "booking_fee",sortable: true},
     {text: "Container Chain Fee", value: "container_chain_fee",sortable: true},
     {text: "Other Fee", value: "other_fee",sortable: true},
-    {text: "Total Rate Before AU gst", value: "total_rate_before_au_gst",sortable: true,width: 110},
-    {text: "Total Rate After AU gst", value: "total_rate_after_au_gst",sortable: true,width: 110},
     {text: "Note", value: "note",width: 75},
     {text: "Supporting Document", value: "attachments",width: 75},
 ];
 
 const searchItems = [
-    {name: 'Quote Number', value: 'landTransportQuote.id'},
+    {name: 'Quote Number', value: 'quote_number'},
     {name: 'Transport Company', value: 'transportCompany.name'},
 
     {name: 'Rate Start Date', value: 'rate_start_date'},
