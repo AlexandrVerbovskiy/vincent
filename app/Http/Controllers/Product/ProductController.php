@@ -46,8 +46,11 @@ class ProductController extends Controller
     public function store(StoreRequest $request)
     {
         $data = $request->validated();
-        $data['product_description'] = htmlspecialchars($data['product_description']);
-        $data['vendor_product_description'] = htmlspecialchars($data['vendor_product_description']);
+        $productDescription = $request->validated('product_description');
+        $vendorProductDescription = $request->validated('vendor_product_description');
+
+        $data['product_description'] = $productDescription ? htmlspecialchars($productDescription) : null;
+        $data['vendor_product_description'] = $vendorProductDescription ? htmlspecialchars($vendorProductDescription) : null;
 
         $product = Product::create($data);
 
