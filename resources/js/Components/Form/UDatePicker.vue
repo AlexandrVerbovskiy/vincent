@@ -10,13 +10,6 @@ const emits = defineEmits([
 const props = defineProps({
     modelValue: {
         type: [Object, String],
-        validator: (value) => {
-            if (value) {
-                return new Date(value);
-            } else {
-                return new Date()
-            }
-        }
     },
     minDate: {
         type: [Object, String],
@@ -34,20 +27,29 @@ const props = defineProps({
 
 let value = ref(props.modelValue);
 
-const format = (value) => {
-    const day = value.getDate();
-    const month = value.getMonth() + 1;
-    const year = value.getFullYear();
+const format = (date) => {
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
 
     return `${day}/${month}/${year}`;
 }
+
+const textInputOptions = {
+    format: 'dd/MM/yyyy'
+};
 
 watch(value, () => {
     emits('update:modelValue', value.value);
 })
 
 watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
+    if (typeof newValue == 'string'){
+        value.value = new Date(newValue);
+    }else {
+        value.value = newValue;
+    }
+
 });
 
 onMounted(() => {
@@ -66,12 +68,13 @@ onMounted(() => {
         <vue-date-picker
             v-model="value"
             week-numbers="iso"
-            teleport-center
             :min-date="props.minDate"
             :enable-time-picker="false"
             auto-apply
             :format="format"
-        ></vue-date-picker>
+            :text-input="textInputOptions"
+            selectOnFocus
+        />
 
         <InputError
             class="mt-2"
