@@ -56,10 +56,14 @@ class ShippingLineQuoteController extends Controller
      */
     public function store(StoreRequest $request)
     {
+
         $data = $request->validated();
 
         DB::transaction(function () use ($request, $data) {
-            $data['shipping_company_id'] = ShippingCompany::firstOrCreate($request->validated(['shipping_company']))->id;
+            $data['shipping_company_id'] = ShippingCompany::updateOrCreate([
+                'name' => $request->validated('shipping_company.name'),
+            ],$request->validated(['shipping_company']))->id;
+
             $data['charge_unit_id'] = $request->validated(['charge_unit']) ?
                 ChargeUnit::firstOrCreate(['name' => $request->validated(['charge_unit'])])->id :
                 null;
@@ -97,7 +101,7 @@ class ShippingLineQuoteController extends Controller
             $data['shipping_company_id'] = ShippingCompany::updateOrCreate(
                 [
                     'id' => $data['shipping_company']['id'],
-                    'name'=> $data['shipping_company']['name'],
+                    'name' => $data['shipping_company']['name'],
                 ],
                 $request->validated(['shipping_company'])
             )->id;

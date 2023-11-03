@@ -3,6 +3,7 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import UpdateLandTransportQuoteModal
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/UpdateLandTransportQuoteModal.vue";
 import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/UpdateShippingLineModal.vue";
+import CloneShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/CloneShippingLineModal.vue";
 
 defineProps({
     item: {
@@ -31,6 +32,11 @@ defineProps({
 
                 <v-list-item>
                     <div class="operation-item-container">
+
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Clone</div>
+                            <CloneShippingLineModal :item="item"></CloneShippingLineModal>
+                        </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>

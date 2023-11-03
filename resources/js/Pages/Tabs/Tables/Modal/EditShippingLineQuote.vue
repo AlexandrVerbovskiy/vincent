@@ -51,6 +51,10 @@ const props = defineProps({
             type: String,
         }
     },
+    autoClose:{
+        type: Boolean,
+        default: true,
+    }
 });
 
 const dialog = ref(false);
@@ -101,9 +105,12 @@ const submit = () => {
 const post = () => {
     form.post(route(routes.store), {
         onSuccess: () => {
-            form.reset();
-            shippingCompany.value = null;
-            dialog.value = false;
+            if (props.autoClose){
+                form.reset();
+                shippingCompany.value = null;
+                dialog.value = false;
+            }
+
             loadFromServer();
         }
     });
@@ -584,8 +591,15 @@ watch(rateStartDate, (value) => {
                 </v-card-text>
 
                 <v-card-actions>
-                    <v-spacer></v-spacer>
-                    <button class="btn btn-primary btn-lg" :class="{ 'opacity-25': form.processing }"
+                    <button
+                        v-if="!autoClose"
+                        class="btn btn-primary btn-lg mr-auto ml-3"
+                        @click.prevent="close()"
+                    >
+                        Close
+                    </button>
+
+                    <button class="btn btn-primary btn-lg ml-auto mr-3" :class="{ 'opacity-25': form.processing }"
                             :disabled="form.processing">Save
                     </button>
                 </v-card-actions>
