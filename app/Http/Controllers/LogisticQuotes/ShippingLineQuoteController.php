@@ -64,8 +64,8 @@ class ShippingLineQuoteController extends Controller
                 'name' => $request->validated('shipping_company.name'),
             ],$request->validated(['shipping_company']))->id;
 
-            $data['charge_unit_id'] = $request->validated(['charge_unit']) ?
-                ChargeUnit::firstOrCreate(['name' => $request->validated(['charge_unit'])])->id :
+            $data['charge_unit_id'] = $request->validated('charge_unit') ?
+                ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
                 null;
 
             ShippingLineQuote::create($data);
@@ -98,16 +98,13 @@ class ShippingLineQuoteController extends Controller
         $data = $request->validated();
 
         DB::transaction(function () use ($shippingLine, $data, $request) {
-            $data['shipping_company_id'] = ShippingCompany::updateOrCreate(
-                [
-                    'id' => $data['shipping_company']['id'],
-                    'name' => $data['shipping_company']['name'],
-                ],
-                $request->validated(['shipping_company'])
-            )->id;
+            $data['shipping_company_id'] = ShippingCompany::updateOrCreate([
+                'id' => $request->validated('shipping_company.id'),
+                'name' => $request->validated('shipping_company.name'),
+            ],$request->validated(['shipping_company']))->id;
 
-            $data['charge_unit_id'] = $request->validated(['charge_unit']) ?
-                ChargeUnit::firstOrCreate(['name' => $request->validated(['charge_unit'])])->id :
+            $data['charge_unit_id'] = $request->validated('charge_unit') ?
+                ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
                 null;
 
             $shippingLine->update($data);
