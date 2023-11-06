@@ -44,6 +44,24 @@ class ShippingLineQuote extends Model
         'currency',
         'amount',
         'charge_unit_id',
+
+        'sea',
+        'bunker',
+        'othc',
+        'carrier_security_fee',
+        'ems_scc',
+        'destination_land_freight',
+        'document_fee',
+        'destination_thc',
+        'destination_doc_fee',
+        'equipment_maintenance_fee',
+        'cleaning_charge_destination',
+        'customs_doc_fee_destination',
+        'local_supplementary_charge_dest',
+        'cargo_release_fee',
+        'sealing_charge_destination',
+        'destination_tax_import',
+        'overall_freight_rate'
     ];
 
     public static function getAllWithFilter(array $options)

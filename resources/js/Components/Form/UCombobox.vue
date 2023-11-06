@@ -67,7 +67,6 @@ onMounted(()=>{
         <label class="form-input-label"><slot></slot></label>
         <v-combobox
             class="nifty-autocomplete"
-            no-filter
             v-model="value"
             :items="items"
             :item-title="itemTitle"

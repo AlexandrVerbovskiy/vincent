@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class ChargeUnit extends Model
 {
     use HasFactory;
+
+    protected $table = 'charge_units';
+
+    protected $fillable = [
+        'name',
+    ];
 }

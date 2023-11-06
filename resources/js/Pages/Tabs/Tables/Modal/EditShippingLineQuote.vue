@@ -91,6 +91,24 @@ const form = useForm({
         description: '',
     },
     charge_unit: null,
+
+    sea: null,
+    bunker: null,
+    othc: null,
+    carrier_security_fee: null,
+    ems_scc: null,
+    destination_land_freight: null,
+    document_fee: null,
+    destination_thc: null,
+    destination_doc_fee: null,
+    equipment_maintenance_fee: null,
+    cleaning_charge_destination: null,
+    customs_doc_fee_destination: null,
+    local_supplementary_charge_dest: null,
+    cargo_release_fee: null,
+    sealing_charge_destination: null,
+    destination_tax_import: null,
+    overall_freight_rate: null
 });
 
 const submit = () => {
@@ -164,6 +182,24 @@ const prepareForm = () => {
         form.currency = props.item.currency;
         form.amount = props.item.amount;
 
+        form.sea = props.item.sea;
+        form.bunker = props.item.bunker;
+        form.othc = props.item.othc;
+        form.carrier_security_fee = props.item.carrier_security_fee;
+        form.ems_scc = props.item.ems_scc;
+        form.destination_land_freight = props.item.destination_land_freight;
+        form.document_fee = props.item.document_fee;
+        form.destination_thc = props.item.destination_thc;
+        form.destination_doc_fee = props.item.destination_doc_fee;
+        form.equipment_maintenance_fee = props.item.equipment_maintenance_fee;
+        form.cleaning_charge_destination = props.item.cleaning_charge_destination;
+        form.customs_doc_fee_destination = props.item.customs_doc_fee_destination;
+        form.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
+        form.cargo_release_fee = props.item.cargo_release_fee;
+        form.sealing_charge_destination = props.item.sealing_charge_destination;
+        form.destination_tax_import = props.item.destination_tax_import;
+        form.overall_freight_rate = props.item.overall_freight_rate;
+
         form.commodity = props.item.commodity;
 
         if (props.item.charge_unit) {
@@ -211,7 +247,19 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
+watch([
+    ()=> form.sea,
+    ()=> form.bunker,
+], (newValue) => {
+    let isNumbers = newValue.every((element) => typeof element == 'number');
 
+    if (isNumbers) {
+        form.overall_freight_rate = form.sea + form.bunker;
+    }else {
+        form.overall_freight_rate = null;
+    }
+
+})
 </script>
 
 <template>
@@ -587,6 +635,177 @@ watch(rateStartDate, (value) => {
                         >
                             Charge Unit
                         </UCombobox>
+
+                        <!-- SEA -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.sea"
+                            :type="'number'"
+                            :erro="form.errors.sea"
+                        >
+                            SEA
+                        </UInput>
+
+                        <!-- Bunker -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.bunker"
+                            :type="'number'"
+                            :erro="form.errors.bunker"
+                        >
+                            Bunker
+                        </UInput>
+
+                        <!-- OTHC -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.othc"
+                            :type="'number'"
+                            :erro="form.errors.othc"
+                        >
+                            OTHC
+                        </UInput>
+
+                        <!-- Carrier Security Fee -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.carrier_security_fee"
+                            :type="'number'"
+                            :erro="form.errors.carrier_security_fee"
+                        >
+                            Carrier Security Fee
+                        </UInput>
+
+                        <!-- EMS SCC -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.ems_scc"
+                            :type="'number'"
+                            :erro="form.errors.ems_scc"
+                        >
+                            EMS SCC
+                        </UInput>
+
+                        <!-- Destination Land Freight -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.destination_land_freight"
+                            :type="'number'"
+                            :erro="form.errors.destination_land_freight"
+                        >
+                            Destination Land Freight
+                        </UInput>
+
+                        <!-- Document Fee -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.document_fee"
+                            :type="'number'"
+                            :erro="form.errors.document_fee"
+                        >
+                            Document Fee
+                        </UInput>
+
+                        <!-- Destination THC -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.destination_thc"
+                            :type="'number'"
+                            :erro="form.errors.destination_thc"
+                        >
+                            Destination THC
+                        </UInput>
+
+                        <!-- Destination Doc Fee -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.destination_doc_fee"
+                            :type="'number'"
+                            :erro="form.errors.destination_doc_fee"
+                        >
+                            Destination Doc Fee
+                        </UInput>
+
+                        <!-- Equipment Maintenance Fee -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.equipment_maintenance_fee"
+                            :type="'number'"
+                            :erro="form.errors.equipment_maintenance_fee"
+                        >
+                            Equipment Maintenance Fee
+                        </UInput>
+
+                        <!-- Cleaning Charge Destination -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.cleaning_charge_destination"
+                            :type="'number'"
+                            :erro="form.errors.cleaning_charge_destination"
+                        >
+                            Cleaning Charge Destination
+                        </UInput>
+
+                        <!-- Customs Doc Fee Destination -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.customs_doc_fee_destination"
+                            :type="'number'"
+                            :erro="form.errors.customs_doc_fee_destination"
+                        >
+                            Customs Doc Fee Destination
+                        </UInput>
+
+                        <!-- Local Supplementary Charge Dest -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.local_supplementary_charge_dest"
+                            :type="'number'"
+                            :erro="form.errors.local_supplementary_charge_dest"
+                        >
+                            Local Supplementary Charge Dest
+                        </UInput>
+
+                        <!-- Cargo Release Fee -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.cargo_release_fee"
+                            :type="'number'"
+                            :erro="form.errors.cargo_release_fee"
+                        >
+                            Cargo Release Fee
+                        </UInput>
+
+                        <!-- Sealing Charge Destination -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.sealing_charge_destination"
+                            :type="'number'"
+                            :erro="form.errors.sealing_charge_destination"
+                        >
+                            Sealing Charge Destination
+                        </UInput>
+
+                        <!-- Destination Tax Import -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.destination_tax_import"
+                            :type="'number'"
+                            :erro="form.errors.destination_tax_import"
+                        >
+                            Destination Tax Import
+                        </UInput>
+
+                        <!-- Overall Freight Rate -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.overall_freight_rate"
+                            :type="'number'"
+                            :erro="form.errors.overall_freight_rate"
+                        >
+                            Overall Freight Rate
+                        </UInput>
+
                     </div>
                 </v-card-text>
 

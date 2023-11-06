@@ -52,13 +52,29 @@ class StoreRequest extends FormRequest
             'amount' => ['numeric','nullable'],
 
             'charge_unit' => ['string','nullable'],
+
+            'sea' => ['numeric','nullable'],
+            'bunker' => ['numeric','nullable'],
+            'othc' => ['numeric','nullable'],
+            'carrier_security_fee' => ['numeric','nullable'],
+            'ems_scc' => ['numeric','nullable'],
+            'destination_land_freight' => ['numeric','nullable'],
+            'document_fee' => ['numeric','nullable'],
+            'destination_thc' => ['numeric','nullable'],
+            'destination_doc_fee' => ['numeric','nullable'],
+            'equipment_maintenance_fee' => ['numeric','nullable'],
+            'cleaning_charge_destination' => ['numeric','nullable'],
+            'customs_doc_fee_destination' => ['numeric','nullable'],
+            'local_supplementary_charge_dest' => ['numeric','nullable'],
+            'cargo_release_fee' => ['numeric','nullable'],
+            'sealing_charge_destination' => ['numeric','nullable'],
+            'destination_tax_import' => ['numeric','nullable'],
+            'overall_freight_rate' => ['numeric','nullable'],
         ];
     }
 
     public function messages()
     {
-        return [
-
-        ];
+        return [];
     }
 }

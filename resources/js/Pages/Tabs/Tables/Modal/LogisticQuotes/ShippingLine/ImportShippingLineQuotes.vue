@@ -44,7 +44,26 @@ const form = useForm({
         container_size: null,
         container_type: null,
         rate_types: null,
-        per_container_shipment: null
+        per_container_shipment: null,
+
+        charge_unit: null,
+        sea: null,
+        bunker: null,
+        othc: null,
+        carrier_security_fee: null,
+        ems_scc: null,
+        destination_land_freight: null,
+        document_fee: null,
+        destination_thc: null,
+        destination_doc_fee: null,
+        equipment_maintenance_fee: null,
+        cleaning_charge_destination: null,
+        customs_doc_fee_destination: null,
+        local_supplementary_charge_dest: null,
+        cargo_release_fee: null,
+        sealing_charge_destination: null,
+        destination_tax_import: null,
+        overall_freight_rate: null
     }
 })
 const submit = () => {
@@ -56,7 +75,7 @@ const submit = () => {
 
                 for (let key in form.headers) {
                     let header = key.replace(/_/g, ' ').toLowerCase(); // Заменить "_" на пробелы и привести к нижнему регистру
-                    let matchingHeader = currentHeaders.value.find(item => item.toLowerCase() === header);
+                    let matchingHeader = currentHeaders.value.find(item => item.trim().toLowerCase() === header.trim());
                     if (matchingHeader) {
                         form.headers[key] = matchingHeader;
                     }
@@ -275,6 +294,160 @@ const openForm = () => {
                         >
                             Per Container Shipment
                         </UAutocomplete>
+
+                        <!-- SEA -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.sea"
+                            :items="currentHeaders"
+                        >
+                            SEA
+                        </UAutocomplete>
+
+                        <!-- Bunker -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.bunker"
+                            :items="currentHeaders"
+                        >
+                            Bunker
+                        </UAutocomplete>
+
+                        <!-- OTHC -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.othc"
+                            :items="currentHeaders"
+                        >
+                            OTHC
+                        </UAutocomplete>
+
+                        <!-- Carrier Security Fee -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.carrier_security_fee"
+                            :items="currentHeaders"
+                        >
+                            Carrier Security Fee
+                        </UAutocomplete>
+
+                        <!-- EMS SCC -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.ems_scc"
+                            :items="currentHeaders"
+                        >
+                            EMS SCC
+                        </UAutocomplete>
+
+                        <!-- Destination Land Freight -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.destination_land_freight"
+                            :items="currentHeaders"
+                        >
+                            Destination Land Freight
+                        </UAutocomplete>
+
+                        <!-- Document Fee -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.document_fee"
+                            :items="currentHeaders"
+                        >
+                            Document Fee
+                        </UAutocomplete>
+
+                        <!-- Destination THC -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.destination_thc"
+                            :items="currentHeaders"
+                        >
+                            Destination THC
+                        </UAutocomplete>
+
+                        <!-- Destination Doc Fee -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.destination_doc_fee"
+                            :items="currentHeaders"
+                        >
+                            Destination Doc Fee
+                        </UAutocomplete>
+
+                        <!-- Equipment Maintenance Fee -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.equipment_maintenance_fee"
+                            :items="currentHeaders"
+                        >
+                            Equipment Maintenance Fee
+                        </UAutocomplete>
+
+                        <!-- Cleaning Charge Destination -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.cleaning_charge_destination"
+                            :items="currentHeaders"
+                        >
+                            Cleaning Charge Destination
+                        </UAutocomplete>
+
+                        <!-- Customs Doc Fee Destination -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.customs_doc_fee_destination"
+                            :items="currentHeaders"
+                        >
+                            Customs Doc Fee Destination
+                        </UAutocomplete>
+
+                        <!-- Local Supplementary Charge Dest -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.local_supplementary_charge_dest"
+                            :items="currentHeaders"
+                        >
+                            Local Supplementary Charge Dest
+                        </UAutocomplete>
+
+                        <!-- Cargo Release Fee -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.cargo_release_fee"
+                            :items="currentHeaders"
+                        >
+                            Cargo Release Fee
+                        </UAutocomplete>
+
+                        <!-- Sealing Charge Destination -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.sealing_charge_destination"
+                            :items="currentHeaders"
+                        >
+                            Sealing Charge Destination
+                        </UAutocomplete>
+
+                        <!-- Destination Tax Import -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.destination_tax_import"
+                            :items="currentHeaders"
+                        >
+                            Destination Tax Import
+                        </UAutocomplete>
+
+                        <!-- Overall Freight Rate -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            v-model="form.headers.overall_freight_rate"
+                            :items="currentHeaders"
+                        >
+                            Overall Freight Rate
+                        </UAutocomplete>
+
                     </div>
 
                     <div v-else>

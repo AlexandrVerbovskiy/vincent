@@ -47,6 +47,25 @@ class ImportRequest extends FormRequest
             'headers.per_container_shipment' => ['string', 'nullable'],
             'headers.currency' => ['string', 'nullable'],
             'headers.amount' => ['string', 'nullable'],
+
+            'headers.charge_unit' => ['string','nullable'],
+            'headers.sea' => ['string','nullable'],
+            'headers.bunker' => ['string','nullable'],
+            'headers.othc' => ['string','nullable'],
+            'headers.carrier_security_fee' => ['string','nullable'],
+            'headers.ems_scc' => ['string','nullable'],
+            'headers.destination_land_freight' => ['string','nullable'],
+            'headers.document_fee' => ['string','nullable'],
+            'headers.destination_thc' => ['string','nullable'],
+            'headers.destination_doc_fee' => ['string','nullable'],
+            'headers.equipment_maintenance_fee' => ['string','nullable'],
+            'headers.cleaning_charge_destination' => ['string','nullable'],
+            'headers.customs_doc_fee_destination' => ['string','nullable'],
+            'headers.local_supplementary_charge_dest' => ['string','nullable'],
+            'headers.cargo_release_fee' => ['string','nullable'],
+            'headers.sealing_charge_destination' => ['string','nullable'],
+            'headers.destination_tax_import' => ['string','nullable'],
+            'headers.overall_freight_rate' => ['string','nullable'],
         ];
     }
 
