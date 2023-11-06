@@ -64,7 +64,7 @@ class ImportRequest extends FormRequest
             'headers.local_supplementary_charge_dest' => ['string','nullable'],
             'headers.cargo_release_fee' => ['string','nullable'],
             'headers.sealing_charge_destination' => ['string','nullable'],
-            'headers.destination_tax_import' => ['string','nullable'],
+            'headers.tax_import' => ['string','nullable'],
             'headers.overall_freight_rate' => ['string','nullable'],
         ];
     }

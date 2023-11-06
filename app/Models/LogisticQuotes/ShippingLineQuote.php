@@ -60,7 +60,7 @@ class ShippingLineQuote extends Model
         'local_supplementary_charge_dest',
         'cargo_release_fee',
         'sealing_charge_destination',
-        'destination_tax_import',
+        'tax_import',
         'overall_freight_rate'
     ];
 

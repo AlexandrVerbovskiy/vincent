@@ -68,7 +68,7 @@ class StoreRequest extends FormRequest
             'local_supplementary_charge_dest' => ['numeric','nullable'],
             'cargo_release_fee' => ['numeric','nullable'],
             'sealing_charge_destination' => ['numeric','nullable'],
-            'destination_tax_import' => ['numeric','nullable'],
+            'tax_import' => ['numeric','nullable'],
             'overall_freight_rate' => ['numeric','nullable'],
         ];
     }

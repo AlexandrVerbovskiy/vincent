@@ -57,7 +57,7 @@ const headers = [
     { text: "Local Supplementary Charge Dest", value: "local_supplementary_charge_dest", sortable: true, width: 75 },
     { text: "Cargo Release Fee", value: "cargo_release_fee", sortable: true, width: 75 },
     { text: "Sealing Charge Destination", value: "sealing_charge_destination", sortable: true, width: 75 },
-    { text: "Destination Tax Import", value: "destination_tax_import", sortable: true, width: 75 },
+    { text: "Tax Import", value: "tax_import", sortable: true, width: 75 },
     { text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75 },
 
     {text: "Description", value: 'description'},

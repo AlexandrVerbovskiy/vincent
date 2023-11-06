@@ -107,7 +107,7 @@ const form = useForm({
     local_supplementary_charge_dest: null,
     cargo_release_fee: null,
     sealing_charge_destination: null,
-    destination_tax_import: null,
+    tax_import: null,
     overall_freight_rate: null
 });
 
@@ -197,7 +197,7 @@ const prepareForm = () => {
         form.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
         form.cargo_release_fee = props.item.cargo_release_fee;
         form.sealing_charge_destination = props.item.sealing_charge_destination;
-        form.destination_tax_import = props.item.destination_tax_import;
+        form.tax_import = props.item.tax_import;
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.commodity = props.item.commodity;
@@ -786,14 +786,14 @@ watch([
                             Sealing Charge Destination
                         </UInput>
 
-                        <!-- Destination Tax Import -->
+                        <!-- Tax Import -->
                         <UInput
                             class="col-sm-3"
-                            v-model="form.destination_tax_import"
+                            v-model="form.tax_import"
                             :type="'number'"
-                            :erro="form.errors.destination_tax_import"
+                            :erro="form.errors.tax_import"
                         >
-                            Destination Tax Import
+                            Tax Import
                         </UInput>
 
                         <!-- Overall Freight Rate -->

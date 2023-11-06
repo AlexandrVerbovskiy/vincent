@@ -62,7 +62,7 @@ const form = useForm({
         local_supplementary_charge_dest: null,
         cargo_release_fee: null,
         sealing_charge_destination: null,
-        destination_tax_import: null,
+        tax_import: null,
         overall_freight_rate: null
     }
 })
@@ -430,13 +430,13 @@ const openForm = () => {
                             Sealing Charge Destination
                         </UAutocomplete>
 
-                        <!-- Destination Tax Import -->
+                        <!-- Tax Import -->
                         <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.destination_tax_import"
+                            v-model="form.headers.tax_import"
                             :items="currentHeaders"
                         >
-                            Destination Tax Import
+                            Tax Import
                         </UAutocomplete>
 
                         <!-- Overall Freight Rate -->
