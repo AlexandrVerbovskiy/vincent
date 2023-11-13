@@ -29,7 +29,6 @@ class LandTransportQuoteController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Parties/Party');
 //        $settings = Setting::all();
 //
 //        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
