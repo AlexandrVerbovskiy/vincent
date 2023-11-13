@@ -64,7 +64,9 @@ const destroy = (id) => {
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="props.item.id"></DeleteButton>
+                            <slot name="delete">
+                                <DeleteButton :id="item.id"></DeleteButton>
+                            </slot>
                         </div>
                     </div>
                 </v-list-item>
