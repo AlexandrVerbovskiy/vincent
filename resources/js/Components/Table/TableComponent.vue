@@ -182,7 +182,7 @@ watch(itemsSelected, (value) => {
 }, {immediate: true});
 
 onMounted(() => {
-    // // initial load
+    // initial load
     loadFromServer();
     getTypes(props.expectedTypes);
 })
