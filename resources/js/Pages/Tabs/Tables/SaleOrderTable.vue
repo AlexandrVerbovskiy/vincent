@@ -147,7 +147,7 @@ provide('routes',routes);
         <template #item-operation="props">
             <OperationSaleOrderModal :item="props.item">
                 <template #delete>
-                    <DeleteButton :id="item.item.id"></DeleteButton>
+                    <DeleteButton :id="props.item.id"></DeleteButton>
                 </template>
             </OperationSaleOrderModal>
         </template>
