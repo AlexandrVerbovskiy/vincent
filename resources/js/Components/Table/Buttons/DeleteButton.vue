@@ -1,5 +1,5 @@
 <script setup>
-import {inject, provide, ref} from "vue";
+import {inject} from "vue";
 import {useForm} from "@inertiajs/vue3";
 
 const loadFromServer = inject("loadFromServer");
