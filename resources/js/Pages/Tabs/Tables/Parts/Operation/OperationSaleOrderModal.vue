@@ -2,7 +2,8 @@
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import usePrinter from "@/Components/composables/printer.js";
 import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
-import {onMounted} from "vue";
+import {inject, onMounted} from "vue";
+import {useForm} from "@inertiajs/vue3";
 
 const {doPrint} = usePrinter();
 
@@ -13,9 +14,23 @@ const props = defineProps({
     }
 })
 
-onMounted(()=>{
-    console.log(props.item);
+const loadFromServer = inject("loadFromServer");
+const routes = inject('routes');
+
+let form = useForm({
+    id: props.id,
 });
+
+const destroy = (id) => {
+    if (confirm("Are you sure you want to Delete")) {
+        console.log(form.id);
+        // form.delete(route(routes.delete, {id}), {
+        //     onSuccess: () => {
+        //         loadFromServer();
+        //     }
+        // })
+    }
+}
 </script>
 
 <template>
@@ -49,7 +64,12 @@ onMounted(()=>{
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="item.id"/>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(props.item.id)"
+                            >
+                            </button>
                         </div>
                     </div>
                 </v-list-item>
