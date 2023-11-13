@@ -1,6 +1,7 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import usePrinter from "@/Components/composables/printer.js";
+import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
 
 const {doPrint} = usePrinter();
 
@@ -38,7 +39,7 @@ const props = defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdateSaleOrderModal :item="item"/>
+                            <UpdateSaleOrderModal :item="props.item"/>
                         </div>
 
                         <div class="operation-item">
