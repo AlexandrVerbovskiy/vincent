@@ -51,9 +51,7 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <slot name="delete">
-                                <DeleteButton :id="item.id"/>
-                            </slot>
+                            <DeleteButton :id="item.id"/>
                         </div>
                     </div>
                 </v-list-item>
