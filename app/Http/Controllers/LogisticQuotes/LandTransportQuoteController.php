@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
-use App\Actions\Import\CheckImportValueAction;
-use App\Actions\Import\PrepareSheetToImportAction;
-use App\Actions\LandTransportQuote\CalculateTotalRateAction;
+use App\Actions\LogisticQuotes\Import\CheckImportValueAction;
+use App\Actions\LogisticQuotes\Import\PrepareSheetToImportAction;
+use App\Actions\LogisticQuotes\LandTransportQuote\CalculateTotalRateAction;
 use App\Exports\Excel\LandTransportQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
@@ -30,6 +30,8 @@ class LandTransportQuoteController extends Controller
     public function index()
     {
         $settings = Setting::all();
+
+        dd($settings);
 
         return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
             'settings' => $settings->pluck('value', 'key')->toArray(),

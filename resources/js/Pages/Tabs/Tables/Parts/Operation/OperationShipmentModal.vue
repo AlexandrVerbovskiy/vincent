@@ -3,7 +3,7 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
 import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/UpdatePurchaseOrderModal.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
-import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/UpdateShippingLineModal.vue";
+import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/UpdateShippingLineModal.vue";
 import UpdateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/UpdateShipmentModal.vue";
 
 defineProps({

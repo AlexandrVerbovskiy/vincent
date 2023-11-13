@@ -1,5 +1,5 @@
 <script setup>
-import {computed, inject, ref, watch} from 'vue';
+import {computed, inject, ref, watch, watchEffect} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 
@@ -9,6 +9,7 @@ import useModels from "@/Components/composables/models.js";
 import UInput from "@/Components/Form/UInput.vue";
 import UCombobox from "@/Components/Form/UCombobox.vue";
 import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
+import URecalculateInput from "@/Components/Form/URecalculateInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -51,7 +52,7 @@ const props = defineProps({
             type: String,
         }
     },
-    autoClose:{
+    autoClose: {
         type: Boolean,
         default: true,
     }
@@ -62,6 +63,8 @@ const dialog = ref(false);
 const shippingCompany = ref(null);
 
 const form = useForm({
+    recalculate: null,
+
     rate_start_date: '',
     rate_end_date: '',
     quote_contract_reference: '',
@@ -78,8 +81,6 @@ const form = useForm({
     commodity: null,
     container_size: '',
     container_type: '',
-    rate_types: '',
-    per_container_shipment: '',
     currency: null,
     amount: '',
     shipping_company: {
@@ -111,6 +112,10 @@ const form = useForm({
     overall_freight_rate: null
 });
 
+// watch(() => form.recalculate, (newValue) => {
+//     console.log(newValue);
+// });
+
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -123,7 +128,7 @@ const submit = () => {
 const post = () => {
     form.post(route(routes.store), {
         onSuccess: () => {
-            if (props.autoClose){
+            if (props.autoClose) {
                 form.reset();
                 shippingCompany.value = null;
                 dialog.value = false;
@@ -178,7 +183,6 @@ const prepareForm = () => {
         form.container_size = props.item.container_size;
         form.container_type = props.item.container_type;
         form.rate_types = props.item.rate_types;
-        form.per_container_shipment = props.item.per_container_shipment;
         form.currency = props.item.currency;
         form.amount = props.item.amount;
 
@@ -218,8 +222,8 @@ const prepareForm = () => {
 }
 
 watch(shippingCompany, (value) => {
-    if (typeof value === 'object'){
-        if (value === null){
+    if (typeof value === 'object') {
+        if (value === null) {
             form.shipping_company = {
                 id: '',
                 code: '',
@@ -228,10 +232,10 @@ watch(shippingCompany, (value) => {
                 phone: '',
                 description: '',
             }
-        }else {
+        } else {
             form.shipping_company = value;
         }
-    }else {
+    } else {
         form.shipping_company = {
             id: '',
             code: '',
@@ -247,26 +251,26 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-watch([
-    ()=> form.sea,
-    ()=> form.bunker,
-], (newValue) => {
-    let isNumbers = newValue.every((element) => typeof element == 'number');
+watchEffect(() => {
+    let sea = form.sea;
+    let bunker = form.bunker;
+    let documentFee = form.document_fee;
+    let equipmentMaintenanceFee = form.equipment_maintenance_fee;
 
-    if (isNumbers) {
-        form.overall_freight_rate = form.sea + form.bunker;
-    }else {
-        form.overall_freight_rate = null;
-    }
-
-})
+    form.overall_freight_rate = (
+        (Number(sea) || 0) +
+        (Number(bunker) || 0) +
+        (Number(documentFee) || 0) +
+        (Number(equipmentMaintenanceFee) || 0)
+    ).toFixed(2);
+});
 </script>
 
 <template>
     <v-dialog
         v-model="dialog"
         persistent
-        width="1000px"
+        width="1300px"
     >
         <template v-slot:activator="{ props }">
             <button
@@ -343,7 +347,7 @@ watch([
                         </UInput>
 
                         <hr>
-                        <div class="item-header">Rate Information</div>
+                        <h3>Rate information</h3>
 
                         <!-- Rate Start Date -->
                         <div class="col-sm-6">
@@ -516,7 +520,7 @@ watch([
                         </div>
                         <!-- Commodity -->
                         <div class="col-sm-6">
-                            <label class="form-input-label">Commodity</label>
+                            <label class="form-input-label">Commodity Type</label>
                             <v-combobox
                                 class="nifty-autocomplete"
                                 v-model="form.commodity"
@@ -562,33 +566,6 @@ watch([
                                 :message="form.errors.container_type"
                             />
                         </div>
-                        <!-- Rate Types -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Rate Types</label>
-                            <input
-                                v-model="form.rate_types"
-                                type="text"
-                                class="form-control"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.rate_types"
-                            />
-                        </div>
-                        <!-- Per Container Shipment -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Per Container Shipment</label>
-                            <input
-                                v-model="form.per_container_shipment"
-                                type="text"
-                                class="form-control"
-                                placeholder="Per Container Shipment"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.per_container_shipment"
-                            />
-                        </div>
 
                         <!-- Currency -->
                         <div class="col-sm-6">
@@ -598,11 +575,11 @@ watch([
                                 v-model="form.currency"
                                 :items="models.currencies"
                                 item-title="code"
-                                item-value="code"
                                 variant="outlined"
                                 clearable
                                 hide-details
                                 hide-selected
+                                return-object
                             ></v-autocomplete>
                             <InputError
                                 class="mt-2"
@@ -635,6 +612,18 @@ watch([
                         >
                             Charge Unit
                         </UCombobox>
+
+                        <hr>
+                        <h3>Rate types</h3>
+
+                        <URecalculateInput
+                            class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
+                            v-model="form.recalculate"
+                        >
+                            Test
+                        </URecalculateInput>
 
                         <!-- SEA -->
                         <UInput

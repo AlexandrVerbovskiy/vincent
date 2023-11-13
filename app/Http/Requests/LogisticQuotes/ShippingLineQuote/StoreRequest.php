@@ -47,7 +47,6 @@ class StoreRequest extends FormRequest
             'container_size' => ['string','nullable','max:255'],
             'container_type' => ['string','nullable','max:255'],
             'rate_types' => ['string','nullable','max:255'],
-            'per_container_shipment' => ['string','nullable','max:255'],
             'currency' => ['string','nullable','max:255'],
             'amount' => ['numeric','nullable'],
 

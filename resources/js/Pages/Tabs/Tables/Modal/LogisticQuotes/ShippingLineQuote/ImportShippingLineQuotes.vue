@@ -44,7 +44,6 @@ const form = useForm({
         container_size: null,
         container_type: null,
         rate_types: null,
-        per_container_shipment: null,
 
         charge_unit: null,
         sea: null,
@@ -285,14 +284,6 @@ const openForm = () => {
                             :items="currentHeaders"
                         >
                             Rate Types
-                        </UAutocomplete>
-
-                        <UAutocomplete
-                            class="col-sm-12"
-                            v-model="form.headers.per_container_shipment"
-                            :items="currentHeaders"
-                        >
-                            Per Container Shipment
                         </UAutocomplete>
 
                         <!-- SEA -->

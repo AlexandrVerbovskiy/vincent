@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\LogisticQuotes;
 
-use App\Actions\Import\CheckImportValueAction;
-use App\Actions\Import\PrepareSheetToImportAction;
+use App\Actions\LogisticQuotes\Import\CheckImportValueAction;
+use App\Actions\LogisticQuotes\Import\PrepareSheetToImportAction;
+use App\Actions\LogisticQuotes\ShippingLineQuotes\CalculateOverallFreightRateAction;
 use App\Exports\Excel\ShippingLineQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\DeleteRequest;
@@ -12,14 +13,12 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
-use App\Models\Commodity;
+use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
-use App\Models\RateInformation;
-use App\Models\Setting;
 use App\Models\ShippingCompany;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
-use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ShippingLineQuoteController extends Controller
@@ -132,9 +131,9 @@ class ShippingLineQuoteController extends Controller
 
     public function import(ImportRequest $request)
     {
-
         $offset = $request->validated('header_offset');
         $file = $request->file('file')[0]->getRealPath();
+        $defaultCurrency = Currency::where('code',$request->validated('default_currency'))->first();
 
         $data = PrepareSheetToImportAction::run($file, $offset);
 
@@ -149,6 +148,8 @@ class ShippingLineQuoteController extends Controller
                     $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $request->validated('default_currency'));
                 }
             }
+
+            $mergedArray = CalculateOverallFreightRateAction::run($mergedArray);
 
             $shippingLineQuote = ShippingLineQuote::create($mergedArray);
         };

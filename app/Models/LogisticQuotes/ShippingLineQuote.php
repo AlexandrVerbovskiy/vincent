@@ -40,7 +40,6 @@ class ShippingLineQuote extends Model
         'container_size',
         'container_type',
         'rate_types',
-        'per_container_shipment',
         'currency',
         'amount',
         'charge_unit_id',

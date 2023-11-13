@@ -4,9 +4,9 @@ import CreateLandTransportQuoteModal
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
 import ImportLandTransportQuotes
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/ImportLandTransportQuotes.vue";
-import CreateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/CreateShippingLineModal.vue";
+import CreateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/CreateShippingLineModal.vue";
 import ImportShippingLineQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/ImportShippingLineQuotes.vue";
+    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/ImportShippingLineQuotes.vue";
 
 </script>
 

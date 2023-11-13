@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Import;
+namespace App\Actions\LogisticQuotes\Import;
 
 use Lorisleiva\Actions\Concerns\AsAction;
 use PhpOffice\PhpSpreadsheet\IOFactory;

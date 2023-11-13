@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\LandTransportQuote;
+namespace App\Actions\LogisticQuotes\LandTransportQuote;
 
 use App\Models\Setting;
 use Lorisleiva\Actions\Concerns\AsAction;

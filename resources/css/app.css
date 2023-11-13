@@ -315,9 +315,25 @@ span.header.direction-left {
 
 /* autocomplete input select */
 .nifty-autocomplete .v-input__control .v-field {
-    height: 37.59px;
+    height: 38px;
     display: flex;
     align-items: center;
+}
+
+.recalculate-autocomplete .v-input__control .v-field .v-field__outline__start{
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-left: 1px solid #00000030 !important;
+    border-top: 1px solid #00000030 !important;
+    border-bottom: 1px solid #00000030 !important;
+    opacity: 1;
+}
+
+.recalculate-autocomplete .v-input__control .v-field .v-field__outline__end{
+    opacity: 1;
+    border-right: 1px solid #00000030 !important;
+    border-top: 1px solid #00000030 !important;
+    border-bottom: 1px solid #00000030 !important;
 }
 
 .v-input__control .v-field__field .v-field__input input {
@@ -405,6 +421,10 @@ span.header.direction-left {
     font-weight: bold;
     margin-left: 7px;
     margin-bottom: 7px;
+}
+
+.form-control{
+    border: 1px solid #00000030;
 }
 
 .edit-modal-body {

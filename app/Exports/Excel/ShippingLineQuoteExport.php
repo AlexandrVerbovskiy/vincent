@@ -52,7 +52,6 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             'Container Size',
             'Container Type',
             'Rate Types',
-            'Per Container Shipment',
             'Currency',
             'Amount',
 
@@ -101,7 +100,6 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             $model->container_size,
             $model->container_type,
             $model->rate_types,
-            $model->per_container_shipment,
             $model->currency,
             $model->amount,
 

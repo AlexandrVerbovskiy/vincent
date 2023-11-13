@@ -2,11 +2,11 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import OperationShippingLineModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShippingLineModal.vue";
-import CreateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/CreateShippingLineModal.vue";
+import CreateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/CreateShippingLineModal.vue";
 import RateInformationModal from "@/Pages/Tabs/Tables/Parts/RateInformationModal.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 import AddNewShippingLineQuotes
-    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLine/AddNewShippingLineQuotes.vue";
+    from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/AddNewShippingLineQuotes.vue";
 import {provide} from "vue";
 
 const headers = [
