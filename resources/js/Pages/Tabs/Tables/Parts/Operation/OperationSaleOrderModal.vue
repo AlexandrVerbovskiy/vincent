@@ -64,12 +64,7 @@ const destroy = (id) => {
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <button
-                                class="mdi mdi-trash-can-outline hover-item"
-                                style="font-size: 25px"
-                                @click="destroy(props.item.id)"
-                            >
-                            </button>
+                            <DeleteButton :id="props.item.id"></DeleteButton>
                         </div>
                     </div>
                 </v-list-item>
