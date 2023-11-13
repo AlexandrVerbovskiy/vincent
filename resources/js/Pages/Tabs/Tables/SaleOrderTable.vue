@@ -8,6 +8,7 @@ import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 import {ref,provide} from "vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShipmentModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -145,7 +146,7 @@ provide('routes',routes);
         </template>
 
         <template #item-operation="props">
-            <OperationSaleOrderModal :item="props.item"/>
+            <OperationShipmentModal :item="props.item"/>
         </template>
     </TableComponent>
 </template>
