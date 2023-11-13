@@ -133,53 +133,53 @@ function searchSortByValue(objects, name) {
     return false;
 }
 
-// watcher for checkbox change
-watch(checkBoxes, (newValue) => {
-    checkBoxes.value = newValue;
-    loadFromServer();
-});
-
-// watcher for search value
-watch(searchValue,() => {
-    if (timer.value) {
-        clearTimeout(timer.value)
-    }
-
-    timer.value = setTimeout(loadFromServer, 2000)
-})
-// watcher for filters
-watch(filters.value, (value) => {
-    serverFilters.value = value;
-    serverOptions.value.filters = value;
-    loadFromServer();
-})
-
-// watcher for change server options ( filtering or sorting)
-watch(serverOptions, (value) => {
-    let sortByValue = searchSortByValue(props.headers, value.sortBy);
-
-    serverOptions.value.filters = serverFilters.value;
-
-    if (sortByValue) {
-        serverOptions.value.sortBy = sortByValue;
-        serverOptions.value.sortType = value.sortType;
-    } else if (value.sortBy && value.sortType){
-        serverOptions.value.sortBy = value.sortBy ;
-        serverOptions.value.sortType = value.sortType;
-    }else {
-        serverOptions.value.sortBy = 'id';
-        serverOptions.value.sortType = 'desc';
-    }
-
-    loadFromServer();
-});
-
-// watcher for select item (if set multiselect)
-watch(itemsSelected, (value) => {
-    if (props.onItemsSelectedChange) {
-        props.onItemsSelectedChange(value);
-    }
-}, {immediate: true});
+// // watcher for checkbox change
+// watch(checkBoxes, (newValue) => {
+//     checkBoxes.value = newValue;
+//     loadFromServer();
+// });
+//
+// // watcher for search value
+// watch(searchValue,() => {
+//     if (timer.value) {
+//         clearTimeout(timer.value)
+//     }
+//
+//     timer.value = setTimeout(loadFromServer, 2000)
+// })
+// // watcher for filters
+// watch(filters.value, (value) => {
+//     serverFilters.value = value;
+//     serverOptions.value.filters = value;
+//     loadFromServer();
+// })
+//
+// // watcher for change server options ( filtering or sorting)
+// watch(serverOptions, (value) => {
+//     let sortByValue = searchSortByValue(props.headers, value.sortBy);
+//
+//     serverOptions.value.filters = serverFilters.value;
+//
+//     if (sortByValue) {
+//         serverOptions.value.sortBy = sortByValue;
+//         serverOptions.value.sortType = value.sortType;
+//     } else if (value.sortBy && value.sortType){
+//         serverOptions.value.sortBy = value.sortBy ;
+//         serverOptions.value.sortType = value.sortType;
+//     }else {
+//         serverOptions.value.sortBy = 'id';
+//         serverOptions.value.sortType = 'desc';
+//     }
+//
+//     loadFromServer();
+// });
+//
+// // watcher for select item (if set multiselect)
+// watch(itemsSelected, (value) => {
+//     if (props.onItemsSelectedChange) {
+//         props.onItemsSelectedChange(value);
+//     }
+// }, {immediate: true});
 
 onMounted(() => {
     // // initial load
