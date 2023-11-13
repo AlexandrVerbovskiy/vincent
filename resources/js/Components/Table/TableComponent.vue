@@ -81,9 +81,9 @@ const loadFromServer = async () => {
     loading.value = true;
 
     try {
-        // let response = await axios.post(route(routes.get), serverOptions.value);
-        // items.value = response.data.data;
-        // serverItemsLength.value = response.data.total;
+        let response = await axios.post(route(routes.get), serverOptions.value);
+        items.value = response.data.data;
+        serverItemsLength.value = response.data.total;
     } catch (error) {
         console.error("Error loading data from the server:", error);
     }

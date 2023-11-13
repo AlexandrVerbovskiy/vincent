@@ -56,7 +56,7 @@ const searchItems = [
 ];
 
 const routes = {
-    get: 'land.transport.quote.get',
+    get: '/',
     store: 'land.transport.quote.store',
     delete: 'land.transport.quote.delete',
     update: 'land.transport.quote.update',
