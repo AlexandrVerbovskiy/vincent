@@ -18,7 +18,7 @@ const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
 let form = useForm({
-    id: props.id,
+    id: props.item.id,
 });
 
 const destroy = (id) => {
