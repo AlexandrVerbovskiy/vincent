@@ -70,26 +70,26 @@ const serverOptions = ref({
     checkBoxes: {},
 });
 
-// const loadFromServer = async () => {
-//
-//     updateServerOptions();
-//
-//     if (searchValue.value.length < 1) {
-//         serverOptions.value.searchValue = {};
-//     }
-//
-//     loading.value = true;
-//
-//     try {
-//         let response = await axios.post(route(routes.get), serverOptions.value);
-//         items.value = response.data.data;
-//         serverItemsLength.value = response.data.total;
-//     } catch (error) {
-//         console.error("Error loading data from the server:", error);
-//     }
-//
-//     loading.value = false;
-// };
+const loadFromServer = async () => {
+    //
+    // updateServerOptions();
+    //
+    // if (searchValue.value.length < 1) {
+    //     serverOptions.value.searchValue = {};
+    // }
+    //
+    // loading.value = true;
+    //
+    // try {
+    //     let response = await axios.post(route(routes.get), serverOptions.value);
+    //     items.value = response.data.data;
+    //     serverItemsLength.value = response.data.total;
+    // } catch (error) {
+    //     console.error("Error loading data from the server:", error);
+    // }
+    //
+    // loading.value = false;
+};
 
 const onSearchFieldUpdated = (newValue) => {
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
