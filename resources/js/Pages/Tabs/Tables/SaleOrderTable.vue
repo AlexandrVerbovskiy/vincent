@@ -101,47 +101,47 @@ provide('routes',routes);
 <!--            <CreateSaleOrderModal/>-->
 <!--        </template>-->
 
-<!--        <template #item-note="props">-->
-<!--            <LandTransportQuoteNoteModal-->
-<!--                v-if="props.item.note"-->
-<!--                :note="props.item.note"-->
-<!--            />-->
-<!--        </template>-->
+        <template #item-note="props">
+            <LandTransportQuoteNoteModal
+                v-if="props.item.note"
+                :note="props.item.note"
+            />
+        </template>
 
-<!--        <template #item-buyer="props" >-->
-<!--            <div v-if="props.item.buyer">{{ props.item.buyer.name }}</div>-->
-<!--        </template>-->
+        <template #item-buyer="props" >
+            <div v-if="props.item.buyer">{{ props.item.buyer.name }}</div>
+        </template>
 
-<!--        <template #item-seller="props">-->
-<!--            <div  v-if="props.item.seller">{{ props.item.seller.name }}</div>-->
-<!--        </template>-->
+        <template #item-seller="props">
+            <div  v-if="props.item.seller">{{ props.item.seller.name }}</div>
+        </template>
 
-<!--        <template #item-etas="props">-->
-<!--            <div v-for="eta in props.item.etas" class="d-flex justify-space-around">-->
-<!--                <div>{{eta.quantity}} {{ props.item.unit_measure.name }} </div>-->
-<!--                <div>{{eta.date}}</div>-->
-<!--            </div>-->
-<!--        </template>-->
+        <template #item-etas="props">
+            <div v-for="eta in props.item.etas" class="d-flex justify-space-around">
+                <div>{{eta.quantity}} {{ props.item.unit_measure.name }} </div>
+                <div>{{eta.date}}</div>
+            </div>
+        </template>
 
-<!--        <template #header-etas="header">-->
-<!--            <div class="filter-column">-->
-<!--                <div class="filter-column-header">-->
-<!--                    <div>-->
-<!--                        ETA-->
-<!--                    </div>-->
+        <template #header-etas="header">
+            <div class="filter-column">
+                <div class="filter-column-header">
+                    <div>
+                        ETA
+                    </div>
 
-<!--                    <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">-->
-<!--                        <UDatePickerRange-->
-<!--                            v-model="filterItems.etaRange"-->
-<!--                            with-header-->
-<!--                        >-->
-<!--                            Select Date Range-->
-<!--                        </UDatePickerRange>-->
-<!--                    </UMenuIcon>-->
-<!--                </div>-->
+                    <UMenuIcon :icon="'mdi mdi-filter-settings-outline filter-icon'">
+                        <UDatePickerRange
+                            v-model="filterItems.etaRange"
+                            with-header
+                        >
+                            Select Date Range
+                        </UDatePickerRange>
+                    </UMenuIcon>
+                </div>
 
-<!--            </div>-->
-<!--        </template>-->
+            </div>
+        </template>
 
 <!--        <template #item-operation="props">-->
 <!--            <OperationSaleOrderModal :item="props.item"/>-->
