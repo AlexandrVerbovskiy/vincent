@@ -6,7 +6,7 @@ import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/UpdateShippingLineModal.vue";
 import UpdateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/UpdateShipmentModal.vue";
 
-defineProps({
+const props = defineProps({
     item: {
         type: Object,
         required: true,
@@ -36,13 +36,13 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdateShipmentModal :item="item"/>
+                            <UpdateShipmentModal :item="props.item"/>
                         </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
                             <slot name="delete">
-                                <DeleteButton :id="item.id"/>
+                                <DeleteButton :id="props.item.id"/>
                             </slot>
                         </div>
                     </div>
