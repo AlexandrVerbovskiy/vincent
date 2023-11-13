@@ -97,9 +97,9 @@ provide('routes',routes);
         :headers="headers"
         v-model:filters="filterItems"
     >
-<!--        <template #header-table>-->
-<!--            <CreateSaleOrderModal/>-->
-<!--        </template>-->
+        <template #header-table>
+            <CreateSaleOrderModal/>
+        </template>
 
         <template #item-note="props">
             <LandTransportQuoteNoteModal
