@@ -29,11 +29,11 @@ class LandTransportQuoteController extends Controller
      */
     public function index()
     {
-//        $settings = Setting::all();
-//
-//        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
-//            'settings' => $settings->pluck('value', 'key')->toArray(),
-//        ]);
+        $settings = Setting::all();
+
+        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
+            'settings' => $settings->pluck('value', 'key')->toArray(),
+        ]);
     }
 
     /**
