@@ -28,12 +28,12 @@ const destroy = (id) => {
 </script>
 
 <template>
-    <button
-        class="mdi mdi-trash-can-outline hover-item"
-        style="font-size: 25px"
-        @click="destroy(id)"
-    >
-    </button>
+<!--    <button-->
+<!--        class="mdi mdi-trash-can-outline hover-item"-->
+<!--        style="font-size: 25px"-->
+<!--        @click="destroy(id)"-->
+<!--    >-->
+<!--    </button>-->
 </template>
 
 <style scoped>
