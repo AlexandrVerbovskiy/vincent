@@ -31,8 +31,6 @@ class LandTransportQuoteController extends Controller
     {
         $settings = Setting::all();
 
-        dd($settings);
-
         return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
             'settings' => $settings->pluck('value', 'key')->toArray(),
         ]);
