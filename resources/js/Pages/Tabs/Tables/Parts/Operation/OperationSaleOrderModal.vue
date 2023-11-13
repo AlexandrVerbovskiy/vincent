@@ -2,16 +2,20 @@
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import usePrinter from "@/Components/composables/printer.js";
 import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
+import {onMounted} from "vue";
 
 const {doPrint} = usePrinter();
 
-defineProps({
+const props = defineProps({
     item: {
         type: Object,
         required: true,
     }
 })
 
+onMounted(()=>{
+    console.log(props.item);
+});
 </script>
 
 <template>
@@ -45,9 +49,7 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-<!--                            <slot name="delete">-->
-<!--                                <DeleteButton :id="item.id"/>-->
-<!--                            </slot>-->
+                            <DeleteButton :id="item.id"/>
                         </div>
                     </div>
                 </v-list-item>
