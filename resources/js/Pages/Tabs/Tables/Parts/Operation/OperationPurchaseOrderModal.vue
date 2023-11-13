@@ -1,8 +1,8 @@
 <script setup>
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/UpdatePurchaseOrderModal.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import usePrinter from "@/Components/composables/printer.js";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const {doPrint} = usePrinter();
 
