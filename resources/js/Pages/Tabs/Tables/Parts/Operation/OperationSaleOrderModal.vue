@@ -36,10 +36,10 @@ const props = defineProps({
                             <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
                         </div>
 
-<!--                        <div class="operation-item">-->
-<!--                            <div style="margin-right: 11px;">Update</div>-->
-<!--                            <UpdateSaleOrderModal :item="item"/>-->
-<!--                        </div>-->
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Update</div>
+                            <UpdateSaleOrderModal :item="item"/>
+                        </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
