@@ -40,15 +40,15 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdateSaleOrderModal :item="{}"/>
+                            <UpdateSaleOrderModal :item="item"/>
                         </div>
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Delete</div>
-                            <slot name="delete">
-                                <DeleteButton :id="1"/>
-                            </slot>
-                        </div>
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Delete</div>-->
+<!--                            <slot name="delete">-->
+<!--                                <DeleteButton :id="item.id"/>-->
+<!--                            </slot>-->
+<!--                        </div>-->
                     </div>
                 </v-list-item>
             </v-list>
