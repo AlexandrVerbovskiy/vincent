@@ -193,87 +193,87 @@ provide('updateHeaders', updateHeaders);
 </script>
 
 <template>
-<!--    <HeaderTab :title="tableTitle">-->
-<!--        <ExportTableButton-->
-<!--            v-model:server-options="serverOptions"-->
-<!--            :table-title="tableTitle"-->
-<!--        />-->
-<!--        <slot name="header-table"></slot>-->
-<!--    </HeaderTab>-->
+    <HeaderTab :title="tableTitle">
+        <ExportTableButton
+            v-model:server-options="serverOptions"
+            :table-title="tableTitle"
+        />
+        <slot name="header-table"></slot>
+    </HeaderTab>
 
-<!--    <div class="custom-table">-->
-<!--        <TableConfig-->
-<!--            :checkbox="checkbox"-->
-<!--            :search-items="searchItems"-->
-<!--            :on-update-search-field="onSearchFieldUpdated"-->
-<!--            :expected-types="expectedTypes"-->
-<!--        />-->
+    <div class="custom-table">
+        <TableConfig
+            :checkbox="checkbox"
+            :search-items="searchItems"
+            :on-update-search-field="onSearchFieldUpdated"
+            :expected-types="expectedTypes"
+        />
 
-<!--        <div class="table-top d-flex">-->
-<!--            <div v-if="checkbox" class="d-flex">-->
-<!--                <v-checkbox-->
-<!--                    color="indigo"-->
-<!--                    v-for="type in types"-->
-<!--                    :key="type.id"-->
-<!--                    v-model="checkBoxes"-->
-<!--                    :value="type.title"-->
-<!--                    hide-details-->
-<!--                >-->
-<!--                    <template v-slot:label>-->
-<!--                        <span style="color: black">{{type.title}}</span>-->
-<!--                    </template>-->
-<!--                </v-checkbox>-->
-<!--            </div>-->
+        <div class="table-top d-flex">
+            <div v-if="checkbox" class="d-flex">
+                <v-checkbox
+                    color="indigo"
+                    v-for="type in types"
+                    :key="type.id"
+                    v-model="checkBoxes"
+                    :value="type.title"
+                    hide-details
+                >
+                    <template v-slot:label>
+                        <span style="color: black">{{type.title}}</span>
+                    </template>
+                </v-checkbox>
+            </div>
 
-<!--            <div class="input-searcher ml-auto p-2">-->
-<!--                <input-->
-<!--                    type="text"-->
-<!--                    v-model="searchValue"-->
-<!--                    placeholder="Search in table..."-->
-<!--                    class="form-control"-->
-<!--                >-->
-<!--            </div>-->
-<!--        </div>-->
+            <div class="input-searcher ml-auto p-2">
+                <input
+                    type="text"
+                    v-model="searchValue"
+                    placeholder="Search in table..."
+                    class="form-control"
+                >
+            </div>
+        </div>
 
-<!--        &lt;!&ndash;   With multiselect   &ndash;&gt;-->
-<!--        <Vue3EasyDataTable-->
-<!--            v-if="multiselect"-->
-<!--            v-model:server-options="serverOptions"-->
-<!--            v-model:items-selected="itemsSelected"-->
-<!--            :server-items-length="serverItemsLength"-->
-<!--            :loading="loading"-->
-<!--            :items="items"-->
-<!--            :headers="tableColumns"-->
-<!--            :rows-per-page="15"-->
-<!--            :rows-items="[15,30,50,75,100]"-->
-<!--            buttons-pagination-->
-<!--            show-index-->
-<!--        >-->
-<!--            <template v-for="slotName in customSlots" v-slot:[slotName]="item">-->
-<!--                <slot :name="slotName" :item="item"></slot>-->
-<!--            </template>-->
-<!--        </Vue3EasyDataTable>-->
+        <!--   With multiselect   -->
+        <Vue3EasyDataTable
+            v-if="multiselect"
+            v-model:server-options="serverOptions"
+            v-model:items-selected="itemsSelected"
+            :server-items-length="serverItemsLength"
+            :loading="loading"
+            :items="items"
+            :headers="tableColumns"
+            :rows-per-page="15"
+            :rows-items="[15,30,50,75,100]"
+            buttons-pagination
+            show-index
+        >
+            <template v-for="slotName in customSlots" v-slot:[slotName]="item">
+                <slot :name="slotName" :item="item"></slot>
+            </template>
+        </Vue3EasyDataTable>
 
-<!--        &lt;!&ndash;   Without multiselect   &ndash;&gt;-->
-<!--        <Vue3EasyDataTable-->
-<!--            v-else-->
-<!--            v-model:server-options="serverOptions"-->
-<!--            :server-items-length="serverItemsLength"-->
-<!--            :loading="loading"-->
-<!--            :items="items"-->
-<!--            :headers="tableColumns"-->
-<!--            :rows-per-page="15"-->
-<!--            :rows-items="[15,30,50,75,100]"-->
-<!--            buttons-pagination-->
-<!--            show-index-->
-<!--        >-->
-<!--            <template #header="header" style="display: flex;">-->
-<!--                {{ header.text }}-->
-<!--            </template>-->
+        <!--   Without multiselect   -->
+        <Vue3EasyDataTable
+            v-else
+            v-model:server-options="serverOptions"
+            :server-items-length="serverItemsLength"
+            :loading="loading"
+            :items="items"
+            :headers="tableColumns"
+            :rows-per-page="15"
+            :rows-items="[15,30,50,75,100]"
+            buttons-pagination
+            show-index
+        >
+            <template #header="header" style="display: flex;">
+                {{ header.text }}
+            </template>
 
-<!--            <template v-for="slotName in customSlots" v-slot:[slotName]="item">-->
-<!--                <slot :name="slotName" :item="item"></slot>-->
-<!--            </template>-->
-<!--        </Vue3EasyDataTable>-->
-<!--    </div>-->
+            <template v-for="slotName in customSlots" v-slot:[slotName]="item">
+                <slot :name="slotName" :item="item"></slot>
+            </template>
+        </Vue3EasyDataTable>
+    </div>
 </template>
