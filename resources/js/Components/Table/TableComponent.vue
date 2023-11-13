@@ -71,24 +71,24 @@ const serverOptions = ref({
 });
 
 const loadFromServer = async () => {
-    //
-    // updateServerOptions();
-    //
-    // if (searchValue.value.length < 1) {
-    //     serverOptions.value.searchValue = {};
-    // }
-    //
-    // loading.value = true;
-    //
-    // try {
-    //     let response = await axios.post(route(routes.get), serverOptions.value);
-    //     items.value = response.data.data;
-    //     serverItemsLength.value = response.data.total;
-    // } catch (error) {
-    //     console.error("Error loading data from the server:", error);
-    // }
-    //
-    // loading.value = false;
+
+    updateServerOptions();
+
+    if (searchValue.value.length < 1) {
+        serverOptions.value.searchValue = {};
+    }
+
+    loading.value = true;
+
+    try {
+        let response = await axios.post(route(routes.get), serverOptions.value);
+        items.value = response.data.data;
+        serverItemsLength.value = response.data.total;
+    } catch (error) {
+        console.error("Error loading data from the server:", error);
+    }
+
+    loading.value = false;
 };
 
 const onSearchFieldUpdated = (newValue) => {
@@ -182,9 +182,9 @@ watch(itemsSelected, (value) => {
 }, {immediate: true});
 
 onMounted(() => {
-    // initial load
-    loadFromServer();
-    getTypes(props.expectedTypes);
+    // // initial load
+    // loadFromServer();
+    // getTypes(props.expectedTypes);
 })
 
 provide('loadFromServer', loadFromServer);
