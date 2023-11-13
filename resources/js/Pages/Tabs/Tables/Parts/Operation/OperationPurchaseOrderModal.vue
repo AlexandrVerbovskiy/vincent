@@ -12,7 +12,6 @@ const props = defineProps({
         required: true,
     }
 })
-
 </script>
 
 <template>
@@ -44,10 +43,10 @@ const props = defineProps({
                             <div @click="doPrint(`/purchase-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
                         </div>
 
-<!--                        <div class="operation-item">-->
-<!--                            <div style="margin-right: 11px;">Update</div>-->
-<!--                            <UpdatePurchaseOrderModal :item="item"/>-->
-<!--                        </div>-->
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Update</div>
+                            <UpdatePurchaseOrderModal :item="props.item"/>
+                        </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
