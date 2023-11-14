@@ -9,7 +9,7 @@ import UpdateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/UpdateShipme
 const props = defineProps({
     item: {
         type: Object,
-        required: true,
+        default:{},
     }
 })
 
@@ -41,9 +41,7 @@ const props = defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <slot name="delete">
-                                <DeleteButton :id="props.item.id"/>
-                            </slot>
+                            <DeleteButton :id="props.item.id"/>
                         </div>
                     </div>
                 </v-list-item>
