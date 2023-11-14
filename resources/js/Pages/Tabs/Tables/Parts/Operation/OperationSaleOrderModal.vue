@@ -6,10 +6,11 @@ import {inject, onMounted} from "vue";
 import OperationDelete from "@/Pages/Form/OperationDelete.vue";
 import {useForm} from "@inertiajs/vue3";
 import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShipmentModal.vue";
+import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 
 const {doPrint} = usePrinter();
-//
-const test = defineProps({
+
+defineProps({
     item: {
         type: Object,
     }
@@ -54,12 +55,21 @@ const destroy = (id) => {
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Export</div>
-                            <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
+                            <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px"
+                                 class="mdi mdi-file-download-outline hover-item"></div>
                         </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-<!--                            <UpdateSaleOrderModal :item="item"/>-->
+                            <EditSaleOrder
+                                :item="item"
+                                :button="{
+                                    headerModal:'Update Sale Order',
+                                    styles:'font-size: 24px;',
+                                    classes:'mdi mdi-text-box-edit-outline hover-item',
+                                }"
+                                :action="'update'"
+                            ></EditSaleOrder>
                         </div>
 
                         <div class="operation-item">
@@ -67,14 +77,9 @@ const destroy = (id) => {
                             <button
                                 class="mdi mdi-trash-can-outline hover-item"
                                 style="font-size: 25px"
-                                @click="destroy(test.item.id)"
+                                @click="destroy(item.id)"
                             >
                             </button>
-                        </div>
-
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">test</div>
-                            <OperationShipmentModal></OperationShipmentModal>
                         </div>
                     </div>
                 </v-list-item>
