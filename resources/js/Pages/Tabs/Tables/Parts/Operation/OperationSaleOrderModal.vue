@@ -13,6 +13,7 @@ const test = defineProps({
 })
 
 onMounted(()=>{
+    console.log(test.item.id)
     console.log(test.item)
     console.log(typeof test.item)
 })
@@ -49,7 +50,7 @@ onMounted(()=>{
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton></DeleteButton>
+<!--                            <DeleteButton></DeleteButton>-->
                         </div>
                     </div>
                 </v-list-item>
