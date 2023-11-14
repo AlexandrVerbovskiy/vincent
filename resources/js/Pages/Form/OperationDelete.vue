@@ -1,6 +1,6 @@
 <script setup>
 
-defineProps({
+const props = defineProps({
     id:{
         type: Number,
         required:true,
@@ -9,11 +9,13 @@ defineProps({
 </script>
 
 <template>
-    <button
-        @click="console.log(id)"
-    >
-        1
-    </button>
+    <div>
+        <button
+            @click="console.log(id)"
+        >
+            1
+        </button>
+    </div>
 </template>
 
 <style scoped>

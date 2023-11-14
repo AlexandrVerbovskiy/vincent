@@ -63,7 +63,7 @@ const serverFilters = ref({});
 
 const serverOptions = ref({
     page: 1,
-    rowsPerPage: 2,
+    rowsPerPage: 15,
     sortBy: 'id',
     sortType: 'desc',
     searchValue: {},
