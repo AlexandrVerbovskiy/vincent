@@ -9,7 +9,9 @@ const {doPrint} = usePrinter();
 defineProps({
     item: {
         type: Object,
-        default:{},
+        default:{
+            id:1,
+        },
     }
 })
 </script>
@@ -40,7 +42,7 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-<!--                            <UpdateSaleOrderModal :item="item"/>-->
+                            <UpdateSaleOrderModal :item="item"/>
                         </div>
 
                         <div class="operation-item">
