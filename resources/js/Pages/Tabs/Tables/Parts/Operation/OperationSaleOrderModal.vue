@@ -5,6 +5,7 @@ import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/Upd
 import {inject, onMounted} from "vue";
 import OperationDelete from "@/Pages/Form/OperationDelete.vue";
 import {useForm} from "@inertiajs/vue3";
+import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationShipmentModal.vue";
 
 const {doPrint} = usePrinter();
 //
@@ -73,7 +74,7 @@ const destroy = (id) => {
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">test</div>
-                            <OperationDelete></OperationDelete>
+                            <OperationShipmentModal></OperationShipmentModal>
                         </div>
                     </div>
                 </v-list-item>
