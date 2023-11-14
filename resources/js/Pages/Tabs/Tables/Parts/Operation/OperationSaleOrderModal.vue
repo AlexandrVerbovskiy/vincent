@@ -10,7 +10,7 @@ import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 
 const {doPrint} = usePrinter();
 
-defineProps({
+const props = defineProps({
     item: {
         type: Object,
     }
@@ -19,7 +19,9 @@ defineProps({
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
-let form = useForm();
+let form = useForm({
+    id: props.item.id,
+});
 
 const destroy = (id) => {
     if (confirm("Are you sure you want to Delete")) {
