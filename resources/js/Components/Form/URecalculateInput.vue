@@ -15,8 +15,9 @@ const props = defineProps({
         },
     },
     items: {
-        type: [Object, Array],
+        type: [Object, Array,undefined],
         required: true,
+        default:[],
     },
     error: {
         type: [String, undefined],
@@ -24,7 +25,7 @@ const props = defineProps({
     }
 })
 
-const value = ref(props.modelValue);
+const value = ref();
 const defaultCurrency = ref(props.defaultCurrency);
 const currency = ref({
     code: 'USD',
@@ -32,34 +33,26 @@ const currency = ref({
 });
 
 const recalculateInput = () => {
-    let usdTotal = value.value * currency.value.rate;
-    let defaultCurrencyTotal = defaultCurrency.value.rate * usdTotal;
+    if (value.value && currency.value){
+        let usdTotal = value.value / currency.value.rate;
 
-    console.log(value.value)
-    console.log(currency.value.rate)
-    console.log(defaultCurrency.value.rate)
+        let total = usdTotal * defaultCurrency.value.rate;
 
-    console.log(usdTotal);
-    console.log(defaultCurrencyTotal);
+        let parsedTotal = parseFloat(total.toFixed(2));
 
-    // emits('update:modelValue', value.value);
+        emits('update:modelValue', parsedTotal);
+    }else {
+        emits('update:modelValue', null);
+    }
 }
-
-watch(value, () => {
-    recalculateInput();
-})
 
 watch(() => props.defaultCurrency, () => {
     defaultCurrency.value = props.defaultCurrency;
     currency.value = props.defaultCurrency;
 });
 
-watch(defaultCurrency, (newValue) => {
-    console.log(newValue);
-});
-
-watch(currency, (newValue) => {
-    console.log(newValue);
+watch([value, defaultCurrency, currency], () => {
+    recalculateInput();
 });
 
 </script>

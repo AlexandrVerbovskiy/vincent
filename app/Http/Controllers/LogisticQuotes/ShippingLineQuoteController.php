@@ -63,6 +63,8 @@ class ShippingLineQuoteController extends Controller
                 'name' => $request->validated('shipping_company.name'),
             ],$request->validated(['shipping_company']))->id;
 
+            $data['currency'] = $request->validated('currency.code');
+
             $data['charge_unit_id'] = $request->validated('charge_unit') ?
                 ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
                 null;
@@ -101,6 +103,8 @@ class ShippingLineQuoteController extends Controller
                 'id' => $request->validated('shipping_company.id'),
                 'name' => $request->validated('shipping_company.name'),
             ],$request->validated(['shipping_company']))->id;
+
+            $data['currency'] = $request->validated('currency.code');
 
             $data['charge_unit_id'] = $request->validated('charge_unit') ?
                 ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :

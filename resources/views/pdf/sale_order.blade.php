@@ -52,12 +52,12 @@
 {{-- buyer - seller --}}
 <div style="margin-top: 35px;">
     <table style="width: 100%">
-        <tr style="width: 50%; text-align: center;">
+        <tr style="min-width: 50%; text-align: center;">
             <td>Buyer 买方:</td>
             <td>Seller 卖方:</td>
         </tr>
 
-        <tr style="width: 50%; text-align: center">
+        <tr style="min-width: 50%; text-align: center">
             <td>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>

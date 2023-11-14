@@ -112,10 +112,6 @@ const form = useForm({
     overall_freight_rate: null
 });
 
-// watch(() => form.recalculate, (newValue) => {
-//     console.log(newValue);
-// });
-
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -251,19 +247,14 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-watchEffect(() => {
-    let sea = form.sea;
-    let bunker = form.bunker;
-    let documentFee = form.document_fee;
-    let equipmentMaintenanceFee = form.equipment_maintenance_fee;
-
-    form.overall_freight_rate = (
-        (Number(sea) || 0) +
-        (Number(bunker) || 0) +
-        (Number(documentFee) || 0) +
-        (Number(equipmentMaintenanceFee) || 0)
-    ).toFixed(2);
-});
+watch([
+    () => form.sea,
+    () => form.bunker,
+    () => form.document_fee,
+    () => form.equipment_maintenance_fee,
+], (value) => {
+    form.overall_freight_rate = value.reduce((acc, value) => acc + (value || 0), 0).toFixed(2);
+})
 </script>
 
 <template>
@@ -568,24 +559,17 @@ watchEffect(() => {
                         </div>
 
                         <!-- Currency -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Currency</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="form.currency"
-                                :items="models.currencies"
-                                item-title="code"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                                return-object
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.currency"
-                            />
-                        </div>
+                        <UAutocomplete
+                            class="col-sm-6"
+                            v-model="form.currency"
+                            :items="models.currencies"
+                            :item-title="'code'"
+                            :error="form.errors.currency"
+                            return-object
+                            auto-select-first
+                        >
+                            Balance Currency
+                        </UAutocomplete>
 
                         <!-- Amount -->
                         <div class="col-sm-6">
@@ -616,184 +600,194 @@ watchEffect(() => {
                         <hr>
                         <h3>Rate types</h3>
 
+
+                        <!-- SEA -->
                         <URecalculateInput
                             class="col-sm-3"
                             :default-currency="form.currency"
                             :items="models.currencies"
-                            v-model="form.recalculate"
-                        >
-                            Test
-                        </URecalculateInput>
-
-                        <!-- SEA -->
-                        <UInput
-                            class="col-sm-3"
                             v-model="form.sea"
-                            :type="'number'"
-                            :erro="form.errors.sea"
+                            :error="form.errors.sea"
                         >
                             SEA
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Bunker -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.bunker"
-                            :type="'number'"
-                            :erro="form.errors.bunker"
+                            :error="form.errors.bunker"
                         >
                             Bunker
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- OTHC -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.othc"
-                            :type="'number'"
-                            :erro="form.errors.othc"
+                            :error="form.errors.othc"
                         >
                             OTHC
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Carrier Security Fee -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.carrier_security_fee"
-                            :type="'number'"
-                            :erro="form.errors.carrier_security_fee"
+                            :error="form.errors.carrier_security_fee"
                         >
                             Carrier Security Fee
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- EMS SCC -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.ems_scc"
-                            :type="'number'"
-                            :erro="form.errors.ems_scc"
+                            :error="form.errors.ems_scc"
                         >
                             EMS SCC
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Destination Land Freight -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.destination_land_freight"
-                            :type="'number'"
-                            :erro="form.errors.destination_land_freight"
+                            :error="form.errors.destination_land_freight"
                         >
                             Destination Land Freight
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Document Fee -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.document_fee"
-                            :type="'number'"
-                            :erro="form.errors.document_fee"
+                            :error="form.errors.document_fee"
                         >
                             Document Fee
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Destination THC -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.destination_thc"
-                            :type="'number'"
-                            :erro="form.errors.destination_thc"
+                            :error="form.errors.destination_thc"
                         >
                             Destination THC
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Destination Doc Fee -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.destination_doc_fee"
-                            :type="'number'"
-                            :erro="form.errors.destination_doc_fee"
+                            :error="form.errors.destination_doc_fee"
                         >
                             Destination Doc Fee
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Equipment Maintenance Fee -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.equipment_maintenance_fee"
-                            :type="'number'"
-                            :erro="form.errors.equipment_maintenance_fee"
+                            :error="form.errors.equipment_maintenance_fee"
                         >
                             Equipment Maintenance Fee
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Cleaning Charge Destination -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.cleaning_charge_destination"
-                            :type="'number'"
-                            :erro="form.errors.cleaning_charge_destination"
+                            :error="form.errors.cleaning_charge_destination"
                         >
                             Cleaning Charge Destination
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Customs Doc Fee Destination -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.customs_doc_fee_destination"
-                            :type="'number'"
-                            :erro="form.errors.customs_doc_fee_destination"
+                            :error="form.errors.customs_doc_fee_destination"
                         >
                             Customs Doc Fee Destination
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Local Supplementary Charge Dest -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.local_supplementary_charge_dest"
-                            :type="'number'"
-                            :erro="form.errors.local_supplementary_charge_dest"
+                            :error="form.errors.local_supplementary_charge_dest"
                         >
                             Local Supplementary Charge Dest
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Cargo Release Fee -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.cargo_release_fee"
-                            :type="'number'"
-                            :erro="form.errors.cargo_release_fee"
+                            :error="form.errors.cargo_release_fee"
                         >
                             Cargo Release Fee
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Sealing Charge Destination -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.sealing_charge_destination"
-                            :type="'number'"
-                            :erro="form.errors.sealing_charge_destination"
+                            :error="form.errors.sealing_charge_destination"
                         >
                             Sealing Charge Destination
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Tax Import -->
-                        <UInput
+                        <URecalculateInput
                             class="col-sm-3"
+                            :default-currency="form.currency"
+                            :items="models.currencies"
                             v-model="form.tax_import"
-                            :type="'number'"
-                            :erro="form.errors.tax_import"
+                            :error="form.errors.tax_import"
                         >
                             Tax Import
-                        </UInput>
+                        </URecalculateInput>
 
                         <!-- Overall Freight Rate -->
                         <UInput
                             class="col-sm-3"
-                            v-model="form.overall_freight_rate"
                             :type="'number'"
-                            :erro="form.errors.overall_freight_rate"
+                            :step="'0.01'"
+                            v-model="form.overall_freight_rate"
+                            :error="form.errors.overall_freight_rate"
                         >
-                            Overall Freight Rate
+                            {{  form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate' }}
                         </UInput>
+
 
                     </div>
                 </v-card-text>
