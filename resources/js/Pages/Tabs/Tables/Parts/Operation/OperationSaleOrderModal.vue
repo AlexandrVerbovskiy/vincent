@@ -13,6 +13,7 @@ const test = defineProps({
 })
 
 onMounted(()=>{
+    console.log(test.item)
     console.log(typeof test.item)
 })
 </script>
