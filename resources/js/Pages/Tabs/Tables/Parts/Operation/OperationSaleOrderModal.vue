@@ -51,11 +51,7 @@ const test = defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <button
-                                @click="console.log(1)"
-                            >
-                            </button>
-<!--                            <OperationDelete :id="1"/>-->
+                            <OperationDelete :id="1"/>
                         </div>
                     </div>
                 </v-list-item>
