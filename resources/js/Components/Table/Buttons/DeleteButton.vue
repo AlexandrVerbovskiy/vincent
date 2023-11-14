@@ -5,12 +5,12 @@
 // // const loadFromServer = inject("loadFromServer");
 // // const routes = inject('routes');
 //
-const props = defineProps({
-    id: {
-        type: Number,
-        required: true,
-    },
-})
+// const props = defineProps({
+//     id: {
+//         type: Number,
+//         required: true,
+//     },
+// })
 //
 // onMounted(()=>{
 //     console.log(props.id);
