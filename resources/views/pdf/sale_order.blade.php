@@ -213,7 +213,7 @@
 @endif
 
 {{-- footer --}}
-<table style="width: 100%;margin-top: 155px">
+<table style="width: 100%;margin-top: 55px">
     <tr style="width: 50%; text-align: center">
         <td>THE BUYER</td>
         <td>THE SELLER</td>
@@ -221,14 +221,13 @@
 
     <tr style="width: 50%; text-align: center">
         @if($buyer)
-            <td>{{ $buyer->name }}</td>
+            <td style="padding-top: 95px;">{{ $buyer->name }}</td>
         @else
-            <td>AUSWASTE RECYCLING PTY. LTD</td>
+            <td style="padding-top: 95px;">AUSWASTE RECYCLING PTY. LTD</td>
         @endif
 
         @if($seller)
-            <td>{{ $seller->name }}</td>
-
+            <td style="padding-top: 95px;">{{ $seller->name }}</td>
         @endif
     </tr>
 </table>

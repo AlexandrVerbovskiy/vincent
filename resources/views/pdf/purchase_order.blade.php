@@ -50,15 +50,11 @@
 </div>
 
 {{-- buyer - seller --}}
-<div style="margin-top: 35px">
-    <table style="width: 100%">
-        <tr style="width: 50%; text-align: center;">
-            <td>Buyer 买方:</td>
-            <td>Seller 卖方:</td>
-        </tr>
-
-        <tr style="width: 50%; text-align: center">
-            <td>
+<div style="margin-top: 35px;">
+    <div style="display: table;width: 100%">
+        <div style="display: table-cell;width: 50%;text-align: center;">
+            <div>Buyer 买方:</div>
+            <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
@@ -67,25 +63,28 @@
                     <div>{{ $buyer->country->name }}</div>
 
                 @endif
-            </td>
-            <td>
+            </div>
+        </div>
+
+        <div style="display: table-cell;width: 50%;text-align: center">
+            <div>Seller 卖方:</div>
+            <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
                     @foreach($seller->streets as $street)
-                        <div>{{ $street->name }}, {{$seller->city->name}}</div>
+                        <div>{{ $street->name }}</div>
                     @endforeach
                     <div>{{ $seller->country->name }}</div>
-
                 @endif
-            </td>
-        </tr>
-    </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        We, {{ $buyer->name }}, confirm that we are ready, willing and able to buy commodity_temporibus_230 from
+        We, {{ $buyer->name }}, confirm that we are ready, willing and able to buy {{ $commodity }} from
         {{ $seller->name }} PhD under the following terms and conditions:
     </div>
 
@@ -212,7 +211,7 @@
             Thanks & best regards,
         </div>
 
-        <table style="width: 100%;margin-top: 45px">
+        <table style="width: 100%;margin-top: 55px">
             <tr style="width: 50%; text-align: center">
                 <td>THE BUYER</td>
                 <td>THE SELLER</td>

@@ -247,6 +247,7 @@ class PurchaseOrderController extends Controller
 
         $fileNameHtml = "PO_$purchaseOrder->po_number" . '_' . $now->format('Y-m-d_H-i-s');
         $filePath = "temp/pdf/$fileNameHtml.pdf";
+        $latestShipment = $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment) : null;
 
         $deposits = [];
 
@@ -278,7 +279,9 @@ class PurchaseOrderController extends Controller
             'loading' => $purchaseOrder->loading ?: "",
             'loadingPrefix' => $purchaseOrder->loading_prefix,
             'loadingSuffix' => $purchaseOrder->loading_suffix,
-            'latestShipment' => $purchaseOrder->latest_date_shipment ? Carbon::create($purchaseOrder->latest_date_shipment)->format('d F Y'): "",
+            'latestShipment' => $latestShipment
+                ? ($latestShipment->day == 1 ? strtoupper($latestShipment->format('M Y')) : strtoupper($latestShipment->format('j M Y')))
+                : "",
             'container' => $purchaseOrder->container ?: "",
             'contractTerms' => $purchaseOrder->contractTerms ?: null,
             'paymentTerms' => $purchaseOrder->paymentTerms->isEmpty() ? null : $purchaseOrder->paymentTerms,

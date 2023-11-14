@@ -236,6 +236,8 @@ class SaleOrderController extends Controller
         $fileNameHtml = "SO_$saleOrder->contract_number" . '_' . $now->format('Y-m-d_H-i-s');
         $filePath = "temp/pdf/$fileNameHtml.pdf";
 
+        $shipmentSchedule = $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule) : null;
+
         $deposits = [];
 
         if ($saleOrder->payment){
@@ -272,7 +274,9 @@ class SaleOrderController extends Controller
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
             'deposits' => $deposits,
             'contractValue' => $saleOrder->contract_value,
-            'shipmentSchedule' => $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule)->format('d F Y') : "",
+            'shipmentSchedule' => $shipmentSchedule
+                ? ($shipmentSchedule->day == 1 ? strtoupper($shipmentSchedule->format('M Y')) : strtoupper($shipmentSchedule->format('j M Y')))
+                : "",
             'loading' => $saleOrder->loading_requirement ?: "",
             'loadingPrefix' => $saleOrder->loading_prefix ?: "",
             'paymentTerms' => $saleOrder->paymentTerms->isEmpty() ? null : $saleOrder->paymentTerms,
