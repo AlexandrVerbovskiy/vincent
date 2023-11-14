@@ -50,18 +50,18 @@ const props = defineProps({
                             ></EditSaleOrder>
                         </div>
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Update</div>
-                            <EditSaleOrder
-                                :item="item"
-                                :button="{
-                                    headerModal:'Update Sale Order',
-                                    styles:'font-size: 24px;',
-                                    classes:'mdi mdi-text-box-edit-outline hover-item',
-                                }"
-                                :action="'update'"
-                            ></EditSaleOrder>
-                        </div>
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Update</div>-->
+<!--                            <EditSaleOrder-->
+<!--                                :item="item"-->
+<!--                                :button="{-->
+<!--                                    headerModal:'Update Sale Order',-->
+<!--                                    styles:'font-size: 24px;',-->
+<!--                                    classes:'mdi mdi-text-box-edit-outline hover-item',-->
+<!--                                }"-->
+<!--                                :action="'update'"-->
+<!--                            ></EditSaleOrder>-->
+<!--                        </div>-->
 
                         <OperationDelete :id="item.id"></OperationDelete>
                     </div>
