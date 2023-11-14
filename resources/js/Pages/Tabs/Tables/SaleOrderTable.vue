@@ -146,7 +146,7 @@ provide('routes',routes);
         </template>
 
         <template #item-operation="props">
-            <OperationSaleOrderModal />
+            <OperationSaleOrderModal :item="props.item"/>
         </template>
     </TableComponent>
 </template>
