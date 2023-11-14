@@ -6,7 +6,7 @@ import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/UpdateShippingLineModal.vue";
 import UpdateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/UpdateShipmentModal.vue";
 
-const props = defineProps({
+defineProps({
     item: {
         type: Object,
         default:{},
