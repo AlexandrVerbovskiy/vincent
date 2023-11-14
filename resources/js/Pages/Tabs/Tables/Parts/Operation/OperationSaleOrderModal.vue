@@ -50,7 +50,7 @@ onMounted(()=>{
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-<!--                            <DeleteButton></DeleteButton>-->
+                            <DeleteButton :id="item.id"/>
                         </div>
                     </div>
                 </v-list-item>
