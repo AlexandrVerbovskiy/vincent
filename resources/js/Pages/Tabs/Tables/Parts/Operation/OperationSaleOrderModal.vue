@@ -19,9 +19,7 @@ defineProps({
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
-let form = useForm({
-    id: test.item.id,
-});
+let form = useForm();
 
 const destroy = (id) => {
     if (confirm("Are you sure you want to Delete")) {
