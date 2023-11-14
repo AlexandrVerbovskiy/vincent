@@ -9,9 +9,7 @@ const {doPrint} = usePrinter();
 defineProps({
     item: {
         type: Object,
-        default:{
-            id:1,
-        },
+        required:true,
     }
 })
 </script>
