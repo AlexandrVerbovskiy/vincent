@@ -12,7 +12,6 @@ defineProps({
     <button
         @click="console.log(id)"
     >
-
     </button>
 </template>
 

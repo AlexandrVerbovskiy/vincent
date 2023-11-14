@@ -150,7 +150,7 @@ class SaleOrder extends Model
             });
         }
 
-        return $query->orderBy($options['sortBy'], $options['sortType']);
+        return $query->orderBy($options['sortBy'], $options['sortType'])->limit(2);
     }
 
     public function saleOrder()
