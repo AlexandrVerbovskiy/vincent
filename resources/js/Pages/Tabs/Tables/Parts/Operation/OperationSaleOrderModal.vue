@@ -5,7 +5,7 @@ import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/Upd
 
 const {doPrint} = usePrinter();
 
-const props = defineProps({
+defineProps({
     item: {
         type: Object,
         required: true,
@@ -37,14 +37,14 @@ const props = defineProps({
                             <div @click="doPrint(`/sale-orders/export/word/${props.item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
                         </div>
 
-<!--                        <div class="operation-item">-->
-<!--                            <div style="margin-right: 11px;">Update</div>-->
-<!--                            <UpdateSaleOrderModal :item="props.item"/>-->
-<!--                        </div>-->
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Update</div>
+                            <UpdateSaleOrderModal :item="item"/>
+                        </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="props.item.id"/>
+                            <DeleteButton :id="item.id"/>
                         </div>
                     </div>
                 </v-list-item>
