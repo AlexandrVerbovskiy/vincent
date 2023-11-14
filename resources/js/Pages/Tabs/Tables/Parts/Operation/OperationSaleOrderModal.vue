@@ -35,17 +35,17 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Export</div>
-                            <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
+<!--                            <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>-->
                         </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdateSaleOrderModal :item="item"/>
+<!--                            <UpdateSaleOrderModal :item="item"/>-->
                         </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="item.id"/>
+<!--                            <DeleteButton :id="item.id"/>-->
                         </div>
                     </div>
                 </v-list-item>
