@@ -1,18 +1,9 @@
 <script setup>
 
-defineProps({
-    id:{
-        type: Number,
-        required:true,
-    }
-})
 </script>
 
 <template>
-    <button
-        @click="console.log(id)"
-    >
-    </button>
+   <div>test</div>
 </template>
 
 <style scoped>
