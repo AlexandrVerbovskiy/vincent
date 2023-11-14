@@ -51,11 +51,6 @@ const props = defineProps({
                             ></EditSaleOrder>
                         </div>
 
-<!--                        <div class="operation-item">-->
-<!--                            <div style="margin-right: 11px;">Update</div>-->
-<!--                            <DeleteButton :id="item.id"></DeleteButton>-->
-<!--                        </div>-->
-
                         <OperationDelete :id="item.id"></OperationDelete>
                     </div>
                 </v-list-item>
