@@ -50,7 +50,7 @@ const props = defineProps({
 <!--                            <UpdatePurchaseOrderModal :item="item"/>-->
 <!--                        </div>-->
 
-                        <OperationDelete :id="item.id"></OperationDelete>
+<!--                        <OperationDelete :id="item.id"></OperationDelete>-->
                     </div>
                 </v-list-item>
             </v-list>
