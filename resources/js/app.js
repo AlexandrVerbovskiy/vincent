@@ -2,12 +2,12 @@ import './bootstrap';
 import './nifty/popper.min.js';
 import './nifty/bootstrap.min.js';
 
-// import '../css/app.css';
-// import '../css/nifty/bootstrap.css';
-// import '../css/nifty/demo-icons.css';
-// import '../css/nifty/demo-settings.css';
-// import '../css/nifty/nifty.css';
-// import '../css/nifty/bootstrap5-tags.min.css';
+import '../css/app.css';
+import '../css/nifty/bootstrap.css';
+import '../css/nifty/demo-icons.css';
+import '../css/nifty/demo-settings.css';
+import '../css/nifty/nifty.css';
+import '../css/nifty/bootstrap5-tags.min.css';
 
 import {createApp, h} from 'vue';
 import {createInertiaApp} from '@inertiajs/vue3';
