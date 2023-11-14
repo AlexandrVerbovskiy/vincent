@@ -3,6 +3,7 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import usePrinter from "@/Components/composables/printer.js";
 import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
 import {onMounted} from "vue";
+import OperationDelete from "@/Pages/Form/OperationDelete.vue";
 
 const {doPrint} = usePrinter();
 //
@@ -50,7 +51,7 @@ const test = defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton/>
+                            <OperationDelete :id="1"/>
                         </div>
                     </div>
                 </v-list-item>
