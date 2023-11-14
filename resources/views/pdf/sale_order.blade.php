@@ -51,14 +51,10 @@
 
 {{-- buyer - seller --}}
 <div style="margin-top: 35px;">
-    <table style="width: 100%">
-        <tr style="min-width: 50%; text-align: center;">
-            <td>Buyer 买方:</td>
-            <td>Seller 卖方:</td>
-        </tr>
-
-        <tr style="min-width: 50%; text-align: center">
-            <td>
+    <div style="display: table;width: 100%">
+        <div style="display: table-cell;width: 50%;text-align: center;">
+            <div>Buyer 买方:</div>
+            <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
@@ -67,25 +63,28 @@
                     <div>{{ $buyer->country->name }}</div>
 
                 @endif
-            </td>
-            <td>
+            </div>
+        </div>
+
+        <div style="display: table-cell;width: 50%;text-align: center">
+            <div>Seller 卖方:</div>
+            <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
                     @foreach($seller->streets as $street)
-                        <div>{{ $seller->name }}</div>
+                        <div>{{ $street->name }}</div>
                     @endforeach
                     <div>{{ $seller->country->name }}</div>
-
                 @endif
-            </td>
-        </tr>
-    </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        {{ $buyer->name }}, confirm that we are ready, willing and able to sell commodity_temporibus_230 to
+        {{ $buyer->name }}, confirm that we are ready, willing and able to sell {{ $commodity }} to
         {{ $seller->name }} under the following terms and conditions:
     </div>
 
@@ -213,9 +212,8 @@
     </div>
 @endif
 
-
 {{-- footer --}}
-<table style="width: 100%;margin-top: 35px">
+<table style="width: 100%;margin-top: 155px">
     <tr style="width: 50%; text-align: center">
         <td>THE BUYER</td>
         <td>THE SELLER</td>
