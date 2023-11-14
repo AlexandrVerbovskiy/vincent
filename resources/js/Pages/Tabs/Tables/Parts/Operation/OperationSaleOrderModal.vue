@@ -4,6 +4,7 @@ import {inject, onMounted} from "vue";
 import {useForm} from "@inertiajs/vue3";
 import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 import OperationDelete from "@/Pages/Form/OperationDelete.vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const {doPrint} = usePrinter();
 
@@ -50,6 +51,11 @@ const props = defineProps({
                                 }"
                                 :action="'update'"
                             ></EditSaleOrder>
+                        </div>
+
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">test</div>
+                            <DeleteButton :id="item.id"></DeleteButton>
                         </div>
 
                         <OperationDelete :id="item.id"></OperationDelete>
