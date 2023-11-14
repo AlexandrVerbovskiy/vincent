@@ -69,6 +69,335 @@ const destroy = (id) => {
                                 @click="destroy(test.item.id)"
                             >
                             </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button>
+                            <button
+                                class="mdi mdi-trash-can-outline hover-item"
+                                style="font-size: 25px"
+                                @click="destroy(test.item.id)"
+                            >
+                            </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button> <button
+                            class="mdi mdi-trash-can-outline hover-item"
+                            style="font-size: 25px"
+                            @click="destroy(test.item.id)"
+                        >
+                        </button>
+
+
+
+
+
                         </div>
                     </div>
                 </v-list-item>
