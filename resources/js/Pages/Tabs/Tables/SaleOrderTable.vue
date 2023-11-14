@@ -154,11 +154,11 @@ provide('routes',routes);
                     open-on-hover
                     location="start"
                 >
-                    <template v-slot:activator="{ props }">
+                    <template v-slot:activator="{ activator }">
                 <span
                     style="font-size: 24px;"
                     class="mdi mdi-dots-vertical hover-item"
-                    v-bind="props"
+                    v-bind="activator"
                 ></span>
                     </template>
 
