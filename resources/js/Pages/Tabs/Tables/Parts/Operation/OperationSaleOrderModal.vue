@@ -2,7 +2,6 @@
 import usePrinter from "@/Components/composables/printer.js";
 import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 import OperationDelete from "@/Pages/Form/OperationDelete.vue";
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const {doPrint} = usePrinter();
 
@@ -36,6 +35,19 @@ const props = defineProps({
                             <div style="margin-right: 11px;">Export</div>
                             <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px"
                                  class="mdi mdi-file-download-outline hover-item"></div>
+                        </div>
+
+                        <div class="operation-item">
+                            <div style="margin-right: 11px;">Update</div>
+                            <EditSaleOrder
+                                :item="item"
+                                :button="{
+                                    headerModal:'Update Sale Order',
+                                    styles:'font-size: 24px;',
+                                    classes:'mdi mdi-text-box-edit-outline hover-item',
+                                }"
+                                :action="'update'"
+                            ></EditSaleOrder>
                         </div>
 
                         <div class="operation-item">

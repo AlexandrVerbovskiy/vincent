@@ -35,12 +35,7 @@ class SaleOrderController extends Controller
      */
     public function index()
     {
-        try {
-            return Inertia::render('Tabs/Orders/SaleOrder');
-        }catch (\Exception $e){
-            dd($e);
-        }
-
+        return Inertia::render('Tabs/Orders/SaleOrder');
     }
 
     /**
