@@ -12,11 +12,11 @@ const test = defineProps({
     }
 })
 
-onMounted(()=>{
-    console.log(test.item.id)
-    console.log(test.item)
-    console.log(typeof test.item)
-})
+// onMounted(()=>{
+//     console.log(test.item.id)
+//     console.log(test.item)
+//     console.log(typeof test.item)
+// })
 </script>
 
 <template>

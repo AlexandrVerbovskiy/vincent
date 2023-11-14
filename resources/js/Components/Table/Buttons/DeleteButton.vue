@@ -1,5 +1,5 @@
 <script setup>
-import {inject} from "vue";
+import {inject, onMounted} from "vue";
 import {useForm} from "@inertiajs/vue3";
 
 // const loadFromServer = inject("loadFromServer");
@@ -10,6 +10,10 @@ const props = defineProps({
         type: Number,
         required: true,
     },
+})
+
+onMounted(()=>{
+    console.log(props.id);
 })
 
 let form = useForm({
