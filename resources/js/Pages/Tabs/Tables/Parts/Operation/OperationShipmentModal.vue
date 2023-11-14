@@ -32,7 +32,7 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdateShipmentModal :item="item"/>
+<!--                            <UpdateShipmentModal :item="item"/>-->
                         </div>
 
                         <div class="operation-item">
