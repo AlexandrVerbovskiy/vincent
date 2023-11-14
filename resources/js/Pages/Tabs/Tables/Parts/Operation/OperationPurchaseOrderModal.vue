@@ -3,6 +3,7 @@ import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseO
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import usePrinter from "@/Components/composables/printer.js";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import OperationDelete2 from "@/Pages/Form/OperationDelete2.vue";
 
 const {doPrint} = usePrinter();
 
@@ -45,13 +46,10 @@ const props = defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-                            <UpdatePurchaseOrderModal :item="props.item"/>
+                            <UpdatePurchaseOrderModal :item="item"/>
                         </div>
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="props.item.id"></DeleteButton>
-                        </div>
+                        <OperationDelete2 :id="item.id"></OperationDelete2>
                     </div>
                 </v-list-item>
             </v-list>
