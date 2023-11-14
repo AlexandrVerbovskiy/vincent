@@ -1,16 +1,20 @@
 <script setup>
-// import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-// import usePrinter from "@/Components/composables/printer.js";
-// import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
-// import {onMounted} from "vue";
-//
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import usePrinter from "@/Components/composables/printer.js";
+import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
+import {onMounted} from "vue";
+
 // const {doPrint} = usePrinter();
 //
-// defineProps({
-//     item: {
-//         type: Object,
-//     }
-// })
+const test = defineProps({
+    item: {
+        type: Object,
+    }
+})
+
+onMounted(()=>{
+    console.log(typeof test.item)
+})
 </script>
 
 <template>
