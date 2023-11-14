@@ -7,9 +7,6 @@ import OperationSaleOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/Operati
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
 import {ref,provide} from "vue";
-import usePrinter from "@/Components/composables/printer.js";
-import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -75,8 +72,6 @@ const routes = {
     update: 'sale.order.update',
     export: '/sale-orders/export/excel',
 };
-
-const {doPrint} = usePrinter();
 
 const customTableSlots = [
     'item-operation',
@@ -149,43 +144,7 @@ provide('routes',routes);
         </template>
 
         <template #item-operation="props">
-            <div class="text-center">
-                <v-menu
-                    open-on-hover
-                    location="start"
-                >
-                    <template v-slot:activator="{ activator }">
-                <span
-                    style="font-size: 24px;"
-                    class="mdi mdi-dots-vertical hover-item"
-                    v-bind="activator"
-                ></span>
-                    </template>
-
-                    <v-list>
-
-                        <v-list-item>
-                            <div class="operation-item-container">
-
-                                <div class="operation-item">
-                                    <div style="margin-right: 11px;">Export</div>
-                                                                <div @click="doPrint(`/sale-orders/export/word/${props.item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
-                                </div>
-
-                                <div class="operation-item">
-                                    <div style="margin-right: 11px;">Update</div>
-                                                                <UpdateSaleOrderModal :item="props.item"/>
-                                </div>
-
-                                <div class="operation-item">
-                                    <div style="margin-right: 11px;">Delete</div>
-                                                                <DeleteButton :id="props.item.id"/>
-                                </div>
-                            </div>
-                        </v-list-item>
-                    </v-list>
-                </v-menu>
-            </div>
+            <OperationSaleOrderModal :item="props.item"/>
         </template>
     </TableComponent>
 </template>
