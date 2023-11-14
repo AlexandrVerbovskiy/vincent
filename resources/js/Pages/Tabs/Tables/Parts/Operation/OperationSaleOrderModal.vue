@@ -1,10 +1,7 @@
 <script setup>
 import usePrinter from "@/Components/composables/printer.js";
-import {inject, onMounted} from "vue";
-import {useForm} from "@inertiajs/vue3";
 import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 import OperationDelete from "@/Pages/Form/OperationDelete.vue";
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 
 const {doPrint} = usePrinter();
 
