@@ -1,9 +1,5 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
-import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/UpdatePurchaseOrderModal.vue";
-import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
-import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/UpdateShippingLineModal.vue";
 import UpdateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/UpdateShipmentModal.vue";
 
 defineProps({
@@ -36,12 +32,12 @@ defineProps({
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Update</div>
-<!--                            <UpdateShipmentModal :item="props.item"/>-->
+                            <UpdateShipmentModal :item="item"/>
                         </div>
 
                         <div class="operation-item">
                             <div style="margin-right: 11px;">Delete</div>
-<!--                            <DeleteButton :id="props.item.id"/>-->
+                            <DeleteButton :id="item.id"/>
                         </div>
                     </div>
                 </v-list-item>
