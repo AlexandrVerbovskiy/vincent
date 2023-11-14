@@ -3,6 +3,7 @@ import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseO
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import usePrinter from "@/Components/composables/printer.js";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import OperationDelete from "@/Pages/Form/OperationDelete.vue";
 
 const {doPrint} = usePrinter();
 
@@ -43,15 +44,12 @@ const props = defineProps({
                             <div @click="doPrint(`/purchase-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
                         </div>
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Update</div>
-                            <UpdatePurchaseOrderModal :item="props.item"/>
-                        </div>
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Update</div>-->
+<!--                            <UpdatePurchaseOrderModal :item="props.item"/>-->
+<!--                        </div>-->
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Delete</div>
-                            <DeleteButton :id="props.item.id"></DeleteButton>
-                        </div>
+                        <OperationDelete :id="item.id"></OperationDelete>
                     </div>
                 </v-list-item>
             </v-list>

@@ -2,6 +2,7 @@
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import UpdateLandTransportQuoteModal
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/UpdateLandTransportQuoteModal.vue";
+import OperationDelete from "@/Pages/Form/OperationDelete.vue";
 
 defineProps({
     item: {
@@ -31,17 +32,12 @@ defineProps({
                 <v-list-item>
                     <div class="operation-item-container">
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Update</div>
-                            <UpdateLandTransportQuoteModal :item="item"></UpdateLandTransportQuoteModal>
-                        </div>
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Update</div>-->
+<!--                            <UpdateLandTransportQuoteModal :item="item"></UpdateLandTransportQuoteModal>-->
+<!--                        </div>-->
 
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Delete</div>
-                            <slot name="delete">
-                                <DeleteButton :id="item.id"></DeleteButton>
-                            </slot>
-                        </div>
+                        <OperationDelete :id="item.id"></OperationDelete>
                     </div>
                 </v-list-item>
             </v-list>
