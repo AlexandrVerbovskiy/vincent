@@ -250,14 +250,16 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
+watch(() => form.sea,(value)=>{
+    console.log(value)
+})
+
 watch([
     () => form.sea,
     () => form.bunker,
     () => form.document_fee,
     () => form.equipment_maintenance_fee,
 ], (value) => {
-    console.log(value);
-
     form.overall_freight_rate = value.reduce((acc, value) => acc + (value || 0), 0).toFixed(2);
 })
 </script>
