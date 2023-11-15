@@ -23,5 +23,7 @@ class CurrenciesSeeder extends Seeder
 
             Currency::create($data);
         }
+
+        exec('php artisan app:update-currency-rate');
     }
 }

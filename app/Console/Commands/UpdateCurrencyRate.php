@@ -27,7 +27,7 @@ class UpdateCurrencyRate extends Command
      */
     public function handle()
     {
-        $url = "https://api.fastforex.io/fetch-all?api_key=f276b121f4-811aa6953b-s1oxt5";
+        $url = "https://api.fastforex.io/fetch-all?api_key=" . config('currency.api_key');
 
         $response = Http::get($url);
 
