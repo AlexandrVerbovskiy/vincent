@@ -48,7 +48,7 @@ class ShippingLineQuoteFactory extends Factory
             'container_type' => Container::inRandomOrder()->first()->name,
             'rate_types' => $this->faker->word,
             'per_container_shipment' => $this->faker->word,
-            'currency' => Currency::inRandomOrder()->first()->code,
+            'currency_id' => Currency::inRandomOrder()->first()->id,
             'amount' => $this->faker->randomFloat(2, 1, 1000),
         ];
     }

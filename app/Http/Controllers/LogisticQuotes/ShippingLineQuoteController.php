@@ -55,7 +55,6 @@ class ShippingLineQuoteController extends Controller
      */
     public function store(StoreRequest $request)
     {
-
         $data = $request->validated();
 
         DB::transaction(function () use ($request, $data) {
@@ -63,7 +62,7 @@ class ShippingLineQuoteController extends Controller
                 'name' => $request->validated('shipping_company.name'),
             ],$request->validated(['shipping_company']))->id;
 
-            $data['currency'] = $request->validated('currency.code');
+            $data['currency_id'] = $request->validated('currency.id');
 
             $data['charge_unit_id'] = $request->validated('charge_unit') ?
                 ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
@@ -104,7 +103,7 @@ class ShippingLineQuoteController extends Controller
                 'name' => $request->validated('shipping_company.name'),
             ],$request->validated(['shipping_company']))->id;
 
-            $data['currency'] = $request->validated('currency.code');
+            $data['currency_id'] = $request->validated('currency.id');
 
             $data['charge_unit_id'] = $request->validated('charge_unit') ?
                 ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
@@ -146,6 +145,7 @@ class ShippingLineQuoteController extends Controller
             $mergedArray['rate_start_date'] = $request->validated('validity')[0];
             $mergedArray['rate_end_date'] = $request->validated('validity')[0];
             $mergedArray['shipping_company_id'] = ShippingCompany::firstOrCreate(['name' => $request->validated('headers.shipping_company')])->id;
+            $mergedArray['currency_id'] = $request->validated('currency.id');
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
                 if (array_key_exists($currentHeader, $item)) {

@@ -20,7 +20,7 @@ const headers = [
     {text: "Routing Party", value: "routing_party", sortable: true, width: 150},
     {text: "Commodity", value: "commodity", sortable: true, width: 150},
     {text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75 },
-    {text: "Currency", value: "currency", sortable: true, width: 150},
+    {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code', width: 150},
     {text: "Load Port Code", value: "load_port_code",sortable: true, width: 150},
     {text: "Load Port Name", value: "load_port_name",sortable: true, width: 150},
     {text: "Transshipment Port Code", value: "transshipment_port_code", sortable: true, width: 150},
@@ -54,8 +54,6 @@ const headers = [
     {text: "Charge Unit", value: "charge_unit.name", sortable: true,sortBy: 'charge_units.name' ,width: 150},
     {text: "Amount", value: "amount", sortable: true, width: 150},
     {text: "Description", value: 'description'},
-
-
 ];
 
 const searchItems = [
@@ -82,7 +80,7 @@ const searchItems = [
 
     {name: 'Rate Types', value: 'rate_types'},
     {name: 'Per Container Shipment', value: 'per_container_shipment'},
-    {name: 'Currency', value: 'currency'},
+    {name: 'Currency', value: 'currency.code'},
     {name: 'Amount', value: 'amount'},
     {name: 'Charge Unit', value: 'chargeUnit.name'},
 ];

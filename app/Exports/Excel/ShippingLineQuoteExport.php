@@ -100,7 +100,7 @@ class ShippingLineQuoteExport implements FromCollection, WithHeadings, WithMappi
             $model->container_size,
             $model->container_type,
             $model->rate_types,
-            $model->currency,
+            $model->currency ? $model->currency->code : null,
             $model->amount,
 
             $model->sea,

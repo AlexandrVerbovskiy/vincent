@@ -179,7 +179,6 @@ const prepareForm = () => {
         form.container_size = props.item.container_size;
         form.container_type = props.item.container_type;
         form.rate_types = props.item.rate_types;
-        form.currency = props.item.currency;
         form.amount = props.item.amount;
 
         form.sea = props.item.sea;
@@ -201,6 +200,10 @@ const prepareForm = () => {
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.commodity = props.item.commodity;
+
+        if (props.item.currency) {
+            form.currency = props.item.currency;
+        }
 
         if (props.item.charge_unit) {
             form.charge_unit = props.item.charge_unit.name;
@@ -787,8 +790,6 @@ watch([
                         >
                             {{  form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate' }}
                         </UInput>
-
-
                     </div>
                 </v-card-text>
 

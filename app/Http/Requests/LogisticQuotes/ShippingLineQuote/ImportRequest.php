@@ -23,11 +23,11 @@ class ImportRequest extends FormRequest
     {
         return [
             'file' => ['required'],
-            'default_currency' => ['required', 'string'],
+            'default_currency' => ['required', 'array'],
             'validity' => ['required', 'array'],
             'header_offset' => ['required', 'numeric'],
 
-            'headers' => ['required', 'array'],
+            'headers' => ['array'],
             'headers.shipping_company' => ['required', 'string'],
 
             'headers.routing_party' => ['string', 'nullable'],
@@ -45,7 +45,6 @@ class ImportRequest extends FormRequest
             'headers.container_type' => ['string', 'nullable'],
             'headers.rate_types' => ['string', 'nullable'],
             'headers.per_container_shipment' => ['string', 'nullable'],
-            'headers.currency' => ['string', 'nullable'],
             'headers.amount' => ['string', 'nullable'],
 
             'headers.charge_unit' => ['string','nullable'],

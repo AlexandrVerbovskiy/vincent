@@ -3,6 +3,7 @@
 namespace App\Models\LogisticQuotes;
 
 use App\Models\ChargeUnit;
+use App\Models\Currency;
 use App\Models\Shipment;
 use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -40,7 +41,7 @@ class ShippingLineQuote extends Model
         'container_size',
         'container_type',
         'rate_types',
-        'currency',
+        'currency_id',
         'amount',
         'charge_unit_id',
 
@@ -67,9 +68,10 @@ class ShippingLineQuote extends Model
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('charge_units', 'charge_units.id', '=', 'shipping_line_quotes.charge_unit_id')
+            ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
             ->select( 'shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
-            ->with('shippingCompany','chargeUnit');
+            ->with('shippingCompany','chargeUnit','currency');
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -111,6 +113,11 @@ class ShippingLineQuote extends Model
     public function shipment()
     {
         return $this->belongsTo(Shipment::class);
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class);
     }
 
     public function shippingCompany()

@@ -1,5 +1,5 @@
 <script setup>
-import {ref, watch} from "vue";
+import {onMounted, ref, watch} from "vue";
 import InputError from "@/Components/other/InputError.vue";
 
 const emits = defineEmits([
@@ -7,6 +7,9 @@ const emits = defineEmits([
 ]);
 
 const props = defineProps({
+    modelValue: {
+        type: Number,
+    },
     defaultCurrency: {
         type: [Object, undefined],
         default: {
@@ -15,9 +18,8 @@ const props = defineProps({
         },
     },
     items: {
-        type: [Object, Array,undefined],
-        required: true,
-        default:[],
+        type: [Object, undefined],
+        default: [],
     },
     error: {
         type: [String, undefined],
@@ -25,7 +27,7 @@ const props = defineProps({
     }
 })
 
-const value = ref();
+const value = ref(props.modelValue);
 const defaultCurrency = ref(props.defaultCurrency);
 const currency = ref({
     code: 'USD',
@@ -33,7 +35,7 @@ const currency = ref({
 });
 
 const recalculateInput = () => {
-    if (value.value && currency.value){
+    if (value.value && currency.value) {
         let usdTotal = value.value / currency.value.rate;
 
         let total = usdTotal * defaultCurrency.value.rate;
@@ -41,7 +43,7 @@ const recalculateInput = () => {
         let parsedTotal = parseFloat(total.toFixed(2));
 
         emits('update:modelValue', parsedTotal);
-    }else {
+    } else {
         emits('update:modelValue', null);
     }
 }
@@ -55,6 +57,11 @@ watch([value, defaultCurrency, currency], () => {
     recalculateInput();
 });
 
+onMounted(() => {
+    if (defaultCurrency.value){
+        currency.value = defaultCurrency.value;
+    }
+})
 </script>
 
 <template>

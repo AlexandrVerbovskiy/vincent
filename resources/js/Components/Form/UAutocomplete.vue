@@ -7,7 +7,7 @@ const emits = defineEmits([
 ]);
 
 const props = defineProps({
-    modelValue: [Object, String, Number],
+    modelValue: [Object, String, Number, null],
     items: {
         type: [Object, Array],
         required: true,
@@ -52,7 +52,6 @@ const props = defineProps({
         type: [Number,Boolean],
         default: false,
     }
-
 });
 
 let value = ref(props.modelValue);
@@ -66,14 +65,14 @@ watch(() => props.modelValue, (newValue) => {
 });
 
 // auto-select-first element
-watch(() => props.items, (newItems) => {
+watch(() => props.items, (items) => {
 
     if (props.defaultItem){
         value.value = props.items.find(item => item.id === props.defaultItem)
     }
 
-    if (newItems && newItems.length > 0 && props.autoSelectFirst ) {
-        value.value = newItems[0];
+    if (items && items.length > 0 && props.autoSelectFirst && !props.modelValue) {
+        value.value = items[0];
     }
 });
 
