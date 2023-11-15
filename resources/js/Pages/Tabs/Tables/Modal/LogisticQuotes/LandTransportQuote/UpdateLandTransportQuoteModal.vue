@@ -12,7 +12,7 @@ const props = defineProps({
 });
 
 const button = ref({
-    headerModal:'Update Product',
+    headerModal:'Update Land Transport Quote',
     styles:'font-size: 24px;',
     classes:'mdi mdi-text-box-edit-outline hover-item',
 });

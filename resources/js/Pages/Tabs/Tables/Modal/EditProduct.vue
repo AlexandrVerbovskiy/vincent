@@ -1,13 +1,9 @@
 <script setup>
-import {inject, onMounted, ref, watch, watchEffect} from 'vue';
+import {inject, ref, watch} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
-import {Link, useForm, usePage} from "@inertiajs/vue3";
+import {useForm, usePage} from "@inertiajs/vue3";
 
-import useCities from "@/Components/composables/cities.js";
 import useCountries from "@/Components/composables/countries.js";
-import useTypes from "@/Components/composables/types.js";
-import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/Notes/InternalNotesComponent.vue";
-import forms from "@tailwindcss/forms";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 import useCurrencies from "@/Components/composables/currencies.js";
 
@@ -22,8 +18,8 @@ const props = defineProps({
     item: {
         type: Object,
         default: {
-            item:{
-                attachments:[],
+            item: {
+                attachments: [],
             }
         }
     },
@@ -127,7 +123,7 @@ const close = () => {
 }
 
 const prepareForm = () => {
-    if (props.item){
+    if (props.item) {
         form.type_commodity = props.item.type_commodity;
         form.product_code = props.item.product_code;
         form.vendor_product_code = props.item.vendor_product_code;
@@ -145,15 +141,15 @@ const prepareForm = () => {
         form.selling_currency_id = props.item.selling_currency_id;
 
 
-        if (props.item.country){
+        if (props.item.country) {
             selectedCountryID.value = props.item.country.name;
         }
 
-        if (props.item.selling_currency){
+        if (props.item.selling_currency) {
             selectedSellingCurrency.value = props.item.selling_currency.id;
         }
 
-        if (props.item.purchasing_currency){
+        if (props.item.purchasing_currency) {
             selectedPurchasingCurrency.value = props.item.purchasing_currency.id;
         }
     }
@@ -163,10 +159,18 @@ const updateAttachment = (attachment) => {
     form.attachment = attachment;
 }
 
+const handleValidateError = (value) => {
+    if (value){
+        form.processing = true;
+    }else{
+        form.processing = false;
+    }
+};
+
 watch(selectedCountryID, (newValue) => {
     if (typeof newValue === "number") {
         form.origin_country_id = newValue;
-    }else {
+    } else {
         form.origin_country_i = null;
     }
 })
@@ -174,7 +178,7 @@ watch(selectedCountryID, (newValue) => {
 watch(selectedPurchasingCurrency, (newValue) => {
     if (typeof newValue === "number") {
         form.purchasing_currency_id = newValue;
-    }else {
+    } else {
         form.purchasing_currency_id = null;
     }
 })
@@ -182,7 +186,7 @@ watch(selectedPurchasingCurrency, (newValue) => {
 watch(selectedSellingCurrency, (newValue) => {
     if (typeof newValue === "number") {
         form.selling_currency_id = newValue;
-    }else {
+    } else {
         form.selling_currency_id = null;
     }
 })
@@ -461,6 +465,7 @@ watch(selectedSellingCurrency, (newValue) => {
                         </div>
 
                         <AttachmentsComponent
+                            @validate-error="handleValidateError"
                             :attachments="props.item.attachments"
                             :on-update-attachment="updateAttachment"
                             :errors="form.errors"

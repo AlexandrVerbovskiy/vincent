@@ -10,7 +10,7 @@ const props = defineProps({
 });
 
 const button = ref({
-    headerModal:'Update Party',
+    headerModal:'Update Partner',
     styles:'font-size: 24px;',
     classes:'mdi mdi-text-box-edit-outline hover-item',
 });

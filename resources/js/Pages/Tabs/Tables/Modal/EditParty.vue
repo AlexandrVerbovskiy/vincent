@@ -8,6 +8,7 @@ import useCountries from "@/Components/composables/countries.js";
 import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/Notes/InternalNotesComponent.vue";
 import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent.vue";
+import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -141,6 +142,14 @@ const prepareForm = () => {
     selectedCityID.value = props.item.city_name;
     selectedTypesID.value = props.item.types.map(type => type.id);
 }
+
+const handleValidateError = (value) => {
+    if (value){
+        form.processing = true;
+    }else{
+        form.processing = false;
+    }
+};
 
 const updateNote = (note) => {
     form.internal_note = note;
@@ -316,22 +325,6 @@ watch(selectedCountryID, (newValue) => {
                         <!-- Street -->
                         <StreetInputComponent :streets="props.item.streets" :on-update-streets="updateStreets"></StreetInputComponent>
 
-
-                        <!--                        <div class="col-sm-12">-->
-                        <!--                            <label class="form-input-label">Street</label>-->
-
-                        <!--                            <input-->
-                        <!--                                v-model="form.street_names"-->
-                        <!--                                type="text" class="form-control"-->
-                        <!--                                placeholder="Street (Street 1,Street 2, Street 3, etc.)"-->
-                        <!--                                aria-label="Street"-->
-                        <!--                            >-->
-                        <!--                            <InputError-->
-                        <!--                                class="mt-2"-->
-                        <!--                                :message="form.errors.street_names"-->
-                        <!--                            />-->
-                        <!--                        </div>-->
-
                         <!-- Phone -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Phone</label>
@@ -416,12 +409,20 @@ watch(selectedCountryID, (newValue) => {
                         </div>
 
                         <InternalNotesComponent
-                            :attachments="props.item.attachments"
                             :note="props.item.note"
                             :on-update-note="updateNote"
                             :on-update-attachment="updateAttachment"
                             :errors="form.errors"
-                        />
+                        >
+                            <template #attachments>
+                                <AttachmentsComponent
+                                    @validate-error="handleValidateError"
+                                    :attachments="props.item.attachments"
+                                    :on-update-attachment="updateAttachment"
+                                    :errors="form.errors"
+                                />
+                            </template>
+                        </InternalNotesComponent>
 
                     </div>
                 </v-card-text>

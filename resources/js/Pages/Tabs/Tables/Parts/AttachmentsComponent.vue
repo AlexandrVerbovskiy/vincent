@@ -10,15 +10,32 @@ const props = defineProps({
     },
     onUpdateAttachment: Function,
     attachments: {
-        type:Object,
+        type: Object,
         default: [],
     },
 })
 
+const emits = defineEmits([
+    'validateError'
+])
+
+const allowedTypes = [
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // Excel
+    'application/pdf', // PDF
+    'application/msword', // Word
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // Word (docx)
+    'application/zip', // ZIP
+    'image/' // Images any type starting with 'image/'
+];
 const attachments = ref([]);
+const validateError = ref(false);
 
 watch(attachments, (val) => {
     props.onUpdateAttachment(val)
+})
+
+watch(validateError, () => {
+    emits('validateError', validateError.value);
 })
 
 const filteredAttachmentErrors = computed(() => {
@@ -62,6 +79,22 @@ const deleteFile = (id) => {
     }
 }
 
+const rules = [
+    value => {
+        if (value.length && value[0].size > 1000000) {
+            validateError.value = true;
+            return 'Attachment should be less than 1 MB!';
+        }
+
+        if (value.length && allowedTypes.some(type => value[0].type.startsWith(type)) === false) {
+            validateError.value = true;
+            return 'Invalid file type';
+        }
+
+        validateError.value = false;
+        return true;
+    },
+]
 </script>
 
 <template>
@@ -69,7 +102,9 @@ const deleteFile = (id) => {
         <v-file-input
             v-model="attachments"
             show-size
+            accept=".zip,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*"
             multiple
+            :rules="rules"
             label="Attachments"
             variant="underlined"
         ></v-file-input>

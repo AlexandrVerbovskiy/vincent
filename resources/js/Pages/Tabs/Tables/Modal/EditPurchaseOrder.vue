@@ -86,6 +86,14 @@ let form = useForm({
     additional_conditions: false,
 });
 
+const handleValidateError = (value) => {
+    if (value){
+        form.processing = true;
+    }else{
+        form.processing = false;
+    }
+};
+
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -571,6 +579,7 @@ watch([
                         </UInput>
 
                         <AttachmentsComponent
+                            @validate-error="handleValidateError"
                             :attachments="props.item.attachments"
                             :on-update-attachment="updateAttachment"
                             :errors="form.errors"
