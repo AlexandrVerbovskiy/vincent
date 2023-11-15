@@ -28,7 +28,6 @@ const page = usePage();
 
     <MainLayout>
         <StatusMessage class="status-msg" :status="status" :user="user" />
-
     </MainLayout>
 </template>
 
