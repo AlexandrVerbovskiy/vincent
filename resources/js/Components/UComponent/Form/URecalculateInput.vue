@@ -40,6 +40,7 @@ const recalculateInput = () => {
         console.log(typeof defaultCurrency.value.rate)
         console.log(typeof value.value)
 
+
         console.log(currency.value.rate)
         console.log(defaultCurrency.value.rate)
         console.log(value.value)
