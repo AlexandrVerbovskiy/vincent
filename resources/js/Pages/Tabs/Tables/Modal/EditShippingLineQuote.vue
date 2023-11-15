@@ -6,10 +6,10 @@ import {useForm} from "@inertiajs/vue3";
 import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css'
 import useModels from "@/Components/composables/models.js";
-import UInput from "@/Components/Form/UInput.vue";
-import UCombobox from "@/Components/Form/UCombobox.vue";
-import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
-import URecalculateInput from "@/Components/Form/URecalculateInput.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
+import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');

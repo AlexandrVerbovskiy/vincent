@@ -5,12 +5,12 @@ import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
-import UInput from "@/Components/Form/UInput.vue";
-import UDatePicker from "@/Components/Form/UDatePicker.vue";
-import UCombobox from "@/Components/Form/UCombobox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
+import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
-import ExpansionPanel from "@/Components/ExpansionPanels/ExpansionPanel.vue";
+import ExpansionPanel from "@/Components/UComponent/ExpansionPanels/ExpansionPanel.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);

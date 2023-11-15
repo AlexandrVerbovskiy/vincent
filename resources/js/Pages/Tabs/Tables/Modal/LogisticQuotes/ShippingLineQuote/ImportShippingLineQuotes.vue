@@ -1,13 +1,13 @@
 <script setup>
 import {inject, ref, watch} from "vue";
-import UDialogPersistent from "@/Components/Dialogs/UDialogPersistent.vue";
+import UDialogPersistent from "@/Components/UComponent/Dialogs/UDialogPersistent.vue";
 import {useForm} from "@inertiajs/vue3";
-import UInput from "@/Components/Form/UInput.vue";
-import UCombobox from "@/Components/Form/UCombobox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
 import useModels from "@/Components/composables/models.js";
-import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
-import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
+import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 
 const {models, getModels} = useModels();
 const loadFromServer = inject("loadFromServer");

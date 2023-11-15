@@ -8,7 +8,6 @@ import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 
-defineProps({});
 </script>
 
 <template>
@@ -146,7 +145,7 @@ defineProps({});
         </div>
     </div>
 
-    <NiftyJsComponent></NiftyJsComponent>
+<!--    <NiftyJsComponent></NiftyJsComponent>-->
 </template>
 
 <style scoped>

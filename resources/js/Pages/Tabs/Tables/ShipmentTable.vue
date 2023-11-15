@@ -5,7 +5,7 @@ import OperationShipmentModal from "@/Pages/Tabs/Tables/Parts/Operation/Operatio
 import CreateShipmentModal from "@/Pages/Tabs/Tables/Modal/Shipment/CreateShipmentModal.vue";
 import {ref,provide} from "vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
-import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
+import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 
 const headers = [
     {text: "-/-", value: "operation"},

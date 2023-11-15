@@ -3,11 +3,11 @@ import {inject, ref, watch} from 'vue';
 import {useForm, usePage} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
-import UInput from "@/Components/Form/UInput.vue";
-import UDatePicker from "@/Components/Form/UDatePicker.vue";
-import UCombobox from "@/Components/Form/UCombobox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
+import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
-import UAutocomplete from "@/Components/Form/UAutocomplete.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 import { throttle } from "lodash";

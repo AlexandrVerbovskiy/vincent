@@ -5,7 +5,7 @@ import LandTransportQuoteNoteModal from "@/Pages/Tabs/Tables/Parts/Notes/LandTra
 import CreatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/CreatePurchaseOrderModal.vue";
 import OperationPurchaseOrderModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPurchaseOrderModal.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
-import UDatePickerRange from "@/Components/Form/UDatePickerRange.vue";
+import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import {provide, ref, watch} from "vue";
 
 const headers = [

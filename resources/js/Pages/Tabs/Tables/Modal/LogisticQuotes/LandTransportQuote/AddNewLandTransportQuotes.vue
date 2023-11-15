@@ -1,5 +1,5 @@
 <script setup>
-import UDialogPersistent from "@/Components/Dialogs/UDialogPersistent.vue";
+import UDialogPersistent from "@/Components/UComponent/Dialogs/UDialogPersistent.vue";
 import CreateLandTransportQuoteModal
     from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/LandTransportQuote/CreateLandTransportQuoteModal.vue";
 import ImportLandTransportQuotes

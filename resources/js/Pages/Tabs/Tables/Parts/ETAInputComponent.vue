@@ -1,7 +1,7 @@
 <script setup>
 import {onMounted, ref, watch} from "vue";
-import UInput from "@/Components/Form/UInput.vue";
-import UDatePicker from "@/Components/Form/UDatePicker.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import InputError from "@/Components/other/InputError.vue";
 
 const emits = defineEmits([
