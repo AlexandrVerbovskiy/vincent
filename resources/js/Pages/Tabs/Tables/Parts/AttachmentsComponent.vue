@@ -81,9 +81,9 @@ const deleteFile = (id) => {
 
 const rules = [
     value => {
-        if (value.length && value[0].size > 1000000) {
+        if (value.length && value[0].size > 15000000) {
             validateError.value = true;
-            return 'Attachment should be less than 1 MB!';
+            return 'Attachment should be less than 15 MB!';
         }
 
         if (value.length && allowedTypes.some(type => value[0].type.startsWith(type)) === false) {

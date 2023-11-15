@@ -156,6 +156,7 @@ const open = () => {
 }
 
 const close = () => {
+    console.log('click')
     form.errors = '';
     form.reset();
     dialog.value = false
