@@ -251,7 +251,9 @@ watch(rateStartDate, (value) => {
 });
 
 watch(() => form.sea,(value)=>{
-    console.log(value)
+    setTimeout(function (){
+        console.log(value)
+    },1000)
 })
 
 watch([
