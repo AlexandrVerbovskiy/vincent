@@ -44,7 +44,7 @@ class StoreRequest extends FormRequest
             'payment' => ['required','string'],
             'payment_terms' => ['array','nullable'],
             'ETA' => ['array','nullable'],
-            'shipment_schedule' => ['string','nullable'],
+            'shipment_schedule' => ['required','string'],
             'loading_requirement' => ['required','numeric'],
             'loading_prefix' => ['string','nullable'],
             'seller_bank' => ['array'],
