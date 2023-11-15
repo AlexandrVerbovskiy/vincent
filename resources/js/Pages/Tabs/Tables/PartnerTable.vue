@@ -6,6 +6,7 @@ import CreatePartnerModal from "@/Pages/Tabs/Tables/Modal/Partner/CreatePartnerM
 import UpdatePartner from "@/Pages/Tabs/Tables/Modal/Partner/UpdatePartner.vue";
 import {provide} from "vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import OperationPartnerModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPartnerModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -87,14 +88,7 @@ provide('expectedTypes', checkbox);
         </template>
 
         <template #item-operation="item">
-<!--            <OperationModal :item="item.item">-->
-<!--                <template #update>-->
-<!--                    <UpdatePartner :item="item.item"></UpdatePartner>-->
-<!--                </template>-->
-<!--                <template #delete>-->
-<!--                    <DeleteButton :id="item.item.id"></DeleteButton>-->
-<!--                </template>-->
-<!--            </OperationModal>-->
+            <OperationPartnerModal :item="item.item"/>
         </template>
     </TableComponent>
 </template>
