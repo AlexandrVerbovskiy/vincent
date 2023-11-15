@@ -1,7 +1,7 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationModal.vue";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
 import CreatePartnerModal from "@/Pages/Tabs/Tables/Modal/Partner/CreatePartnerModal.vue";
 import UpdatePartner from "@/Pages/Tabs/Tables/Modal/Partner/UpdatePartner.vue";
 import {provide} from "vue";
@@ -87,14 +87,14 @@ provide('expectedTypes', checkbox);
         </template>
 
         <template #item-operation="item">
-            <OperationModal :item="item.item">
-                <template #update>
-                    <UpdatePartner :item="item.item"></UpdatePartner>
-                </template>
-                <template #delete>
-                    <DeleteButton :id="item.item.id"></DeleteButton>
-                </template>
-            </OperationModal>
+<!--            <OperationModal :item="item.item">-->
+<!--                <template #update>-->
+<!--                    <UpdatePartner :item="item.item"></UpdatePartner>-->
+<!--                </template>-->
+<!--                <template #delete>-->
+<!--                    <DeleteButton :id="item.item.id"></DeleteButton>-->
+<!--                </template>-->
+<!--            </OperationModal>-->
         </template>
     </TableComponent>
 </template>

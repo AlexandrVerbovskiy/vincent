@@ -2,9 +2,11 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import CreatePartyModal from "@/Pages/Tabs/Tables/Modal/Party/CreatePartyModal.vue";
-import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationModal.vue";
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
 import UpdateParty from "@/Pages/Tabs/Tables/Modal/Party/UpdateParty.vue";
 import {provide} from "vue";
+import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
+import OperationPartyModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPartyModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation"},
@@ -86,7 +88,7 @@ provide('expectedTypes', expectedTypes);
         </template>
 
         <template #item-operation="item">
-            <OperationModal :item="item.item"></OperationModal>
+            <OperationPartyModal :item="item.item"/>
         </template>
     </TableComponent>
 </template>
