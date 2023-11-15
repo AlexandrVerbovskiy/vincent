@@ -1,9 +1,9 @@
 <script setup>
-import usePrinter from "@/Components/composables/printer.js";
-import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
-import OperationDelete from "@/Pages/Form/OperationDelete.vue";
-
-const {doPrint} = usePrinter();
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
+import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import UpdateSaleOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/SaleOrder/UpdateSaleOrderModal.vue";
+import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
 
 const props = defineProps({
     item: {
@@ -13,49 +13,19 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="text-center">
-        <v-menu
-            open-on-hover
-            location="start"
-        >
-            <template v-slot:activator="{ props }">
-                <span
-                    style="font-size: 24px;"
-                    class="mdi mdi-dots-vertical hover-item"
-                    v-bind="props"
-                ></span>
-            </template>
+    <OperationModal>
+        <OperationItem title="Export">
+            <ExportPdfButton :path="'/sale-orders/export/pdf'" :item-id="item.id"/>
+        </OperationItem>
 
-            <v-list>
+        <OperationItem title="Update">
+            <UpdateSaleOrderModal :item="item"/>
+        </OperationItem>
 
-                <v-list-item>
-                    <div class="operation-item-container">
-
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Export</div>
-                            <div @click="doPrint(`/sale-orders/export/word/${item.id}`)" style="font-size: 24px"
-                                 class="mdi mdi-file-download-outline hover-item"></div>
-                        </div>
-
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Update</div>
-                            <EditSaleOrder
-                                :item="item"
-                                :button="{
-                                    headerModal:'Update Sale Order',
-                                    styles:'font-size: 24px;',
-                                    classes:'mdi mdi-text-box-edit-outline hover-item',
-                                }"
-                                :action="'update'"
-                            ></EditSaleOrder>
-                        </div>
-
-                        <OperationDelete :id="item.id"></OperationDelete>
-                    </div>
-                </v-list-item>
-            </v-list>
-        </v-menu>
-    </div>
+        <OperationItem title="Delete">
+            <DeleteButton :id="item.id"/>
+        </OperationItem>
+    </OperationModal>
 </template>
 
 <style scoped>

@@ -240,7 +240,7 @@ class PurchaseOrderController extends Controller
         return Excel::download(new PurchaseOrderExport($request->input()), $fileName);
     }
 
-    public function exportToWord(Request $request, PurchaseOrder $purchaseOrder)
+    public function exportToPdf(Request $request, PurchaseOrder $purchaseOrder)
     {
         $now = Carbon::now();
         $date = Carbon::create($purchaseOrder->contract_date);

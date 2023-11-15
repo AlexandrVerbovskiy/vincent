@@ -228,7 +228,7 @@ class SaleOrderController extends Controller
         return Excel::download(new SaleOrderExport($request->input()), $fileName);
     }
 
-    public function exportToWord(Request $request, SaleOrder $saleOrder)
+    public function exportToPdf(Request $request, SaleOrder $saleOrder)
     {
         $now = Carbon::now();
         $date = Carbon::create($saleOrder->created_at);

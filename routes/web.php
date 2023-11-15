@@ -129,7 +129,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/sale-orders', [SaleOrderController::class, 'store'])->name('sale.order.store');
     Route::delete('/sale-orders/{saleOrder}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
     Route::post('/sale-orders/update/{saleOrder}', [SaleOrderController::class, 'update'])->name('sale.order.update');
-    Route::get('/sale-orders/export/word/{saleOrder}', [SaleOrderController::class, 'exportToWord'])->name('sale.order.export.word');
+    Route::get('/sale-orders/export/pdf/{saleOrder}', [SaleOrderController::class, 'exportToPdf'])->name('sale.order.export.pdf');
 
     // purchase order
     Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.order.index');
@@ -137,7 +137,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/purchase-orders', [PurchaseOrderController::class, 'store'])->name('purchase.order.store');
     Route::delete('/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'delete'])->name('purchase.order.delete');
     Route::post('/purchase-orders/update/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('purchase.order.update');
-    Route::get('/purchase-orders/export/word/{purchaseOrder}', [PurchaseOrderController::class, 'exportToWord'])->name('purchase.order.export.word');
+    Route::get('/purchase-orders/export/pdf/{purchaseOrder}', [PurchaseOrderController::class, 'exportToPdf'])->name('purchase.order.export.pdf');
 
     // shipment
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipment.index');

@@ -1,11 +1,10 @@
 <script setup>
 import UpdatePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/UpdatePurchaseOrderModal.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
-import usePrinter from "@/Components/composables/printer.js";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import OperationDelete from "@/Pages/Form/OperationDelete.vue";
-
-const {doPrint} = usePrinter();
+import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
+import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
+import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
 
 const props = defineProps({
     item: {
@@ -16,45 +15,23 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="text-center">
-        <v-menu
-            open-on-hover
-            location="start"
-        >
-            <template v-slot:activator="{ props }">
-                <span
-                    style="font-size: 24px;"
-                    class="mdi mdi-dots-vertical hover-item"
-                    v-bind="props"
-                ></span>
-            </template>
+    <OperationModal>
+        <OperationItem title="Attachments" v-if="item.attachments.length > 0">
+            <AttachmentsModal :attachments="item.attachments"/>
+        </OperationItem>
 
-            <v-list>
+        <OperationItem title="Export">
+            <ExportPdfButton :path="'/purchase-orders/export/pdf'" :item-id="item.id"/>
+        </OperationItem>
 
-                <v-list-item>
-                    <div class="operation-item-container">
+        <OperationItem title="Update">
+            <UpdatePurchaseOrderModal :item="item"/>
+        </OperationItem>
 
-                        <div class="operation-item" v-if="item.attachments.length > 0">
-                            <div style="margin-right: 11px;">Attachments</div>
-                            <AttachmentsModal :attachments="item.attachments"></AttachmentsModal>
-                        </div>
-
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Export</div>
-                            <div @click="doPrint(`/purchase-orders/export/word/${item.id}`)" style="font-size: 24px" class="mdi mdi-file-download-outline hover-item"></div>
-                        </div>
-
-                        <div class="operation-item">
-                            <div style="margin-right: 11px;">Update</div>
-                            <UpdatePurchaseOrderModal :item="item"/>
-                        </div>
-
-                        <OperationDelete :id="item.id"></OperationDelete>
-                    </div>
-                </v-list-item>
-            </v-list>
-        </v-menu>
-    </div>
+        <OperationItem title="Delete">
+            <DeleteButton :id="item.id"/>
+        </OperationItem>
+    </OperationModal>
 </template>
 
 <style scoped>

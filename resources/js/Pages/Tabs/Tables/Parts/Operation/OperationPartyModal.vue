@@ -1,7 +1,6 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
-import UpdateProduct from "@/Pages/Tabs/Tables/Modal/Product/UpdateProduct.vue";
 import AttachmentsModal from "@/Pages/Tabs/Tables/Parts/AttachmentsModal.vue";
 import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
 import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
