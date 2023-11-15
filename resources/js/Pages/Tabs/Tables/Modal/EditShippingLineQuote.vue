@@ -250,12 +250,6 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-watch(() => form.sea,(value)=>{
-    setTimeout(function (){
-        console.log(value)
-    },1000)
-})
-
 watch([
     () => form.sea,
     () => form.bunker,

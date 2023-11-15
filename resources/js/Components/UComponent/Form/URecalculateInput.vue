@@ -36,6 +36,14 @@ const currency = ref({
 
 const recalculateInput = () => {
     if (value.value && currency.value) {
+        console.log(typeof currency.value.rate)
+        console.log(typeof defaultCurrency.value.rate)
+        console.log(typeof value.value)
+
+        console.log(currency.value.rate)
+        console.log(defaultCurrency.value.rate)
+        console.log(value.value)
+
         let usdTotal = value.value / currency.value.rate;
 
         let total = usdTotal * defaultCurrency.value.rate;
