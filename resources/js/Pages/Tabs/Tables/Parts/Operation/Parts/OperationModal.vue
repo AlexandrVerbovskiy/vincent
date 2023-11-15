@@ -20,6 +20,38 @@
                 <v-list-item>
                     <div class="operation-item-container">
                         <slot></slot>
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Other Information</div>-->
+<!--                            <InfoModal :text="item.other_information"/>-->
+<!--                        </div>-->
+
+<!--                        <div v-if="item.note" class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Internal Notes</div>-->
+<!--                            <NoteModal-->
+<!--                                :note="item.note"-->
+<!--                                :attachments="item.attachments"-->
+<!--                            />-->
+<!--                        </div>-->
+
+<!--                        <div class="operation-item" v-if="item.attachments.length > 0">-->
+<!--                            <div style="margin-right: 11px;">Attachments</div>-->
+<!--                            <AttachmentsModal :attachments="item.attachments"></AttachmentsModal>-->
+<!--                        </div>-->
+
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Update</div>-->
+<!--                            <slot name="update">-->
+<!--                                <UpdateParty :item="item"></UpdateParty>-->
+<!--                            </slot>-->
+<!--                        </div>-->
+
+<!--                        <div class="operation-item">-->
+<!--                            <div style="margin-right: 11px;">Delete</div>-->
+<!--                            <slot name="delete">-->
+<!--                                <DeleteButton :id="item.id"></DeleteButton>-->
+<!--                            </slot>-->
+<!--                        </div>-->
+
                     </div>
                 </v-list-item>
             </v-list>
