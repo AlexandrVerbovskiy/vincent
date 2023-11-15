@@ -3,7 +3,7 @@ import ProfileDropDown from "@/Pages/Navigation/Header/ProfileDropDown.vue";
 import BrandLink from "@/Components/Nifty/Links/BrandLink.vue";
 import HeaderNavLink from "@/Components/Nifty/Links/HeaderNavLink.vue";
 import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
-import {Head, Link} from '@inertiajs/vue3';
+import {Link} from '@inertiajs/vue3';
 import AdminNavigationMenu from "@/Pages/Navigation/AdminNavigationMenu.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 

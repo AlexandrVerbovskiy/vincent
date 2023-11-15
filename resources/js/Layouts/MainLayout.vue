@@ -145,7 +145,7 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
         </div>
     </div>
 
-<!--    <NiftyJsComponent></NiftyJsComponent>-->
+    <NiftyJsComponent></NiftyJsComponent>
 </template>
 
 <style scoped>
