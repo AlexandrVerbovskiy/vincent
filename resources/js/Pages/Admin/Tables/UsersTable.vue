@@ -6,7 +6,7 @@ import CreateNewUserModal from "@/Pages/Admin/Modal/CreateNewUserModal.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
 import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
-import {ref, provide} from "vue";
+import {ref, provide, watch} from "vue";
 import UpdateUserModal from "@/Pages/Admin/Modal/UpdateUserModal.vue";
 
 const props = defineProps({
@@ -49,12 +49,15 @@ const customTableSlots = [
 ];
 
 const itemsSelected = ref([]);
+const clearSelectedItems = ref(false);
 
-function handleItemsSelectedChange(newValue) {
-    itemsSelected.value = newValue;
+const handleSendMails = (condition) => {
+    if (condition) {
+        clearSelectedItems.value = true;
+    }
 }
 
-provide('routes',routes)
+provide('routes', routes)
 </script>
 
 <template>
@@ -66,15 +69,20 @@ provide('routes',routes)
             :headers="headers"
             :custom-slots="customTableSlots"
             :search-items="searchItems"
-            :onItemsSelectedChange="handleItemsSelectedChange"
+            v-model:selected-items="itemsSelected"
+            v-model:clear-selected-items="clearSelectedItems"
         >
             <template #header-table>
-                <SendMailsButton :selected-users="itemsSelected"></SendMailsButton>
+                <SendMailsButton
+                    @send-mails="handleSendMails"
+                    :selected-users="itemsSelected"
+                />
+
                 <CreateNewUserModal :roles="roles"/>
             </template>
 
             <template #item-approved="item">
-                <ApproveButton :item="item.item"></ApproveButton>
+                <ApproveButton :item="item.item"/>
             </template>
 
             <template #item-operation="item">

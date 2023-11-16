@@ -9,13 +9,23 @@ import useTypes from "@/Components/composables/types.js";
 const routes = inject('routes');
 const {types, getTypes} = useTypes();
 
+const emits = defineEmits([
+    'update:selectedItems',
+    'update:clearSelectedItems'
+])
+
 const props = defineProps({
+    clearSelectedItems: {
+        type: Boolean,
+        default: false,
+    },
+    selectedItems: {
+        type: Array,
+        default: [],
+    },
     multiselect: {
         type: Boolean,
         default: true,
-    },
-    onItemsSelectedChange: {
-        type: Function,
     },
     tableTitle: {
         type: String,
@@ -30,14 +40,11 @@ const props = defineProps({
         required: true,
     },
     filters: {
-        type: [ Object, null ],
+        type: [Object, null],
         default: {},
     },
     customSlots: {
         type: Array,
-    },
-    updateFromServer: {
-        type: Function,
     },
     checkbox: Boolean,
     expectedTypes: Array,
@@ -140,7 +147,7 @@ watch(checkBoxes, (newValue) => {
 });
 
 // watcher for search value
-watch(searchValue,() => {
+watch(searchValue, () => {
     if (timer.value) {
         clearTimeout(timer.value)
     }
@@ -163,10 +170,10 @@ watch(serverOptions, (value) => {
     if (sortByValue) {
         serverOptions.value.sortBy = sortByValue;
         serverOptions.value.sortType = value.sortType;
-    } else if (value.sortBy && value.sortType){
-        serverOptions.value.sortBy = value.sortBy ;
+    } else if (value.sortBy && value.sortType) {
+        serverOptions.value.sortBy = value.sortBy;
         serverOptions.value.sortType = value.sortType;
-    }else {
+    } else {
         serverOptions.value.sortBy = 'id';
         serverOptions.value.sortType = 'desc';
     }
@@ -176,13 +183,19 @@ watch(serverOptions, (value) => {
 
 // watcher for select item (if set multiselect)
 watch(itemsSelected, (value) => {
-    if (props.onItemsSelectedChange) {
-        props.onItemsSelectedChange(value);
-    }
+    emits('update:selectedItems', value)
 }, {immediate: true});
 
+// clear selected items by props
+watch(() => props.clearSelectedItems, (condition) => {
+    if (condition) {
+        itemsSelected.value = [];
+        emits('update:clearSelectedItems', false)
+    }
+});
+
+// initial load
 onMounted(() => {
-    // initial load
     loadFromServer();
     getTypes(props.expectedTypes);
 })
@@ -220,7 +233,7 @@ provide('updateHeaders', updateHeaders);
                     hide-details
                 >
                     <template v-slot:label>
-                        <span style="color: black">{{type.title}}</span>
+                        <span style="color: black">{{ type.title }}</span>
                     </template>
                 </v-checkbox>
             </div>

@@ -1,7 +1,10 @@
 <script setup>
 import {useForm} from "@inertiajs/vue3";
 import {inject} from "vue";
-const clearSelectedItems = inject("clearSelectedItems");
+
+const emits = defineEmits([
+    'sendMails'
+])
 
 const props = defineProps({
     selectedUsers: {
@@ -18,7 +21,7 @@ const sendMails = () => {
 
     form.post(route('mail.users.invitation'), {
         onSuccess: () => {
-            clearSelectedItems();
+            emits('sendMails', true)
         },
     });
 };
