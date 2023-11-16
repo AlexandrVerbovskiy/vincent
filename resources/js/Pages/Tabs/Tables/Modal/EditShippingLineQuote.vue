@@ -83,14 +83,7 @@ const form = useForm({
     container_type: '',
     currency: null,
     amount: '',
-    shipping_company: {
-        id: '',
-        code: '',
-        name: '',
-        email: '',
-        phone: '',
-        description: '',
-    },
+    shipping_company: {},
     charge_unit: null,
 
     sea: null,
@@ -156,7 +149,6 @@ const open = () => {
 }
 
 const close = () => {
-    console.log('click')
     form.errors = '';
     form.reset();
     dialog.value = false
@@ -212,30 +204,17 @@ const prepareForm = () => {
 
         // Shipping Line CMP
         if (props.item.shipping_company) {
+            form.shipping_company.id = props.item.shipping_company.id;
             form.shipping_company.code = props.item.shipping_company.code;
-            shippingCompany.value = props.item.shipping_company;
+            form.shipping_company.name = props.item.shipping_company.name;
             form.shipping_company.email = props.item.shipping_company.email;
-            form.shipping_company.phone = props.item.shipping_company.phone;
             form.shipping_company.description = props.item.shipping_company.description;
         }
     }
 }
 
-watch(shippingCompany, (value) => {
-    if (typeof value === 'object') {
-        if (value === null) {
-            form.shipping_company = {
-                id: '',
-                code: '',
-                name: '',
-                email: '',
-                phone: '',
-                description: '',
-            }
-        } else {
-            form.shipping_company = value;
-        }
-    } else {
+watch(() => form.shipping_company, (value) => {
+    if (typeof value === 'string'){
         form.shipping_company = {
             id: '',
             code: '',
@@ -245,7 +224,7 @@ watch(shippingCompany, (value) => {
             description: '',
         }
     }
-})
+});
 
 watch(rateStartDate, (value) => {
     form.rate_end_date = value;
@@ -305,7 +284,7 @@ watch([
                         <!-- Shipping Line Name -->
                         <UCombobox
                             class="col-sm-6"
-                            v-model="shippingCompany"
+                            v-model="form.shipping_company"
                             :items="models.shipping_companies"
                             :error="form.errors['shipping_company.name']"
                             return-object
@@ -789,7 +768,9 @@ watch([
                             v-model="form.overall_freight_rate"
                             :error="form.errors.overall_freight_rate"
                         >
-                            {{  form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate' }}
+                            {{
+                                form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'
+                            }}
                         </UInput>
                     </div>
                 </v-card-text>
