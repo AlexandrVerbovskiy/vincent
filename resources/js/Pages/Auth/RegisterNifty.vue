@@ -3,6 +3,8 @@ import InputError from '@/Components/other/InputError.vue';
 import {Head, Link, router, useForm, usePage} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
 import {onMounted} from "vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 
 defineProps({
     status: {
@@ -60,42 +62,64 @@ onMounted(() => {
                 </div>
 
                 <form @submit.prevent="submit">
-                    <div class="w-md-400px d-inline-flex row g-3 mb-4">
-                        <div class="col-sm-6">
-                            <input v-model="form.first_name" type="text" class="form-control" placeholder="First name"
-                                   aria-label="First name" autofocus="">
-                            <InputError class="mt-2" :message="form.errors.first_name"/>
-                        </div>
-                        <div class="col-sm-6">
-                            <input v-model="form.last_name" type="text" class="form-control" placeholder="Last name"
-                                   aria-label="Last name">
-                            <InputError class="mt-2" :message="form.errors.last_name"/>
-                        </div>
-                        <div class="col-12">
-                            <input v-model="form.email" type="email" class="form-control" placeholder="Email"
-                                   aria-label="Email">
-                            <InputError class="mt-2" :message="form.errors.email"/>
-                        </div>
-                        <div class="col-sm-6">
-                            <input v-model="form.password" type="password" class="form-control" placeholder="Password"
-                                   aria-label="Password">
-                            <InputError class="mt-2" :message="form.errors.password"/>
-                        </div>
-                        <div class="col-sm-6">
-                            <input v-model="form.password_confirmation" type="password" class="form-control"
-                                   placeholder="Confirm Password" aria-label="Confirm Password">
-                            <InputError class="mt-2" :message="form.errors.password_confirmation"/>
-                        </div>
+                    <div class="d-inline-flex row g-3 mb-4 mt-4" style="color: #373c43;">
+                        <!--  First Name -->
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.first_name"
+                            :error="form.errors.first_name"
+                        >
+                            First Name
+                        </UInput>
 
-                        <div class="col-sm-12">
-                            <div class="form-floating mb-3">
-                                <select v-model="form.role_id" class="form-select" id="floatingSelect" aria-label="Floating label select example">
-                                    <!--                                <option value="" selected > none </option>-->
-                                    <option v-for="role in roles" :value="role.id" >{{ role.title }}</option>
-                                </select>
-                                <label for="floatingSelect">Choose your role</label>
-                            </div>
-                        </div>
+                        <!--  First Name -->
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.last_name"
+                            :error="form.errors.last_name"
+                        >
+                            Last Name
+                        </UInput>
+
+                        <!--  Email -->
+                        <UInput
+                            class="col-sm-12"
+                            type="email"
+                            v-model="form.email"
+                            :error="form.errors.email"
+                        >
+                            Email
+                        </UInput>
+
+                        <!--  Password -->
+                        <UInput
+                            class="col-sm-12"
+                            type="password"
+                            v-model="form.password"
+                            :error="form.errors.password"
+                        >
+                            Password
+                        </UInput>
+
+                        <!--  Email -->
+                        <UInput
+                            class="col-sm-12"
+                            type="password"
+                            v-model="form.password_confirmation"
+                            :error="form.errors.password_confirmation"
+                        >
+                            Confirm Password
+                        </UInput>
+
+                        <!--  Choose your role -->
+                        <UAutocomplete
+                            :items="roles"
+                            item-title="title"
+                            item-value="id"
+                            v-model="form.role_id"
+                        >
+                            Choose your role
+                        </UAutocomplete>
                     </div>
 
                     <div class="d-grid mt-5">
@@ -104,8 +128,8 @@ onMounted(() => {
                         </button>
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        Already have an account ?
+                    <div class="d-flex justify-content-between mt-10">
+                        <h5 class="m-0">Already have an account ?</h5>
 
                         <Link :href="route('login')"> Sign In</Link>
                     </div>
