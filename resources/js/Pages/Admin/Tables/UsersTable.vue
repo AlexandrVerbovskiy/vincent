@@ -39,6 +39,7 @@ const searchItems = [
 
 const routes = {
     get: 'users.get',
+    delete: 'user.delete',
     export: '/user/export/excel',
 };
 
@@ -77,11 +78,12 @@ provide('routes',routes)
             </template>
 
             <template #item-operation="item">
-                <UpdateUserModal :roles="roles" :item="item.item"> </UpdateUserModal>
-                <DeleteButton
-                    :path="`user.delete`"
-                    :id="item.item.id"
-                ></DeleteButton>
+                <UpdateUserModal
+                    :roles="roles"
+                    :item="item.item"
+                />
+
+                <DeleteButton :id="item.item.id"/>
             </template>
         </TableComponent>
     </AdminLayout>
