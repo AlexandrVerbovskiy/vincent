@@ -88,15 +88,13 @@ class Partner extends Model
             }
 
             if (!empty($options['checkBoxes'])) {
-                foreach ($options['checkBoxes'] as $value) {
-                    $query->orWhere("types.title",'LIKE',"%$value%");
-                }
+                $query->where(function ($query) use ($options) {
+                    $query->whereIn("types.title", $options['checkBoxes']);
+                });
             }
         }else{
             if (!empty($options['checkBoxes'])) {
-                foreach ($options['checkBoxes'] as $value) {
-                    $query->orWhere("types.title",'LIKE',"%$value%");
-                }
+                $query->whereIn("types.title", $options['checkBoxes']);
             }
         }
 

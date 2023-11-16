@@ -92,9 +92,7 @@ class Party extends Model
             }
         }else{
             if (!empty($options['checkBoxes'])) {
-                foreach ($options['checkBoxes'] as $value) {
-                    $query->orWhere("types.title",'LIKE',"%$value%");
-                }
+                $query->whereIn("types.title", $options['checkBoxes']);
             }
         }
 
