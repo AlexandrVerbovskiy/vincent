@@ -15,6 +15,22 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
 use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
+use App\Models\Rates\Bunker;
+use App\Models\Rates\CargoReleaseFee;
+use App\Models\Rates\CarrierSecurityFee;
+use App\Models\Rates\CleaningChargeDestination;
+use App\Models\Rates\CustomsDocFeeDestination;
+use App\Models\Rates\DestinationDocFee;
+use App\Models\Rates\DestinationLandFreight;
+use App\Models\Rates\DestinationThc;
+use App\Models\Rates\DocumentFee;
+use App\Models\Rates\EmsScc;
+use App\Models\Rates\EquipmentMaintenanceFee;
+use App\Models\Rates\LocalSupplementaryChargeDest;
+use App\Models\Rates\Othc;
+use App\Models\Rates\Sea;
+use App\Models\Rates\SealingChargeDestination;
+use App\Models\Rates\TaxImport;
 use App\Models\ShippingCompany;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -55,20 +71,50 @@ class ShippingLineQuoteController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $data = $request->validated();
+        DB::transaction(function () use ($request) {
+            ShippingLineQuote::create([
+                'shipping_company_id' => ShippingCompany::updateOrCreate([
+                    'name' => $request->validated('shipping_company.name'),
+                ], $request->validated(['shipping_company']))->id,
 
-        DB::transaction(function () use ($request, $data) {
-            $data['shipping_company_id'] = ShippingCompany::updateOrCreate([
-                'name' => $request->validated('shipping_company.name'),
-            ],$request->validated(['shipping_company']))->id;
+                'rate_start_date' => $request->validated('rate_start_date'),
+                'rate_end_date' => $request->validated('rate_end_date'),
+                'quote_contract_reference' => $request->validated('quote_contract_reference'),
+                'routing_party' => $request->validated('routing_party'),
+                'origin_country' => $request->validated('origin_country'),
+                'load_port_code' => $request->validated('load_port_code'),
+                'load_port_name' => $request->validated('load_port_name'),
+                'transshipment_port_code' => $request->validated('transshipment_port_code'),
+                'transshipment_port_name' => $request->validated('transshipment_port_name'),
+                'destination_port_code' => $request->validated('destination_port_code'),
+                'destination_port_name' => $request->validated('destination_port_name'),
+                'destination_country' => $request->validated('destination_country'),
+                'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
+                'commodity' => $request->validated('commodity'),
+                'container_size' => $request->validated('container_size'),
+                'container_type' => $request->validated('container_type'),
 
-            $data['currency_id'] = $request->validated('currency.id');
+                'currency_id' => $request->validated('currency.id'),
 
-            $data['charge_unit_id'] = $request->validated('charge_unit') ?
-                ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
-                null;
+                'sea_id' => Sea::createOrUpdateAndGetId($request),
+                'bunker_id' => Bunker::createOrUpdateAndGetId($request),
+                'othc_id' => Othc::createOrUpdateAndGetId($request),
+                'carrier_security_fee_id' => CarrierSecurityFee::createOrUpdateAndGetId($request),
+                'ems_scc_id' => EmsScc::createOrUpdateAndGetId($request),
+                'destination_land_freight_id' => DestinationLandFreight::createOrUpdateAndGetId($request),
+                'document_fee_id' => DocumentFee::createOrUpdateAndGetId($request),
+                'destination_thc_id' => DestinationThc::createOrUpdateAndGetId($request),
+                'destination_doc_fee_id' => DestinationDocFee::createOrUpdateAndGetId($request),
+                'equipment_maintenance_fee_id' => EquipmentMaintenanceFee::createOrUpdateAndGetId($request),
+                'cleaning_charge_destination_id' => CleaningChargeDestination::createOrUpdateAndGetId($request),
+                'customs_doc_fee_destination_id' => CustomsDocFeeDestination::createOrUpdateAndGetId($request),
+                'local_supplementary_charge_dest_id' => LocalSupplementaryChargeDest::createOrUpdateAndGetId($request),
+                'cargo_release_fee_id' => CargoReleaseFee::createOrUpdateAndGetId($request),
+                'sealing_charge_destination_id' => SealingChargeDestination::createOrUpdateAndGetId($request),
+                'tax_import_id' => TaxImport::createOrUpdateAndGetId($request),
 
-            ShippingLineQuote::create($data);
+                'overall_freight_rate' => $request->validated('overall_freight_rate'),
+            ]);
         });
 
         return redirect()->back()->with('message', __('shippingLine.created'));
@@ -95,21 +141,50 @@ class ShippingLineQuoteController extends Controller
      */
     public function update(UpdateRequest $request, ShippingLineQuote $shippingLine,)
     {
-        $data = $request->validated();
+        DB::transaction(function () use ($shippingLine, $request) {
+            $shippingLine->update([
+                'shipping_company_id' => ShippingCompany::updateOrCreate([
+                    'name' => $request->validated('shipping_company.name'),
+                ], $request->validated(['shipping_company']))->id,
 
-        DB::transaction(function () use ($shippingLine, $data, $request) {
-            $data['shipping_company_id'] = ShippingCompany::updateOrCreate([
-                'id' => $request->validated('shipping_company.id'),
-                'name' => $request->validated('shipping_company.name'),
-            ],$request->validated(['shipping_company']))->id;
+                'rate_start_date' => $request->validated('rate_start_date'),
+                'rate_end_date' => $request->validated('rate_end_date'),
+                'quote_contract_reference' => $request->validated('quote_contract_reference'),
+                'routing_party' => $request->validated('routing_party'),
+                'origin_country' => $request->validated('origin_country'),
+                'load_port_code' => $request->validated('load_port_code'),
+                'load_port_name' => $request->validated('load_port_name'),
+                'transshipment_port_code' => $request->validated('transshipment_port_code'),
+                'transshipment_port_name' => $request->validated('transshipment_port_name'),
+                'destination_port_code' => $request->validated('destination_port_code'),
+                'destination_port_name' => $request->validated('destination_port_name'),
+                'destination_country' => $request->validated('destination_country'),
+                'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
+                'commodity' => $request->validated('commodity'),
+                'container_size' => $request->validated('container_size'),
+                'container_type' => $request->validated('container_type'),
 
-            $data['currency_id'] = $request->validated('currency.id');
+                'currency_id' => $request->validated('currency.id'),
 
-            $data['charge_unit_id'] = $request->validated('charge_unit') ?
-                ChargeUnit::firstOrCreate(['name' => $request->validated('charge_unit')])->id :
-                null;
+                'sea_id' => Sea::createOrUpdateAndGetId($request),
+                'bunker_id' => Bunker::createOrUpdateAndGetId($request),
+                'othc_id' => Othc::createOrUpdateAndGetId($request),
+                'carrier_security_fee_id' => CarrierSecurityFee::createOrUpdateAndGetId($request),
+                'ems_scc_id' => EmsScc::createOrUpdateAndGetId($request),
+                'destination_land_freight_id' => DestinationLandFreight::createOrUpdateAndGetId($request),
+                'document_fee_id' => DocumentFee::createOrUpdateAndGetId($request),
+                'destination_thc_id' => DestinationThc::createOrUpdateAndGetId($request),
+                'destination_doc_fee_id' => DestinationDocFee::createOrUpdateAndGetId($request),
+                'equipment_maintenance_fee_id' => EquipmentMaintenanceFee::createOrUpdateAndGetId($request),
+                'cleaning_charge_destination_id' => CleaningChargeDestination::createOrUpdateAndGetId($request),
+                'customs_doc_fee_destination_id' => CustomsDocFeeDestination::createOrUpdateAndGetId($request),
+                'local_supplementary_charge_dest_id' => LocalSupplementaryChargeDest::createOrUpdateAndGetId($request),
+                'cargo_release_fee_id' => CargoReleaseFee::createOrUpdateAndGetId($request),
+                'sealing_charge_destination_id' => SealingChargeDestination::createOrUpdateAndGetId($request),
+                'tax_import_id' => TaxImport::createOrUpdateAndGetId($request),
 
-            $shippingLine->update($data);
+                'overall_freight_rate' => $request->validated('overall_freight_rate'),
+            ]);
         });
 
         return redirect()->back()->with('message', __('shippingLine.updated'));
@@ -136,7 +211,7 @@ class ShippingLineQuoteController extends Controller
     {
         $offset = $request->validated('header_offset');
         $file = $request->file('file')[0]->getRealPath();
-        $defaultCurrency = Currency::where('code',$request->validated('default_currency'))->first();
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
 
         $data = PrepareSheetToImportAction::run($file, $offset);
 

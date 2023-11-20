@@ -34,25 +34,23 @@ const headers = [
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email', width: 150},
     {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone',width: 150},
 
-    {text: "SEA", value: "sea", sortable: true, width: 75 },
-    {text: "Bunker", value: "bunker", sortable: true, width: 75 },
-    {text: "OTHC", value: "othc", sortable: true, width: 75 },
-    {text: "Carrier Security Fee", value: "carrier_security_fee", sortable: true, width: 75 },
-    {text: "EMS/SCC", value: "ems_scc", sortable: true, width: 75 },
-    {text: "Destination Land Freight", value: "destination_land_freight", sortable: true, width: 75 },
-    {text: "Document Fee", value: "document_fee", sortable: true, width: 75 },
-    {text: "Destination THC", value: "destination_thc", sortable: true, width: 75 },
-    {text: "Destination Doc Fee", value: "destination_doc_fee", sortable: true, width: 75 },
-    {text: "Equipment Maintenance Fee", value: "equipment_maintenance_fee", sortable: true, width: 75 },
-    {text: "Cleaning Charge Destination", value: "cleaning_charge_destination", sortable: true, width: 75 },
-    {text: "Customs Doc Fee Destination", value: "customs_doc_fee_destination", sortable: true, width: 75 },
-    {text: "Local Supplementary Charge Dest", value: "local_supplementary_charge_dest", sortable: true, width: 75 },
-    {text: "Cargo Release Fee", value: "cargo_release_fee", sortable: true, width: 75 },
-    {text: "Sealing Charge Destination", value: "sealing_charge_destination", sortable: true, width: 75 },
-    {text: "Tax Import", value: "tax_import", sortable: true, width: 75 },
+    // {text: "SEA", value: "sea.value", sortable: true, width: 75 },
+    // {text: "Bunker", value: "bunker.value", sortable: true, width: 75 },
+    // {text: "OTHC", value: "othc.value", sortable: true, width: 75 },
+    // {text: "Carrier Security Fee", value: "carrier_security_fee.value", sortable: true, width: 75 },
+    // {text: "EMS/SCC", value: "ems_scc.value", sortable: true, width: 75 },
+    // {text: "Destination Land Freight", value: "destination_land_freight.value", sortable: true, width: 75 },
+    // {text: "Document Fee", value: "document_fee.value", sortable: true, width: 75 },
+    // {text: "Destination THC", value: "destination_thc.value", sortable: true, width: 75 },
+    // {text: "Destination Doc Fee", value: "destination_doc_fee.value", sortable: true, width: 75 },
+    // {text: "Equipment Maintenance Fee", value: "equipment_maintenance_fee.value", sortable: true, width: 75 },
+    // {text: "Cleaning Charge Destination", value: "cleaning_charge_destination.value", sortable: true, width: 75 },
+    // {text: "Customs Doc Fee Destination", value: "customs_doc_fee_destination.value", sortable: true, width: 75 },
+    // {text: "Local Supplementary Charge Dest", value: "local_supplementary_charge_dest.value", sortable: true, width: 75 },
+    // {text: "Cargo Release Fee", value: "cargo_release_fee.value", sortable: true, width: 75 },
+    // {text: "Sealing Charge Destination", value: "sealing_charge_destination.value", sortable: true, width: 75 },
+    // {text: "Tax Import", value: "tax_import.value", sortable: true, width: 75 },
 
-    {text: "Charge Unit", value: "charge_unit.name", sortable: true,sortBy: 'charge_units.name' ,width: 150},
-    {text: "Amount", value: "amount", sortable: true, width: 150},
     {text: "Description", value: 'description'},
 ];
 
@@ -79,10 +77,7 @@ const searchItems = [
     {name: "Container Type", value: 'container_type'},
 
     {name: 'Rate Types', value: 'rate_types'},
-    {name: 'Per Container Shipment', value: 'per_container_shipment'},
     {name: 'Currency', value: 'currency.code'},
-    {name: 'Amount', value: 'amount'},
-    {name: 'Charge Unit', value: 'chargeUnit.name'},
 ];
 
 const routes = {

@@ -1,5 +1,5 @@
 <script setup>
-import {computed, inject, ref, watch, watchEffect} from 'vue';
+import {computed, inject, ref, watch} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 
@@ -82,9 +82,9 @@ const form = useForm({
     container_size: '',
     container_type: '',
     currency: null,
-    amount: '',
-    shipping_company: {},
-    charge_unit: null,
+    shipping_company: {
+        name: '',
+    },
 
     sea: null,
     bunker: null,
@@ -102,6 +102,7 @@ const form = useForm({
     cargo_release_fee: null,
     sealing_charge_destination: null,
     tax_import: null,
+
     overall_freight_rate: null
 });
 
@@ -172,34 +173,77 @@ const prepareForm = () => {
         form.container_size = props.item.container_size;
         form.container_type = props.item.container_type;
         form.rate_types = props.item.rate_types;
-        form.amount = props.item.amount;
 
-        form.sea = props.item.sea;
-        form.bunker = props.item.bunker;
-        form.othc = props.item.othc;
-        form.carrier_security_fee = props.item.carrier_security_fee;
-        form.ems_scc = props.item.ems_scc;
-        form.destination_land_freight = props.item.destination_land_freight;
-        form.document_fee = props.item.document_fee;
-        form.destination_thc = props.item.destination_thc;
-        form.destination_doc_fee = props.item.destination_doc_fee;
-        form.equipment_maintenance_fee = props.item.equipment_maintenance_fee;
-        form.cleaning_charge_destination = props.item.cleaning_charge_destination;
-        form.customs_doc_fee_destination = props.item.customs_doc_fee_destination;
-        form.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
-        form.cargo_release_fee = props.item.cargo_release_fee;
-        form.sealing_charge_destination = props.item.sealing_charge_destination;
-        form.tax_import = props.item.tax_import;
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.commodity = props.item.commodity;
 
-        if (props.item.currency) {
-            form.currency = props.item.currency;
+        if (props.item.sea) {
+            form.sea = props.item.sea;
         }
 
-        if (props.item.charge_unit) {
-            form.charge_unit = props.item.charge_unit.name;
+        if (props.item.bunker) {
+            form.bunker = props.item.bunker;
+        }
+
+        if (props.item.othc) {
+            form.othc = props.item.othc;
+        }
+
+        if (props.item.carrier_security_fee) {
+            form.carrier_security_fee = props.item.carrier_security_fee;
+        }
+
+        if (props.item.ems_scc) {
+            form.ems_scc = props.item.ems_scc;
+        }
+
+        if (props.item.destination_land_freight) {
+            form.destination_land_freight = props.item.destination_land_freight;
+        }
+
+        if (props.item.document_fee) {
+            form.document_fee = props.item.document_fee;
+        }
+
+        if (props.item.destination_thc) {
+            form.destination_thc = props.item.destination_thc;
+        }
+
+        if (props.item.destination_doc_fee) {
+            form.destination_doc_fee = props.item.destination_doc_fee;
+        }
+
+        if (props.item.equipment_maintenance_fee) {
+            form.equipment_maintenance_fee = props.item.equipment_maintenance_fee;
+        }
+
+        if (props.item.cleaning_charge_destination) {
+            form.cleaning_charge_destination = props.item.cleaning_charge_destination;
+        }
+
+        if (props.item.customs_doc_fee_destination) {
+            form.customs_doc_fee_destination = props.item.customs_doc_fee_destination;
+        }
+
+        if (props.item.local_supplementary_charge_dest) {
+            form.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
+        }
+
+        if (props.item.cargo_release_fee) {
+            form.cargo_release_fee = props.item.cargo_release_fee;
+        }
+
+        if (props.item.sealing_charge_destination) {
+            form.sealing_charge_destination = props.item.sealing_charge_destination;
+        }
+
+        if (props.item.tax_import) {
+            form.tax_import = props.item.tax_import;
+        }
+
+        if (props.item.currency) {
+            form.currency = props.item.currency;
         }
 
         // Shipping Line CMP
@@ -214,11 +258,20 @@ const prepareForm = () => {
 }
 
 watch(() => form.shipping_company, (value) => {
-    if (typeof value === 'string'){
+    if (typeof value === 'string') {
         form.shipping_company = {
             id: '',
             code: '',
             name: value,
+            email: '',
+            phone: '',
+            description: '',
+        }
+    } else if (value === null) {
+        form.shipping_company = {
+            id: '',
+            code: '',
+            name: '',
             email: '',
             phone: '',
             description: '',
@@ -230,14 +283,14 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-watch([
-    () => form.sea,
-    () => form.bunker,
-    () => form.document_fee,
-    () => form.equipment_maintenance_fee,
-], (value) => {
-    form.overall_freight_rate = value.reduce((acc, value) => acc + (value || 0), 0).toFixed(2);
-})
+// watch([
+//     () => form.sea,
+//     () => form.bunker,
+//     () => form.document_fee,
+//     () => form.equipment_maintenance_fee,
+// ], (value) => {
+//     form.overall_freight_rate = value.reduce((acc, value) => acc + (value || 0), 0).toFixed(2);
+// })
 </script>
 
 <template>
@@ -554,41 +607,16 @@ watch([
                             Balance Currency
                         </UAutocomplete>
 
-                        <!-- Amount -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Amount</label>
-                            <input
-                                v-model="form.amount"
-                                type="number"
-                                step="1"
-                                class="form-control"
-                                placeholder="Amount"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.amount"
-                            />
-                        </div>
-
-                        <!-- Charge Unit -->
-                        <UCombobox
-                            class="col-sm-6"
-                            v-model="form.charge_unit"
-                            :items="models.charge_units"
-                            :error="form.errors.charge_unit"
-                        >
-                            Charge Unit
-                        </UCombobox>
-
                         <hr>
                         <h3>Rate types</h3>
 
 
                         <!-- SEA -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.sea"
                             :error="form.errors.sea"
                         >
@@ -597,9 +625,10 @@ watch([
 
                         <!-- Bunker -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.bunker"
                             :error="form.errors.bunker"
                         >
@@ -608,9 +637,10 @@ watch([
 
                         <!-- OTHC -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.othc"
                             :error="form.errors.othc"
                         >
@@ -619,9 +649,10 @@ watch([
 
                         <!-- Carrier Security Fee -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.carrier_security_fee"
                             :error="form.errors.carrier_security_fee"
                         >
@@ -630,9 +661,10 @@ watch([
 
                         <!-- EMS SCC -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.ems_scc"
                             :error="form.errors.ems_scc"
                         >
@@ -641,9 +673,10 @@ watch([
 
                         <!-- Destination Land Freight -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.destination_land_freight"
                             :error="form.errors.destination_land_freight"
                         >
@@ -652,9 +685,10 @@ watch([
 
                         <!-- Document Fee -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.document_fee"
                             :error="form.errors.document_fee"
                         >
@@ -663,9 +697,10 @@ watch([
 
                         <!-- Destination THC -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.destination_thc"
                             :error="form.errors.destination_thc"
                         >
@@ -674,9 +709,10 @@ watch([
 
                         <!-- Destination Doc Fee -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.destination_doc_fee"
                             :error="form.errors.destination_doc_fee"
                         >
@@ -685,9 +721,10 @@ watch([
 
                         <!-- Equipment Maintenance Fee -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.equipment_maintenance_fee"
                             :error="form.errors.equipment_maintenance_fee"
                         >
@@ -696,9 +733,10 @@ watch([
 
                         <!-- Cleaning Charge Destination -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.cleaning_charge_destination"
                             :error="form.errors.cleaning_charge_destination"
                         >
@@ -707,9 +745,10 @@ watch([
 
                         <!-- Customs Doc Fee Destination -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.customs_doc_fee_destination"
                             :error="form.errors.customs_doc_fee_destination"
                         >
@@ -718,9 +757,10 @@ watch([
 
                         <!-- Local Supplementary Charge Dest -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.local_supplementary_charge_dest"
                             :error="form.errors.local_supplementary_charge_dest"
                         >
@@ -729,9 +769,10 @@ watch([
 
                         <!-- Cargo Release Fee -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.cargo_release_fee"
                             :error="form.errors.cargo_release_fee"
                         >
@@ -740,9 +781,10 @@ watch([
 
                         <!-- Sealing Charge Destination -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.sealing_charge_destination"
                             :error="form.errors.sealing_charge_destination"
                         >
@@ -751,9 +793,10 @@ watch([
 
                         <!-- Tax Import -->
                         <URecalculateInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :default-currency="form.currency"
-                            :items="models.currencies"
+                            :currencies="models.currencies"
+                            :charge-units="models.charge_units"
                             v-model="form.tax_import"
                             :error="form.errors.tax_import"
                         >
@@ -762,7 +805,7 @@ watch([
 
                         <!-- Overall Freight Rate -->
                         <UInput
-                            class="col-sm-3"
+                            class="col-sm-6"
                             :type="'number'"
                             :step="'0.01'"
                             v-model="form.overall_freight_rate"

@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Rates;
+
+use App\Models\ChargeUnit;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+class LocalSupplementaryChargeDest extends Model
+{
+    use HasFactory;
+
+    protected $table = 'local_supplementary_charge_dests';
+
+    protected $with = ['chargeUnit'];
+
+    protected $fillable = [
+        'value',
+        'charge_unit_id',
+    ];
+
+    public static function createOrUpdateAndGetId(Request $request): null | int
+    {
+        if ($request->has('local_supplementary_charge_dest')) {
+            return self::firstOrCreate([
+                'value' => $request->validated('local_supplementary_charge_dest.value'),
+                'charge_unit_id' => $request->has('local_supplementary_charge_dest.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('local_supplementary_charge_dest.charge_unit')])->id :
+                    null,
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
+    public function chargeUnit()
+    {
+        return $this->belongsTo(ChargeUnit::class);
+    }
+}

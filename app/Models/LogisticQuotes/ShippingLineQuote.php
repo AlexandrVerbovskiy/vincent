@@ -4,6 +4,22 @@ namespace App\Models\LogisticQuotes;
 
 use App\Models\ChargeUnit;
 use App\Models\Currency;
+use App\Models\Rates\Bunker;
+use App\Models\Rates\CargoReleaseFee;
+use App\Models\Rates\CarrierSecurityFee;
+use App\Models\Rates\CleaningChargeDestination;
+use App\Models\Rates\CustomsDocFeeDestination;
+use App\Models\Rates\DestinationDocFee;
+use App\Models\Rates\DestinationLandFreight;
+use App\Models\Rates\DestinationThc;
+use App\Models\Rates\DocumentFee;
+use App\Models\Rates\EmsScc;
+use App\Models\Rates\EquipmentMaintenanceFee;
+use App\Models\Rates\LocalSupplementaryChargeDest;
+use App\Models\Rates\Othc;
+use App\Models\Rates\Sea;
+use App\Models\Rates\SealingChargeDestination;
+use App\Models\Rates\TaxImport;
 use App\Models\Shipment;
 use App\Models\ShippingCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,36 +58,54 @@ class ShippingLineQuote extends Model
         'container_type',
         'rate_types',
         'currency_id',
-        'amount',
-        'charge_unit_id',
 
-        'sea',
-        'bunker',
-        'othc',
-        'carrier_security_fee',
-        'ems_scc',
-        'destination_land_freight',
-        'document_fee',
-        'destination_thc',
-        'destination_doc_fee',
-        'equipment_maintenance_fee',
-        'cleaning_charge_destination',
-        'customs_doc_fee_destination',
-        'local_supplementary_charge_dest',
-        'cargo_release_fee',
-        'sealing_charge_destination',
-        'tax_import',
+        'sea_id',
+        'bunker_id',
+        'othc_id',
+        'carrier_security_fee_id',
+        'ems_scc_id',
+        'destination_land_freight_id',
+        'document_fee_id',
+        'destination_thc_id',
+        'destination_doc_fee_id',
+        'equipment_maintenance_fee_id',
+        'cleaning_charge_destination_id',
+        'customs_doc_fee_destination_id',
+        'local_supplementary_charge_dest_id',
+        'cargo_release_fee_id',
+        'sealing_charge_destination_id',
+        'tax_import_id',
+
         'overall_freight_rate'
     ];
 
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
-            ->leftJoin('charge_units', 'charge_units.id', '=', 'shipping_line_quotes.charge_unit_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
-            ->select( 'shipping_line_quotes.*')
+            ->select('shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
-            ->with('shippingCompany','chargeUnit','currency');
+            ->with(
+                'shippingCompany',
+                'currency',
+
+                'sea',
+                'bunker',
+                'othc',
+                'carrierSecurityFee',
+                'emsScc',
+                'destinationLandFreight',
+                'documentFee',
+                'destinationThc',
+                'destinationDocFee',
+                'equipmentMaintenanceFee',
+                'cleaningChargeDestination',
+                'customsDocFeeDestination',
+                'localSupplementaryChargeDest',
+                'cargoReleaseFee',
+                'sealingChargeDestination',
+                'taxImport'
+            );
 
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
@@ -80,20 +114,20 @@ class ShippingLineQuote extends Model
                     $relations = explode('.', $column);
 
                     //  if model has not relation has not
-                    if (count($relations) <= 2){
+                    if (count($relations) <= 2) {
                         $relation = $relations[0];
                         $field = $relations[1];
 
                         $query->orWhereHas($relation, function ($query) use ($field, $value) {
                             $query->where($field, 'LIKE', "%$value%");
                         });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
+                    } else {
+                        for ($i = 0; $i < count($relations) - 2; $i++) {
                             $currentRelation = $relations[$i];
                             $nextRelation = $relations[$i + 1];
                             $field = $relations[count($relations) - 1];
 
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
                                 $query->whereHas($nextRelation, function ($query) use ($field, $value) {
                                     $query->where($field, 'LIKE', "%$value%");
                                 });
@@ -110,6 +144,8 @@ class ShippingLineQuote extends Model
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
 
+
+
     public function shipment()
     {
         return $this->belongsTo(Shipment::class);
@@ -125,8 +161,85 @@ class ShippingLineQuote extends Model
         return $this->belongsTo(ShippingCompany::class);
     }
 
-    public function chargeUnit()
+    public function sea()
     {
-        return $this->belongsTo(ChargeUnit::class);
+        return $this->belongsTo(Sea::class);
     }
+
+    public function bunker()
+    {
+        return $this->belongsTo(Bunker::class);
+    }
+
+    public function othc()
+    {
+        return $this->belongsTo(Othc::class);
+    }
+
+    public function carrierSecurityFee()
+    {
+        return $this->belongsTo(CarrierSecurityFee::class);
+    }
+
+    public function emsScc()
+    {
+        return $this->belongsTo(EmsScc::class);
+    }
+
+    public function destinationLandFreight()
+    {
+        return $this->belongsTo(DestinationLandFreight::class);
+    }
+
+    public function documentFee()
+    {
+        return $this->belongsTo(DocumentFee::class);
+    }
+
+    public function destinationThc()
+    {
+        return $this->belongsTo(DestinationThc::class);
+    }
+
+    public function destinationDocFee()
+    {
+        return $this->belongsTo(DestinationDocFee::class);
+    }
+
+    public function equipmentMaintenanceFee()
+    {
+        return $this->belongsTo(EquipmentMaintenanceFee::class);
+    }
+
+    public function cleaningChargeDestination()
+    {
+        return $this->belongsTo(CleaningChargeDestination::class);
+    }
+
+    public function customsDocFeeDestination()
+    {
+        return $this->belongsTo(CustomsDocFeeDestination::class);
+    }
+
+    public function localSupplementaryChargeDest()
+    {
+        return $this->belongsTo(LocalSupplementaryChargeDest::class);
+    }
+
+    public function cargoReleaseFee()
+    {
+        return $this->belongsTo(CargoReleaseFee::class);
+    }
+
+    public function sealingChargeDestination()
+    {
+        return $this->belongsTo(SealingChargeDestination::class);
+    }
+
+    public function taxImport()
+    {
+        return $this->belongsTo(TaxImport::class);
+    }
+
+
 }

@@ -320,6 +320,24 @@ span.header.direction-left {
     align-items: center;
 }
 
+.recalculate-center .v-input__control .v-field .v-field__outline__start{
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-left: 1px solid #00000030 !important;
+    border-top: 1px solid #00000030 !important;
+    border-bottom: 1px solid #00000030 !important;
+    opacity: 1;
+}
+
+.recalculate-center .v-input__control .v-field .v-field__outline__end{
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-right: 1px solid #00000030 !important;
+    border-top: 1px solid #00000030 !important;
+    border-bottom: 1px solid #00000030 !important;
+    opacity: 1;
+}
+
 .recalculate-autocomplete .v-input__control .v-field .v-field__outline__start{
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;

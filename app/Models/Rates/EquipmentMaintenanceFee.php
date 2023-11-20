@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Rates;
+
+use App\Models\ChargeUnit;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+class EquipmentMaintenanceFee extends Model
+{
+    use HasFactory;
+
+    protected $table = 'equipment_maintenance_fees';
+
+    protected $with = ['chargeUnit'];
+
+    protected $fillable = [
+        'value',
+        'charge_unit_id',
+    ];
+
+    public static function createOrUpdateAndGetId(Request $request): null | int
+    {
+        if ($request->has('equipment_maintenance_fee')) {
+            return self::firstOrCreate([
+                'value' => $request->validated('equipment_maintenance_fee.value'),
+                'charge_unit_id' => $request->has('equipment_maintenance_fee.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('equipment_maintenance_fee.charge_unit')])->id :
+                    null,
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
+    public function chargeUnit()
+    {
+        return $this->belongsTo(ChargeUnit::class);
+    }
+}

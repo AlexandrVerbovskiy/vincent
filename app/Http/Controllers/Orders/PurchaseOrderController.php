@@ -5,10 +5,7 @@ namespace App\Http\Controllers\Orders;
 use App\Models\Incoterm;
 use App\Models\LoadingPrefix;
 use App\Models\LoadingSuffix;
-use App\Services\DompdfService;
 use Carbon\Carbon;
-use Dompdf\Dompdf;
-use Dompdf\Options;
 use App\Exports\Excel\PurchaseOrderExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PurchaseOrder\DeleteRequest;
@@ -31,9 +28,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
-use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\PhpWord;
-use PhpOffice\PhpWord\SimpleType\Jc;
 
 class PurchaseOrderController extends Controller
 {

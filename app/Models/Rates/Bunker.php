@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models\Rates;
+
+use App\Models\ChargeUnit;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+class Bunker extends Model
+{
+    use HasFactory;
+
+    protected $table = 'bunkers';
+
+    protected $with = ['chargeUnit'];
+
+    protected $fillable = [
+        'value',
+        'charge_unit_id',
+    ];
+
+    public static function createOrUpdateAndGetId(Request $request): null|int
+    {
+        if ($request->has('bunker')) {
+            return self::firstOrCreate([
+                'value' => $request->validated('bunker.value'),
+                'charge_unit_id' =>
+                    $request->has('bunker.charge_unit') ?
+                        ChargeUnit::firstOrCreate(['name' => $request->validated('bunker.charge_unit')])->id :
+                        null,
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
+    public function chargeUnit()
+    {
+        return $this->belongsTo(ChargeUnit::class);
+    }
+}

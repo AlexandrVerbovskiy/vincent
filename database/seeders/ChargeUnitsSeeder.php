@@ -20,7 +20,7 @@ class ChargeUnitsSeeder extends Seeder
 
         $chargeUnits = [
             [
-                'name' => 'SUCH AS PER CONTAINER',
+                'name' => 'PER CONTAINER',
             ],
             [
                 'name' => 'PER SHIPMENT',

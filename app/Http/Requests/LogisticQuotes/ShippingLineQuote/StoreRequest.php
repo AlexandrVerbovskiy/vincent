@@ -48,26 +48,73 @@ class StoreRequest extends FormRequest
             'container_type' => ['string','nullable','max:255'],
             'rate_types' => ['string','nullable','max:255'],
             'currency' => ['array','required'],
-            'amount' => ['numeric','nullable'],
 
-            'charge_unit' => ['string','nullable'],
+            //  rates
 
-            'sea' => ['numeric','nullable'],
-            'bunker' => ['numeric','nullable'],
-            'othc' => ['numeric','nullable'],
-            'carrier_security_fee' => ['numeric','nullable'],
-            'ems_scc' => ['numeric','nullable'],
-            'destination_land_freight' => ['numeric','nullable'],
-            'document_fee' => ['numeric','nullable'],
-            'destination_thc' => ['numeric','nullable'],
-            'destination_doc_fee' => ['numeric','nullable'],
-            'equipment_maintenance_fee' => ['numeric','nullable'],
-            'cleaning_charge_destination' => ['numeric','nullable'],
-            'customs_doc_fee_destination' => ['numeric','nullable'],
-            'local_supplementary_charge_dest' => ['numeric','nullable'],
-            'cargo_release_fee' => ['numeric','nullable'],
-            'sealing_charge_destination' => ['numeric','nullable'],
-            'tax_import' => ['numeric','nullable'],
+            'sea' => ['array', 'nullable'],
+            'sea.value' => ['numeric', 'nullable'],
+            'sea.charge_unit' => ['string', 'nullable'],
+
+            'bunker' => ['array', 'nullable'],
+            'bunker.value' => ['numeric', 'nullable'],
+            'bunker.charge_unit' => ['string', 'nullable'],
+
+            'othc' => ['array', 'nullable'],
+            'othc.value' => ['numeric', 'nullable'],
+            'othc.charge_unit' => ['string', 'nullable'],
+
+            'carrier_security_fee' => ['array', 'nullable'],
+            'carrier_security_fee.value' => ['numeric', 'nullable'],
+            'carrier_security_fee.charge_unit' => ['string', 'nullable'],
+
+            'ems_scc' => ['array', 'nullable'],
+            'ems_scc.value' => ['numeric', 'nullable'],
+            'ems_scc.charge_unit' => ['string', 'nullable'],
+
+            'destination_land_freight' => ['array', 'nullable'],
+            'destination_land_freight.value' => ['numeric', 'nullable'],
+            'destination_land_freight.charge_unit' => ['string', 'nullable'],
+
+            'document_fee' => ['array', 'nullable'],
+            'document_fee.value' => ['numeric', 'nullable'],
+            'document_fee.charge_unit' => ['string', 'nullable'],
+
+            'destination_thc' => ['array', 'nullable'],
+            'destination_thc.value' => ['numeric', 'nullable'],
+            'destination_thc.charge_unit' => ['string', 'nullable'],
+
+            'destination_doc_fee' => ['array', 'nullable'],
+            'destination_doc_fee.value' => ['numeric', 'nullable'],
+            'destination_doc_fee.charge_unit' => ['string', 'nullable'],
+
+            'equipment_maintenance_fee' => ['array', 'nullable'],
+            'equipment_maintenance_fee.value' => ['numeric', 'nullable'],
+            'equipment_maintenance_fee.charge_unit' => ['string', 'nullable'],
+
+            'cleaning_charge_destination' => ['array', 'nullable'],
+            'cleaning_charge_destination.value' => ['numeric', 'nullable'],
+            'cleaning_charge_destination.charge_unit' => ['string', 'nullable'],
+
+            'customs_doc_fee_destination' => ['array', 'nullable'],
+            'customs_doc_fee_destination.value' => ['numeric', 'nullable'],
+            'customs_doc_fee_destination.charge_unit' => ['string', 'nullable'],
+
+            'local_supplementary_charge_dest' => ['array', 'nullable'],
+            'local_supplementary_charge_dest.value' => ['numeric', 'nullable'],
+            'local_supplementary_charge_dest.charge_unit' => ['string', 'nullable'],
+
+            'cargo_release_fee' => ['array', 'nullable'],
+            'cargo_release_fee.value' => ['numeric', 'nullable'],
+            'cargo_release_fee.charge_unit' => ['string', 'nullable'],
+
+            'sealing_charge_destination' => ['array', 'nullable'],
+            'sealing_charge_destination.value' => ['numeric', 'nullable'],
+            'sealing_charge_destination.charge_unit' => ['string', 'nullable'],
+
+            'tax_import' => ['array', 'nullable'],
+            'tax_import.value' => ['numeric', 'nullable'],
+            'tax_import.charge_unit' => ['string', 'nullable'],
+
             'overall_freight_rate' => ['numeric','nullable'],
         ];
     }
