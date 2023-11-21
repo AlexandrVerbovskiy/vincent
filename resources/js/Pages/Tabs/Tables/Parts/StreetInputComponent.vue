@@ -37,7 +37,7 @@ onMounted(() => {
     <div class="col-sm-12">
         <div style="display: flex;justify-content: space-between;">
             <label class="form-input-label">Streets</label>
-            <span @click.prevent="addStreet" class="mdi mdi-plus add-street">Add new street</span>
+            <span v-if="streets.length < 15" @click.prevent="addStreet" class="mdi mdi-plus add-street">Add new street</span>
         </div>
 
         <div>
