@@ -8,7 +8,7 @@ import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Booking Number", value: "booking_number", sortable: true},
     {text: "Shipping Line", value: "shipping_line_quote.shipping_company.name", sortable: true, sortBy: 'shipping_companies.name'}, // + quote_referance

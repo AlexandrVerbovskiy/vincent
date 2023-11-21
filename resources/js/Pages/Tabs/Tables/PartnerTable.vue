@@ -9,7 +9,7 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import OperationPartnerModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPartnerModal.vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Partner Code", value: "partner_code", sortable: true, width: 150},
     {text: "Name", value: "name", sortable: true, width: 150},

@@ -13,7 +13,7 @@ import AddNewLandTransportQuotes
 import {provide} from "vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Quote Number", value: "quote_number"},
     {text: "Transport Company", value: "transport_company.name", sortable: true, sortBy: 'transport_companies.name', width: 150},

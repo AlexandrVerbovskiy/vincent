@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <div class="text-center">
+    <div>
         <v-menu
             open-on-hover
             location="start"

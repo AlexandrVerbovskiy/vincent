@@ -52,7 +52,8 @@ const props = defineProps({
 
 const updated = ref(null);
 
-const tableColumns = ref(props.headers);
+const headers = ref(props.headers);
+const updatedTableColumns = ref(props.headers);
 
 const timer = ref(false);
 
@@ -127,7 +128,7 @@ const updateServerOptions = () => {
 }
 
 const updateHeaders = (val) => {
-    tableColumns.value = val;
+    updatedTableColumns.value = val;
 }
 
 function searchSortByValue(objects, name) {
@@ -201,7 +202,10 @@ onMounted(() => {
 })
 
 provide('loadFromServer', loadFromServer);
-provide('tableColumns', tableColumns);
+
+// update customize header
+provide('headers', headers);
+provide('updatedTableColumns', updatedTableColumns);
 provide('updateHeaders', updateHeaders);
 </script>
 
@@ -256,7 +260,7 @@ provide('updateHeaders', updateHeaders);
             :server-items-length="serverItemsLength"
             :loading="loading"
             :items="items"
-            :headers="tableColumns"
+            :headers="updatedTableColumns"
             :rows-per-page="15"
             :rows-items="[15,30,50,75,100]"
             buttons-pagination
@@ -274,7 +278,7 @@ provide('updateHeaders', updateHeaders);
             :server-items-length="serverItemsLength"
             :loading="loading"
             :items="items"
-            :headers="tableColumns"
+            :headers="updatedTableColumns"
             :rows-per-page="15"
             :rows-items="[15,30,50,75,100]"
             buttons-pagination

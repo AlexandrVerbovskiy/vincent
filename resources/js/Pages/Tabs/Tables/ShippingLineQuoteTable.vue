@@ -10,7 +10,7 @@ import AddNewShippingLineQuotes
 import {provide} from "vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Shipping Line Сode", value: "shipping_company.code", sortable: true, sortBy: 'shipping_companies.code', width: 150},
     {text: "Shipping Line Name", value: "shipping_company.name", sortable: true, sortBy: 'shipping_companies.name', width: 150},

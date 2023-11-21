@@ -1,32 +1,62 @@
 <script setup>
-import {ref, computed, inject, watch} from 'vue';
+import {ref, computed, inject, watch, onMounted} from 'vue';
 
-const columns = inject('tableColumns');
+const tableHeaders = inject('headers');
+const updatedColumns = inject('updatedTableColumns');
 const update = inject('updateHeaders');
 
-const items = ref(columns.value.map((item, index) => ({ ...item, position: index })));
+const headers = ref(tableHeaders.value.map((item, index) => ({...item, position: index})));
+const selectedColumns = ref([]);
 
-const selectedColumns = ref([...items.value]);
+const staticItems = ref([]);
 
-const likesAllItem = computed(() => selectedColumns.value.length === items.value.length);
+const staticColumns = ref([
+    '-/-',
+]);
+
+
+const likesAllItem = computed(() => selectedColumns.value.length === headers.value.length);
 const likesSomeItem = computed(() => selectedColumns.value.length > 0);
 
 const toggle = () => {
     if (likesAllItem.value) {
-        selectedColumns.value = [];
+        selectedColumns.value = [headers.value[0]];
     } else {
-        selectedColumns.value = [...items.value];
+        selectedColumns.value = [...headers.value];
     }
 };
 
 watch(selectedColumns, (value) => {
+    console.log(value);
 
-    let sorted = value.sort(function(a, b) {
+    let sorted = value.sort(function (a, b) {
         return a.position - b.position;
     });
 
     update(sorted);
 })
+
+onMounted(() => {
+
+    if (headers.value.length > updatedColumns.value.length){
+        selectedColumns.value = updatedColumns.value;
+    }else{
+        selectedColumns.value = headers.value;
+    }
+
+    // selectedColumns.value.shift();
+
+    // items.value.forEach((item, index) => {
+    //     // Проверка наличия значения в массиве staticColumns
+    //     if (staticColumns.value.includes(item.text) && staticItems.value.some(staticItem => staticItem.text === item.text)) {
+    //         // Удаление элемента из items.value
+    //         items.value.splice(index, 1);
+    //
+    //         // Добавление элемента в staticItems
+    //         staticItems.value.push(item);
+    //     };
+    // });
+});
 </script>
 
 <template>
@@ -34,7 +64,7 @@ watch(selectedColumns, (value) => {
         <v-select
             class="nifty-autocomplete"
             v-model="selectedColumns"
-            :items="items"
+            :items="headers"
             item-title="text"
             label="Customize row"
             variant="outlined"
@@ -42,7 +72,16 @@ watch(selectedColumns, (value) => {
             multiple
             hide-details
         >
-            <template v-slot:selection=""></template>
+            <template v-slot:selection="data">
+                <div v-if="headers.length < 2">
+                    {{ data.item }}
+                </div>
+
+                <div v-else-if="data.index === 0">
+                    {{ `${selectedColumns.length} colums selected` }}
+                </div>
+            </template>
+
             <template v-slot:prepend-item>
                 <v-list-item
                     title="Select All"

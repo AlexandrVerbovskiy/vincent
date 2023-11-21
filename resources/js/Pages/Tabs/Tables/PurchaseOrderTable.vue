@@ -9,7 +9,7 @@ import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue"
 import {provide, ref, watch} from "vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "PO Number", value: "po_number", sortable: true,width: 150},
     {text: "Contract Date", value: "contract_date", sortable: true,width: 150},

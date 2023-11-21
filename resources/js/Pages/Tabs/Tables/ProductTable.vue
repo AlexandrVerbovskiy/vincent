@@ -8,7 +8,7 @@ import OperationProductModal from "@/Pages/Tabs/Tables/Parts/Operation/Operation
 import {provide} from "vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Type Commodity", value: "type_commodity", sortable: true,width: 150},
     {text: "Product Code", value: "product_code", sortable: true,width: 150},

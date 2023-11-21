@@ -9,7 +9,7 @@ import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationIt
 import OperationPartyModal from "@/Pages/Tabs/Tables/Parts/Operation/OperationPartyModal.vue";
 
 const headers = [
-    {text: "-/-", value: "operation"},
+    {text: "-/-", value: "operation",props:{ disabled: true }},
 
     {text: "Code", value: "code", sortable: true},
     {text: "Name", value: "name", sortable: true, width: 150},
