@@ -9,14 +9,19 @@ const emits = defineEmits([
 ])
 
 const props = defineProps({
-    error: [Object,String],
+    error: [Object, String],
     items: {
         type: Object,
         default: [],
     },
 })
 
-const items = ref({});
+const items = ref({
+    1: {
+        title: "",
+        date: "",
+    },
+});
 
 const addItem = () => {
     const newIndex = Object.keys(items.value).length + 1;
@@ -40,13 +45,13 @@ const removeItem = (index) => {
 };
 
 watch(items, (newItem) => {
-    emits('updateItem',items);
+    emits('updateItem', items);
 }, {deep: true});
 
 
 onMounted(() => {
     if (props.items && Object.keys(props.items).length > 0) {
-        items.value = { ...props.items };
+        items.value = {...props.items};
     }
 })
 </script>
@@ -63,7 +68,7 @@ onMounted(() => {
             v-for="(item, index) in items"
             :key="index"
         >
-            <div class="ml-8 mb-2"> ETA {{ index}}</div>
+            <div class="ml-8 mb-2"> ETA {{ index }}</div>
             <UInput
                 class="ml-8"
                 :type="'number'"
