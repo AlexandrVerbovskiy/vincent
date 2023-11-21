@@ -22,12 +22,12 @@ class Bunker extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null|int
     {
-        if ($request->has('bunker')) {
+        if ($request->validated('rate.bunker')) {
             return self::firstOrCreate([
-                'value' => $request->validated('bunker.value'),
+                'value' => $request->validated('rate.bunker.value'),
                 'charge_unit_id' =>
-                    $request->has('bunker.charge_unit') ?
-                        ChargeUnit::firstOrCreate(['name' => $request->validated('bunker.charge_unit')])->id :
+                    $request->has('rate.bunker.charge_unit') ?
+                        ChargeUnit::firstOrCreate(['name' => $request->validated('rate.bunker.charge_unit')])->id :
                         null,
             ])->id;
         } else {

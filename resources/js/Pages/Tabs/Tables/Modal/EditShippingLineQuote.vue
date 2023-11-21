@@ -10,6 +10,7 @@ import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vue";
+import SelectRates from "@/Components/Table/ShippingLineQuotes/Rates/SelectRates.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -70,12 +71,11 @@ const form = useForm({
     quote_contract_reference: '',
     routing_party: '',
     origin_country: null,
-    load_port_code: '',
-    load_port_name: '',
-    transshipment_port_code: '',
-    transshipment_port_name: '',
-    destination_port_code: '',
-    destination_port_name: '',
+
+    load_port: null,
+    transshipment_port: null,
+    destination_port: null,
+
     destination_country: null,
     free_time_port_of_loading: '',
     commodity: null,
@@ -86,24 +86,31 @@ const form = useForm({
         name: '',
     },
 
-    sea: null,
-    bunker: null,
-    othc: null,
-    carrier_security_fee: null,
-    ems_scc: null,
-    destination_land_freight: null,
-    document_fee: null,
-    destination_thc: null,
-    destination_doc_fee: null,
-    equipment_maintenance_fee: null,
-    cleaning_charge_destination: null,
-    customs_doc_fee_destination: null,
-    local_supplementary_charge_dest: null,
-    cargo_release_fee: null,
-    sealing_charge_destination: null,
-    tax_import: null,
-
-    overall_freight_rate: null
+    rate: {
+        sea: null,
+        bunker: null,
+        othc: null,
+        carrier_security_fee: null,
+        ems_scc: null,
+        destination_land_freight: null,
+        document_fee: null,
+        destination_thc: null,
+        destination_doc_fee: null,
+        equipment_maintenance_fee: null,
+        cleaning_charge_destination: null,
+        customs_doc_fee_destination: null,
+        local_supplementary_charge_dest: null,
+        cargo_release_fee: null,
+        sealing_charge_destination: null,
+        tax_import: null,
+    },
+    overall_freight_rate: null,
+    overall_freight_selected_rate: [
+        'sea',
+        'bunker',
+        'document_fee',
+        'destination_doc_fee',
+    ],
 });
 
 const submit = () => {
@@ -141,6 +148,7 @@ const put = () => {
 const open = () => {
     getModels([
         'Country',
+        'Port',
         'Currency',
         'Commodity',
         'ShippingCompany',
@@ -162,12 +170,7 @@ const prepareForm = () => {
         form.quote_contract_reference = props.item.quote_contract_reference;
         form.routing_party = props.item.routing_party;
         form.origin_country = props.item.origin_country;
-        form.load_port_code = props.item.load_port_code;
-        form.load_port_name = props.item.load_port_name;
-        form.transshipment_port_code = props.item.transshipment_port_code;
-        form.transshipment_port_name = props.item.transshipment_port_name;
-        form.destination_port_code = props.item.destination_port_code;
-        form.destination_port_name = props.item.destination_port_name;
+        form.commodity = props.item.commodity;
         form.destination_country = props.item.destination_country;
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.container_size = props.item.container_size;
@@ -176,70 +179,84 @@ const prepareForm = () => {
 
         form.overall_freight_rate = props.item.overall_freight_rate;
 
-        form.commodity = props.item.commodity;
+        if (props.item.overall_freight_selected_rate){
+            form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
+        }
+
+        if (props.item.load_port){
+            form.load_port = props.item.load_port.name;
+        }
+
+        if (props.item.transshipment_port){
+            form.transshipment_port = props.item.transshipment_port.name;
+        }
+
+        if (props.item.destination_port){
+            form.destination_port = props.item.destination_port.name;
+        }
 
         if (props.item.sea) {
-            form.sea = props.item.sea;
+            form.rate.sea = props.item.sea;
         }
 
         if (props.item.bunker) {
-            form.bunker = props.item.bunker;
+            form.rate.bunker = props.item.bunker;
         }
 
         if (props.item.othc) {
-            form.othc = props.item.othc;
+            form.rate.othc = props.item.othc;
         }
 
         if (props.item.carrier_security_fee) {
-            form.carrier_security_fee = props.item.carrier_security_fee;
+            form.rate.carrier_security_fee = props.item.carrier_security_fee;
         }
 
         if (props.item.ems_scc) {
-            form.ems_scc = props.item.ems_scc;
+            form.rate.ems_scc = props.item.ems_scc;
         }
 
         if (props.item.destination_land_freight) {
-            form.destination_land_freight = props.item.destination_land_freight;
+            form.rate.destination_land_freight = props.item.destination_land_freight;
         }
 
         if (props.item.document_fee) {
-            form.document_fee = props.item.document_fee;
+            form.rate.document_fee = props.item.document_fee;
         }
 
         if (props.item.destination_thc) {
-            form.destination_thc = props.item.destination_thc;
+            form.rate.destination_thc = props.item.destination_thc;
         }
 
         if (props.item.destination_doc_fee) {
-            form.destination_doc_fee = props.item.destination_doc_fee;
+            form.rate.destination_doc_fee = props.item.destination_doc_fee;
         }
 
         if (props.item.equipment_maintenance_fee) {
-            form.equipment_maintenance_fee = props.item.equipment_maintenance_fee;
+            form.rate.equipment_maintenance_fee = props.item.equipment_maintenance_fee;
         }
 
         if (props.item.cleaning_charge_destination) {
-            form.cleaning_charge_destination = props.item.cleaning_charge_destination;
+            form.rate.cleaning_charge_destination = props.item.cleaning_charge_destination;
         }
 
         if (props.item.customs_doc_fee_destination) {
-            form.customs_doc_fee_destination = props.item.customs_doc_fee_destination;
+            form.rate.customs_doc_fee_destination = props.item.customs_doc_fee_destination;
         }
 
         if (props.item.local_supplementary_charge_dest) {
-            form.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
+            form.rate.local_supplementary_charge_dest = props.item.local_supplementary_charge_dest;
         }
 
         if (props.item.cargo_release_fee) {
-            form.cargo_release_fee = props.item.cargo_release_fee;
+            form.rate.cargo_release_fee = props.item.cargo_release_fee;
         }
 
         if (props.item.sealing_charge_destination) {
-            form.sealing_charge_destination = props.item.sealing_charge_destination;
+            form.rate.sealing_charge_destination = props.item.sealing_charge_destination;
         }
 
         if (props.item.tax_import) {
-            form.tax_import = props.item.tax_import;
+            form.rate.tax_import = props.item.tax_import;
         }
 
         if (props.item.currency) {
@@ -283,14 +300,25 @@ watch(rateStartDate, (value) => {
     form.rate_end_date = value;
 });
 
-// watch([
-//     () => form.sea,
-//     () => form.bunker,
-//     () => form.document_fee,
-//     () => form.equipment_maintenance_fee,
-// ], (value) => {
-//     form.overall_freight_rate = value.reduce((acc, value) => acc + (value || 0), 0).toFixed(2);
-// })
+watch(() => form.overall_freight_selected_rate, () => {
+    recalculateRates();
+})
+
+watch(() => form.rate, () => {
+    recalculateRates();
+}, {deep: true});
+
+const recalculateRates = () => {
+    let sum = 0;
+
+    form.overall_freight_selected_rate.forEach(function (item) {
+        if (form.rate[item] && 'value' in form.rate[item]) {
+            sum += form.rate[item].value;
+        }
+    })
+
+    form.overall_freight_rate = sum.toFixed(2);
+};
 </script>
 
 <template>
@@ -427,91 +455,42 @@ watch(rateStartDate, (value) => {
                             Origin Country
                         </UAutocomplete>
 
-                        <!-- Load Port Code -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Load Port Code</label>
-                            <input
-                                v-model="form.load_port_code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Load Port Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.load_port_code"
-                            />
-                        </div>
-                        <!-- Load Port Name -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Load Port Name</label>
-                            <input
-                                v-model="form.load_port_name"
-                                type="text"
-                                class="form-control"
-                                placeholder="Load Port Name"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.load_port_name"
-                            />
-                        </div>
-                        <!-- Transshipment Port Code -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Transshipment Port Code</label>
-                            <input
-                                v-model="form.transshipment_port_code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Transshipment Port Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.transshipment_port_code"
-                            />
-                        </div>
-                        <!-- Transshipment Port Name -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Transshipment Port Name</label>
-                            <input
-                                v-model="form.transshipment_port_name"
-                                type="text"
-                                class="form-control"
-                                placeholder="Transshipment Port Name"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.transshipment_port_name"
-                            />
-                        </div>
-                        <!-- Destination Port Code -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Destination Port Code</label>
-                            <input
-                                v-model="form.destination_port_code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Destination Port Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.destination_port_code"
-                            />
-                        </div>
+                        <!-- Load Port -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            v-model="form.load_port"
+                            :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            :error="form.errors.load_port"
+                            custom-title-upper-case
+                        >
+                            Load Port
+                        </UAutocomplete>
 
-                        <!-- Load Port Name -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Destination Port Name</label>
-                            <input
-                                v-model="form.destination_port_name"
-                                type="text"
-                                class="form-control"
-                                placeholder="Destination Port Name"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.destination_port_name"
-                            />
-                        </div>
+                        <!-- Transshipment Port -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            v-model="form.transshipment_port"
+                            :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            :error="form.errors.transshipment_port"
+                            custom-title-upper-case
+                        >
+                            Transshipment Port
+                        </UAutocomplete>
+
+                        <!-- Destination Port -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            v-model="form.destination_port"
+                            :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            :error="form.errors.destination_port"
+                            custom-title-upper-case
+                        >
+                            Destination Port
+                        </UAutocomplete>
+
                         <!-- Destination Country -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Destination Country</label>
@@ -617,7 +596,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.sea"
+                            v-model="form.rate.sea"
                             :error="form.errors.sea"
                         >
                             SEA
@@ -629,7 +608,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.bunker"
+                            v-model="form.rate.bunker"
                             :error="form.errors.bunker"
                         >
                             Bunker
@@ -641,7 +620,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.othc"
+                            v-model="form.rate.othc"
                             :error="form.errors.othc"
                         >
                             OTHC
@@ -653,7 +632,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.carrier_security_fee"
+                            v-model="form.rate.carrier_security_fee"
                             :error="form.errors.carrier_security_fee"
                         >
                             Carrier Security Fee
@@ -665,7 +644,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.ems_scc"
+                            v-model="form.rate.ems_scc"
                             :error="form.errors.ems_scc"
                         >
                             EMS SCC
@@ -677,7 +656,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.destination_land_freight"
+                            v-model="form.rate.destination_land_freight"
                             :error="form.errors.destination_land_freight"
                         >
                             Destination Land Freight
@@ -689,7 +668,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.document_fee"
+                            v-model="form.rate.document_fee"
                             :error="form.errors.document_fee"
                         >
                             Document Fee
@@ -701,7 +680,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.destination_thc"
+                            v-model="form.rate.destination_thc"
                             :error="form.errors.destination_thc"
                         >
                             Destination THC
@@ -713,7 +692,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.destination_doc_fee"
+                            v-model="form.rate.destination_doc_fee"
                             :error="form.errors.destination_doc_fee"
                         >
                             Destination Doc Fee
@@ -725,7 +704,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.equipment_maintenance_fee"
+                            v-model="form.rate.equipment_maintenance_fee"
                             :error="form.errors.equipment_maintenance_fee"
                         >
                             Equipment Maintenance Fee
@@ -737,7 +716,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.cleaning_charge_destination"
+                            v-model="form.rate.cleaning_charge_destination"
                             :error="form.errors.cleaning_charge_destination"
                         >
                             Cleaning Charge Destination
@@ -749,7 +728,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.customs_doc_fee_destination"
+                            v-model="form.rate.customs_doc_fee_destination"
                             :error="form.errors.customs_doc_fee_destination"
                         >
                             Customs Doc Fee Destination
@@ -761,7 +740,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.local_supplementary_charge_dest"
+                            v-model="form.rate.local_supplementary_charge_dest"
                             :error="form.errors.local_supplementary_charge_dest"
                         >
                             Local Supplementary Charge Dest
@@ -773,7 +752,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.cargo_release_fee"
+                            v-model="form.rate.cargo_release_fee"
                             :error="form.errors.cargo_release_fee"
                         >
                             Cargo Release Fee
@@ -785,7 +764,7 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.sealing_charge_destination"
+                            v-model="form.rate.sealing_charge_destination"
                             :error="form.errors.sealing_charge_destination"
                         >
                             Sealing Charge Destination
@@ -797,24 +776,35 @@ watch(rateStartDate, (value) => {
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
-                            v-model="form.tax_import"
+                            v-model="form.rate.tax_import"
                             :error="form.errors.tax_import"
                         >
                             Tax Import
                         </URecalculateInput>
 
                         <!-- Overall Freight Rate -->
-                        <UInput
-                            class="col-sm-6"
-                            :type="'number'"
-                            :step="'0.01'"
-                            v-model="form.overall_freight_rate"
-                            :error="form.errors.overall_freight_rate"
-                        >
-                            {{
-                                form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'
-                            }}
-                        </UInput>
+                        <div class="col-sm-6">
+                            <label class="form-input-label">
+                                {{
+                                    form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'
+                                }}
+                            </label>
+
+                            <div class="input-group" style="width: 100%">
+                                <input
+                                    style="width: 30%"
+                                    v-model="form.overall_freight_rate"
+                                    type="number"
+                                    class="form-control"
+                                >
+                                <SelectRates style="width: 50%" v-model="form.overall_freight_selected_rate"/>
+                            </div>
+
+                            <InputError
+                                class="mt-2"
+                                :message="form.errors.overall_freight_rate"
+                            />
+                        </div>
                     </div>
                 </v-card-text>
 

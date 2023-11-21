@@ -22,11 +22,11 @@ class EmsScc extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('ems_scc')) {
+        if ($request->validated('rate.ems_scc')) {
             return self::firstOrCreate([
-                'value' => $request->validated('ems_scc.value'),
-                'charge_unit_id' => $request->has('ems_scc.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('ems_scc.charge_unit')])->id :
+                'value' => $request->validated('rate.ems_scc.value'),
+                'charge_unit_id' => $request->has('rate.ems_scc.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.ems_scc.charge_unit')])->id :
                     null,
             ])->id;
         } else {

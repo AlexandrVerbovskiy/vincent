@@ -22,11 +22,11 @@ class DestinationThc extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null|int
     {
-        if ($request->has('destination_thc')) {
+        if ($request->validated('rate.destination_thc')) {
             return self::firstOrCreate([
-                'value' => $request->validated('destination_thc.value'),
-                'charge_unit_id' => $request->has('destination_thc.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('destination_thc.charge_unit')])->id :
+                'value' => $request->validated('rate.destination_thc.value'),
+                'charge_unit_id' => $request->has('rate.destination_thc.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.destination_thc.charge_unit')])->id :
                     null,
             ])->id;
         } else {

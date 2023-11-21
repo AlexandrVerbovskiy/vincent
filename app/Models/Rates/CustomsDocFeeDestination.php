@@ -22,11 +22,11 @@ class CustomsDocFeeDestination extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('customs_doc_fee_destination')) {
+        if ($request->validated('rate.customs_doc_fee_destination')) {
             return self::firstOrCreate([
-                'value' => $request->validated('customs_doc_fee_destination.value'),
-                'charge_unit_id' => $request->has('customs_doc_fee_destination.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('customs_doc_fee_destination.charge_unit')])->id :
+                'value' => $request->validated('rate.customs_doc_fee_destination.value'),
+                'charge_unit_id' => $request->has('rate.customs_doc_fee_destination.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.customs_doc_fee_destination.charge_unit')])->id :
                     null,
             ])->id;
         } else {

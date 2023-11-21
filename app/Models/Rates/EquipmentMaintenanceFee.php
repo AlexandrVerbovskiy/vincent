@@ -22,11 +22,11 @@ class EquipmentMaintenanceFee extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('equipment_maintenance_fee')) {
+        if ($request->validated('rate.equipment_maintenance_fee')) {
             return self::firstOrCreate([
-                'value' => $request->validated('equipment_maintenance_fee.value'),
-                'charge_unit_id' => $request->has('equipment_maintenance_fee.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('equipment_maintenance_fee.charge_unit')])->id :
+                'value' => $request->validated('rate.equipment_maintenance_fee.value'),
+                'charge_unit_id' => $request->has('rate.equipment_maintenance_fee.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.equipment_maintenance_fee.charge_unit')])->id :
                     null,
             ])->id;
         } else {

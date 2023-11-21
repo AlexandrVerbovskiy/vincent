@@ -22,11 +22,11 @@ class DocumentFee extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('document_fee')) {
+        if ($request->validated('rate.document_fee')) {
             return self::firstOrCreate([
-                'value' => $request->validated('document_fee.value'),
-                'charge_unit_id' => $request->has('document_fee.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('document_fee.charge_unit')])->id :
+                'value' => $request->validated('rate.document_fee.value'),
+                'charge_unit_id' => $request->has('rate.document_fee.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.document_fee.charge_unit')])->id :
                     null,
             ])->id;
         } else {

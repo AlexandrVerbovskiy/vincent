@@ -22,11 +22,11 @@ class Sea extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('sea')) {
+        if ($request->validated('rate.sea')) {
             return self::firstOrCreate([
-                'value' => $request->validated('sea.value'),
-                'charge_unit_id' => $request->has('sea.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('sea.charge_unit')])->id :
+                'value' => $request->validated('rate.sea.value'),
+                'charge_unit_id' => $request->has('rate.sea.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.sea.charge_unit')])->id :
                     null,
             ])->id;
         } else {

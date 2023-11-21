@@ -21,12 +21,11 @@ const headers = [
     {text: "Commodity", value: "commodity", sortable: true, width: 150},
     {text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75 },
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code', width: 150},
-    {text: "Load Port Code", value: "load_port_code",sortable: true, width: 150},
-    {text: "Load Port Name", value: "load_port_name",sortable: true, width: 150},
-    {text: "Transshipment Port Code", value: "transshipment_port_code", sortable: true, width: 150},
-    {text: "Transshipment Port Name", value: "transshipment_port_name",sortable: true, width: 150},
-    {text: "Destination Port Code", value: "destination_port_code", sortable: true, width: 150},
-    {text: "Destination Port Name", value: "destination_port_name", sortable: true, width: 150},
+
+    {text: "Load Port", value: "load_port.name",sortable: true, sortBy: 'loadPort.name', width: 150},
+    {text: "Transshipment Port", value: "transshipment_port.name", sortBy: 'transshipmentPort.name', sortable: true, width: 150},
+    {text: "Destination Port", value: "destination_port.name", sortBy: 'destinationPort.name', sortable: true, width: 150},
+
     {text: "Container Size", value: "container_size", sortable: true, width: 150},
     {text: "Container Type", value: "container_type", sortable: true, width: 150},
     {text: "Origin Country", value: "origin_country", sortable: true, width: 150},
@@ -66,10 +65,11 @@ const searchItems = [
     {name: 'Quote Contract Reference', value: 'quote_contract_reference'},
     {name: 'Routing Party', value: 'routing_party'},
     {name: 'Origin Country', value: 'origin_country'},
-    {name: "Load Port Code", value: 'load_port_code'},
-    {name: "Load Port Name", value: 'load_port_name'},
-    {name: "Transshipment Port Code", value: 'transshipment_port_code'},
-    {name: "Transshipment Port Name", value: 'transshipment_port_name'},
+
+    {name: "Load Port", value: 'loadPort.name'},
+    {name: "Transshipment Port", value: 'transshipmentPort.name'},
+    {name: "Destination Port", value: 'destinationPort.Name'},
+
     {name: 'Destination Country', value: 'destination_country'},
     {name: 'Free Time Port of Loading', value: 'free_time_port_of_loading'},
     {name: 'Commodity', value: 'commodity'},

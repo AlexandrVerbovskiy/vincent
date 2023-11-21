@@ -22,11 +22,11 @@ class TaxImport extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null|int
     {
-        if ($request->has('tax_import')) {
+        if ($request->validated('rate.tax_import')) {
             return self::firstOrCreate([
-                'value' => $request->validated('tax_import.value'),
-                'charge_unit_id' => $request->has('tax_import.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('tax_import.charge_unit')])->id :
+                'value' => $request->validated('rate.tax_import.value'),
+                'charge_unit_id' => $request->has('rate.tax_import.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.tax_import.charge_unit')])->id :
                     null,
             ])->id;
         } else {

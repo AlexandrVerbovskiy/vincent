@@ -22,11 +22,11 @@ class Othc extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('othc')) {
+        if ($request->validated('rate.othc')) {
             return self::firstOrCreate([
-                'value' => $request->validated('othc.value'),
-                'charge_unit_id' => $request->has('othc.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('othc.charge_unit')])->id :
+                'value' => $request->validated('rate.othc.value'),
+                'charge_unit_id' => $request->has('rate.othc.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.othc.charge_unit')])->id :
                     null,
             ])->id;
         } else {

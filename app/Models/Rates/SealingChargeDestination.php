@@ -22,11 +22,11 @@ class SealingChargeDestination extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('sealing_charge_destination')) {
+        if ($request->validated('rate.sealing_charge_destination')) {
             return self::firstOrCreate([
-                'value' => $request->validated('sealing_charge_destination.value'),
-                'charge_unit_id' => $request->has('sealing_charge_destination.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('sealing_charge_destination.charge_unit')])->id :
+                'value' => $request->validated('rate.sealing_charge_destination.value'),
+                'charge_unit_id' => $request->has('rate.sealing_charge_destination.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.sealing_charge_destination.charge_unit')])->id :
                     null,
             ])->id;
         } else {

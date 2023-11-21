@@ -4,6 +4,7 @@ namespace App\Models\LogisticQuotes;
 
 use App\Models\ChargeUnit;
 use App\Models\Currency;
+use App\Models\Port;
 use App\Models\Rates\Bunker;
 use App\Models\Rates\CargoReleaseFee;
 use App\Models\Rates\CarrierSecurityFee;
@@ -45,12 +46,11 @@ class ShippingLineQuote extends Model
         'quote_contract_reference',
         'routing_party',
         'origin_country',
-        'load_port_code',
-        'load_port_name',
-        'transshipment_port_code',
-        'transshipment_port_name',
-        'destination_port_code',
-        'destination_port_name',
+
+        'load_port_id',
+        'transshipment_port_id',
+        'destination_port_id',
+
         'destination_country',
         'free_time_port_of_loading',
         'commodity',
@@ -76,18 +76,26 @@ class ShippingLineQuote extends Model
         'sealing_charge_destination_id',
         'tax_import_id',
 
-        'overall_freight_rate'
+        'overall_freight_rate',
+        'overall_freight_selected_rate'
     ];
 
     public static function getAllWithFilter(array $options)
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
+            ->leftJoin('ports as loadPort', 'loadPort.id', '=', 'shipping_line_quotes.load_port_id')
+            ->leftJoin('ports as transshipmentPort', 'transshipmentPort.id', '=', 'shipping_line_quotes.transshipment_port_id')
+            ->leftJoin('ports as destinationPort', 'destinationPort.id', '=', 'shipping_line_quotes.destination_port_id')
             ->select('shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
             ->with(
                 'shippingCompany',
                 'currency',
+
+                'loadPort',
+                'transshipmentPort',
+                'destinationPort',
 
                 'sea',
                 'bunker',
@@ -143,8 +151,6 @@ class ShippingLineQuote extends Model
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
-
-
 
     public function shipment()
     {
@@ -241,5 +247,19 @@ class ShippingLineQuote extends Model
         return $this->belongsTo(TaxImport::class);
     }
 
+    public function loadPort()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function transshipmentPort()
+    {
+        return $this->belongsTo(Port::class);
+    }
+
+    public function destinationPort()
+    {
+        return $this->belongsTo(Port::class);
+    }
 
 }

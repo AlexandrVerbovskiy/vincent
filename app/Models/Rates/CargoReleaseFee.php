@@ -22,11 +22,11 @@ class CargoReleaseFee extends Model
 
     public static function createOrUpdateAndGetId(Request $request): null | int
     {
-        if ($request->has('cargo_release_fee')) {
+        if ($request->validated('rate.cargo_release_fee')) {
             return self::firstOrCreate([
-                'value' => $request->validated('cargo_release_fee.value'),
-                'charge_unit_id' => $request->has('cargo_release_fee.charge_unit') ?
-                    ChargeUnit::firstOrCreate(['name' => $request->validated('cargo_release_fee.charge_unit')])->id :
+                'value' => $request->validated('rate.cargo_release_fee.value'),
+                'charge_unit_id' => $request->has('rate.cargo_release_fee.charge_unit') ?
+                    ChargeUnit::firstOrCreate(['name' => $request->validated('rate.cargo_release_fee.charge_unit')])->id :
                     null,
             ])->id;
         } else {

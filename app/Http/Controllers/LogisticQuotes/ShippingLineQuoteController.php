@@ -15,6 +15,7 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
 use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
+use App\Models\Port;
 use App\Models\Rates\Bunker;
 use App\Models\Rates\CargoReleaseFee;
 use App\Models\Rates\CarrierSecurityFee;
@@ -82,12 +83,11 @@ class ShippingLineQuoteController extends Controller
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
                 'origin_country' => $request->validated('origin_country'),
-                'load_port_code' => $request->validated('load_port_code'),
-                'load_port_name' => $request->validated('load_port_name'),
-                'transshipment_port_code' => $request->validated('transshipment_port_code'),
-                'transshipment_port_name' => $request->validated('transshipment_port_name'),
-                'destination_port_code' => $request->validated('destination_port_code'),
-                'destination_port_name' => $request->validated('destination_port_name'),
+
+                'load_port_id' =>  Port::firstOrCreate(['name' => $request->validated('load_port')])->id,
+                'transshipment_port_id' =>  Port::firstOrCreate(['name' => $request->validated('transshipment_port')])->id,
+                'destination_port_id' =>  Port::firstOrCreate(['name' => $request->validated('destination_port')])->id,
+
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity' => $request->validated('commodity'),
@@ -114,6 +114,7 @@ class ShippingLineQuoteController extends Controller
                 'tax_import_id' => TaxImport::createOrUpdateAndGetId($request),
 
                 'overall_freight_rate' => $request->validated('overall_freight_rate'),
+                'overall_freight_selected_rate' => $request->validated('overall_freight_selected_rate'),
             ]);
         });
 
@@ -141,6 +142,8 @@ class ShippingLineQuoteController extends Controller
      */
     public function update(UpdateRequest $request, ShippingLineQuote $shippingLine,)
     {
+//        dd($request->validated());
+
         DB::transaction(function () use ($shippingLine, $request) {
             $shippingLine->update([
                 'shipping_company_id' => ShippingCompany::updateOrCreate([
@@ -152,12 +155,11 @@ class ShippingLineQuoteController extends Controller
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
                 'origin_country' => $request->validated('origin_country'),
-                'load_port_code' => $request->validated('load_port_code'),
-                'load_port_name' => $request->validated('load_port_name'),
-                'transshipment_port_code' => $request->validated('transshipment_port_code'),
-                'transshipment_port_name' => $request->validated('transshipment_port_name'),
-                'destination_port_code' => $request->validated('destination_port_code'),
-                'destination_port_name' => $request->validated('destination_port_name'),
+
+                'load_port_id' =>  Port::firstOrCreate(['name' => $request->validated('load_port')])->id,
+                'transshipment_port_id' =>  Port::firstOrCreate(['name' => $request->validated('transshipment_port')])->id,
+                'destination_port_id' =>  Port::firstOrCreate(['name' => $request->validated('destination_port')])->id,
+
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity' => $request->validated('commodity'),
@@ -184,6 +186,7 @@ class ShippingLineQuoteController extends Controller
                 'tax_import_id' => TaxImport::createOrUpdateAndGetId($request),
 
                 'overall_freight_rate' => $request->validated('overall_freight_rate'),
+                'overall_freight_selected_rate' => $request->validated('overall_freight_selected_rate'),
             ]);
         });
 
