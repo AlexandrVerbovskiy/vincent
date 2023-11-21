@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -14,13 +15,15 @@ class UserEmailConfirmation extends Mailable
     use Queueable, SerializesModels;
 
     private string $token;
+    private User $user;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(string $token)
+    public function __construct(User $user,string $token)
     {
         $this->token = $token;
+        $this->user = $user;
     }
 
     /**
@@ -42,6 +45,7 @@ class UserEmailConfirmation extends Mailable
             markdown: 'emails.user.email.confirmation',
             with: [
                 'token' => $this->token,
+                'user' => $this->user,
             ]
         );
     }

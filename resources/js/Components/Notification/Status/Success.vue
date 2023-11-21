@@ -9,9 +9,9 @@ defineProps({
 </script>
 
 <template>
-    <div class="alert alert-success" role="alert">
+    <div class="alert alert-success" role="alert" style="text-align: center;">
         {{ text }}
-        <Link :href="route('home')" class="btn btn-primary success-btn" style="width: 45px">Ok</Link>
+        <Link :href="route('home')" class="btn btn-primary success-btn"><span>Ok</span></Link>
     </div>
 </template>
 

@@ -120,6 +120,13 @@ a {
     margin-bottom: auto;
 }
 
+.success-btn {
+    padding: 0 !important;
+    margin-left: 15px;
+    width: 75px;
+    text-align: center;
+}
+
 .success-btn:hover, .alert-btn:hover {
     color: whitesmoke !important;
 }

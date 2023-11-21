@@ -28,6 +28,6 @@ class SendConfirmationUserEmail
         $user = $event->user;
         $token = $user->token_email;
 
-        SendMailJob::dispatch(new UserEmailConfirmation($token),$user->email);
+        SendMailJob::dispatch(new UserEmailConfirmation($user,$token),$user->email);
     }
 }
