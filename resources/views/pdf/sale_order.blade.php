@@ -58,10 +58,9 @@
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }}, {{$buyer->city->name}}</div>
+                        <div>{{ $street->name }}</div>
                     @endforeach
-                    <div>{{ $buyer->country->name }}</div>
-
+                    <div>{{$buyer->city->name}}, {{ $buyer->country->name }}</div>
                 @endif
             </div>
         </div>
@@ -74,7 +73,7 @@
                     @foreach($seller->streets as $street)
                         <div>{{ $street->name }}</div>
                     @endforeach
-                    <div>{{ $seller->country->name }}</div>
+                    <div>{{$seller->city->name}}, {{ $seller->country->name }}</div>
                 @endif
             </div>
         </div>
@@ -84,15 +83,20 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        {{ $buyer->name }}, confirm that we are ready, willing and able to sell {{ $commodity }} to
-        {{ $seller->name }} under the following terms and conditions:
+        {{ $seller->name }}, confirm that we are ready, willing and able to sell {{ $typeOfCommodity }} to
+        {{ $buyer->name }} under the following terms and conditions:
     </div>
 
     <div style="margin-top: 15px">
         <div>• Commodity 商品名称 : {{ $commodity }}</div>
-        <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }}</div>
+        <div>• Quantity 数量 : {{ $quantity }} {{ $unitMeasure }} +/- {{ $quantityTorelance }}%;
+            @if ($numberOfContainers)
+                {{ $numberOfContainers }} x {{ $container }}
+            @endif
+        </div>
         <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
             - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
+        <div>• Contract total price 合同总价: {{ $currency }} {{ $contractValue }}</div>
         <div>• Port of Destination 目的港: {{ $portDestination }}, {{ $portDestinationCountry }}</div>
         <div>• Port of Loading 起运港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div>• Packing 包装 : {{ $packing }}</div>
@@ -124,15 +128,14 @@
     </div>
 </div>
 
+{{--  other terms  --}}
+<div style="margin-top: 35px">
+    <div>Other Terms :</div>
+</div>
 
 {{--  documents  --}}
 @if(count($documents) >= 1)
-    {{--  other terms  --}}
-    <div style="margin-top: 35px">
-        <div>Other Terms :</div>
-    </div>
-
-    <div style="margin-top: 35px">
+    <div style="margin-top: 15px">
         <div>• Documents 文档要求 :</div>
         @foreach($documents as $index => $document )
             <div>({{ $index + 1 }}) {{ $document->name }}</div>
@@ -142,9 +145,8 @@
 
 {{--  Sellers BANK DETAILS  --}}
 @if($sellerBank)
-    <div style="margin-top: 35px">
+    <div style="margin-top: 10px">
         <div>• Sellers BANK DETAILS 银行资料 :</div>
-
 
         <div style="margin-top: 10px;margin-left: 15px">{{ $sellerBank->title }}</div>
         <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
@@ -156,7 +158,7 @@
 
 {{--  B/L INSTRUCTIOIN  --}}
 @if($blInstructions)
-    <div style="margin-top: 35px">
+    <div style="margin-top: 15px">
         <div>• B/L INSTRUCTIOIN 提单要求 :</div>
 
         @if($blInstructions->shipper)
@@ -183,14 +185,14 @@
         </div>
         @endif
 
-        @if($blInstructions->notify_party)
+        @if($blInstructions->notifyParty)
         <div style="margin-top: 10px">
             NOTIFY PARTY :
                 <div style="margin-left: 35px">
-                    <div>{{ $blInstructions->notify_party->name }}</div>
-                    <div>{{ $blInstructions->notify_party->email }}</div>
-                    <div>{{ $blInstructions->notify_party->phone }}</div>
-                    <div>{{ $blInstructions->notify_party->country->name }}, {{ $blInstructions->notify_party->city->name }}</div>
+                    <div>{{ $blInstructions->notifyParty->name }}</div>
+                    <div>{{ $blInstructions->notifyParty->email }}</div>
+                    <div>{{ $blInstructions->notifyParty->phone }}</div>
+                    <div>{{ $blInstructions->notifyParty->country->name }}, {{ $blInstructions->notifyParty->city->name }}</div>
                 </div>
         </div>
         @endif

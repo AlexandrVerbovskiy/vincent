@@ -155,18 +155,6 @@ const prepareForm = () => {
     }
 }
 
-const updateAttachment = (attachment) => {
-    form.attachment = attachment;
-}
-
-const handleValidateError = (value) => {
-    if (value){
-        form.processing = true;
-    }else{
-        form.processing = false;
-    }
-};
-
 watch(selectedCountryID, (newValue) => {
     if (typeof newValue === "number") {
         form.origin_country_id = newValue;
@@ -465,9 +453,9 @@ watch(selectedSellingCurrency, (newValue) => {
                         </div>
 
                         <AttachmentsComponent
-                            @validate-error="handleValidateError"
+                            v-model:form-error="form.processing"
+                            v-model="form.attachment"
                             :attachments="props.item.attachments"
-                            :on-update-attachment="updateAttachment"
                             :errors="form.errors"
                         />
                     </div>

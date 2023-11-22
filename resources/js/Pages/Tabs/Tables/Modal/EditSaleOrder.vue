@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {inject, onMounted, ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -9,6 +9,7 @@ import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
+import AttachmentQualityPhotos from "@/Pages/Tabs/Tables/Parts/AttachmentQualityPhotos.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -56,6 +57,7 @@ let form = useForm({
     buyer: null,
     seller: null,
     commodity: null,
+    type_of_commodity: null,
     quantity: null,
     quantity_tolerance: null,
     container: null,
@@ -89,7 +91,12 @@ let form = useForm({
     documents: null,
     contract_terms: null,
     additional_conditions: false,
+    quality_photos: null,
+    attachments:null,
 });
+
+const qualityPhotos = ref([]);
+
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -120,6 +127,7 @@ const open = () => {
     getModels([
         'Party',
         'Commodity',
+        'TypeOfCommodity',
         'Currency',
         'Container',
         'UnitMeasure',
@@ -145,6 +153,8 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
+        qualityPhotos.value = JSON.parse(props.item.quality_photos);
+
         form.title = props.item.title;
         form.contract_number = props.item.contract_number;
         form.contract_date = props.item.contract_date;
@@ -168,6 +178,10 @@ const prepareForm = () => {
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank = props.item.seller_bank;
+
+        if(props.item.type_of_commodity){
+            form.type_of_commodity = props.item.type_of_commodity.name;
+        }
 
         if (props.item.payment_terms){
             form.payment_terms = props.item.payment_terms.map(term => term.name);
@@ -386,12 +400,22 @@ watch([
 
                         <!-- Commodity -->
                         <UCombobox
-                            class="col-sm-4"
+                            class="col-sm-2"
                             :items="models.commodities"
                             v-model="form.commodity"
                             :error="form.errors.commodity"
                         >
                             Commodity
+                        </UCombobox>
+
+                        <!-- Type Of Commodity -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.type_of_commodities"
+                            v-model="form.type_of_commodity"
+                            :error="form.errors.type_of_commodity"
+                        >
+                            Type Of Commodity
                         </UCombobox>
 
                         <!-- Quantity Tolerance -->
@@ -517,18 +541,6 @@ watch([
                             Port Destination
                         </UAutocomplete>
 
-<!--                        &lt;!&ndash; Port Discharge &ndash;&gt;-->
-<!--                        <UAutocomplete-->
-<!--                            class="col-sm-4"-->
-<!--                            :items="models.ports"-->
-<!--                            :custom-title="['name','country.name']"-->
-<!--                            custom-title-upper-case-->
-<!--                            v-model="form.port_discharge"-->
-<!--                            :error="form.errors.port_discharge"-->
-<!--                        >-->
-<!--                            Port Discharge-->
-<!--                        </UAutocomplete>-->
-
                         <!-- Packing -->
                         <UCombobox
                             class="col-sm-4"
@@ -612,6 +624,16 @@ watch([
                         >
                             Loading Requirement
                         </UInput>
+
+                        <!-- Quality Photos -->
+                        <AttachmentQualityPhotos
+                            class="col-sm-6"
+                            :item-id="props.item.id"
+                            v-model:form-error="form.processing"
+                            v-model="form.quality_photos"
+                            :attachments="qualityPhotos"
+                            :errors="form.errors.quality_photos"
+                        />
 
                         <hr>
                         <!-- ETA -->

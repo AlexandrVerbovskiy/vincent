@@ -142,8 +142,6 @@ class ShippingLineQuoteController extends Controller
      */
     public function update(UpdateRequest $request, ShippingLineQuote $shippingLine,)
     {
-//        dd($request->validated());
-
         DB::transaction(function () use ($shippingLine, $request) {
             $shippingLine->update([
                 'shipping_company_id' => ShippingCompany::updateOrCreate([

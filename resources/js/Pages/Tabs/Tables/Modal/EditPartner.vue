@@ -11,7 +11,7 @@ import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes',null);
+const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {cities, getCitiesByCountry} = useCities();
@@ -131,7 +131,7 @@ const prepareForm = () => {
     form.country_id = props.item.country_id;
     form.street_names = props.item.street_names;
     form.post_code = props.item.post_code,
-    form.email = props.item.email;
+        form.email = props.item.email;
     form.phone = props.item.phone;
     form.fax = props.item.fax;
     form.other_information = props.item.other_information;
@@ -143,29 +143,17 @@ const prepareForm = () => {
     selectedTypesID.value = props.item.types.map(type => type.id);
 }
 
-const handleValidateError = (value) => {
-    if (value){
-        form.processing = true;
-    }else{
-        form.processing = false;
-    }
-};
-
 const updateNote = (note) => {
     form.internal_note = note;
 }
 
 const updateStreets = (streets) => {
-    if (streets && streets.length <= 0 ){
+    if (streets && streets.length <= 0) {
         form.street_names = null;
-    }else {
+    } else {
         form.street_names = streets.join(', ');
 
     }
-}
-
-const updateAttachment = (attachment) => {
-    form.attachment = attachment;
 }
 
 watch(selectedCityID, (newValue) => {
@@ -189,17 +177,17 @@ watch(selectedCountryID, (newValue) => {
 
 <template>
     <v-dialog
-            v-model="dialog"
-            persistent
-            width="1000px"
+        v-model="dialog"
+        persistent
+        width="1000px"
     >
 
         <template v-slot:activator="{ props }">
             <button
-                    @click="open"
-                    v-bind="props"
-                    :style="button.styles"
-                    :class="button.classes"
+                @click="open"
+                v-bind="props"
+                :style="button.styles"
+                :class="button.classes"
             >
                 <slot name="button-icon"></slot>
                 {{ button.title }}
@@ -208,16 +196,16 @@ watch(selectedCountryID, (newValue) => {
 
         <form @submit.prevent="submit">
             <v-card
-                    min-height="500px"
+                min-height="500px"
 
             >
                 <div class="modal-create-user">
                     <h1> {{ button.headerModal }}</h1>
                     <v-btn
-                            style="font-size: 35px"
-                            class="mdi mdi-close"
-                            variant="text"
-                            @click="close"
+                        style="font-size: 35px"
+                        class="mdi mdi-close"
+                        variant="text"
+                        @click="close"
                     ></v-btn>
                 </div>
 
@@ -227,44 +215,44 @@ watch(selectedCountryID, (newValue) => {
                         <div class="col-sm-2">
                             <label class="form-input-label">Code</label>
                             <input
-                                    v-model="form.partner_code"
-                                    type="text" class="form-control"
-                                    placeholder="Code"
-                                    aria-label="Code"
-                                    autofocus=""
+                                v-model="form.partner_code"
+                                type="text" class="form-control"
+                                placeholder="Code"
+                                aria-label="Code"
+                                autofocus=""
                             >
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.partner_code"
+                                class="mt-2"
+                                :message="form.errors.partner_code"
                             />
                         </div>
                         <!-- Name -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Name</label>
                             <input
-                                    v-model="form.name"
-                                    type="text"
-                                    class="form-control"
-                                    placeholder="Name"
-                                    aria-label="Name"
+                                v-model="form.name"
+                                type="text"
+                                class="form-control"
+                                placeholder="Name"
+                                aria-label="Name"
                             >
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.name"
+                                class="mt-2"
+                                :message="form.errors.name"
                             />
                         </div>
                         <!-- Email -->
                         <div class="col-sm-6">
                             <label class="form-input-label">Email</label>
                             <input
-                                    v-model="form.email"
-                                    type="email" class="form-control"
-                                    placeholder="Email"
-                                    aria-label="Email"
+                                v-model="form.email"
+                                type="email" class="form-control"
+                                placeholder="Email"
+                                aria-label="Email"
                             >
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.email"
+                                class="mt-2"
+                                :message="form.errors.email"
                             />
                         </div>
 
@@ -272,18 +260,18 @@ watch(selectedCountryID, (newValue) => {
                         <div class="col-sm-4">
                             <label class="form-input-label">Country</label>
                             <v-autocomplete
-                                    class="nifty-autocomplete"
-                                    v-model="selectedCountryID"
-                                    :items="countries"
-                                    item-title="name"
-                                    item-value="id"
-                                    variant="outlined"
-                                    hide-details
-                                    hide-selected
+                                class="nifty-autocomplete"
+                                v-model="selectedCountryID"
+                                :items="countries"
+                                item-title="name"
+                                item-value="id"
+                                variant="outlined"
+                                hide-details
+                                hide-selected
                             ></v-autocomplete>
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.country_id"
+                                class="mt-2"
+                                :message="form.errors.country_id"
                             />
                         </div>
                         <!-- City -->
@@ -291,18 +279,18 @@ watch(selectedCountryID, (newValue) => {
                             <label class="form-input-label">City</label>
 
                             <v-autocomplete
-                                    class="nifty-autocomplete"
-                                    v-model="selectedCityID"
-                                    :items="cities"
-                                    item-title="name"
-                                    item-value="id"
-                                    variant="outlined"
-                                    hide-details
-                                    hide-selected
+                                class="nifty-autocomplete"
+                                v-model="selectedCityID"
+                                :items="cities"
+                                item-title="name"
+                                item-value="id"
+                                variant="outlined"
+                                hide-details
+                                hide-selected
                             ></v-autocomplete>
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.city_id"
+                                class="mt-2"
+                                :message="form.errors.city_id"
                             />
                         </div>
                         <!-- Post Code -->
@@ -322,20 +310,21 @@ watch(selectedCountryID, (newValue) => {
                         </div>
 
                         <!-- Streets -->
-                        <StreetInputComponent :streets="props.item.streets" :on-update-streets="updateStreets"></StreetInputComponent>
+                        <StreetInputComponent :streets="props.item.streets"
+                                              :on-update-streets="updateStreets"></StreetInputComponent>
 
                         <!-- Country -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Phone</label>
 
                             <input
-                                    v-model="form.phone"
-                                    type="tel" class="form-control"
-                                    placeholder="Phone"
-                                    aria-label="Phone">
+                                v-model="form.phone"
+                                type="tel" class="form-control"
+                                placeholder="Phone"
+                                aria-label="Phone">
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.phone"
+                                class="mt-2"
+                                :message="form.errors.phone"
                             />
                         </div>
                         <!-- Country -->
@@ -343,14 +332,14 @@ watch(selectedCountryID, (newValue) => {
                             <label class="form-input-label">Fax</label>
 
                             <input
-                                    v-model="form.fax"
-                                    type="text" class="form-control"
-                                    placeholder="Fax"
-                                    aria-label="Fax"
+                                v-model="form.fax"
+                                type="text" class="form-control"
+                                placeholder="Fax"
+                                aria-label="Fax"
                             >
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.fax"
+                                class="mt-2"
+                                :message="form.errors.fax"
                             />
                         </div>
                         <!-- Country -->
@@ -358,14 +347,14 @@ watch(selectedCountryID, (newValue) => {
                             <label class="form-input-label">Sales term</label>
 
                             <input
-                                    v-model="form.sales_term"
-                                    type="text" class="form-control"
-                                    placeholder="Sales term"
-                                    aria-label="Sales term"
+                                v-model="form.sales_term"
+                                type="text" class="form-control"
+                                placeholder="Sales term"
+                                aria-label="Sales term"
                             >
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.sales_term"
+                                class="mt-2"
+                                :message="form.errors.sales_term"
                             />
                         </div>
 
@@ -374,22 +363,22 @@ watch(selectedCountryID, (newValue) => {
                             <label class="form-input-label">Party type</label>
 
                             <v-autocomplete
-                                    class="nifty-autocomplete"
-                                    v-model="selectedTypesID"
-                                    :items="types"
-                                    item-title="title"
-                                    item-value="id"
-                                    variant="outlined"
-                                    multiple
-                                    chips
-                                    clearable
-                                    hide-details
-                                    hide-selected
-                                    closable-chips
+                                class="nifty-autocomplete"
+                                v-model="selectedTypesID"
+                                :items="types"
+                                item-title="title"
+                                item-value="id"
+                                variant="outlined"
+                                multiple
+                                chips
+                                clearable
+                                hide-details
+                                hide-selected
+                                closable-chips
                             ></v-autocomplete>
                             <InputError
-                                    class="mt-2"
-                                    :message="form.errors.partner_types_id"
+                                class="mt-2"
+                                :message="form.errors.partner_types_id"
                             />
                         </div>
 
@@ -397,26 +386,26 @@ watch(selectedCountryID, (newValue) => {
                         <div class="col-sm-12 ">
                             <label class="form-input-label">Other Information</label>
                             <textarea
-                                    v-model="form.other_information"
-                                    type="text"
-                                    class="form-control min-h-180 h-180"
-                                    placeholder="Other Information"
-                                    aria-label="Other Information"
-                                    style="min-height: 180px"
+                                v-model="form.other_information"
+                                type="text"
+                                class="form-control min-h-180 h-180"
+                                placeholder="Other Information"
+                                aria-label="Other Information"
+                                style="min-height: 180px"
                             ></textarea>
                             <InputError class="mt-2" :message="form.errors.other_information"/>
                         </div>
 
                         <InternalNotesComponent
-                                :note="props.item.note"
-                                :on-update-note="updateNote"
-                                :errors="form.errors"
+                            :note="props.item.note"
+                            :on-update-note="updateNote"
+                            :errors="form.errors"
                         >
                             <template #attachments>
                                 <AttachmentsComponent
-                                    @validate-error="handleValidateError"
+                                    v-model:form-error="form.processing"
                                     :attachments="props.item.attachments"
-                                    :on-update-attachment="updateAttachment"
+                                    v-model="form.attachment"
                                     :errors="form.errors"
                                 />
                             </template>

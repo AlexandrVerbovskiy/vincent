@@ -109,6 +109,7 @@ const getItemText = (item) => {
             :item-value="itemValue"
             variant="outlined"
             hide-details
+            clearable
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
@@ -134,6 +135,7 @@ const getItemText = (item) => {
             :item-value="itemValue"
             variant="outlined"
             hide-details
+            clearable
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"

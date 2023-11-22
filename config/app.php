@@ -187,6 +187,7 @@ return [
         'Country' => App\Models\Country::class,
         'Currency' => App\Models\Currency::class,
         'Commodity' => App\Models\Commodity::class,
+        'TypeOfCommodity' => App\Models\TypeOfCommodity::class,
         'ShippingCompany' => App\Models\ShippingCompany::class,
         'TransportCompany' => App\Models\TransportCompany::class,
         'Setting' => App\Models\Setting::class,

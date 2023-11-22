@@ -2,10 +2,6 @@
 
 namespace App\Http\Controllers\Orders;
 
-use App\Models\Incoterm;
-use App\Models\LoadingPrefix;
-use App\Models\LoadingSuffix;
-use Carbon\Carbon;
 use App\Exports\Excel\PurchaseOrderExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PurchaseOrder\DeleteRequest;
@@ -16,6 +12,9 @@ use App\Models\Attachment;
 use App\Models\Commodity;
 use App\Models\Country;
 use App\Models\EstimatedTimeAccomplishment;
+use App\Models\Incoterm;
+use App\Models\LoadingPrefix;
+use App\Models\LoadingSuffix;
 use App\Models\Note;
 use App\Models\Packing;
 use App\Models\Payment;
@@ -23,6 +22,7 @@ use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\PurchaseOrder;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -61,7 +61,7 @@ class PurchaseOrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request, Attachment $attachment)
     {
         $noteId = null;
 
@@ -69,7 +69,7 @@ class PurchaseOrderController extends Controller
             $noteId = Note::create(['other_note' => $request->validated('note.other_note')])->id;
         }
 
-        DB::transaction(function () use ($request, $noteId) {
+        DB::transaction(function () use ($request, $noteId, $attachment) {
             $loadingPrefix = $request->validated('loading_prefix');
             $loadingSuffix = $request->validated('loading_suffix');
 
@@ -116,7 +116,7 @@ class PurchaseOrderController extends Controller
                 }
             }
 
-            Attachment::store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
+            $attachment->store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
         });
 
         return redirect()->back()->with('message', __('purchaseOrder.created'));
@@ -141,9 +141,9 @@ class PurchaseOrderController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder)
+    public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder, Attachment $attachment)
     {
-        DB::transaction(function () use ($request, $purchaseOrder) {
+        DB::transaction(function () use ($request, $purchaseOrder, $attachment) {
             $noteID = null;
             $loadingPrefix = $request->validated('loading_prefix');
             $loadingSuffix = $request->validated('loading_suffix');
@@ -204,13 +204,12 @@ class PurchaseOrderController extends Controller
             }
 
             if ($request->validated('contract_terms')) {
-
                 foreach ($request->validated('contract_terms') as $contractTerm) {
                     $purchaseOrder->contractTerms()->attach($contractTerm['id']);
                 }
             }
 
-            Attachment::store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
+            $attachment->store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
         });
 
         return redirect()->back()->with('message', __('purchaseOrder.updated'));

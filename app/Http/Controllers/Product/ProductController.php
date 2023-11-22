@@ -43,7 +43,7 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request , Attachment $attachment)
     {
         $data = $request->validated();
         $productDescription = $request->validated('product_description');
@@ -54,7 +54,7 @@ class ProductController extends Controller
 
         $product = Product::create($data);
 
-        Attachment::store($request->file('attachment'), 'product', $product->id);
+        $attachment->store($request->file('attachment'), 'product', $product->id);
 
         return redirect()->back()->with('message', __('product.created'));
     }
@@ -78,11 +78,11 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, Product $product)
+    public function update(UpdateRequest $request, Product $product, Attachment $attachment)
     {
         $product->update($request->validated());
 
-        Attachment::store($request->file('attachment'),'product',$product->id);
+        $attachment->store($request->file('attachment'),'product',$product->id);
 
         return redirect()->back()->with('message', __('product.updated'));
     }

@@ -28,6 +28,7 @@ class UpdateRequest extends FormRequest
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
             'commodity' => ['required','string'],
+            'type_of_commodity' => ['required','string'],
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
             'container' => ['required','string'],
@@ -36,7 +37,6 @@ class UpdateRequest extends FormRequest
             'currency' => ['array','nullable'],
             'unit_measure' => ['required','array'],
             'contract_value' => ['numeric','nullable'],
-//            'port_discharge' => ['required','string'],
             'port_destination' => ['required','string'],
             'port_loading' => ['required','string'],
             'incoterm' => ['required','string'],
@@ -66,6 +66,8 @@ class UpdateRequest extends FormRequest
             'note.id' => ['numeric','nullable'],
             'additional_conditions' => ['boolean'],
             'documents' => ['array','nullable'],
+            'attachments' => ['array','nullable'],
+            'quality_photos' => ['array','nullable'],
         ];
     }
 }

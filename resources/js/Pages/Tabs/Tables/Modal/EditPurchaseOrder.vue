@@ -86,14 +86,6 @@ let form = useForm({
     additional_conditions: false,
 });
 
-const handleValidateError = (value) => {
-    if (value){
-        form.processing = true;
-    }else{
-        form.processing = false;
-    }
-};
-
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -208,10 +200,6 @@ const prepareForm = () => {
 
 const updateETA = (value) => {
     form.ETA = value;
-}
-
-const updateAttachment = (attachment) => {
-    form.attachments = attachment;
 }
 
 const depositRounded = (value) => {
@@ -579,9 +567,9 @@ watch([
                         </UInput>
 
                         <AttachmentsComponent
-                            @validate-error="handleValidateError"
+                            v-model:form-error="form.processing"
                             :attachments="props.item.attachments"
-                            :on-update-attachment="updateAttachment"
+                            v-model="form.attachments"
                             :errors="form.errors"
                         />
                     </div>

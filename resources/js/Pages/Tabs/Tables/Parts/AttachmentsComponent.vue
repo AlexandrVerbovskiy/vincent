@@ -4,11 +4,11 @@ import {useForm, router} from "@inertiajs/vue3";
 import {computed, onMounted, ref, watch} from "vue";
 
 const props = defineProps({
+    modelValue: Array,
     errors: {
         type: [String, Object],
         default: '',
     },
-    onUpdateAttachment: Function,
     attachments: {
         type: Object,
         default: [],
@@ -16,7 +16,8 @@ const props = defineProps({
 })
 
 const emits = defineEmits([
-    'validateError'
+    'validateError',
+    'update:modelValue'
 ])
 
 const allowedTypes = [
@@ -27,11 +28,13 @@ const allowedTypes = [
     'application/zip', // ZIP
     'image/' // Images any type starting with 'image/'
 ];
+
 const attachments = ref([]);
+
 const validateError = ref(false);
 
-watch(attachments, (val) => {
-    props.onUpdateAttachment(val)
+watch(attachments, () => {
+    emits('update:modelValue', attachments.value);
 })
 
 watch(validateError, () => {

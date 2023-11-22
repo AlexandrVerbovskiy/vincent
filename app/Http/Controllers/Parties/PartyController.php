@@ -43,7 +43,7 @@ class PartyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request, Attachment $attachment)
     {
         $buyer = [
             "code" => "228",
@@ -72,7 +72,7 @@ class PartyController extends Controller
         $party->attachStreets($request->validated('street_names'));
         $party->types()->attach($request->validated('party_types_id'));
 
-        Attachment::store($request->file('attachment'),'party',$party->id);
+        $attachment->store($request->file('attachment'),'party',$party->id);
 
         return redirect()->back()->with('message', __('party.created'));
     }
@@ -96,14 +96,14 @@ class PartyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, Party $party)
+    public function update(UpdateRequest $request, Party $party, Attachment $attachment)
     {
         $party->types()->sync($request->validated('party_types_id'));
         $party->update($request->validated());
         $party->attachStreets($request->validated('street_names'));
         $party->updateNote($request->validated(['internal_note']));
 
-        Attachment::store($request->file('attachment'),'party',$party->id);
+        $attachment->store($request->file('attachment'),'party',$party->id);
 
         return redirect()->back()->with('message', __('party.updated'));
     }

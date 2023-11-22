@@ -143,14 +143,6 @@ const prepareForm = () => {
     selectedTypesID.value = props.item.types.map(type => type.id);
 }
 
-const handleValidateError = (value) => {
-    if (value){
-        form.processing = true;
-    }else{
-        form.processing = false;
-    }
-};
-
 const updateNote = (note) => {
     form.internal_note = note;
 }
@@ -162,10 +154,6 @@ const updateStreets = (streets) => {
         form.street_names = streets.join(', ');
 
     }
-}
-
-const updateAttachment = (attachment) => {
-    form.attachment = attachment;
 }
 
 watch(selectedCityID, (newValue) => {
@@ -416,9 +404,9 @@ watch(selectedCountryID, (newValue) => {
                         >
                             <template #attachments>
                                 <AttachmentsComponent
-                                    @validate-error="handleValidateError"
+                                    v-model:form-error="form.processing"
                                     :attachments="props.item.attachments"
-                                    :on-update-attachment="updateAttachment"
+                                    v-model="form.attachment"
                                     :errors="form.errors"
                                 />
                             </template>

@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use App\Http\Requests\SaleOrder\StoreRequest;
 use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\Parties\Party;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Http\Requests\SaleOrder\StoreRequest;
 
 class BillOfLadingInstruction extends Model
 {

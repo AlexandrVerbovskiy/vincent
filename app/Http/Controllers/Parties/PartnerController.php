@@ -43,7 +43,7 @@ class PartnerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request, Attachment $attachment)
     {
         $data = $request->validated();
         $data['other_information'] = htmlspecialchars($data['other_information']);
@@ -53,7 +53,7 @@ class PartnerController extends Controller
         $partner->attachStreets($request->validated('street_names'));
         $partner->types()->attach($request->validated('partner_types_id'));
 
-        Attachment::store($request->file('attachment'),'partner',$partner->id);
+        $attachment->store($request->file('attachment'),'partner',$partner->id);
 
         return redirect()->back()->with('message', __('partner.created'));
     }
@@ -77,14 +77,14 @@ class PartnerController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, Partner $partner)
+    public function update(UpdateRequest $request, Partner $partner, Attachment $attachment)
     {
         $partner->types()->sync($request->validated('partner_types_id'));
         $partner->update($request->validated());
         $partner->attachStreets($request->validated('street_names'));
         $partner->updateNote($request->validated(['internal_note']));
 
-        Attachment::store($request->file('attachment'),'partner',$partner->id);
+        $attachment->store($request->file('attachment'),'partner',$partner->id);
 
         return redirect()->back()->with('message', __('partner.updated'));
     }

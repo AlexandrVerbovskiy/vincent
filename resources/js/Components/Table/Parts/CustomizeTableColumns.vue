@@ -27,8 +27,6 @@ const toggle = () => {
 };
 
 watch(selectedColumns, (value) => {
-    console.log(value);
-
     let sorted = value.sort(function (a, b) {
         return a.position - b.position;
     });

@@ -58,7 +58,7 @@ class LandTransportQuoteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request, Attachment $attachment)
     {
         $data = $request->validated();
 
@@ -66,13 +66,13 @@ class LandTransportQuoteController extends Controller
             'name' => $request->validated('transport_company'),
         ])->id;
 
-        if ($request->validated('note.other_note') ){
+        if ($request->validated('note.other_note')) {
             $data['note_id'] = Note::create($request->validated('note'))->id;
         }
 
         $landTransportQuote = LandTransportQuote::create($data);
 
-        Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
+        $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
 
         return redirect()->back()->with('message', __('landTransportQuote.created'));
     }
@@ -96,24 +96,23 @@ class LandTransportQuoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote)
+    public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote, Attachment $attachment)
     {
-        $data = $request->validated();
-
-        DB::transaction(function () use ($landTransportQuote, $request,$data) {
+        DB::transaction(function () use ($landTransportQuote, $request, $attachment) {
+            $data = $request->validated();
 
             $data['transport_company_id'] = TransportCompany::firstOrCreate([
                 'name' => $request->validated('transport_company'),
             ])->id;
 
-            if ($request->has('note.id') && $request->validated('note.other_note')){
+            if ($request->has('note.id') && $request->validated('note.other_note')) {
                 $note = Note::find($request->validated('note.id'));
                 $note->update(['other_note' => $request->validated('note.other_note')]);
             }
 
             $landTransportQuote->update($data);
 
-            Attachment::store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
+            $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
         });
 
         return redirect()->back()->with('message', __('landTransportQuote.updated'));

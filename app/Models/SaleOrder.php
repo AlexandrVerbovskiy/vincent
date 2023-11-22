@@ -39,6 +39,7 @@ class SaleOrder extends Model
         'buyer_id',
         'seller_id',
         'commodity_id',
+        'type_of_commodity_id',
         'quantity',
         'quantity_tolerance',
         'container_id',
@@ -68,14 +69,13 @@ class SaleOrder extends Model
 
     public static function getAllWithFilter(array $options)
     {
-//        dd($options);
-
         $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
             ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'sale_orders.port_discharge_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'sale_orders.commodity_id')
+            ->leftJoin('type_of_commodities', 'type_of_commodities.id', '=', 'sale_orders.type_of_commodity_id')
             ->leftJoin('containers', 'containers.id', '=', 'sale_orders.container_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'sale_orders.currency_id')
             ->leftJoin('incoterms', 'incoterms.id', '=', 'sale_orders.incoterm_id')
@@ -88,6 +88,7 @@ class SaleOrder extends Model
                 'buyer',
                 'seller',
                 'commodity',
+                'typeOfCommodity',
                 'container',
                 'currency',
                 'unitMeasure',
@@ -171,6 +172,11 @@ class SaleOrder extends Model
     public function commodity()
     {
         return $this->belongsTo(Commodity::class);
+    }
+
+    public function typeOfCommodity()
+    {
+        return $this->belongsTo(TypeOfCommodity::class);
     }
 
     public function container()

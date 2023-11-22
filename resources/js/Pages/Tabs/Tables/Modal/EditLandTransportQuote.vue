@@ -80,14 +80,6 @@ const form = useForm({
     attachments: [],
 });
 
-const handleValidateError = (value) => {
-    if (value){
-        form.processing = true;
-    }else{
-        form.processing = false;
-    }
-};
-
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -160,10 +152,6 @@ const prepareForm = () => {
             form.attachments = props.attachments
         }
     }
-}
-
-const updateAttachment = (attachment) => {
-    form.supporting_documents = attachment;
 }
 
 watch(rateStartDate, (value) => {
@@ -405,9 +393,9 @@ watchEffect(() => {
                             <label class="form-input-label">Supporting Documents</label>
 
                             <AttachmentsComponent
-                                @validate-error="handleValidateError"
+                                v-model:form-error="form.processing"
                                 :attachments="form.attachments"
-                                :on-update-attachment="updateAttachment"
+                                v-model="form.supporting_documents"
                                 :errors="form.errors"
                             />
                         </div>

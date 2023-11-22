@@ -2,6 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+.v-badge__badge:hover{
+    opacity: 50%;
+}
+/* width for comboboxes input && autocomplete */
+.col-sm-2 .v-field__field{
+    max-width: 80%;
+}
+
+.col-sm-4 .v-field__field{
+    max-width: 88%;
+}
+/**/
+
+.v-field__input{
+    align-content: center;
+    align-items: center;
+}
+
+.v-combobox__selection-text {
+    max-height: 40px;
+    overflow: hidden; /* Hide the overflow content */
+    white-space: nowrap; /* Prevent text from wrapping to the next line */
+    display: inline-block; /* Make sure the element respects the width and height properties */
+}
+
+.v-combobox__selection-text:hover {
+    overflow: visible; /* Display the full content on hover */
+}
 
 * {
     font-size: 14px;

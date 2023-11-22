@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Orders;
 use App\Exports\Excel\SaleOrderExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Orders\SalerOrder\SortRequest;
+use App\Http\Requests\SaleOrder\DeleteQualityPhotoRequest;
 use App\Http\Requests\SaleOrder\DeleteRequest;
 use App\Http\Requests\SaleOrder\StoreRequest;
 use App\Http\Requests\SaleOrder\UpdateRequest;
+use App\Models\Attachment;
 use App\Models\BillOfLadingInstruction;
 use App\Models\Commodity;
 use App\Models\Container;
@@ -20,6 +22,7 @@ use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\SaleOrder;
 use App\Models\SellerBank;
+use App\Models\TypeOfCommodity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -72,6 +75,7 @@ class SaleOrderController extends Controller
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
@@ -80,7 +84,6 @@ class SaleOrderController extends Controller
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
                 'contract_value' => $request->validated('contract_value'),
-//                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
@@ -90,18 +93,18 @@ class SaleOrderController extends Controller
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
-                'bl_instruction_id' => $blInstruction? $blInstruction->id : null,
+                'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
                 'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
-            if ($request->validated('ETA')){
+            if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                 }
             }
 
-            if ($request->filled('payment_terms')){
+            if ($request->filled('payment_terms')) {
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }
@@ -136,9 +139,9 @@ class SaleOrderController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, SaleOrder $saleOrder)
+    public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
-        DB::transaction(function () use ($request, $saleOrder) {
+        DB::transaction(function () use ($request, $saleOrder, $attachment) {
             $sellerBank = SellerBank::find($request->validated('seller_bank.id'));
             $sellerBank->update($request->validated('seller_bank'));
             $sellerBank->save();
@@ -147,7 +150,7 @@ class SaleOrderController extends Controller
 
             $note = null;
 
-            if ($request->has('note.id')){
+            if ($request->has('note.id')) {
                 $note = Note::find($request->validated('note.id'));
                 $note->update(['other_note' => $request->validated('note.other_note')]);
                 $note->save();
@@ -160,6 +163,7 @@ class SaleOrderController extends Controller
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
@@ -168,7 +172,6 @@ class SaleOrderController extends Controller
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
                 'contract_value' => $request->validated('contract_value'),
-//                'port_discharge_id' => Port::firstOrCreate(['name' => $request->validated('port_discharge')])->id,
                 'port_destination_id' => Port::firstOrCreate(['name' => $request->validated('port_destination')])->id,
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
@@ -179,20 +182,20 @@ class SaleOrderController extends Controller
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => $sellerBank->id,
                 'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
-                'note_id' => $note ? $note->id : null ,
+                'note_id' => $note ? $note->id : null,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
 
-            if ($request->validated('ETA')){
+            if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                 }
             }
 
-            if ($request->filled('payment_terms')){
+            if ($request->filled('payment_terms')) {
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }
@@ -203,6 +206,10 @@ class SaleOrderController extends Controller
                 foreach ($request->validated('documents') as $document) {
                     $saleOrder->documents()->attach($document['id']);
                 }
+            }
+
+            if ($request->validated('quality_photos')) {
+                $attachment->storeQualityPhotos($request->file('quality_photos'), $saleOrder);
             }
         });
 
@@ -219,6 +226,36 @@ class SaleOrderController extends Controller
         $saleOrder->delete();
 
         return redirect()->back()->with('message', __('saleOrder.deleted'));
+    }
+
+    public function deleteQualityPhoto(DeleteQualityPhotoRequest $request, SaleOrder $saleOrder)
+    {
+        $url = $request->validated('file_name');
+
+        $photos = json_decode($saleOrder->quality_photos);
+
+        $fileName = substr($url, strrpos($url, '/') + 1);
+
+        $filePath = "storage/attachments/sale_order/quality_photos/$saleOrder->id/$fileName";
+
+        if ($photos) {
+            foreach ($photos as $key => $photo) {
+                if ($photo === $url) {
+                    unset($photos[$key]);
+                }
+            }
+        }
+
+        DB::transaction(function () use ($saleOrder, $photos, $filePath) {
+            $saleOrder->quality_photos = $photos;
+            $saleOrder->save();
+
+            if (Storage::exists($filePath)) {
+                Storage::delete($filePath);
+            }
+        });
+
+        return redirect()->back()->with('message', __('saleOrder.deleted_quality_photo'));
     }
 
     public function exportToExcel(Request $request)
@@ -238,9 +275,15 @@ class SaleOrderController extends Controller
 
         $shipmentSchedule = $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule) : null;
 
+        if ($shipmentSchedule && $shipmentSchedule->day == 1) {
+            $shipmentSchedule = strtoupper($shipmentSchedule->format('M Y'));
+        } else {
+            $shipmentSchedule = 'BEFORE ' . strtoupper($shipmentSchedule->format('j M Y'));
+        }
+
         $deposits = [];
 
-        if ($saleOrder->payment){
+        if ($saleOrder->payment) {
             $regex = '/(\d+)/';
 
             if (preg_match_all($regex, $saleOrder->payment->name, $matches)) {
@@ -256,31 +299,30 @@ class SaleOrderController extends Controller
             'contractDate' => $saleOrder->contract_date ?: "",
             'seller' => $saleOrder->seller ?: null,
             'buyer' => $saleOrder->buyer ?: null,
-            'sellerBank' => $saleOrder->sallerBank ?: null,
+            'sellerBank' => $saleOrder->sellerBank ?: null,
             'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
+            'type_of_commodity' => $saleOrder->typeOfCommodity ? $saleOrder->typeOfCommodity->name : "",
             'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
             'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name : "",
             'quantity' => $saleOrder->quantity ?: "",
+            'quantityTorelance' => $saleOrder->quantity_tolerance ?: "",
             'currency' => $saleOrder->currency ? $saleOrder->currency->code : "USD",
             'unitPrice' => $saleOrder->unit_price ?: "",
             'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
             'packing' => $saleOrder->packing ? $saleOrder->packing->name : "",
             'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
-//            'portDischarge' => $saleOrder->portDischarge ? $saleOrder->portDischarge->name : "",
             'portLoading' => $saleOrder->portLoading ? $saleOrder->portLoading->name : "",
             'portLoadingCountry' => $saleOrder->portLoading ? strtoupper($saleOrder->portLoading->country->name) : "",
-//            'portDischargeCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
-            'portDestinationCountry' => $saleOrder->portDischarge ? strtoupper($saleOrder->portDischarge->country->name) : "",
+            'portDestinationCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
             'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
             'deposits' => $deposits,
             'contractValue' => $saleOrder->contract_value,
-            'shipmentSchedule' => $shipmentSchedule
-                ? ($shipmentSchedule->day == 1 ? strtoupper($shipmentSchedule->format('M Y')) : strtoupper($shipmentSchedule->format('j M Y')))
-                : "",
+            'shipmentSchedule' => $shipmentSchedule,
             'loading' => $saleOrder->loading_requirement ?: "",
             'loadingPrefix' => $saleOrder->loading_prefix ?: "",
             'paymentTerms' => $saleOrder->paymentTerms->isEmpty() ? null : $saleOrder->paymentTerms,
             'container' => $saleOrder->container ? $saleOrder->container->name : "",
+            'numberOfContainers' => $saleOrder->containers_quantity ?: "",
             'documents' => $saleOrder->documents,
             'blInstructions' => $saleOrder->blInstructions,
             'additionalConditions' => $saleOrder->additional_conditions,

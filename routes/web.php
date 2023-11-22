@@ -122,7 +122,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/shipping-line-quotes/update/{shippingLine}', [ShippingLineQuoteController::class, 'update'])->name('shipping.line.quote.update');
     Route::post('/shipping-line-quotes/import', [ShippingLineQuoteController::class, 'import'])->name('shipping.line.quote.import');
 
-
     // sale order
     Route::get('/sale-orders', [SaleOrderController::class, 'index'])->name('sale.order.index');
     Route::post('/sale-orders/get', [SaleOrderController::class, 'get'])->name('sale.order.get');
@@ -130,6 +129,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/sale-orders/{saleOrder}', [SaleOrderController::class, 'delete'])->name('sale.order.delete');
     Route::post('/sale-orders/update/{saleOrder}', [SaleOrderController::class, 'update'])->name('sale.order.update');
     Route::get('/sale-orders/export/pdf/{saleOrder}', [SaleOrderController::class, 'exportToPdf'])->name('sale.order.export.pdf');
+    Route::delete('/delete/sale-order/quality-photo/{saleOrder}', [SaleOrderController::class, 'deleteQualityPhoto'])->name('sale.order.delete.quality.photo');
 
     // purchase order
     Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase.order.index');
