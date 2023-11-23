@@ -39,7 +39,7 @@ const textInputOptions = {
     format: 'dd/MM/yyyy'
 };
 
-watch(value, () => {
+watch(value, (newValue) => {
     emits('update:modelValue', value.value);
 })
 

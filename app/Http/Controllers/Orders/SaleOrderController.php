@@ -89,7 +89,7 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'shipment_schedule' => $request->validated('shipment_schedule') ?: null,
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
@@ -177,7 +177,7 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'shipment_schedule' => $request->validated('shipment_schedule') ?: null,
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $request->validated('loading_prefix'),
                 'seller_bank_id' => $sellerBank->id,
@@ -232,7 +232,7 @@ class SaleOrderController extends Controller
     {
         $url = $request->validated('file_name');
 
-        $photos = json_decode($saleOrder->quality_photos);
+        $photos = $saleOrder->quality_photos;
 
         $fileName = substr($url, strrpos($url, '/') + 1);
 
@@ -277,7 +277,7 @@ class SaleOrderController extends Controller
 
         if ($shipmentSchedule && $shipmentSchedule->day == 1) {
             $shipmentSchedule = strtoupper($shipmentSchedule->format('M Y'));
-        } else {
+        } else if($shipmentSchedule){
             $shipmentSchedule = 'BEFORE ' . strtoupper($shipmentSchedule->format('j M Y'));
         }
 
@@ -301,7 +301,7 @@ class SaleOrderController extends Controller
             'buyer' => $saleOrder->buyer ?: null,
             'sellerBank' => $saleOrder->sellerBank ?: null,
             'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
-            'type_of_commodity' => $saleOrder->typeOfCommodity ? $saleOrder->typeOfCommodity->name : "",
+            'typeOfCommodity' => $saleOrder->typeOfCommodity ? $saleOrder->typeOfCommodity->name : "",
             'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
             'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name : "",
             'quantity' => $saleOrder->quantity ?: "",
@@ -326,6 +326,7 @@ class SaleOrderController extends Controller
             'documents' => $saleOrder->documents,
             'blInstructions' => $saleOrder->blInstructions,
             'additionalConditions' => $saleOrder->additional_conditions,
+            'qualityPhotos' => $saleOrder->quality_photos,
         ];
 
         $pdf = PDF::loadView('pdf.sale_order', $data);

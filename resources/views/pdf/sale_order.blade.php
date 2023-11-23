@@ -14,7 +14,6 @@
         body {
             font-family: 'NotoSerifHK-ExtraLight', sans-serif;
         }
-
     </style>
 
 </head>
@@ -123,7 +122,9 @@
 
             @endforeach
         </div>
-        <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
+        @if($shipmentSchedule)
+            <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
+        @endif
         <div>• Loading 装柜要求 : {{ $loadingPrefix === "(empty)" ? null : $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
     </div>
 </div>
@@ -204,6 +205,14 @@
         <div style="margin-top: 10px">
             HS CODE : {{ $blInstructions->hs_code }}
         </div>
+
+        @if($qualityPhotos)
+            <div style="margin-top: 65px;width: 100%;text-align: center;">
+                @foreach($qualityPhotos as $photo)
+                    <img style="margin-top: 25px" src="{{ $photo }}">
+                @endforeach
+            </div>
+        @endif
     </div>
 
     {{--  contract terms  --}}

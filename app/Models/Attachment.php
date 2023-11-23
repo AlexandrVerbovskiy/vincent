@@ -41,7 +41,7 @@ class Attachment extends Model
         if (!empty($photos)) {
             $result = [];
 
-            $modelPhotos = json_decode($model->quality_photos);
+            $modelPhotos = $model->quality_photos;
 
             if ($modelPhotos) {
                 $result = $modelPhotos;

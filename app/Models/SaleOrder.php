@@ -65,6 +65,12 @@ class SaleOrder extends Model
         'bl_instruction_id',
         'note_id',
         'additional_conditions',
+
+        'quality_photos'
+    ];
+
+    protected $casts = [
+        'quality_photos' => 'array',
     ];
 
     public static function getAllWithFilter(array $options)

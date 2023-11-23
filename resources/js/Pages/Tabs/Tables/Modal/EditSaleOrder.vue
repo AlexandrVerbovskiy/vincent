@@ -95,8 +95,6 @@ let form = useForm({
     attachments:null,
 });
 
-const qualityPhotos = ref([]);
-
 const submit = () => {
     switch (props.action) {
         case 'create':
@@ -153,7 +151,7 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        qualityPhotos.value = JSON.parse(props.item.quality_photos);
+        form.quality_photos = props.item.quality_photos;
 
         form.title = props.item.title;
         form.contract_number = props.item.contract_number;
@@ -627,11 +625,10 @@ watch([
 
                         <!-- Quality Photos -->
                         <AttachmentQualityPhotos
-                            class="col-sm-6"
                             :item-id="props.item.id"
                             v-model:form-error="form.processing"
                             v-model="form.quality_photos"
-                            :attachments="qualityPhotos"
+                            :attachments="props.item.quality_photos"
                             :errors="form.errors.quality_photos"
                         />
 

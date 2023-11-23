@@ -44,7 +44,7 @@ class UpdateRequest extends FormRequest
             'payment' => ['required','string'],
             'payment_terms' => ['array','nullable'],
             'ETA' => ['array','nullable'],
-            'shipment_schedule' => ['required','string'],
+            'shipment_schedule' => ['string','nullable'],
             'loading_requirement' => ['required','numeric'],
             'loading_prefix' => ['string','nullable'],
             'seller_bank' => ['array'],

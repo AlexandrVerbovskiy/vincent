@@ -16,6 +16,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
+use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,7 +40,73 @@ Route::get('/', function () {
 })->name('home')->middleware('approved');
 
 Route::get('/test', function () {
+    $saleOrder = \App\Models\SaleOrder::find(97);
 
+
+    $now = Carbon::now();
+    $date = Carbon::create($saleOrder->created_at);
+
+    $fileNameHtml = "SO_$saleOrder->contract_number" . '_' . $now->format('Y-m-d_H-i-s');
+    $filePath = "temp/pdf/$fileNameHtml.pdf";
+
+    $shipmentSchedule = $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule) : null;
+
+    if ($shipmentSchedule && $shipmentSchedule->day == 1) {
+        $shipmentSchedule = strtoupper($shipmentSchedule->format('M Y'));
+    } else {
+        $shipmentSchedule = 'BEFORE ' . strtoupper($shipmentSchedule->format('j M Y'));
+    }
+
+    $deposits = [];
+
+    if ($saleOrder->payment) {
+        $regex = '/(\d+)/';
+
+        if (preg_match_all($regex, $saleOrder->payment->name, $matches)) {
+            $deposits = array_map('intval', $matches[0]);
+        }
+    }
+
+    $data = [
+        'title' => $fileNameHtml,
+        'saleOrderTitle' => $saleOrder->title ?: null,
+        'date' => $date->format("d F Y"),
+        'contractNumber' => $saleOrder->contract_number ?: "",
+        'contractDate' => $saleOrder->contract_date ?: "",
+        'seller' => $saleOrder->seller ?: null,
+        'buyer' => $saleOrder->buyer ?: null,
+        'sellerBank' => $saleOrder->sellerBank ?: null,
+        'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
+        'typeOfCommodity' => $saleOrder->typeOfCommodity ? $saleOrder->typeOfCommodity->name : "",
+        'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
+        'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name : "",
+        'quantity' => $saleOrder->quantity ?: "",
+        'quantityTorelance' => $saleOrder->quantity_tolerance ?: "",
+        'currency' => $saleOrder->currency ? $saleOrder->currency->code : "USD",
+        'unitPrice' => $saleOrder->unit_price ?: "",
+        'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
+        'packing' => $saleOrder->packing ? $saleOrder->packing->name : "",
+        'portDestination' => $saleOrder->portDestination ? $saleOrder->portDestination->name : "",
+        'portLoading' => $saleOrder->portLoading ? $saleOrder->portLoading->name : "",
+        'portLoadingCountry' => $saleOrder->portLoading ? strtoupper($saleOrder->portLoading->country->name) : "",
+        'portDestinationCountry' => $saleOrder->portDestination ? strtoupper($saleOrder->portDestination->country->name) : "",
+        'payment' => $saleOrder->payment ? $saleOrder->payment->name : "",
+        'deposits' => $deposits,
+        'contractValue' => $saleOrder->contract_value,
+        'shipmentSchedule' => $shipmentSchedule,
+        'loading' => $saleOrder->loading_requirement ?: "",
+        'loadingPrefix' => $saleOrder->loading_prefix ?: "",
+        'paymentTerms' => $saleOrder->paymentTerms->isEmpty() ? null : $saleOrder->paymentTerms,
+        'container' => $saleOrder->container ? $saleOrder->container->name : "",
+        'numberOfContainers' => $saleOrder->containers_quantity ?: "",
+        'documents' => $saleOrder->documents,
+        'blInstructions' => $saleOrder->blInstructions,
+        'additionalConditions' => $saleOrder->additional_conditions,
+        'qualityPhotos' => $saleOrder->quality_photos,
+    ];
+
+
+    return view('pdf.sale_order' , $data);
 });
 
 Route::get('/truncate', function (Request $request) {

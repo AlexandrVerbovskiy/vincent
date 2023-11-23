@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+.expand-transition-end .v-responsive__content{
+    display: flex;
+    justify-content: flex-end;
+}
+
 .v-badge__badge:hover{
     opacity: 50%;
 }

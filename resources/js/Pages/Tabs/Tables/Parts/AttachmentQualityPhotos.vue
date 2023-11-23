@@ -1,11 +1,12 @@
 <script setup>
 import {router} from "@inertiajs/vue3";
-import {inject, ref, watch} from "vue";
+import {inject, onMounted, ref, watch} from "vue";
+import UAttachmentItem from "@/Components/UComponent/Attachments/UAttachmentItem.vue";
 
 const loadFromServer = inject("loadFromServer");
 
 const props = defineProps({
-    modelValue: Array,
+    modelValue: [Array, Object],
     itemId: Number,
     formError: Boolean,
     errors: {
@@ -36,26 +37,6 @@ watch(attachments, () => {
 watch(validateError, () => {
     emits('update:formError', validateError.value);
 })
-const deleteFile = (fileName) => {
-
-    if (confirm("Are you sure you want to Delete")) {
-        router.delete(`/delete/sale-order/quality-photo/${props.itemId}`, {
-            data: {
-                file_name: fileName,
-            },
-            onSuccess: () => {
-                const indexToDelete = props.attachments.findIndex(item => item === fileName);
-
-                if (indexToDelete !== -1) {
-                    props.attachments.splice(indexToDelete, 1);
-                }
-
-                loadFromServer();
-            }
-        });
-
-    }
-}
 
 const rules = [
     value => {
@@ -72,14 +53,18 @@ const rules = [
         validateError.value = false;
         return true;
     },
-]
+];
+
+const deleteAttachment = (index) => {
+    props.attachments.splice(index, 1);
+}
 </script>
 
 <template>
     <div>
         <label class="form-input-label"> Quality (Photos) </label>
         <v-file-input
-            class="nifty-autocomplete"
+            class="nifty-autocomplete col-sm-4 mb-3"
             v-model="attachments"
             :rules="rules"
             accept=".zip,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*"
@@ -108,25 +93,17 @@ const rules = [
             </template>
         </v-file-input>
 
-        <div class="col-sm-16 d-flex">
-            <div v-for="attachment in props.attachments" class="d-flex flex-row mb-2">
-                <div class="ml-4">
-                    <v-badge
-                        color="error"
-                        overlap
-                    >
-                        <template v-slot:badge>
-                            <v-icon @click="deleteFile(attachment)">mdi-close</v-icon>
-                        </template>
-
-                        <v-img
-                            :width="200"
-                            aspect-ratio="4/3"
-                            cover
-                            :src="attachment"
-                        ></v-img>
-                    </v-badge>
-                </div>
+        <div class="d-flex" style="justify-content: flex-start;flex-wrap: wrap;">
+            <div
+                v-for="(attachment, index) in props.attachments"
+                class="flex-row mb-2 pl-2"
+            >
+                <UAttachmentItem
+                    @delete:item="deleteAttachment"
+                    :index="index"
+                    :model-id="props.itemId"
+                    :src="attachment"
+                />
             </div>
         </div>
     </div>
