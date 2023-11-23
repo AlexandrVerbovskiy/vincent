@@ -291,8 +291,6 @@ class SaleOrderController extends Controller
             }
         }
 
-        dd($saleOrder->quality_photos);
-
         $data = [
             'title' => $fileNameHtml,
             'saleOrderTitle' => $saleOrder->title ?: null,
