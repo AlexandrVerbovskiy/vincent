@@ -1,7 +1,6 @@
 <script setup>
-import {router} from "@inertiajs/vue3";
-import {inject, onMounted, ref, watch} from "vue";
-import UAttachmentItem from "@/Components/UComponent/Attachments/UAttachmentItem.vue";
+import {inject, ref, watch} from "vue";
+import UAttachmentImage from "@/Components/UComponent/Attachments/UAttachmentImage.vue";
 
 const loadFromServer = inject("loadFromServer");
 
@@ -14,7 +13,7 @@ const props = defineProps({
         default: '',
     },
     attachments: {
-        type: [Array, null],
+        type: [Array, Object, null],
         default: [],
     },
 })
@@ -56,7 +55,11 @@ const rules = [
 ];
 
 const deleteAttachment = (index) => {
-    props.attachments.splice(index, 1);
+    if (typeof props.attachments === "object" && props.attachments != null){
+        delete props.attachments[index];
+    }else if(props.attachments){
+        props.attachments.splice(index, 1);
+    }
 }
 </script>
 
@@ -98,7 +101,7 @@ const deleteAttachment = (index) => {
                 v-for="(attachment, index) in props.attachments"
                 class="flex-row mb-2 pl-2"
             >
-                <UAttachmentItem
+                <UAttachmentImage
                     @delete:item="deleteAttachment"
                     :index="index"
                     :model-id="props.itemId"

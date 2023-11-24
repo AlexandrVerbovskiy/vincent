@@ -9,7 +9,7 @@ const emits = defineEmits([
 
 const props = defineProps({
     src: [String],
-    index: Number,
+    index: [Number,String],
     modelId: {
         type: Number,
         required: true,
@@ -31,6 +31,7 @@ const deleteFile = (src) => {
 }
 
 const visible = ref(true);
+const imageLoaded = ref(false);
 </script>
 
 <template>
@@ -43,23 +44,27 @@ const visible = ref(true);
                 :elevation="isHovering ? 16 : 2"
                 :class="{ 'on-hover': isHovering }"
                 v-bind="props"
+                style="height: 250px;width: 250px"
             >
+                <v-skeleton-loader
+                    class="skeleton-image"
+                    v-if="!imageLoaded"
+                    type="image"
+                    style="height: 250px"
+                ></v-skeleton-loader>
+
                 <v-img
                     class="expand-transition-end"
-                    max-width="200"
-                    max-height="200"
-                    width="200"
-                    height="200"
                     :src="src"
-                    :lazy-src="src"
+                    alt="Image"
                     aspect-ratio="4/3"
+                    @load="imageLoaded = true"
                     cover
                 >
-                    <v-expand-x-transition>
+                    <v-expand-x-transition v-if="imageLoaded">
                         <button
                             v-if="isHovering"
-                            class="mdi mdi-trash-can-outline"
-                            style="width: 40px;height: 40px;background-color: #d4ecf0;border-radius: 5px"
+                            class="mdi mdi-trash-can-outline expand-delete-button"
                             @click.prevent="deleteFile(src)"
                         />
                     </v-expand-x-transition>
