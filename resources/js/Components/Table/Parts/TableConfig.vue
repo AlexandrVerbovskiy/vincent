@@ -49,18 +49,15 @@ watch(searchField, (newValue) => {
                                 variant="outlined"
                                 label="search by ..."
                                 multiple
-                                chips
                                 clearable
                                 hide-details
-                                hide-selected
-                                closable-chips
                             >
-                                <template v-slot:item="{ props, item }">
-                                    <v-list-item
-                                        v-bind="props"
-                                        :title="item?.raw?.name"
-                                    ></v-list-item>
-                                </template>
+<!--                                <template v-slot:item="{ props, item }">-->
+<!--                                    <v-list-item-->
+<!--                                        v-bind="props"-->
+<!--                                        :title="item?.raw?.name"-->
+<!--                                    ></v-list-item>-->
+<!--                                </template>-->
                             </v-autocomplete>
                         </div>
                     </div>
