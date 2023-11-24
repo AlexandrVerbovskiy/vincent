@@ -209,7 +209,7 @@
         @if($qualityPhotos)
             <div style="margin-top: 65px;width: 100%;text-align: center;">
                 @foreach($qualityPhotos as $photo)
-                    <img style="margin-top: 25px" src="{{ $photo }}">
+                    <img style="margin-top: 25px" src="{{ public_path($photo) }}">
                 @endforeach
             </div>
         @endif
