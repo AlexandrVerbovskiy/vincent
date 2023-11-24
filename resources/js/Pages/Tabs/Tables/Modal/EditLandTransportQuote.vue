@@ -11,6 +11,7 @@ import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 import ExpansionPanel from "@/Components/UComponent/ExpansionPanels/ExpansionPanel.vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -188,15 +189,15 @@ watchEffect(() => {
         width="1000px"
     >
         <template v-slot:activator="{ props }">
-            <button
-                @click="open"
+            <OperationButton
                 v-bind="props"
+                @click="open"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

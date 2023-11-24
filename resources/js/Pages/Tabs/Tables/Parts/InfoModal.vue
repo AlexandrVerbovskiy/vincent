@@ -1,5 +1,6 @@
 <script setup>
 import {ref} from "vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const props = defineProps({
     text: String,
@@ -13,17 +14,18 @@ const dialog = ref(false);
 </script>
 
 <template>
-    <div class="text-center">
+    <div>
         <v-dialog
             v-model="dialog"
             width="40%"
         >
             <template v-slot:activator="{ props }">
-                <button
+                <OperationButton
                     v-bind="props"
-                    style="font-size: 24px;"
-                    class="mdi mdi-information-slab-circle-outline hover-item"
-                ></button>
+                    icon="mdi mdi-information-slab-circle-outline"
+                >
+                    <slot></slot>
+                </OperationButton>
             </template>
 
             <v-card class="p-2">

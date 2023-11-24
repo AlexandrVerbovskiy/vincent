@@ -3,7 +3,7 @@ import usePrinter from "@/Components/composables/printer.js";
 
 const {doPrint} = usePrinter();
 
-defineProps({
+const props = defineProps({
     itemId: {
         type: Number,
         required: true,
@@ -11,16 +11,26 @@ defineProps({
     path: {
         type: String,
         required: true,
+    },
+    icon: {
+        type: String,
+        default: 'mdi mdi-file-download-outline',
+    },
+    class: {
+        type: String,
+        default:'btn btn-light operation-btn'
     }
 })
 </script>
 
 <template>
-    <div
+    <button
+        :class="props.class"
         @click="doPrint(path + '/' + itemId)"
-        style="font-size: 24px"
-        class="mdi mdi-file-download-outline hover-item">
-    </div>
+    >
+        <slot>Export</slot>
+        <span :class="`${icon} operation-btn-img`"></span>
+    </button>
 </template>
 
 <style scoped>

@@ -10,6 +10,7 @@ import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentQualityPhotos from "@/Pages/Tabs/Tables/Parts/AttachmentQualityPhotos.vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -320,15 +321,15 @@ watch([
         width="80%"
     >
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
                 v-bind="props"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">
@@ -625,10 +626,10 @@ watch([
 
                         <!-- Quality Photos -->
                         <AttachmentQualityPhotos
-                            :item-id="props.item.id"
+                            :item-id="props.item ? props.item.id : null"
                             v-model:form-error="form.processing"
                             v-model="form.quality_photos"
-                            :attachments="props.item.quality_photos"
+                            :attachments="props.item ? props.item.quality_photos : []"
                             :errors="form.errors.quality_photos"
                         />
 

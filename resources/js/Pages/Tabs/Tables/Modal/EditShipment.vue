@@ -11,6 +11,7 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 import { throttle } from "lodash";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -256,15 +257,15 @@ let hasModels = (searchCriteria) => {
        <UFlashMessage v-model="show" :message="'There is no any matched quotation found. Please add valid quotation to be used'"/>
 
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
                 v-bind="props"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

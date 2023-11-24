@@ -450,17 +450,30 @@ span.header.direction-left {
     color: #75868f;
 }
 
+.operation-btn-img{
+    font-size: 24px;
+    margin-left: 10px
+}
+
+.operation-btn:hover{
+    opacity: 70%;
+}
+
+.operation-btn{
+    width: 100% !important;
+    font-size: 14px !important;
+    height: 38px;
+    padding: 7px;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    margin-bottom: 7px;
+}
+
 .operation-item-container {
     display: flex;
     flex-direction: column;
-}
-
-.operation-item {
-    margin-left: 3px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
 }
 
 .hover-item:hover {

@@ -1,5 +1,6 @@
 <script setup>
 import {ref} from "vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const props = defineProps({
     note: {
@@ -33,11 +34,12 @@ const getFileName = (path) => {
             width="40%"
         >
             <template v-slot:activator="{ props }">
-                <button
+                <OperationButton
                     v-bind="props"
-                    style="font-size: 24px;"
-                    class="mdi mdi-note-text-outline hover-item"
-                ></button>
+                    icon="mdi mdi-note-text-outline"
+                >
+                    <slot></slot>
+                </OperationButton>
             </template>
 
             <v-card class="p-2">

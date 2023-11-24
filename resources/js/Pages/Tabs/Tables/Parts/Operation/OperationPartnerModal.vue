@@ -19,14 +19,16 @@ defineProps({
 <template>
     <OperationModal>
         <OperationItem title="Other Information" v-if="item.other_information">
-            <InfoModal :text="item.other_information"/>
+            <InfoModal :text="item.other_information">Other Information</InfoModal>
         </OperationItem>
 
         <OperationItem title="Internal Notes" v-if="item.note">
             <NoteModal
                 :note="item.note"
                 :attachments="item.attachments"
-            />
+            >
+                Internal Notes
+            </NoteModal>
         </OperationItem>
 
         <OperationItem title="Attachments" v-if="item.attachments.length > 0" >

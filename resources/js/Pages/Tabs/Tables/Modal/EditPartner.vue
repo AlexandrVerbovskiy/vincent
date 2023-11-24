@@ -9,6 +9,7 @@ import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/Notes/InternalNotesComponent.vue";
 import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent.vue";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -183,15 +184,15 @@ watch(selectedCountryID, (newValue) => {
     >
 
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
                 v-bind="props"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

@@ -4,8 +4,9 @@ import EditProduct from "@/Pages/Tabs/Tables/Modal/EditProduct.vue";
 
 const button = ref({
     title: 'Add New Product',
-    headerModal:'Add New Product',
-    classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
+    headerModal: 'Add New Product',
+    class:'btn btn-primary hstack gap-2 align-self-center header-buttons',
+    icon:'demo-psi-add fs-5',
 });
 </script>
 
@@ -14,9 +15,6 @@ const button = ref({
         :button="button"
         :action="'create'"
     >
-        <template #button-icon>
-            <i class="demo-psi-add fs-5"></i>
-        </template>
     </EditProduct>
 </template>
 

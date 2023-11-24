@@ -12,9 +12,8 @@ const props = defineProps({
 });
 
 const button = ref({
+    title:'Update',
     headerModal:'Update Land Transport Quote',
-    styles:'font-size: 24px;',
-    classes:'mdi mdi-text-box-edit-outline hover-item',
 });
 </script>
 
@@ -23,7 +22,7 @@ const button = ref({
         :item="item"
         :button="button"
         :action="'update'"
-    ></EditLandTransportQuote>
+    />
 </template>
 
 <style scoped>

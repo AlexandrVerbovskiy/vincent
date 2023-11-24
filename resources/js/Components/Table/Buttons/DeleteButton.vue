@@ -29,10 +29,11 @@ const destroy = (id) => {
 
 <template>
     <button
-        class="mdi mdi-trash-can-outline hover-item"
-        style="font-size: 25px"
+        class="btn btn-light operation-btn"
         @click="destroy(id)"
     >
+        Delete
+        <span :class="`mdi mdi-trash-can-outline operation-btn-img`"></span>
     </button>
 </template>
 

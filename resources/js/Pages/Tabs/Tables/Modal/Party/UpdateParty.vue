@@ -2,6 +2,7 @@
 import EditParty from "@/Pages/Tabs/Tables/Modal/EditParty.vue";
 import {useForm} from "@inertiajs/vue3";
 import {ref} from "vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const props = defineProps({
     item:{
@@ -11,10 +12,11 @@ const props = defineProps({
 });
 
 const button = ref({
+    title:'Update',
     headerModal:'Update Party',
-    styles:'font-size: 24px;',
-    classes:'mdi mdi-text-box-edit-outline hover-item',
+    icon:'mdi mdi-text-box-edit-outline',
 });
+
 </script>
 
 <template>
@@ -22,7 +24,7 @@ const button = ref({
         :item="item"
         :button="button"
         :action="'update'"
-    ></EditParty>
+    />
 </template>
 
 <style scoped>

@@ -9,6 +9,8 @@ import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/Notes/InternalNotesComponent.vue";
 import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent.vue";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import UEditDialog from "@/Components/UComponent/UEditDialog.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -33,20 +35,14 @@ const props = defineProps({
         title: {
             type: String,
         },
-        headerModal: {
-            type: String,
-        },
         icon: {
             type: String,
             default: 'mdi mdi-radiobox-blank',
         },
-        classes: {
+        class: {
             type: String,
-            default() {
-                return this.icon;
-            },
         },
-        styles: {
+        style: {
             type: String,
         }
     },
@@ -104,33 +100,13 @@ const put = () => {
     });
 };
 
-const open = () => {
-    getCountries();
-    getTypes(expectedTypes);
-
-    if (props.item.country_id) {
-        getCitiesByCountry(props.item.country_id);
-        prepareForm();
-    }
-}
-
-const close = () => {
-    if (props.action.method === 'create') {
-        selectedCountryID.value = '';
-        selectedCityID.value = '';
-    }
-    form.errors = '';
-    form.reset();
-    dialog.value = false
-}
-
 const prepareForm = () => {
     form.code = props.item.code;
     form.name = props.item.name;
     form.city_id = props.item.city_id;
     form.country_id = props.item.country_id;
     form.street_names = props.item.street_names;
-    form.post_code = props.item.post_code,
+    form.post_code = props.item.post_code;
     form.email = props.item.email;
     form.phone = props.item.phone;
     form.fax = props.item.fax;
@@ -148,11 +124,10 @@ const updateNote = (note) => {
 }
 
 const updateStreets = (streets) => {
-    if (streets && streets.length <= 0 ){
+    if (streets && streets.length <= 0) {
         form.street_names = null;
-    }else {
+    } else {
         form.street_names = streets.join(', ');
-
     }
 }
 
@@ -173,40 +148,45 @@ watch(selectedCountryID, (newValue) => {
         getCitiesByCountry(selectedCountryID.value);
     }
 })
+
+
+watch(dialog, (value) => {
+    if (value) {
+        // open dialog
+        getCountries();
+        getTypes(expectedTypes);
+
+        if (props.item.country_id) {
+            getCitiesByCountry(props.item.country_id);
+            prepareForm();
+        }
+
+    }else {
+        // close dialog
+        if (props.action === 'create') {
+            selectedCountryID.value = '';
+            selectedCityID.value = '';
+        }
+        form.errors = '';
+        form.reset();
+    }
+})
 </script>
 
 <template>
-    <v-dialog
-        v-model="dialog"
-        persistent
-        width="1000px"
+    <UEditDialog
+        v-model:dialog="dialog"
+        :button="button"
     >
-
-        <template v-slot:activator="{ props }">
-            <button
-                @click="open"
-                v-bind="props"
-                :style="button.styles"
-                :class="button.classes"
-            >
-                <slot name="button-icon"></slot>
-                {{ button.title }}
-            </button>
-        </template>
-
         <form @submit.prevent="submit">
-            <v-card
-                min-height="500px"
-
-            >
-
+            <v-card min-height="500px">
                 <div class="modal-create-user">
                     <h1> {{ button.headerModal }}</h1>
                     <v-btn
                         style="font-size: 35px"
                         class="mdi mdi-close"
                         variant="text"
-                        @click="close"
+                        @click="dialog = false"
                     ></v-btn>
                 </div>
 
@@ -311,7 +291,10 @@ watch(selectedCountryID, (newValue) => {
                         </div>
 
                         <!-- Street -->
-                        <StreetInputComponent :streets="props.item.streets" :on-update-streets="updateStreets"></StreetInputComponent>
+                        <StreetInputComponent
+                            :streets="props.item.streets"
+                            :on-update-streets="updateStreets"
+                        ></StreetInputComponent>
 
                         <!-- Phone -->
                         <div class="col-sm-4">
@@ -399,7 +382,6 @@ watch(selectedCountryID, (newValue) => {
                         <InternalNotesComponent
                             :note="props.item.note"
                             :on-update-note="updateNote"
-                            :on-update-attachment="updateAttachment"
                             :errors="form.errors"
                         >
                             <template #attachments>
@@ -423,7 +405,7 @@ watch(selectedCountryID, (newValue) => {
                 </v-card-actions>
             </v-card>
         </form>
-    </v-dialog>
+    </UEditDialog>
 </template>
 
 <style scoped>

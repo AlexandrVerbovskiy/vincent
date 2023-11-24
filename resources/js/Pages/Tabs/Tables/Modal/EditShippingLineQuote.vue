@@ -11,6 +11,7 @@ import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vue";
 import SelectRates from "@/Components/Table/ShippingLineQuotes/Rates/SelectRates.vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -328,15 +329,15 @@ const recalculateRates = () => {
         width="1300px"
     >
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
                 v-bind="props"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

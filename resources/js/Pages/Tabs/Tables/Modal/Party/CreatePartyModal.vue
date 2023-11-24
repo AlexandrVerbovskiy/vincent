@@ -5,7 +5,8 @@ import {ref} from "vue";
 const button = ref({
     title: 'Add New Party',
     headerModal:'Add New Party',
-    classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
+    class: 'btn btn-primary hstack gap-2 align-self-center header-buttons',
+    icon: 'demo-psi-add fs-5',
 });
 </script>
 
@@ -13,11 +14,7 @@ const button = ref({
     <EditParty
         :button="button"
         :action="'create'"
-    >
-        <template #button-icon>
-            <i class="demo-psi-add fs-5"></i>
-        </template>
-    </EditParty>
+    />
 </template>
 
 <style scoped>

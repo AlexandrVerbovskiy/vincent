@@ -17,12 +17,22 @@ defineProps({
 
 <template>
     <OperationModal>
-        <OperationItem title="Product Descriptio" v-if="item.product_description">
-            <InfoModal :title="'Product Description'" :text="item.product_description"/>
+        <OperationItem title="Product Description" v-if="item.product_description">
+            <InfoModal
+                :title="'Product Description'"
+                :text="item.product_description"
+            >
+                Product Description
+            </InfoModal>
         </OperationItem>
 
         <OperationItem title="Vendor Product Description" v-if="item.vendor_product_description">
-            <InfoModal :title="'Vendor Product Description'" :text="item.vendor_product_description"/>
+            <InfoModal
+                :title="'Vendor Product Description'"
+                :text="item.vendor_product_description"
+            >
+                Vendor Product Description
+            </InfoModal>
         </OperationItem>
 
         <OperationItem title="Attachments" v-if="item.attachments.length > 0">

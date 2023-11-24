@@ -6,6 +6,7 @@ import {useForm, usePage} from "@inertiajs/vue3";
 import useCountries from "@/Components/composables/countries.js";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 import useCurrencies from "@/Components/composables/currencies.js";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -186,17 +187,16 @@ watch(selectedSellingCurrency, (newValue) => {
         persistent
         width="1000px"
     >
-
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
                 v-bind="props"
+                :icon="button.icon"
                 :style="button.styles"
-                :class="button.classes"
+                :class="button.class"
             >
-                <slot name="button-icon"></slot>
                 {{ button.title }}
-            </button>
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

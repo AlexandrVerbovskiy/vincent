@@ -1,5 +1,6 @@
 <script setup>
 import {ref} from "vue";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const props = defineProps({
     attachments: {
@@ -32,17 +33,18 @@ const prepareAttachmentLink = (path) => {
 </script>
 
 <template>
-    <div class="text-center">
+    <div>
         <v-dialog
             v-model="dialog"
             width="40%"
         >
             <template v-slot:activator="{ props }">
-                <button
+                <OperationButton
                     v-bind="props"
-                    style="font-size: 22px;"
-                    class="mdi mdi-file-document-outline"
-                ></button>
+                    icon="mdi mdi-file-document-outline"
+                >
+                    <slot>Attachments</slot>
+                </OperationButton>
             </template>
 
             <v-card class="p-2">

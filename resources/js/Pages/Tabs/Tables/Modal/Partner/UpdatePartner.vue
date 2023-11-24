@@ -3,16 +3,16 @@ import {ref} from "vue";
 import EditPartner from "@/Pages/Tabs/Tables/Modal/EditPartner.vue";
 
 const props = defineProps({
-    item:{
+    item: {
         type: Object,
         required: true,
     }
 });
 
 const button = ref({
-    headerModal:'Update Partner',
-    styles:'font-size: 24px;',
-    classes:'mdi mdi-text-box-edit-outline hover-item',
+    title: 'Update',
+    headerModal: 'Update Partner',
+    icon: 'mdi mdi-text-box-edit-outline',
 });
 </script>
 

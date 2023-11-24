@@ -11,9 +11,8 @@ const props = defineProps({
 });
 
 const button = ref({
+    title:'Update',
     headerModal:'Update Shipment',
-    styles:'font-size: 24px;',
-    classes:'mdi mdi-text-box-edit-outline hover-item',
 });
 </script>
 

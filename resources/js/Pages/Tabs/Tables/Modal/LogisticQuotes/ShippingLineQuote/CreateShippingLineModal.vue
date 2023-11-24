@@ -5,7 +5,8 @@ import EditShippingLineQuote from "@/Pages/Tabs/Tables/Modal/EditShippingLineQuo
 const button = ref({
     title: 'Add New Shipping Line Quote',
     headerModal:'Add New Shipping Line Quote',
-    classes:'btn btn-primary hstack gap-2 align-self-center header-buttons '
+    class:'btn btn-primary hstack gap-2 align-self-center header-buttons',
+    icon:'demo-psi-add fs-5',
 });
 </script>
 
@@ -14,9 +15,6 @@ const button = ref({
         :button="button"
         :action="'create'"
     >
-        <template #button-icon>
-            <i class="demo-psi-add fs-5"></i>
-        </template>
     </EditShippingLineQuote>
 </template>
 
