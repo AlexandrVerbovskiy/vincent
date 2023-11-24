@@ -60,7 +60,7 @@ class Attachment extends Model
 
                 Storage::putFileAs($projectFolder, $file, $originalName, 'public');
 
-                $result[] = Storage::url("$projectFolder/$originalName");
+                $result[] = "storage/$projectFolder/$originalName";
             }
 
             if ($result){
