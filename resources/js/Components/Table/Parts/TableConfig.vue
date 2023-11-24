@@ -52,6 +52,11 @@ watch(searchField, (newValue) => {
                                 clearable
                                 hide-details
                             >
+                                <template v-slot:selection="{ item, index }">
+                                    <span v-if="index <= 4">{{ item.title }},</span>
+                                    <span v-else-if="index === 5"> ... </span>
+                                </template>
+
 <!--                                <template v-slot:item="{ props, item }">-->
 <!--                                    <v-list-item-->
 <!--                                        v-bind="props"-->
