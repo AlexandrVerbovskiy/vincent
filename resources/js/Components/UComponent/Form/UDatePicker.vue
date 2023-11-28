@@ -41,15 +41,14 @@ const textInputOptions = {
 
 watch(value, (newValue) => {
     emits('update:modelValue', value.value);
-})
+},{immediate:true})
 
 watch(() => props.modelValue, (newValue) => {
-    if (typeof newValue == 'string'){
+    if (typeof newValue == 'string') {
         value.value = new Date(newValue);
-    }else {
+    } else {
         value.value = newValue;
     }
-
 });
 
 onMounted(() => {
@@ -57,6 +56,22 @@ onMounted(() => {
         value.value = props.defaultDate;
     }
 });
+
+// reference to date picker component
+const dp = ref();
+
+const selectDate = () => {
+    dp.value.selectDate();
+    dp.value.closeMenu();
+};
+
+const close = () => {
+    dp.value.closeMenu();
+};
+
+const today = () => {
+    dp.value.updateInternalModelValue(new Date());
+};
 </script>
 
 <template>
@@ -70,10 +85,34 @@ onMounted(() => {
             week-numbers="iso"
             :min-date="props.minDate"
             :enable-time-picker="false"
-            auto-apply
             :format="format"
             :text-input="textInputOptions"
-        />
+            ref="dp"
+        >
+            <!-- Custom buttons slot -->
+            <template v-slot:action-buttons>
+                <div
+                    @click="today"
+                    class="btn btn-success dp__action_custom_button mr-auto"
+                >
+                    Today
+                </div>
+
+                <div
+                    @click="close"
+                    class="btn btn-danger dp__action_custom_button mr-1"
+                >
+                    Close
+                </div>
+
+                <div
+                    @click="selectDate"
+                    class="btn btn-info dp__action_custom_button"
+                >
+                    Save
+                </div>
+            </template>
+        </vue-date-picker>
 
         <InputError
             class="mt-2"

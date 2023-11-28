@@ -95,7 +95,7 @@
         </div>
         <div>• Unit price 单价 : {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
             - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
-        <div>• Contract total price 合同总价: {{ $currency }} {{ $contractValue }}</div>
+        <div>• Contract total price 合同总价: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}</div>
         <div>• Port of Destination 目的港: {{ $portDestination }}, {{ $portDestinationCountry }}</div>
         <div>• Port of Loading 起运港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div>• Packing 包装 : {{ $packing }}</div>
@@ -119,11 +119,19 @@
                         balance: {{ $paymentTerms[$index]->name }}
                     </div>
                 @endif
-
             @endforeach
         </div>
         @if($shipmentSchedule)
             <div>• Shipment schedule 装运期: {{ $shipmentSchedule }}</div>
+        @endif
+        @if($etas)
+            <div>• ETA 预计到达时间:
+                @foreach($etas as $eta)
+                    <div style="margin-left: 45px">
+                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
+                    </div>
+                @endforeach
+            </div>
         @endif
         <div>• Loading 装柜要求 : {{ $loadingPrefix === "(empty)" ? null : $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
     </div>
@@ -206,10 +214,11 @@
             HS CODE : {{ $blInstructions->hs_code }}
         </div>
 
+        {{--   images     --}}
         @if($qualityPhotos)
             <div style="margin-top: 65px;width: 100%;text-align: center;">
                 @foreach($qualityPhotos as $photo)
-                    <img style="margin-top: 25px" src="{{ public_path($photo) }}">
+                    <img style="margin-top: 25px;width: 300px;height: 300px" src="{{ public_path($photo) }}">
                 @endforeach
             </div>
         @endif
@@ -243,6 +252,7 @@
     </tr>
 </table>
 
+{{-- additional condition --}}
 @if($additionalConditions)
     <div style="page-break-before: always;padding:35px">
 

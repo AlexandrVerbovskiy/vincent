@@ -47,11 +47,17 @@ const props = defineProps({
             type: String,
         }
     },
+    autoClose: {
+        type: Boolean,
+        default: true,
+    }
 });
 
 const dialog = ref(false);
 
 let form = useForm({
+    clone_id:null,
+
     title: null,
     contract_number: null,
     contract_date: null,
@@ -152,6 +158,8 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
+        form.clone_id = props.item.id;
+
         form.quality_photos = props.item.quality_photos;
 
         form.title = props.item.title;
@@ -794,8 +802,15 @@ watch([
                 </v-card-text>
 
                 <v-card-actions>
-                    <v-spacer></v-spacer>
-                    <button class="btn btn-primary btn-lg" :class="{ 'opacity-25': form.processing }"
+                    <button
+                        v-if="!autoClose"
+                        class="btn btn-primary btn-lg mr-auto ml-3"
+                        @click.prevent="close()"
+                    >
+                        Close
+                    </button>
+
+                    <button class="btn btn-primary btn-lg ml-auto mr-3" :class="{ 'opacity-25': form.processing }"
                             :disabled="form.processing">Save
                     </button>
                 </v-card-actions>

@@ -12,13 +12,12 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vue";
 import SelectRates from "@/Components/Table/ShippingLineQuotes/Rates/SelectRates.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 const expectedTypes = inject('expectedTypes', null);
 const {models, getModels} = useModels();
-
-const rateStartDate = computed(() => form.rate_start_date);
 
 const props = defineProps({
     item: {
@@ -297,7 +296,7 @@ watch(() => form.shipping_company, (value) => {
     }
 });
 
-watch(rateStartDate, (value) => {
+watch(() => form.rate_start_date, (value) => {
     form.rate_end_date = value;
 });
 
@@ -406,27 +405,20 @@ const recalculateRates = () => {
                         <h3>Rate information</h3>
 
                         <!-- Rate Start Date -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Rate Start Date</label>
-                            <vue-date-picker
-                                v-model="form.rate_start_date"
-                                week-numbers="iso"
-                                teleport-center
-                                :enable-time-picker="false"
-                                :min-date="new Date()"
-                            ></vue-date-picker>
-                        </div>
+                        <UDatePicker
+                            class="col-sm-6"
+                            v-model="form.rate_start_date"
+                        >
+                            Rate Start Date
+                        </UDatePicker>
+
                         <!-- Rate End Date -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Rate End Date</label>
-                            <vue-date-picker
-                                v-model="form.rate_end_date"
-                                week-numbers="iso"
-                                teleport-center
-                                :min-date="form.rate_start_date"
-                                :enable-time-picker="false"
-                            ></vue-date-picker>
-                        </div>
+                        <UDatePicker
+                            class="col-sm-6"
+                            v-model="form.rate_end_date"
+                        >
+                            Rate End Date
+                        </UDatePicker>
 
                         <!-- Quote Contract Reference -->
                         <UInput

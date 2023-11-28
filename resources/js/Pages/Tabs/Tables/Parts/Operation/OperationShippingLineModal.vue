@@ -4,6 +4,7 @@ import UpdateShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/Sh
 import CloneShippingLineModal from "@/Pages/Tabs/Tables/Modal/LogisticQuotes/ShippingLineQuote/CloneShippingLineModal.vue";
 import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
 import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
+import InfoModal from "@/Pages/Tabs/Tables/Parts/InfoModal.vue";
 
 defineProps({
     item: {
@@ -16,6 +17,15 @@ defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem title="Clone">
+            <InfoModal
+                v-if="item.shipping_company && item.shipping_company.description"
+                :text="item.shipping_company.description"
+            >
+                Description
+            </InfoModal>
+        </OperationItem>
+
         <OperationItem title="Clone">
             <CloneShippingLineModal :item="item"/>
         </OperationItem>

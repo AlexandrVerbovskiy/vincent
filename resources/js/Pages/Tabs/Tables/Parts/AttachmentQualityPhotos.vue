@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from "vue";
+import {inject, onMounted, ref, watch} from "vue";
 import UAttachmentImage from "@/Components/UComponent/Attachments/UAttachmentImage.vue";
 
 const loadFromServer = inject("loadFromServer");
@@ -55,12 +55,9 @@ const rules = [
 ];
 
 const deleteAttachment = (index) => {
-    if (typeof props.attachments === "object" && props.attachments != null){
-        delete props.attachments[index];
-    }else if(props.attachments){
-        props.attachments.splice(index, 1);
-    }
+    props.attachments.splice(index, 1);
 }
+
 </script>
 
 <template>

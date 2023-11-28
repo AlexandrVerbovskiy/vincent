@@ -49,8 +49,6 @@ const headers = [
     // {text: "Cargo Release Fee", value: "cargo_release_fee.value", sortable: true, width: 75 },
     // {text: "Sealing Charge Destination", value: "sealing_charge_destination.value", sortable: true, width: 75 },
     // {text: "Tax Import", value: "tax_import.value", sortable: true, width: 75 },
-
-    {text: "Description", value: 'description'},
 ];
 
 const searchItems = [
@@ -109,14 +107,6 @@ provide('routes',routes)
         <template #header-table>
 <!--            <CreateShippingLineModal/>-->
             <AddNewShippingLineQuotes/>
-        </template>
-
-        <template #item-description="props">
-            <InfoModal
-                v-if="props.item.shipping_company && props.item.shipping_company.description"
-                :text="props.item.shipping_company.description"
-                :title="`Description`"
-            />
         </template>
 
         <template #item-operation="props">

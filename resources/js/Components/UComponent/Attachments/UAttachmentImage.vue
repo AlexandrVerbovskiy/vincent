@@ -32,6 +32,12 @@ const deleteFile = (src) => {
 
 const visible = ref(true);
 const imageLoaded = ref(false);
+
+const  fullScreenDialog = ref(false);
+
+const closeFullScreenImage = () => {
+    fullScreenDialog.value = false;
+};
 </script>
 
 <template>
@@ -44,6 +50,7 @@ const imageLoaded = ref(false);
                 :elevation="isHovering ? 16 : 2"
                 :class="{ 'on-hover': isHovering }"
                 v-bind="props"
+                @click="fullScreenDialog = true"
                 style="height: 250px;width: 250px"
             >
                 <v-skeleton-loader
@@ -61,7 +68,10 @@ const imageLoaded = ref(false);
                     @load="imageLoaded = true"
                     cover
                 >
-                    <v-expand-x-transition v-if="imageLoaded">
+                    <v-expand-x-transition
+                        v-if="imageLoaded"
+                        @click.stop
+                    >
                         <button
                             v-if="isHovering"
                             class="mdi mdi-trash-can-outline expand-delete-button"
@@ -69,6 +79,21 @@ const imageLoaded = ref(false);
                         />
                     </v-expand-x-transition>
                 </v-img>
+
+                <!-- modal for full screen image -->
+                <v-dialog
+                    v-model="fullScreenDialog"
+                    fullscreen
+                    hide-overlay
+                >
+                    <v-img
+                        class="expand-transition-end"
+                        :src="src"
+                        alt="Image"
+                        aspect-ratio="4/3"
+                        @click="closeFullScreenImage"
+                    />
+                </v-dialog>
             </v-card>
         </v-hover>
     </div>

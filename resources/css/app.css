@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* date picker */
+.dp__action_custom_button{
+    display: flex !important;
+    height: 25px;
+    align-items: center !important;
+}
+
+.dp__action_row{
+    width: 330px !important;
+}
+
+.dp__action_buttons{
+    min-width: 74%;
+}
+/**/
+
+.expand-delete-button:hover{
+    opacity: 70%;
+}
+
 .expand-delete-button{
     width: 40px;
     height: 40px;

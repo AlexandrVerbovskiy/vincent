@@ -63,9 +63,9 @@ class SaleOrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request, Attachment $attachment)
     {
-        DB::transaction(function () use ($request) {
+        DB::transaction(function () use ($request, $attachment) {
             $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $saleOrder = SaleOrder::create([
@@ -114,6 +114,12 @@ class SaleOrderController extends Controller
                 foreach ($request->validated('documents') as $document) {
                     $saleOrder->documents()->attach($document['id']);
                 }
+            }
+
+            if ($request->validated('clone_id')) {
+                $attachment->cloneQualityPhotos($saleOrder, $request->validated('clone_id'));
+            } else {
+                $attachment->storeQualityPhotos($request->file('quality_photos'), $saleOrder,);
             }
         });
 
@@ -223,6 +229,8 @@ class SaleOrderController extends Controller
     {
         $saleOrder->etas()->detach();
         $saleOrder->documents()->detach();
+        Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
+
         $saleOrder->delete();
 
         return redirect()->back()->with('message', __('saleOrder.deleted'));
@@ -232,28 +240,21 @@ class SaleOrderController extends Controller
     {
         $url = $request->validated('file_name');
 
+        $filePath = str_replace("storage/", "", $url);
+
         $photos = $saleOrder->quality_photos;
-
-        $fileName = substr($url, strrpos($url, '/') + 1);
-
-        $filePath = "storage/attachments/sale_order/quality_photos/$saleOrder->id/$fileName";
 
         if ($photos) {
             foreach ($photos as $key => $photo) {
-                if ($photo === $url) {
+                if ($photo === $url && Storage::exists($filePath)) {
+                    Storage::delete($filePath);
                     unset($photos[$key]);
                 }
             }
         }
 
-        DB::transaction(function () use ($saleOrder, $photos, $filePath) {
-            $saleOrder->quality_photos = $photos;
-            $saleOrder->save();
-
-            if (Storage::exists($filePath)) {
-                Storage::delete($filePath);
-            }
-        });
+        $saleOrder->quality_photos = $photos;
+        $saleOrder->save();
 
         return redirect()->back()->with('message', __('saleOrder.deleted_quality_photo'));
     }
@@ -275,9 +276,10 @@ class SaleOrderController extends Controller
 
         $shipmentSchedule = $saleOrder->shipment_schedule ? Carbon::create($saleOrder->shipment_schedule) : null;
 
+        // added prefix
         if ($shipmentSchedule && $shipmentSchedule->day == 1) {
             $shipmentSchedule = strtoupper($shipmentSchedule->format('M Y'));
-        } else if($shipmentSchedule){
+        } else if ($shipmentSchedule) {
             $shipmentSchedule = 'BEFORE ' . strtoupper($shipmentSchedule->format('j M Y'));
         }
 
@@ -327,6 +329,7 @@ class SaleOrderController extends Controller
             'blInstructions' => $saleOrder->blInstructions,
             'additionalConditions' => $saleOrder->additional_conditions,
             'qualityPhotos' => $saleOrder->quality_photos,
+            'etas' => $saleOrder->etas,
         ];
 
         $pdf = PDF::loadView('pdf.sale_order', $data);

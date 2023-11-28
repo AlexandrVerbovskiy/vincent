@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Models\Parties\Party;
-use Faker\Core\File;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\File;
 
 class Attachment extends Model
 {
@@ -34,6 +34,37 @@ class Attachment extends Model
         $originalNameWithoutExtension = pathinfo($fileName, PATHINFO_FILENAME);
 
         return $originalNameWithoutExtension . '_' . time() . '.' . $extension;
+    }
+
+    public function cloneQualityPhotos(object $model, int $cloneId)
+    {
+        $modelName = get_class($model);
+
+        $clonePhotos = $modelName::find($cloneId)->quality_photos;
+
+        $folderName = Str::singular($model->getTable());
+
+        $newPath = "storage/attachments/$folderName/quality_photos/{$model->id}/";
+
+        if (!File::isDirectory($newPath)) {
+            File::makeDirectory($newPath, 0755, true, true);
+        }
+
+        $result = [];
+
+        foreach ($clonePhotos as $path) {
+            File::copy($path, $newPath . basename($path));
+
+            if (File::exists($newPath)) {
+                $result[] = $newPath . basename($path);
+            }
+        }
+
+        if ($result) {
+            $model->quality_photos = $result;
+            $model->save();
+        }
+
     }
 
     public function storeQualityPhotos(array|null $photos, object $model): void
@@ -63,7 +94,7 @@ class Attachment extends Model
                 $result[] = "storage/$projectFolder/$originalName";
             }
 
-            if ($result){
+            if ($result) {
                 $model->quality_photos = $result;
                 $model->save();
             }
