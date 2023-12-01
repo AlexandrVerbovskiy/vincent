@@ -51,7 +51,7 @@ class PurchaseOrderController extends Controller
     /**
      * Display the all resources.
      */
-    public function get(SortRequest $request)
+    public function get(SortRequest $request): \Illuminate\Http\JsonResponse
     {
         $saleOrders = PurchaseOrder::getAllWithFilter($request->validated())
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
@@ -291,6 +291,7 @@ class PurchaseOrderController extends Controller
             'contractValue' => $purchaseOrder->contract_value,
             'deposits' => $deposits,
             'additionalConditions' => $purchaseOrder->additional_conditions,
+            'etas' => count($purchaseOrder->etas) ? $purchaseOrder->etas : null,
         ];
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);

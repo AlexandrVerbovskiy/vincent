@@ -31,6 +31,8 @@ const allowedTypes = [
 
 const attachments = ref([]);
 
+const files = ref(props.attachments);
+
 const validateError = ref(false);
 
 watch(attachments, () => {
@@ -117,7 +119,7 @@ const rules = [
         </div>
 
         <div class="col-sm-16 d-flex flex-column">
-            <div v-for="attachment in attachments" class="d-flex flex-row mb-2">
+            <div v-for="attachment in files" class="d-flex flex-row mb-2">
                 <a :href="prepareAttachmentLink(attachment.path)">
                     {{ getFileName(attachment.path) }} </a>
                 <div>

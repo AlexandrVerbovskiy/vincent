@@ -130,7 +130,20 @@
             </div>
         @endif
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
-        <div><b>• Latest date of shipment 最晚装运日期:</b> {{ $latestShipment }}</div>
+
+        @if($latestShipment)
+            <div><b>• Latest date of shipment 最晚装运日期:</b> {{ $latestShipment }}</div>
+        @endif
+
+        @if($etas)
+            <div><b>• ETA 预计到达时间:</b>
+                @foreach($etas as $eta)
+                    <div style="margin-left: 45px">
+                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
+                    </div>
+                @endforeach
+            </div>
+        @endif
         <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
     </div>
 </div>
