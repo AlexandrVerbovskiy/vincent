@@ -33,6 +33,7 @@ class PurchaseOrder extends Model
 
     protected $fillable = [
         'po_number',
+        'title',
         'contract_date',
         'buyer_id',
         'seller_id',

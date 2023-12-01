@@ -50,7 +50,7 @@
 
     <div style="display: block;text-align: right;">
         <div class="bold" style="display: block;text-align: center;margin-top: 15px">
-            <div>CONTRACT</div>
+            <div>{{$purchaseOrderTitle}}</div>
         </div>
 
         <div class="bold" style="margin-top: 10px">

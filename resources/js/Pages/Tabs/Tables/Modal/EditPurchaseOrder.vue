@@ -59,6 +59,7 @@ const dialog = ref(false);
 
 let form = useForm({
     po_number: null,
+    title: null,
     contract_date: null,
     buyer: null,
     seller: null,
@@ -147,8 +148,8 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-
         form.po_number = props.item.po_number;
+        form.title = props.item.title;
         form.contract_date = props.item.contract_date;
         form.buyer = props.item.buyer;
         form.seller = props.item.seller;
@@ -293,11 +294,23 @@ watch([
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
+
                         <!-- Heading -->
                         <HeadingInput
+                            class="col-sm-6"
+                            :error="form.errors.heading"
                             :items="models.document_titles"
                             v-model="form.heading"
                         />
+
+                        <!-- Title -->
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.title"
+                            :error="form.errors.title"
+                        >
+                            Title
+                        </UInput>
 
                         <!-- PO Number -->
                         <UInput

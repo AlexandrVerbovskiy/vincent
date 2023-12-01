@@ -17,12 +17,11 @@ const props = defineProps({
         </label>
         <div class="input-group" style="width: 100%">
             <slot/>
-
-            <InputError
-                class="mt-2"
-                :message="error"
-            />
         </div>
+        <InputError
+            class="mt-2"
+            :message="error"
+        />
     </div>
 </template>
 

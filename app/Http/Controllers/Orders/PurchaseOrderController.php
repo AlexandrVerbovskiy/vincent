@@ -76,6 +76,7 @@ class PurchaseOrderController extends Controller
 
             $purchaseOrder = PurchaseOrder::create([
                 'po_number' => $request->validated('po_number'),
+                'title' => $request->validated('title'),
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
@@ -167,6 +168,7 @@ class PurchaseOrderController extends Controller
 
             $purchaseOrder->update([
                 'po_number' => $request->validated('po_number'),
+                'title' => $request->validated('title'),
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
@@ -259,6 +261,7 @@ class PurchaseOrderController extends Controller
 
         $data = [
             'title' => $fileNameHtml,
+            'purchaseOrderTitle' => $purchaseOrder->title ?: null,
             'heading' => $purchaseOrder->documentHeading ? $purchaseOrder->documentHeading->template : null,
             'date' => $date->format("d F Y"),
             'seller' => $purchaseOrder->seller ?: null,

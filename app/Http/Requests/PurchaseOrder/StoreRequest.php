@@ -23,6 +23,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'po_number' => ['required','string'],
+            'title' => ['required','string'],
             'contract_date' => ['string','nullable'],
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
@@ -50,7 +51,7 @@ class StoreRequest extends FormRequest
             'attachments' => ['array','nullable'],
             'additional_conditions' => ['boolean'],
 
-            'heading' => ['array'],
+            'heading' => ['required','array'],
         ];
     }
 
