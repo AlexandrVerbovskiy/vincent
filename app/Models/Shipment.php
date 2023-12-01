@@ -18,6 +18,7 @@ class Shipment extends Model
         'shipping_line_quote_id',
         'container_id',
         'commodity_id',
+        'type_of_commodity_id',
         'origin_place_id',
         'port_loading_id',
         'first_discharge_port_id',
@@ -40,6 +41,7 @@ class Shipment extends Model
         'containers_number',
         'booking_status',
         'commodity_id',
+        'type_of_commodity_id',
         'origin_place_id',
         'port_loading_id',
         'first_discharge_port_id',
@@ -61,6 +63,10 @@ class Shipment extends Model
         'shipper_id',
         'consignee_id',
         'notify_party_id',
+
+        'hs_code',
+        'quote_reference',
+        'note',
     ];
 
     public static function getAllWithFilter(array $options)
@@ -87,6 +93,7 @@ class Shipment extends Model
                 'shippingLineQuote',
                 'container',
                 'commodity',
+                'typeOfCommodity',
                 'originPlace',
                 'portLoading',
                 'firstDischargePort',
@@ -168,6 +175,12 @@ class Shipment extends Model
     {
         return $this->belongsTo(Commodity::class);
     }
+
+    public function typeOfCommodity()
+    {
+        return $this->belongsTo(TypeOfCommodity::class);
+    }
+
     public function originPlace()
     {
         return $this->belongsTo(Country::class,'origin_place_id');

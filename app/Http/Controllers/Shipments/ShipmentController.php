@@ -14,6 +14,7 @@ use App\Models\Depot;
 use App\Models\EstimatedTimeAccomplishment;
 use App\Models\Port;
 use App\Models\Shipment;
+use App\Models\TypeOfCommodity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -61,6 +62,7 @@ class ShipmentController extends Controller
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'origin_place_id' => $request->validated('origin_place.id'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'first_discharge_port_id' => Port::firstOrCreate(['name' => $request->validated('first_discharge_port')])->id,
@@ -82,6 +84,11 @@ class ShipmentController extends Controller
                 'shipper_id' => $request->has('shipper.id') ? $request->validated('shipper.id') : null,
                 'consignee_id' => $request->has('consignee.id') ? $request->validated('consignee.id') : null,
                 'notify_party_id' => $request->has('notify_party.id') ? $request->validated('notify_party.id') : null,
+
+                'hs_code' => $request->validated('hs_code'),
+                'quote_reference' => $request->validated('quote_reference'),
+
+                'note' => $request->validated('note'),
             ]);
 
             foreach ($request->validated('ETA') as $eta) {
@@ -114,13 +121,16 @@ class ShipmentController extends Controller
     public function update(UpdateRequest $request, Shipment $shipment)
     {
         DB::transaction(function () use ($request,$shipment) {
+            $shipingLineQuote =  $request->validated('shipping_line_quote.id');
+
             $shipment->update([
                 'booking_number' => $request->validated('booking_number'),
-                'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
+                'shipping_line_quote_id' => $shipingLineQuote ?:null,
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'origin_place_id' => $request->validated('origin_place.id'),
                 'port_loading_id' => Port::firstOrCreate(['name' => $request->validated('port_loading')])->id,
                 'first_discharge_port_id' => Port::firstOrCreate(['name' => $request->validated('first_discharge_port')])->id,
@@ -142,6 +152,10 @@ class ShipmentController extends Controller
                 'shipper_id' => $request->has('shipper.id') ? $request->validated('shipper.id') : null,
                 'consignee_id' => $request->has('consignee.id') ? $request->validated('consignee.id') : null,
                 'notify_party_id' => $request->has('notify_party.id') ? $request->validated('notify_party.id') : null,
+
+                'hs_code' => $request->validated('hs_code'),
+                'quote_reference' => $request->validated('quote_reference'),
+                'note' => $request->validated('note'),
             ]);
 
 

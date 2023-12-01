@@ -10,12 +10,13 @@ import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
-import { throttle } from "lodash";
+import {throttle} from "lodash";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
+import debounce from 'lodash.debounce'
 
 const {models, getModels} = useModels();
 
@@ -64,6 +65,7 @@ let form = useForm({
     containers_number: null,
     booking_status: null,
     commodity: null,
+    type_of_commodity: null,
     origin_place: null,
     port_loading: null,
     first_discharge_port: null,
@@ -88,6 +90,10 @@ let form = useForm({
     shipper: null,
     consignee: null,
     notify_party: null,
+
+    hs_code: null,
+    quote_reference: null,
+    note: null,
 });
 
 const submit = () => {
@@ -124,6 +130,7 @@ const open = () => {
         'ShippingLineQuote',
         'Container',
         'Commodity',
+        'TypeOfCommodity',
         'Country',
         'Depot',
         'Terminal',
@@ -147,6 +154,7 @@ const prepareForm = () => {
         form.booking_status = props.item.booking_status;
         form.commodity = props.item.commodity.name;
         form.origin_place = props.item.origin_place;
+
         form.port_loading = props.item.port_loading.name;
         form.first_discharge_port = props.item.first_discharge_port.name;
         form.port_destination = props.item.port_destination.name;
@@ -164,9 +172,19 @@ const prepareForm = () => {
         form.ETA = props.item.etas;
         //     ---
 
-        form.shipper = '';
-        form.consignee = '';
-        form.notify_party = '';
+        form.hs_code = props.item.hs_code;
+        form.quote_reference = props.item.quote_reference;
+
+
+        form.shipper = props.item.shipper;
+        form.consignee = props.item.consignee;
+        form.notify_party = props.item.notify_party;
+
+        form.note = props.item.note;
+
+        if (props.item.type_of_commodity) {
+            form.type_of_commodity = props.item.type_of_commodity.name;
+        }
 
         if (props.item.empty_depot) {
             form.empty_depot = props.item.empty_depot.name;
@@ -187,26 +205,36 @@ const updateETA = (value) => {
     form.ETA = value;
 }
 
-const filterRate =  (searchCriteria) => {
+const filterRate = (searchCriteria) => {
     let array = models.value.shipping_line_quotes;
 
     function filterObjects(obj) {
         return searchCriteria.every(criteria => {
-            if (criteria.key === 'shipping_company') {
-                return obj.shipping_company.name === criteria.value;
+            if (criteria.key.includes('.')) {
+                // Если ключ содержит точку, разбиваем его на части
+                const keys = criteria.key.split('.');
+
+                let nestedObj = obj;
+
+                // Проходим по вложенным свойствам объекта
+                for (const keyPart of keys) {
+                    if (nestedObj && nestedObj.hasOwnProperty(keyPart)) {
+                        nestedObj = nestedObj[keyPart];
+                    } else {
+                        return false; // Если вложенного свойства нет, возвращаем false
+                    }
+                }
+
+                return nestedObj === criteria.value;
+            } else {
+                // Если ключ не содержит точку, просто сравниваем свойство объекта
+                return obj[criteria.key] === criteria.value;
             }
-            return obj[criteria.key] === criteria.value;
         });
     }
 
     return array.filter(filterObjects);
 }
-
-const alertThrottleMessage = throttle(function() {
-    show.value = true;
-    rates.value = [];
-    form.shipping_line_quote = null;
-}, 5000);
 
 const show = ref(false);
 
@@ -218,33 +246,36 @@ watch([
 ], (newValue) => {
 
     let searchCriteria = [
-        { key: 'container_type', value: form.container },
-        { key: 'load_port_name', value: form.port_loading },
-        { key: 'destination_port_name', value: form.port_destination },
-        { key: 'shipping_company', value: form.shipping_company ? form.shipping_company.name : '' },
+        {key: 'container_type', value: form.container},
+        {key: 'load_port.name', value: form.port_loading},
+        {key: 'destination_port.name', value: form.port_destination},
+        {key: 'shipping_company.name', value: form.shipping_company ? form.shipping_company.name : ''},
     ];
 
     let hasNullValue = newValue.some((value) => value === null);
 
-    if (!hasNullValue){
+    if (!hasNullValue) {
         hasModels(searchCriteria)
     }
 });
 
-let hasModels = (searchCriteria) => {
-    if (Object.keys(models.value).length > 0){
-        let quotes = filterRate(searchCriteria);
-
-        if (quotes.length){
-            rates.value = quotes;
-        }else{
-            alertThrottleMessage()
-        }
-    }else {
-        setTimeout(hasModels,1000,searchCriteria)
+const updateRates = debounce((quotes) => {
+    if (quotes.length) {
+        rates.value = quotes;
+    } else {
+        // clear form and show error
+        show.value = true;
+        rates.value = [];
     }
+}, 3000)
 
-}
+let hasModels = debounce((searchCriteria) => {
+    if (Object.keys(models.value).length > 0) {
+        updateRates(filterRate(searchCriteria))
+    } else {
+        hasModels(searchCriteria);
+    }
+},1500);
 
 </script>
 
@@ -254,7 +285,8 @@ let hasModels = (searchCriteria) => {
         persistent
         width="80%"
     >
-       <UFlashMessage v-model="show" :message="'There is no any matched quotation found. Please add valid quotation to be used'"/>
+        <UFlashMessage v-model="show"
+                       :message="'There is no any matched quotation found. Please add valid quotation to be used'"/>
 
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -284,16 +316,34 @@ let hasModels = (searchCriteria) => {
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- Booking Number -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-3"
                             v-model="form.booking_number"
                             :error="form.errors.booking_number"
                         >
                             Booking Number
                         </UInput>
 
+                        <!--  HS Code -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.hs_code"
+                            :error="form.errors.hs_code"
+                        >
+                            HS Code
+                        </UInput>
+
+                        <!-- Quote Reference -->
+                        <UInput
+                            class="col-sm-3"
+                            v-model="form.quote_reference"
+                            :error="form.errors.quote_reference"
+                        >
+                            Quote Reference
+                        </UInput>
+
                         <!-- booking_status -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-3"
                             :items="[
                                 'Pending',
                                 'Confirmed - Original',
@@ -307,14 +357,24 @@ let hasModels = (searchCriteria) => {
                             Booking Status
                         </UAutocomplete>
 
-                        <!-- Commodity -->
+                        <!-- Cargo Commodity -->
                         <UCombobox
                             class="col-sm-4"
                             :items="models.commodities"
                             v-model="form.commodity"
                             :error="form.errors.commodity"
                         >
-                            Commodity
+                            Cargo Commodity
+                        </UCombobox>
+
+                        <!-- Type Of Commodity -->
+                        <UCombobox
+                            class="col-sm-4"
+                            :items="models.type_of_commodities"
+                            v-model="form.type_of_commodity"
+                            :error="form.errors.type_of_commodity"
+                        >
+                            Type Of Commodity
                         </UCombobox>
 
                         <!-- origin_place -->
@@ -360,34 +420,40 @@ let hasModels = (searchCriteria) => {
                         </UInput>
 
                         <!-- Port Loading -->
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.port_loading"
                             :error="form.errors.port_loading"
                         >
                             Port Loading
-                        </UCombobox>
+                        </UAutocomplete>
 
                         <!-- port_destination -->
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.port_destination"
                             :error="form.errors.port_destination"
                         >
                             Port Destination
-                        </UCombobox>
+                        </UAutocomplete>
 
                         <!-- first_discharge_port -->
-                        <UCombobox
+                        <UAutocomplete
                             class="col-sm-4"
                             :items="models.ports"
+                            :custom-title="['name','country.name']"
+                            custom-title-upper-case
                             v-model="form.first_discharge_port"
                             :error="form.errors.first_discharge_port"
                         >
                             First Discharge Port
-                        </UCombobox>
+                        </UAutocomplete>
 
                         <!-- empty_depot -->
                         <UCombobox
@@ -481,7 +547,7 @@ let hasModels = (searchCriteria) => {
                         <UAutocomplete
                             v-model="form.shipping_line_quote"
                             :items="rates"
-                            :custom-title="['shipping_company.name','load_port_name','destination_port_name','amount']"
+                            :custom-title="['shipping_company.name','load_port.name','destination_port.name','overall_freight_rate']"
                             return-object
                             :error="form.errors.shipping_line_quote"
                         >
@@ -531,6 +597,18 @@ let hasModels = (searchCriteria) => {
                         >
                             Notify Party
                         </UAutocomplete>
+
+                        <hr>
+
+                        <UInput
+                            class="col-sm-12"
+                            style="height: 350px"
+                            :type="'textarea'"
+                            v-model="form.note"
+                            :error="form.errors.note"
+                        >
+                            Internal Note
+                        </UInput>
                     </div>
                 </v-card-text>
 

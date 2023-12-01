@@ -526,7 +526,6 @@ watch([
                             Contract Value
                         </UInput>
 
-
                         <!-- Port Loading -->
                         <UAutocomplete
                             class="col-sm-4"

@@ -29,6 +29,7 @@ class StoreRequest extends FormRequest
             'containers_number' => ['numeric','nullable'],
             'booking_status' => ['string','nullable'],
             'commodity' => ['required','string'],
+            'type_of_commodity' => ['required', 'string'],
             'origin_place' => ['required','array'],
             'port_loading' => ['required','string'],
             'first_discharge_port' => ['required','string'],
@@ -48,6 +49,10 @@ class StoreRequest extends FormRequest
             'shipper' => ['array','nullable'],
             'consignee' => ['array','nullable'],
             'notify_party' => ['array','nullable'],
+
+            'hs_code' => ['string','nullable'],
+            'quote_reference' => ['string','nullable'],
+            'note' => ['string','nullable','max:10000'],
         ];
     }
 
@@ -55,6 +60,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( loading port + destination port + shipping company + container ) with the shipping line quote that exists',
+            'commodity.required' => 'The cargo commodity field is required.',
         ];
     }
 }

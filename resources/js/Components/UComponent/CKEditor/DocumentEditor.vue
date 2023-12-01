@@ -107,10 +107,6 @@ const editorConfig = ref({
 const editor = ClassicEditor;
 
 const editorData = ref('');
-
-onMounted(() => {
-    console.log(ClassicEditor)
-})
 </script>
 
 <template>

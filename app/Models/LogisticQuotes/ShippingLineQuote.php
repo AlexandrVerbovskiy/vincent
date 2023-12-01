@@ -32,7 +32,12 @@ class ShippingLineQuote extends Model
 
     protected $table = 'shipping_line_quotes';
 
-    protected $with = ['shippingCompany'];
+    protected $with = [
+        'shippingCompany',
+        'loadPort',
+        'transshipmentPort',
+        'destinationPort',
+        ];
 
     protected $hidden = [
         'created_at',
