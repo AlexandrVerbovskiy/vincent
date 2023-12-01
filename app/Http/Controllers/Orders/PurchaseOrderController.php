@@ -265,6 +265,7 @@ class PurchaseOrderController extends Controller
             'buyer' => $purchaseOrder->buyer ? : null,
             'poNumber' => $purchaseOrder->po_number ?: "",
             'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
+            'typeOfCommodity' => $purchaseOrder->typeOfCommodity ? $purchaseOrder->typeOfCommodity->name : "",
             'origin' => $purchaseOrder->originCountry ? $purchaseOrder->originCountry->name : "",
             'unitMeasure' => $purchaseOrder->unitMeasure ? $purchaseOrder->unitMeasure->name: "",
             'quantity' => $purchaseOrder->quantity ?: "",

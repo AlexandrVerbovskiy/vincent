@@ -64,7 +64,7 @@
 <div style="margin-top: 35px;">
     <div style="display: table;width: 100%">
         <div style="display: table-cell;width: 50%;text-align: center;">
-            <div class="bold">Buyer 买方:</div>
+            <div><b>Buyer 买方:</b></div>
             <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
@@ -78,7 +78,7 @@
         </div>
 
         <div style="display: table-cell;width: 50%;text-align: center">
-            <div class="bold">Seller 卖方:</div>
+            <div><b>Seller 卖方:</b></div>
             <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
@@ -95,8 +95,8 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        We, {{ $buyer->name }}, confirm that we are ready, willing and able to buy {{ $commodity }} from
-        {{ $seller->name }} PhD under the following terms and conditions:
+        We, <b>{{ $buyer->name }}</b>, confirm that we are ready, willing and able to buy {{ $typeOfCommodity }} from
+        <b>{{ $seller->name }}</b> under the following terms and conditions:
     </div>
 
     <div style="margin-top: 15px">

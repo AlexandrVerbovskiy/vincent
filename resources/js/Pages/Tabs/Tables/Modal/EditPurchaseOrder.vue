@@ -63,6 +63,7 @@ let form = useForm({
     buyer: null,
     seller: null,
     commodity: null,
+    type_of_commodity: null,
     quantity: null,
     quantity_tolerance: null,
     currency: null,
@@ -121,6 +122,7 @@ const open = () => {
     getModels([
         'Party',
         'Commodity',
+        'TypeOfCommodity',
         'Currency',
         'UnitMeasure',
         'Port',
@@ -190,6 +192,10 @@ const prepareForm = () => {
 
         if (props.item.commodity) {
             form.commodity = props.item.commodity.name;
+        }
+
+        if(props.item.type_of_commodity){
+            form.type_of_commodity = props.item.type_of_commodity.name;
         }
 
         if (props.item.port_loading) {
@@ -337,12 +343,22 @@ watch([
 
                         <!-- Commodity -->
                         <UCombobox
-                            class="col-sm-4"
+                            class="col-sm-2"
                             :items="models.commodities"
                             v-model="form.commodity"
                             :error="form.errors.commodity"
                         >
                             Commodity
+                        </UCombobox>
+
+                        <!-- Type Of Commodity -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.type_of_commodities"
+                            v-model="form.type_of_commodity"
+                            :error="form.errors.type_of_commodity"
+                        >
+                            Type Of Commodity
                         </UCombobox>
 
                         <!-- Quantity Tolerance -->

@@ -81,6 +81,7 @@ class PurchaseOrder extends Model
                 'buyer',
                 'seller',
                 'commodity',
+                'typeOfCommodity',
                 'currency',
                 'unitMeasure',
                 'portLoading',
@@ -162,6 +163,11 @@ class PurchaseOrder extends Model
     public function commodity()
     {
         return $this->belongsTo(Commodity::class);
+    }
+
+    public function typeOfCommodity()
+    {
+        return $this->belongsTo(TypeOfCommodity::class);
     }
 
     public function currency()
