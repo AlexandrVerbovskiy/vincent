@@ -103,31 +103,34 @@
         <div><b>• Commodity 商品名称:</b> {{ $commodity }}</div>
         <div><b>• Quantity 数量:</b> {{ $quantity }} {{ $unitMeasure }}</div>
         <div><b>• Origin 起源地:</b> {{ $origin }}</div>
-        <div><b>• Unit price and value 单价和价值:</b> {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}</div>
+        <div><b>• Unit price and value 单价和价值:</b> {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}
+            - {{ $portLoading }} , {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
         <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
-        <div><b>• Payment terms :</b>
-            <@foreach($deposits as $index => $deposit)
-                @if ($index === 0)
-                    <div style="margin-left: 45px">
-                        deposit: {{$deposit}}% {{ $currency }}
-                        {{ round($contractValue / $deposit) }}
-                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
-                    </div>
-                @elseif($deposit > 0 && $index < count($deposits) - 1)
-                    <div style="margin-left: 45px">
-                        other: {{$deposit}}% {{ $currency }}
-                        {{ round($contractValue / $deposit) }}
-                        {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
-                    </div>
-                @else
-                    <div style="margin-left: 45px">
-                        balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
-                    </div>
-                @endif
+        @if($deposits)
+            <div><b>• Payment terms 支付条件:</b>
+                <@foreach($deposits as $index => $deposit)
+                    @if ($index === 0)
+                        <div style="margin-left: 45px">
+                            deposit: {{$deposit}}% {{ $currency }}
+                            {{ round($contractValue / $deposit) }}
+                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                        </div>
+                    @elseif($deposit > 0 && $index < count($deposits) - 1)
+                        <div style="margin-left: 45px">
+                            other: {{$deposit}}% {{ $currency }}
+                            {{ round($contractValue / $deposit) }}
+                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                        </div>
+                    @else
+                        <div style="margin-left: 45px">
+                            balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                        </div>
+                    @endif
 
-            @endforeach
-        </div>
+                @endforeach
+            </div>
+        @endif
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div><b>• Latest date of shipment 最晚装运日期:</b> {{ $latestShipment }}</div>
         <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
@@ -138,7 +141,7 @@
 @if($contractTerms)
     <div style="margin-top: 35px">
         <div><b>Other Terms:</b></div>
-        <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>
+{{--        <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>--}}
         @foreach($contractTerms as $contractTerm)
             <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
         @endforeach
