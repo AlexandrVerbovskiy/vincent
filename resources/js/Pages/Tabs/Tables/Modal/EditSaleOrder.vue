@@ -82,6 +82,7 @@ let form = useForm({
     payment_terms: null,
     ETA: null,
     shipment_schedule: null,
+    shipment_schedule_prefix: null,
     loading_requirement: null,
     loading_prefix: null,
     seller_bank: {
@@ -145,7 +146,8 @@ const open = () => {
         'BLInstuction',
         'Document',
         'ContractTerm',
-        'LoadingPrefix'
+        'LoadingPrefix',
+        'ShipmentSchedulePrefix'
     ]);
     prepareForm();
 }
@@ -182,6 +184,7 @@ const prepareForm = () => {
 
         form.ETA = props.item.etas;
         form.shipment_schedule = props.item.shipment_schedule;
+        form.shipment_schedule_prefix = props.item.shipment_schedule_prefix;
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank = props.item.seller_bank;
@@ -580,9 +583,19 @@ watch([
                             Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
                         </UCombobox>
 
+                        <!-- Shipment Schedule Prefix -->
+                        <UCombobox
+                            class="col-sm-2"
+                            :items="models.shipment_schedule_prefixes"
+                            :item-title="'title'"
+                            v-model="form.shipment_schedule_prefix"
+                        >
+                            Shipment Schedule Prefix
+                        </UCombobox>
+
                         <!-- Shipment Schedule -->
                         <UDatePicker
-                            class="col-sm-4"
+                            class="col-sm-2"
                             v-model="form.shipment_schedule"
                             :error="form.errors.shipment_schedule"
                         >

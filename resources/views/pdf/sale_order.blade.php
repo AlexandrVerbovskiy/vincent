@@ -63,7 +63,6 @@
                     @foreach($buyer->streets as $street)
                         <div>{{ $street->name }}</div>
                     @endforeach
-                    <div>{{$buyer->city->name}}, {{ $buyer->country->name }}</div>
                 @endif
             </div>
         </div>
@@ -110,13 +109,13 @@
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
-                            {{ round($contractValue / $deposit) }}
+                            {{ number_format(round($contractValue / $deposit), 2, '.', ',')}}
                             {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif($index > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
-                            {{ round($contractValue / $deposit) }}
+                            {{  number_format(round($contractValue / $deposit), 2, '.', ',')}}
                             {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif(isset($paymentTerms[$index]))
@@ -129,7 +128,7 @@
         @endif
 
         @if($shipmentSchedule)
-            <div><b>• Shipment schedule 装运期:</b> {{ $shipmentSchedule }}</div>
+            <div><b>• Shipment schedule 装运期:</b>{{ $shipmentSchedulePrefix }} {{ $shipmentSchedule }}</div>
         @endif
         @if(count($etas))
             <div><b>• ETA 预计到达时间:</b>

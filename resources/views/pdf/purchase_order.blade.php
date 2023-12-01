@@ -69,10 +69,8 @@
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
                     @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }}, {{$buyer->city->name}}</div>
+                        <div>{{ $street->name }}</div>
                     @endforeach
-                    <div>{{ $buyer->country->name }}</div>
-
                 @endif
             </div>
         </div>

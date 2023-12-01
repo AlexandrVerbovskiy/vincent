@@ -209,8 +209,9 @@ return [
         'Depot' => \App\Models\Depot::class,
         'VesselCodeLiner' => \App\Models\VesselCodeLiner::class,
         'ShippingLineQuote' => \App\Models\LogisticQuotes\ShippingLineQuote::class,
-        'LoadingPrefix' => \App\Models\LoadingPrefix::class,
-        'LoadingSuffix' => \App\Models\LoadingSuffix::class,
+        'LoadingPrefix' => \App\Models\Preffixes\LoadingPrefix::class,
+        'LoadingSuffix' => \App\Models\Suffixes\LoadingSuffix::class,
+        'ShipmentSchedulePrefix' => \App\Models\Preffixes\ShipmentSchedulePrefix::class,
         'ChargeUnit' => \App\Models\ChargeUnit::class,
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,

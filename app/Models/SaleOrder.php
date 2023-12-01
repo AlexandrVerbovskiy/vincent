@@ -59,6 +59,7 @@ class SaleOrder extends Model
         //        ETA
         //        documents
         'shipment_schedule',
+        'shipment_schedule_prefix',
         'loading_requirement',
         'loading_prefix',
         'seller_bank_id',

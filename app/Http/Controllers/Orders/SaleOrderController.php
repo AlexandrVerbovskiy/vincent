@@ -20,6 +20,8 @@ use App\Models\Packing;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
+use App\Models\Preffixes\LoadingPrefix;
+use App\Models\Preffixes\ShipmentSchedulePrefix;
 use App\Models\SaleOrder;
 use App\Models\SellerBank;
 use App\Models\TypeOfCommodity;
@@ -66,6 +68,9 @@ class SaleOrderController extends Controller
     public function store(StoreRequest $request, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $attachment) {
+            $loadingPrefix = $request->validated('loading_prefix');
+            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+
             $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $saleOrder = SaleOrder::create([
@@ -89,9 +94,12 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule') ?: null,
+                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'shipment_schedule_prefix' =>
+                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                        'title' => $shipmentSchedulePrefix])->title : null,
                 'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $request->validated('loading_prefix'),
+                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
                 'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
                 'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
                 'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
@@ -148,6 +156,9 @@ class SaleOrderController extends Controller
     public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $saleOrder, $attachment) {
+            $loadingPrefix = $request->validated('loading_prefix');
+            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+
             $sellerBank = SellerBank::find($request->validated('seller_bank.id'));
             $sellerBank->update($request->validated('seller_bank'));
             $sellerBank->save();
@@ -183,9 +194,13 @@ class SaleOrderController extends Controller
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule') ?: null,
+                'shipment_schedule' => $request->validated('shipment_schedule'),
+                'shipment_schedule_prefix' =>
+                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                        'title' => $shipmentSchedulePrefix])->title : null,
                 'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $request->validated('loading_prefix'),
+                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
+                    'title' => $loadingPrefix])->title : null,
                 'seller_bank_id' => $sellerBank->id,
                 'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
                 'note_id' => $note ? $note->id : null,
@@ -280,7 +295,7 @@ class SaleOrderController extends Controller
         if ($shipmentSchedule && $shipmentSchedule->day == 1) {
             $shipmentSchedule = strtoupper($shipmentSchedule->format('M Y'));
         } else if ($shipmentSchedule) {
-            $shipmentSchedule = 'BEFORE ' . strtoupper($shipmentSchedule->format('j M Y'));
+            $shipmentSchedule = strtoupper($shipmentSchedule->format('j M Y'));
         }
 
         $deposits = [];
@@ -320,6 +335,7 @@ class SaleOrderController extends Controller
             'deposits' => $deposits,
             'contractValue' => $saleOrder->contract_value,
             'shipmentSchedule' => $shipmentSchedule,
+            'shipmentSchedulePrefix' => $saleOrder->shipment_schedule_prefix,
             'loading' => $saleOrder->loading_requirement ?: "",
             'loadingPrefix' => $saleOrder->loading_prefix ?: "",
             'paymentTerms' => $saleOrder->paymentTerms->isEmpty() ? null : $saleOrder->paymentTerms,

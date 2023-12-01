@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\LoadingPrefix;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Preffixes\LoadingPrefix;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
