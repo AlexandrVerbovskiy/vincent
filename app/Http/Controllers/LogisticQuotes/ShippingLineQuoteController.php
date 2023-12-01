@@ -112,9 +112,8 @@ class ShippingLineQuoteController extends Controller
                 'cargo_release_fee_id' => CargoReleaseFee::createOrUpdateAndGetId($request),
                 'sealing_charge_destination_id' => SealingChargeDestination::createOrUpdateAndGetId($request),
                 'tax_import_id' => TaxImport::createOrUpdateAndGetId($request),
-
                 'overall_freight_rate' => $request->validated('overall_freight_rate'),
-                'overall_freight_selected_rate' => $request->validated('overall_freight_selected_rate'),
+                'overall_freight_selected_rate' => json_encode($request->validated('overall_freight_selected_rate')),
             ]);
         });
 

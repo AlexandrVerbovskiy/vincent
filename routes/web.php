@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\DocumentHeadingController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
@@ -14,17 +13,15 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
+use App\Http\Controllers\Snippets\DocumentHeadingController;
+use App\Http\Controllers\Snippets\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use Carbon\Carbon;
-use Dompdf\Options;
-use Dompdf\Dompdf;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-use Barryvdh\DomPDF\Facade\Pdf;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -165,8 +162,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
     Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 
+    //  # Snippets #
     // document heading
     Route::post('/documents/title', [DocumentHeadingController::class, 'store'])->name('document.title.store');
+
+    // vessel
+    Route::post('/vessels', [VesselController::class, 'store'])->name('vessel.store');
 
 });
 

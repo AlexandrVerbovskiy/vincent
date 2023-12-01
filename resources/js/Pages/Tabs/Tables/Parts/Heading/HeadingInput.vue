@@ -40,6 +40,7 @@ const saveHeading = () => {
         onSuccess: (response) => {
             value.value = response.props.data;
             props.items.push(response.props.data);
+            form.reset();
             closeDialog.value = true;
         }
     });

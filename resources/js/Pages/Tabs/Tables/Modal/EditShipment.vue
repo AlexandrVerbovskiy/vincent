@@ -17,6 +17,7 @@ const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 import debounce from 'lodash.debounce'
+import VesselSnippet from "@/Components/UComponent/Snippets/Shipment/VesselSnippet.vue";
 
 const {models, getModels} = useModels();
 
@@ -275,7 +276,7 @@ let hasModels = debounce((searchCriteria) => {
     } else {
         hasModels(searchCriteria);
     }
-},1500);
+}, 1500);
 
 </script>
 
@@ -476,16 +477,13 @@ let hasModels = debounce((searchCriteria) => {
                             Terminal
                         </UAutocomplete>
 
-                        <!-- vessel -->
-                        <UAutocomplete
+                        <!-- Vessel -->
+                        <VesselSnippet
                             class="col-sm-4"
-                            :items="models.vessel_code_liners"
                             v-model="form.vessel"
+                            :items="models.vessel_code_liners"
                             :error="form.errors.vessel"
-                            return-object
-                        >
-                            Vessel
-                        </UAutocomplete>
+                        />
 
                         <!-- voyage_number -->
                         <UInput

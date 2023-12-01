@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Snippets;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\DocumentHeading\StoreRequest;
 use App\Models\DocumentTitle;
 

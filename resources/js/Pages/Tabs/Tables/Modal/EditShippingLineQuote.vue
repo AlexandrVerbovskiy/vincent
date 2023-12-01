@@ -125,11 +125,9 @@ const submit = () => {
 const post = () => {
     form.post(route(routes.store), {
         onSuccess: () => {
-            if (props.autoClose) {
-                form.reset();
-                shippingCompany.value = null;
-                dialog.value = false;
-            }
+            shippingCompany.value = null;
+            dialog.value = false;
+            form.reset();
 
             loadFromServer();
         }
