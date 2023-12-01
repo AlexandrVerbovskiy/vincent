@@ -13,11 +13,13 @@ const props = defineProps({
         type: Object,
         default: [],
     },
+    formError: Boolean,
 })
 
 const emits = defineEmits([
     'validateError',
-    'update:modelValue'
+    'update:modelValue',
+    'update:formError',
 ])
 
 const allowedTypes = [
@@ -40,7 +42,7 @@ watch(attachments, () => {
 })
 
 watch(validateError, () => {
-    emits('validateError', validateError.value);
+    emits('update:formError', validateError.value);
 })
 
 const filteredAttachmentErrors = computed(() => {
