@@ -88,12 +88,19 @@ const deleteFile = (id) => {
 
 const rules = [
     value => {
-        if (value.length && value[0].size > 15000000) {
-            validateError.value = true;
-            return 'Attachment should be less than 15 MB!';
+        let totalSize = 0;
+
+        // Calculate the total size of all attachments
+        for (const attachment of value) {
+            totalSize += attachment.size;
         }
 
-        if (value.length && allowedTypes.some(type => value[0].type.startsWith(type)) === false) {
+        if (totalSize > 15000000) {
+            validateError.value = true;
+            return 'Total attachment size should be less than 15 MB!';
+        }
+
+        if (value.length && allowedTypes.some(type => value.every(attachment => attachment.type.startsWith(type))) === false) {
             validateError.value = true;
             return 'Invalid file type';
         }

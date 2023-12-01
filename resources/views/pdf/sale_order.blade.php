@@ -75,7 +75,6 @@
                     @foreach($seller->streets as $street)
                         <div>{{ $street->name }}</div>
                     @endforeach
-                    <div>{{$seller->city->name}}, {{ $seller->country->name }}</div>
                 @endif
             </div>
         </div>
@@ -109,13 +108,13 @@
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
-                            {{ number_format(round($contractValue / $deposit), 2, '.', ',')}}
+                            {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
                             {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif($index > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
-                            {{  number_format(round($contractValue / $deposit), 2, '.', ',')}}
+                            {{  number_format(round($contractValue / $deposit), 2, '.', ',') }}
                             {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif(isset($paymentTerms[$index]))

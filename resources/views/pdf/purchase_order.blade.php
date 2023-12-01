@@ -105,13 +105,13 @@
             - {{ $portLoading }} , {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
         <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
-        @if($deposits)
+        @if(count($deposits) && $paymentTerms)
             <div><b>• Payment terms 支付条件:</b>
                 <@foreach($deposits as $index => $deposit)
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
-                            {{ round($contractValue / $deposit) }}
+                            {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
                             {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif($deposit > 0 && $index < count($deposits) - 1)
@@ -149,7 +149,7 @@
 </div>
 
 {{--  other terms  --}}
-@if($contractTerms)
+@if(count($contractTerms))
     <div style="margin-top: 35px">
         <div><b>Other Terms:</b></div>
 {{--        <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>--}}
