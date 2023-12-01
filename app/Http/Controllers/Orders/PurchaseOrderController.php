@@ -21,6 +21,7 @@ use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\PurchaseOrder;
+use App\Models\TypeOfCommodity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -79,6 +80,7 @@ class PurchaseOrderController extends Controller
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'unit_price' => $request->validated('unit_price'),
@@ -169,6 +171,7 @@ class PurchaseOrderController extends Controller
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
                 'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'unit_price' => $request->validated('unit_price'),

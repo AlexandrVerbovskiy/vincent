@@ -27,6 +27,7 @@ class UpdateRequest extends FormRequest
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
             'commodity' => ['required','string'],
+            'type_of_commodity' => ['required', 'string'],
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
             'unit_price' => ['numeric','nullable'],
