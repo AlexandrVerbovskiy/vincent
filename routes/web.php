@@ -165,7 +165,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/download/file', [FileController::class, 'download'])->name('file.download');
     Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 
-    // document title
+    // document heading
     Route::post('/documents/title', [DocumentHeadingController::class, 'store'])->name('document.title.store');
 
 });
