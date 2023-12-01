@@ -44,7 +44,7 @@ class InvitationForUserMail extends Mailable
             markdown: 'emails.user.email.invitation',
             with: [
                 'user' => $this->user,
-                'link' => config('app.url') . 'profile',
+                'link' => config('app.url') . '/profile',
             ]
         );
     }
