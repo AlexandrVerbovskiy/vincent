@@ -47,7 +47,9 @@ class StoreRequest extends FormRequest
             'latest_date_shipment' => ['string','nullable'],
             'note' => ['array','nullable'],
             'attachments' => ['array','nullable'],
-            'additional_conditions' => ['boolean']
+            'additional_conditions' => ['boolean'],
+
+            'heading' => ['array'],
         ];
     }
 

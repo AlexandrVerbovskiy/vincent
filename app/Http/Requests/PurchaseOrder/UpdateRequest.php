@@ -48,6 +48,8 @@ class UpdateRequest extends FormRequest
             'note' => ['array','nullable'],
             'attachments' => ['array','nullable'],
             'additional_conditions' => ['boolean'],
+
+            'heading' => ['array'],
         ];
     }
 

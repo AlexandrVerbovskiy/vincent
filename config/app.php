@@ -212,6 +212,8 @@ return [
         'LoadingPrefix' => \App\Models\LoadingPrefix::class,
         'LoadingSuffix' => \App\Models\LoadingSuffix::class,
         'ChargeUnit' => \App\Models\ChargeUnit::class,
+
+        'DocumentTitle' => \App\Models\DocumentTitle::class,
     ])->toArray(),
 
 ];

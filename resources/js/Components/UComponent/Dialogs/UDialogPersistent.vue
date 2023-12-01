@@ -1,39 +1,50 @@
 <script setup>
 import {ref, watch} from "vue";
 
-const emit = defineEmits();
+const emits = defineEmits([
+    'closeDialog',
+    'openDialog',
+    'save:button'
+]);
 
 const props = defineProps({
-    buttonTitle:{
-      type: String,
-      default: 'title',
+    buttonTitle: {
+        type: String,
     },
-    buttonIcon:{
+    buttonIcon: {
         type: String,
         default: 'demo-psi-add fs-5',
     },
-    buttonClasses:{
+    buttonClasses: {
         type: String,
         default: 'btn btn-primary hstack gap-2 align-self-center header-buttons',
     },
     closeDialog: Boolean,
+    saveButton: {
+        type: Boolean,
+        default: false,
+    },
+    width: {
+        type: String,
+        default: '50%',
+    },
 })
 
 const dialog = ref(false);
 
 const close = () => {
-    emit('closeDialog');
+    emits('closeDialog');
     dialog.value = false
 }
 
 watch(() => props.closeDialog, (value) => {
-    if (value){
+    if (value) {
         dialog.value = false
     }
 })
 
 const handleButtonClick = () => {
-    emit("openDialog");
+    emits("openDialog");
 }
 </script>
 
@@ -41,14 +52,14 @@ const handleButtonClick = () => {
     <v-dialog
         v-model="dialog"
         persistent
-        width="1000px"
+        :width="width"
     >
         <template v-slot:activator="{ props }">
             <button
                 v-bind="props"
                 style="height: 36px"
                 :class="buttonClasses"
-                @click="handleButtonClick"
+                @click.prevent="handleButtonClick"
             >
                 <i :class="buttonIcon"></i>
                 {{ buttonTitle }}
@@ -66,6 +77,14 @@ const handleButtonClick = () => {
                 ></v-btn>
             </div>
             <slot></slot>
+
+            <v-card-actions v-if="saveButton">
+                <button
+                    class="btn btn-primary btn-lg ml-auto mr-3"
+                    @click.prevent="emits('save:button',true)"
+                >Save
+                </button>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

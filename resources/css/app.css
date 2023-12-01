@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/*multi inputs*/
+
+/* autocomplete */
+
+.multi-input-first .v-input__control .v-field .v-field__outline__end{
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+/* create new entity buttons */
+.create-input-btn{
+    height: 38px !important;
+    border-radius: 0 5px 5px 0 !important;  /* Set border-radius for top-right and bottom-right corners */
+
+    border-right: 1px solid #00000030 !important;
+    border-top: 1px solid #00000030 !important;
+    border-bottom: 1px solid #00000030 !important;
+    opacity: 1;
+}
+/**/
+
+
+/*ck editor*/
+
+.ck-editor__editable {
+    min-height: 500px;
+}
+
+/**/
+
 /* date picker */
 .dp__action_custom_button{
     display: flex !important;

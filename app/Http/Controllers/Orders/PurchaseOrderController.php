@@ -96,6 +96,7 @@ class PurchaseOrderController extends Controller
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'note_id' => $noteId,
                 'additional_conditions' => $request->validated('additional_conditions'),
+                'document_heading_id' => $request->validated('heading.id') ?: null,
             ]);
 
            if ($request->validated('ETA')){
@@ -185,6 +186,7 @@ class PurchaseOrderController extends Controller
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
                 'note_id' => $noteID,
                 'additional_conditions' => $request->validated('additional_conditions'),
+                'document_heading_id' => $request->validated('heading.id') ?: null,
             ]);
 
             $purchaseOrder->etas()->detach();
@@ -254,6 +256,7 @@ class PurchaseOrderController extends Controller
 
         $data = [
             'title' => $fileNameHtml,
+            'heading' => $purchaseOrder->documentHeading ? $purchaseOrder->documentHeading->template : null,
             'date' => $date->format("d F Y"),
             'seller' => $purchaseOrder->seller ?: null,
             'buyer' => $purchaseOrder->buyer ? : null,

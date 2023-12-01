@@ -6,15 +6,22 @@
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: normal;
-            font-style: normal;
-            font-variant: normal;
             src: url("storage/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
+        }
+
+        @font-face {
+            font-family: 'NotoSerifHK-ExtraLight';
+            font-weight: bold;
+            src: url("storage/fonts/NotoSerifHK-Bold.ttf") format('truetype');
         }
 
         body {
             font-family: 'NotoSerifHK-ExtraLight', sans-serif;
         }
 
+        .bold{
+            font-weight: bold;
+        }
     </style>
 
 </head>
@@ -23,26 +30,30 @@
 
 {{-- header --}}
 <div>
-    <div style="display: block;text-align: center;font-weight: bold;">
-        <div style="font-size: 30px">AUSWASTE RECYCLING PTY. LTD.</div>
-        <div>ABN: 18 102 521 460</div>
-        <div>Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA</div>
-    </div>
+    @if($heading)
+        {!! $heading !!}
+    @else
+        <div class="bold" style="display: block;text-align: center;">
+            <div style="font-size: 30px">AUSWASTE RECYCLING PTY. LTD.</div>
+            <div>ABN: 18 102 521 460</div>
+            <div>Suite 1, 88 McCullough Street, Sunnybank, Queensland 4109, AUSTRALIA</div>
+
+            <div style="display: block;text-align: right;margin-top: 25px">
+                <div>P: 61 7 3345 1288</div>
+                <div>F: 61 7 3344 1288</div>
+                <div>operation@auswaste.com.au</div>
+            </div>
+        </div>
+    @endif
+
+    <hr>
 
     <div style="display: block;text-align: right;">
-        <div style="font-weight: bold;margin-top: 25px">
-            <div>P: 61 7 3345 1288</div>
-            <div>F: 61 7 3344 1288</div>
-            <div>operation@auswaste.com.au</div>
-        </div>
-
-        <hr>
-
-        <div style="display: block;text-align: center;font-weight: bold;margin-top: 15px">
+        <div class="bold" style="display: block;text-align: center;margin-top: 15px">
             <div>CONTRACT</div>
         </div>
 
-        <div style="font-weight: bold;margin-top: 10px">
+        <div class="bold" style="margin-top: 10px">
             <div>CONTRACT NO.: {{ $poNumber }}</div>
             <div>DATE: {{ $date }}</div>
         </div>
@@ -53,7 +64,7 @@
 <div style="margin-top: 35px;">
     <div style="display: table;width: 100%">
         <div style="display: table-cell;width: 50%;text-align: center;">
-            <div>Buyer 买方:</div>
+            <div class="bold">Buyer 买方:</div>
             <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
@@ -67,7 +78,7 @@
         </div>
 
         <div style="display: table-cell;width: 50%;text-align: center">
-            <div>Seller 卖方:</div>
+            <div class="bold">Seller 卖方:</div>
             <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
@@ -89,13 +100,13 @@
     </div>
 
     <div style="margin-top: 15px">
-        <div>• Commodity 商品名称: {{ $commodity }}</div>
-        <div>• Quantity 数量: {{ $quantity }} {{ $unitMeasure }}</div>
-        <div>• Origin 起源地: {{ $origin }}</div>
-        <div>• Unit price and value 单价和价值: {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}</div>
-        <div>• Packing 包装: {{ $packing }}</div>
-        <div>• Payment 付款条款: {{ $payment }}</div>
-        <div>• Payment terms :
+        <div><b>• Commodity 商品名称:</b> {{ $commodity }}</div>
+        <div><b>• Quantity 数量:</b> {{ $quantity }} {{ $unitMeasure }}</div>
+        <div><b>• Origin 起源地:</b> {{ $origin }}</div>
+        <div><b>• Unit price and value 单价和价值:</b> {{ $currency }} {{ $unitPrice }}/{{$unitMeasure}} {{ $incoterm }}</div>
+        <div><b>• Packing 包装:</b> {{ $packing }}</div>
+        <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
+        <div><b>• Payment terms :</b>
             <@foreach($deposits as $index => $deposit)
                 @if ($index === 0)
                     <div style="margin-left: 45px">
@@ -117,16 +128,16 @@
 
             @endforeach
         </div>
-        <div>• Port of Loading 起运港: {{ $portLoading }}, {{ $portLoadingCountry }}</div>
-        <div>• Latest date of shipment 最晚装运日期: {{ $latestShipment }}</div>
-        <div>• Loading 装柜要求: {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
+        <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
+        <div><b>• Latest date of shipment 最晚装运日期:</b> {{ $latestShipment }}</div>
+        <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
     </div>
 </div>
 
 {{--  other terms  --}}
 @if($contractTerms)
     <div style="margin-top: 35px">
-        <div>Other Terms:</div>
+        <div><b>Other Terms:</b></div>
         <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>
         @foreach($contractTerms as $contractTerm)
             <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
@@ -138,8 +149,8 @@
 <div style="margin-top: 35px">
     <table style="width: 100%">
         <tr style="width: 50%; text-align: center">
-            <td>THE BUYER</td>
-            <td>THE SELLER</td>
+            <td><b>THE BUYER</b></td>
+            <td><b>THE SELLER</b></td>
         </tr>
 
         <tr style="width: 50%; text-align: center">
@@ -148,7 +159,7 @@
             @endif
 
             @if($seller)
-                    <td style="padding-top: 95px;">{{ $seller->name }}</td>
+                <td style="padding-top: 95px;">{{ $seller->name }}</td>
             @endif
         </tr>
     </table>
@@ -223,7 +234,7 @@
                 @endif
 
                 @if($seller)
-                    <td  style="padding-top:95px;">{{ $seller->name }}</td>
+                    <td style="padding-top:95px;">{{ $seller->name }}</td>
                 @endif
             </tr>
         </table>

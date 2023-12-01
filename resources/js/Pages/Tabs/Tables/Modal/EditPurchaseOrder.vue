@@ -11,6 +11,7 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import HeadingInput from "@/Pages/Tabs/Tables/Parts/Heading/HeadingInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -22,8 +23,8 @@ const props = defineProps({
     item: {
         type: Object,
         default: {
-            item:{
-                attachments:[],
+            item: {
+                attachments: [],
             }
         }
     },
@@ -85,6 +86,7 @@ let form = useForm({
     },
     attachments: null,
     additional_conditions: false,
+    heading: null,
 });
 
 const submit = () => {
@@ -130,6 +132,7 @@ const open = () => {
         'ContractTerm',
         'LoadingPrefix',
         'LoadingSuffix',
+        'DocumentTitle',
     ]);
     prepareForm();
 }
@@ -159,42 +162,46 @@ const prepareForm = () => {
         form.loading_prefix = props.item.loading_prefix;
         form.loading_suffix = props.item.loading_suffix;
 
-        if (props.item.contract_terms){
+        if (props.item.contract_terms) {
             form.contract_terms = props.item.contract_terms;
         }
 
-        if (props.item.payment_terms){
+        if (props.item.payment_terms) {
             form.payment_terms = props.item.payment_terms.map(term => term.name);
         }
 
-        if (props.item.additional_conditions){
+        if (props.item.additional_conditions) {
             form.additional_conditions = true;
         }
 
-        if(props.item.incoterm){
+        if (props.item.incoterm) {
             form.incoterm = props.item.incoterm.title;
         }
 
-        if(props.item.packing){
+        if (props.item.packing) {
             form.packing = props.item.packing.name;
 
         }
 
-        if(props.item.payment){
+        if (props.item.payment) {
             form.payment = props.item.payment.name;
 
         }
 
-        if (props.item.commodity){
+        if (props.item.commodity) {
             form.commodity = props.item.commodity.name;
         }
 
-        if(props.item.port_loading){
+        if (props.item.port_loading) {
             form.port_loading = props.item.port_loading.name;
         }
 
         if (props.item.note) {
             form.note = props.item.note;
+        }
+
+        if (props.item.document_heading) {
+            form.heading = props.item.document_heading;
         }
     }
 }
@@ -280,6 +287,12 @@ watch([
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
+                        <!-- Heading -->
+                        <HeadingInput
+                            :items="models.document_titles"
+                            v-model="form.heading"
+                        />
+
                         <!-- PO Number -->
                         <UInput
                             class="col-sm-6"
@@ -461,7 +474,9 @@ watch([
                             multiple
                             trim-selected-title
                         >
-                            Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
+                            Payment Terms {{
+                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null
+                            }}
                         </UCombobox>
 
                         <!-- Shipment Schedule -->
@@ -491,7 +506,9 @@ watch([
                                 <div style="margin-left: 5px">
                                     {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
                                     {{ depositRounded(form.contract_value / deposit) }}
-                                    {{ form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null  }}
+                                    {{
+                                        form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
+                                    }}
                                 </div>
                             </div>
                         </div>

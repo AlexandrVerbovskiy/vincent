@@ -27,6 +27,7 @@ class PurchaseOrder extends Model
         'note_id',
         'created_at',
         'updated_at',
+        'document_heading_id',
     ];
 
     protected $fillable = [
@@ -55,7 +56,9 @@ class PurchaseOrder extends Model
         'note_id',
         //        attachments
         //        contract terms
-        'additional_conditions'
+        'additional_conditions',
+
+        'document_heading_id',
     ];
 
     public static function getAllWithFilter(array $options)
@@ -87,7 +90,8 @@ class PurchaseOrder extends Model
                 'note',
                 'etas',
                 'attachments',
-                'contractTerms'
+                'contractTerms',
+                'documentHeading'
             );
 
         if (!empty($options['searchValue'])) {
@@ -211,5 +215,10 @@ class PurchaseOrder extends Model
     public function contractTerms()
     {
         return $this->belongsToMany(ContractTerm::class, 'purchase_order_contract_term', 'purchase_order_id', 'contract_term_id');
+    }
+
+    public function documentHeading()
+    {
+        return $this->belongsTo(DocumentTitle::class);
     }
 }

@@ -115,15 +115,15 @@ const rules = [
         <div v-for="error in filteredAttachmentErrors" :key="error.key">
             <InputError class="mt-2" :message="error.message"/>
         </div>
-    </div>
 
-    <div class="col-sm-16 d-flex flex-column">
-        <div v-for="attachment in props.attachments" class="d-flex flex-row mb-2">
-            <a :href="prepareAttachmentLink(attachment.path)">
-                {{ getFileName(attachment.path) }} </a>
-            <div>
-                <button class="btn btn-danger delete-attachment" @click.prevent="deleteFile(attachment.id)">delete
-                </button>
+        <div class="col-sm-16 d-flex flex-column">
+            <div v-for="attachment in attachments" class="d-flex flex-row mb-2">
+                <a :href="prepareAttachmentLink(attachment.path)">
+                    {{ getFileName(attachment.path) }} </a>
+                <div>
+                    <button class="btn btn-danger delete-attachment" @click.prevent="deleteFile(attachment.id)">delete
+                    </button>
+                </div>
             </div>
         </div>
     </div>

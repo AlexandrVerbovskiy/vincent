@@ -55,9 +55,14 @@ const rules = [
 ];
 
 const deleteAttachment = (index) => {
-    props.attachments.splice(index, 1);
+    if (typeof props.attachments === "object"){
+        if(typeof props.attachments.length !== 'undefined'){
+            props.attachments.splice(index, 1);
+        }else {
+            delete props.attachments[index]
+        }
+    }
 }
-
 </script>
 
 <template>

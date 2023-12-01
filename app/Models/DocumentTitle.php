@@ -11,6 +11,11 @@ class DocumentTitle extends Model
 
     protected $table = 'document_titles';
 
+    protected $fillable = [
+        'title',
+        'template',
+    ];
+
     protected $hidden = [
         'created_at',
         'updated_at',
