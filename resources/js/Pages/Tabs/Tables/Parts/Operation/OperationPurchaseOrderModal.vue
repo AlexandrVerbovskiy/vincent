@@ -5,6 +5,7 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import OperationModal from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationModal.vue";
 import OperationItem from "@/Pages/Tabs/Tables/Parts/Operation/Parts/OperationItem.vue";
 import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
+import ClonePurchaseOrderModal from "@/Pages/Tabs/Tables/Modal/Orders/PurchaseOrder/ClonePurchaseOrderModal.vue";
 
 const props = defineProps({
     item: {
@@ -18,6 +19,10 @@ const props = defineProps({
     <OperationModal>
         <OperationItem title="Attachments" v-if="item.attachments.length > 0">
             <AttachmentsModal :attachments="item.attachments"/>
+        </OperationItem>
+
+        <OperationItem title="Clone">
+            <ClonePurchaseOrderModal :item="item"/>
         </OperationItem>
 
         <OperationItem title="Export">

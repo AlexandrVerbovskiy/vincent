@@ -1,6 +1,5 @@
 <script setup>
 import {ref} from "vue";
-import EditShippingLineQuote from "@/Pages/Tabs/Tables/Modal/EditShippingLineQuote.vue";
 import EditSaleOrder from "@/Pages/Tabs/Tables/Modal/EditSaleOrder.vue";
 
 const button = ref({
