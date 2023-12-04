@@ -57,7 +57,7 @@ const props = defineProps({
 const dialog = ref(false);
 
 let form = useForm({
-    clone_id:null,
+    clone_id: null,
 
     title: null,
     contract_number: null,
@@ -102,7 +102,7 @@ let form = useForm({
     other_terms: null,
     additional_conditions: false,
     quality_photos: null,
-    attachments:null,
+    attachments: null,
 });
 
 const submit = () => {
@@ -194,11 +194,11 @@ const prepareForm = () => {
 
         form.other_terms = props.item.other_terms;
 
-        if(props.item.type_of_commodity){
+        if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
         }
 
-        if (props.item.payment_terms){
+        if (props.item.payment_terms) {
             form.payment_terms = props.item.payment_terms.map(term => term.name);
         }
 
@@ -415,7 +415,7 @@ watch([
 
                         <!-- Commodity -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
                             :items="models.commodities"
                             v-model="form.commodity"
                             :error="form.errors.commodity"
@@ -425,7 +425,7 @@ watch([
 
                         <!-- Type Of Commodity -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
                             :items="models.type_of_commodities"
                             v-model="form.type_of_commodity"
                             :error="form.errors.type_of_commodity"
@@ -565,32 +565,10 @@ watch([
                             Packing
                         </UCombobox>
 
-                        <!-- Payment -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.payments"
-                            v-model="form.payment"
-                            :error="form.errors.payment"
-                        >
-                            Payment
-                        </UCombobox>
-
-                        <!-- Payment Terms -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.payment_terms"
-                            v-model="form.payment_terms"
-                            :error="form.errors.payment_terms"
-                            multiple
-                            trim-selected-title
-                        >
-                            Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
-                        </UCombobox>
-
 
                         <!-- Shipment Schedule Prefix -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-xxl-2 col-xl-6 col-sm-12"
                             :items="models.shipment_schedule_prefixes"
                             :item-title="'title'"
                             v-model="form.shipment_schedule_prefix"
@@ -600,12 +578,56 @@ watch([
 
                         <!-- Shipment Schedule -->
                         <UDatePicker
-                            class="col-sm-2"
+                            class="col-xxl-2 col-xl-6 col-sm-12"
                             v-model="form.shipment_schedule"
                             :error="form.errors.shipment_schedule"
                         >
                             Shipment Schedule
                         </UDatePicker>
+
+                        <!-- Loading Prefix -->
+                        <UCombobox
+                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            :items="models.loading_prefixes"
+                            :item-title="'title'"
+                            v-model="form.loading_prefix"
+                        >
+                            Loading Prefix
+                        </UCombobox>
+
+                        <!-- Loading Requirement -->
+                        <UInput
+                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            type="number"
+                            v-model="form.loading_requirement"
+                            :error="form.errors.loading_requirement"
+                        >
+                            Loading Requirement
+                        </UInput>
+
+                        <!-- Payment -->
+                        <UCombobox
+                            class="col-sm-6"
+                            :items="models.payments"
+                            v-model="form.payment"
+                            :error="form.errors.payment"
+                        >
+                            Payment
+                        </UCombobox>
+
+                        <!-- Payment Terms -->
+                        <UCombobox
+                            class="col-sm-6"
+                            :items="models.payment_terms"
+                            v-model="form.payment_terms"
+                            :error="form.errors.payment_terms"
+                            multiple
+                            trim-selected-title
+                        >
+                            Payment Terms {{
+                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null
+                            }}
+                        </UCombobox>
 
                         <!-- Deposits -->
                         <div
@@ -625,30 +647,12 @@ watch([
                                 <div style="margin-left: 5px">
                                     {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
                                     {{ depositRounded(form.contract_value / deposit) }}
-                                    {{ form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null  }}
+                                    {{
+                                        form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
+                                    }}
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Loading Prefix -->
-                        <UCombobox
-                            class="col-sm-2"
-                            :items="models.loading_prefixes"
-                            :item-title="'title'"
-                            v-model="form.loading_prefix"
-                        >
-                            Loading Prefix
-                        </UCombobox>
-
-                        <!-- Loading Requirement -->
-                        <UInput
-                            class="col-sm-2"
-                            type="number"
-                            v-model="form.loading_requirement"
-                            :error="form.errors.loading_requirement"
-                        >
-                            Loading Requirement
-                        </UInput>
 
                         <!-- Quality Photos -->
                         <AttachmentQualityPhotos

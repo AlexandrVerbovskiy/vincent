@@ -583,7 +583,7 @@ const recalculateRates = () => {
 
                         <!-- SEA -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -595,7 +595,7 @@ const recalculateRates = () => {
 
                         <!-- Bunker -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -607,7 +607,7 @@ const recalculateRates = () => {
 
                         <!-- OTHC -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -619,7 +619,7 @@ const recalculateRates = () => {
 
                         <!-- Carrier Security Fee -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -631,7 +631,7 @@ const recalculateRates = () => {
 
                         <!-- EMS SCC -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -643,7 +643,7 @@ const recalculateRates = () => {
 
                         <!-- Destination Land Freight -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -655,7 +655,7 @@ const recalculateRates = () => {
 
                         <!-- Document Fee -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -667,7 +667,7 @@ const recalculateRates = () => {
 
                         <!-- Destination THC -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -679,7 +679,7 @@ const recalculateRates = () => {
 
                         <!-- Destination Doc Fee -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -691,7 +691,7 @@ const recalculateRates = () => {
 
                         <!-- Equipment Maintenance Fee -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -703,7 +703,7 @@ const recalculateRates = () => {
 
                         <!-- Cleaning Charge Destination -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -715,7 +715,7 @@ const recalculateRates = () => {
 
                         <!-- Customs Doc Fee Destination -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -727,7 +727,7 @@ const recalculateRates = () => {
 
                         <!-- Local Supplementary Charge Dest -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -739,7 +739,7 @@ const recalculateRates = () => {
 
                         <!-- Cargo Release Fee -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -751,7 +751,7 @@ const recalculateRates = () => {
 
                         <!-- Sealing Charge Destination -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
@@ -763,7 +763,7 @@ const recalculateRates = () => {
 
                         <!-- Tax Import -->
                         <URecalculateInput
-                            class="col-sm-6"
+                            class="col-xxl-6 col-md-12"
                             :default-currency="form.currency"
                             :currencies="models.currencies"
                             :charge-units="models.charge_units"
