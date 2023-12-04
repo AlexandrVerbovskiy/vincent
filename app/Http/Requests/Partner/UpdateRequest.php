@@ -22,18 +22,18 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'partner_code' => ['required', 'string'],
-            'name' => ['required', 'string'],
+            'partner_code' => ['required', 'string','max:255'],
+            'name' => ['required', 'string','max:255'],
             'city_id' => ['required', 'numeric'],
             'country_id' => ['required', 'numeric'],
             'street_names' => ['nullable', 'string'],
-            'email' => ['email','nullable'],
-            'phone' => ['string','nullable'],
-            'fax' => ['string','nullable'],
-            'other_information' => ['string','nullable'],
-            'sales_term' => ['string','nullable'],
+            'email' => ['email','nullable','max:255'],
+            'phone' => ['string','nullable','max:255'],
+            'fax' => ['string','nullable','max:255'],
+            'other_information' => ['string','nullable','max:10000'],
+            'sales_term' => ['string','nullable','max:255'],
+            'post_code' => ['string','nullable','max:255'],
             'partner_types_id' => ['array','nullable'],
-            'post_code' => ['string','nullable'],
 
             'attachment.*' => ['max:102400'],
 

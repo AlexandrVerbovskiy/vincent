@@ -24,10 +24,10 @@ class StoreRequest extends FormRequest
         return [
             'shipping_company' => ['array'],
             'shipping_company.id' => ['numeric','nullable'],
-            'shipping_company.code' => ['required','string'],
-            'shipping_company.name' => ['required','string'],
+            'shipping_company.code' => ['required','string','max:255'],
+            'shipping_company.name' => ['required','string','max:255'],
             'shipping_company.email' => ['email','nullable','max:255'],
-            'shipping_company.phone' => ['string','nullable'],
+            'shipping_company.phone' => ['string','nullable','max:255'],
             'shipping_company.description' => ['string','nullable','max:10000'],
 
             'rate_start_date' => ['date','nullable'],

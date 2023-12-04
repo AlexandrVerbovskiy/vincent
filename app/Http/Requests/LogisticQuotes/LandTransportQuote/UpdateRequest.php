@@ -22,7 +22,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'quote_number' => ['string','nullable'],
+            'quote_number' => ['string','nullable','max:255'],
             'rate_start_date' => ['required','date'],
             'rate_end_date' => ['required','date'],
 

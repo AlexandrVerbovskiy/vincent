@@ -22,15 +22,15 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'type_commodity' => ['required','string'],
+            'type_commodity' => ['required','string','max:255'],
             'product_code' => ['required','string'],
-            'vendor_product_code' => ['string','nullable'],
-            'suppliers' => ['string','nullable'],
-            'hs_code' => ['string','nullable'],
-            'weight_uom' => ['string','nullable'],
-            'packing_uom' => ['string','nullable'],
-            'product_description' => ['string','nullable'],
-            'vendor_product_description' => ['string','nullable'],
+            'vendor_product_code' => ['string','nullable','max:255'],
+            'suppliers' => ['string','nullable','max:255'],
+            'hs_code' => ['string','nullable','max:255'],
+            'weight_uom' => ['string','nullable','max:255'],
+            'packing_uom' => ['string','nullable','max:255'],
+            'product_description' => ['string','nullable','max:10000'],
+            'vendor_product_description' => ['string','nullable','max:10000'],
 
             'prices' => ['numeric','nullable'],
             'unit_net_weight' => ['numeric','nullable'],
