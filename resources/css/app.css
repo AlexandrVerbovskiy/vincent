@@ -579,3 +579,16 @@ span.header.direction-left {
     display: flex !important;
     align-items: center !important;
 }
+
+/* u-styles */
+
+.v-autocomplete .v-select__selections {
+    word-break: break-all;
+}
+
+.u-dialog-header{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 18px;
+    margin-top: 12px;
+}

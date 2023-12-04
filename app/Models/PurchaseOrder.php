@@ -49,6 +49,7 @@ class PurchaseOrder extends Model
         'packing_id',
         'payment_id',
         'contract_value',
+        // other_terms
         //        payment terms
         //        ETA
         'port_loading_id',
@@ -91,6 +92,7 @@ class PurchaseOrder extends Model
                 'packing',
                 'payment',
                 'paymentTerms',
+                'otherTerms',
                 'note',
                 'etas',
                 'attachments',
@@ -209,6 +211,11 @@ class PurchaseOrder extends Model
     public function paymentTerms()
     {
         return $this->belongsToMany(PaymentTerm::class, 'purchase_order_payment_term', 'purchase_order_id', 'payment_term_id');
+    }
+
+    public function otherTerms()
+    {
+        return $this->belongsToMany(OtherTerm::class, 'purchase_order_other_term', 'purchase_order_id', 'other_term_id');
     }
 
     public function etas()

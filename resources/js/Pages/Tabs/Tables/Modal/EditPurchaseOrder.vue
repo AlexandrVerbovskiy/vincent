@@ -12,6 +12,7 @@ import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import HeadingInput from "@/Pages/Tabs/Tables/Parts/Heading/HeadingInput.vue";
+import OtherTermInput from "@/Pages/Tabs/Tables/Parts/Orders/SaleOrder/OtherTermInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -89,6 +90,7 @@ let form = useForm({
     attachments: null,
     additional_conditions: false,
     heading: null,
+    other_terms: null,
 });
 
 const submit = () => {
@@ -131,6 +133,7 @@ const open = () => {
         'Packing',
         'Payment',
         'PaymentTerm',
+        'OtherTerm',
         'Country',
         'ContractTerm',
         'LoadingPrefix',
@@ -164,6 +167,8 @@ const prepareForm = () => {
         form.loading = props.item.loading;
         form.loading_prefix = props.item.loading_prefix;
         form.loading_suffix = props.item.loading_suffix;
+
+        form.other_terms = props.item.other_terms;
 
         if (props.item.contract_terms) {
             form.contract_terms = props.item.contract_terms;
@@ -600,6 +605,12 @@ watch([
                             Contract Terms
                         </UAutocomplete>
 
+                        <!-- Other Terms -->
+                        <OtherTermInput
+                            :items="models.other_terms"
+                            v-model="form.other_terms"
+                            :error="form.errors.other_terms"
+                        />
                         <hr>
 
                         <!-- Note -->

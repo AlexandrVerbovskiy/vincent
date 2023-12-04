@@ -11,6 +11,7 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentQualityPhotos from "@/Pages/Tabs/Tables/Parts/AttachmentQualityPhotos.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import OtherTermInput from "@/Pages/Tabs/Tables/Parts/Orders/SaleOrder/OtherTermInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -98,6 +99,7 @@ let form = useForm({
     },
     documents: null,
     contract_terms: null,
+    other_terms: null,
     additional_conditions: false,
     quality_photos: null,
     attachments:null,
@@ -146,6 +148,7 @@ const open = () => {
         'BLInstuction',
         'Document',
         'ContractTerm',
+        'OtherTerm',
         'LoadingPrefix',
         'ShipmentSchedulePrefix'
     ]);
@@ -188,6 +191,8 @@ const prepareForm = () => {
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank = props.item.seller_bank;
+
+        form.other_terms = props.item.other_terms;
 
         if(props.item.type_of_commodity){
             form.type_of_commodity = props.item.type_of_commodity.name;
@@ -582,6 +587,7 @@ watch([
                             Payment Terms {{ form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null  }}
                         </UCombobox>
 
+
                         <!-- Shipment Schedule Prefix -->
                         <UCombobox
                             class="col-sm-2"
@@ -776,6 +782,13 @@ watch([
                         >
                             Contract Terms
                         </UAutocomplete>
+
+                        <!-- Other Terms -->
+                        <OtherTermInput
+                            :items="models.other_terms"
+                            v-model="form.other_terms"
+                            :error="form.errors.other_terms"
+                        />
 
                         <hr>
 

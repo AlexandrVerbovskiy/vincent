@@ -68,9 +68,15 @@
             <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
-                    @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }}</div>
-                    @endforeach
+
+                    <div>
+                        @foreach($buyer->streets as $street)
+                            {{ $street->name }}
+                            @if(!$loop->last)
+                                {{ ', ' }}
+                            @endif
+                        @endforeach
+                    </div>
                 @endif
             </div>
         </div>
@@ -149,14 +155,24 @@
 </div>
 
 {{--  other terms  --}}
-@if(count($contractTerms))
-    <div style="margin-top: 35px">
-        <div><b>Other Terms:</b></div>
-{{--        <div style="margin-top: 10px">• Shipment details: Shipment details will be provide soon.</div>--}}
-        @foreach($contractTerms as $contractTerm)
-            <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
+@if(count($contractTerms) || $otherTerms)
+    <div style="margin-top: 35px"><b>Other Terms:</b></div>
+
+    @if($otherTerms)
+        <div style="margin-top: 15px">
+        @foreach($otherTerms as $otherTerm)
+            <div>• {{ $otherTerm['title'] }}</div>
         @endforeach
-    </div>
+        </div>
+    @endif
+
+    @if(count($contractTerms))
+        <div style="margin-top: 15px">
+            @foreach($contractTerms as $contractTerm)
+                <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
+            @endforeach
+        </div>
+    @endif
 @endif
 
 {{-- footer --}}

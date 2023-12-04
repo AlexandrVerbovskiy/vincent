@@ -14,6 +14,7 @@ use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
 use App\Http\Controllers\Snippets\DocumentHeadingController;
+use App\Http\Controllers\Snippets\OtherTermController;
 use App\Http\Controllers\Snippets\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
@@ -168,6 +169,10 @@ Route::middleware('auth')->group(function () {
 
     // vessel
     Route::post('/vessels', [VesselController::class, 'store'])->name('vessel.store');
+
+    // other_term
+    Route::post('/other-terms', [OtherTermController::class, 'store'])->name('other.term.store');
+
 
 });
 

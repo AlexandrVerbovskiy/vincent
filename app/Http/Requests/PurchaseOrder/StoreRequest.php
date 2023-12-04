@@ -39,6 +39,7 @@ class StoreRequest extends FormRequest
             'packing' => ['required','string'],
             'payment' => ['required','string'],
             'payment_terms' => ['array','nullable'],
+            'other_terms' => ['array','nullable'],
             'ETA' => ['array','nullable'],
             'loading' => ['numeric','nullable'],
             'loading_prefix' => ['string','nullable'],

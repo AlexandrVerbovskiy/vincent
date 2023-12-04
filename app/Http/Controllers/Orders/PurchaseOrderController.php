@@ -114,9 +114,15 @@ class PurchaseOrderController extends Controller
                 }
             }
 
-            if ($request->validated('contract_terms')) {
+            if ($request->validated('contract_terms')){
                 foreach ($request->validated('contract_terms') as $contractTerm) {
                     $purchaseOrder->contractTerms()->attach($contractTerm['id']);
+                }
+            }
+
+            if ($request->validated('other_terms')) {
+                foreach ($request->validated('other_terms') as $otherTerm) {
+                    $purchaseOrder->otherTerms()->attach($otherTerm['id']);
                 }
             }
 
@@ -161,10 +167,6 @@ class PurchaseOrderController extends Controller
                 $noteID = Note::create(['other_note' => $request->validated('note.other_note')])->id;
             }
 
-            $purchaseOrder->contractTerms()->detach();
-            foreach ($request->validated('contract_terms') as $contractTerm) {
-                $purchaseOrder->contractTerms()->attach($contractTerm['id']);
-            }
 
             $purchaseOrder->update([
                 'po_number' => $request->validated('po_number'),
@@ -197,6 +199,8 @@ class PurchaseOrderController extends Controller
             $purchaseOrder->etas()->detach();
             $purchaseOrder->paymentTerms()->detach();
             $purchaseOrder->contractTerms()->detach();
+            $purchaseOrder->otherTerms()->detach();
+            $purchaseOrder->contractTerms()->detach();
 
             if ($request->validated('ETA')){
                 foreach ($request->validated('ETA') as $eta) {
@@ -210,9 +214,13 @@ class PurchaseOrderController extends Controller
                 }
             }
 
-            if ($request->validated('contract_terms')) {
-                foreach ($request->validated('contract_terms') as $contractTerm) {
-                    $purchaseOrder->contractTerms()->attach($contractTerm['id']);
+            foreach ($request->validated('contract_terms') as $contractTerm) {
+                $purchaseOrder->contractTerms()->attach($contractTerm['id']);
+            }
+
+            if ($request->validated('other_terms')) {
+                foreach ($request->validated('other_terms') as $otherTerm) {
+                    $purchaseOrder->otherTerms()->attach($otherTerm['id']);
                 }
             }
 
@@ -292,6 +300,7 @@ class PurchaseOrderController extends Controller
             'deposits' => $deposits,
             'additionalConditions' => $purchaseOrder->additional_conditions,
             'etas' => count($purchaseOrder->etas) ? $purchaseOrder->etas : null,
+            'otherTerms' => $purchaseOrder->otherTerms,
         ];
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);

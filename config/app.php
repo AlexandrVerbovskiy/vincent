@@ -205,6 +205,7 @@ return [
         'BLInstuction' => \App\Models\BillOfLadingInstruction::class,
         'Document' => \App\Models\Document::class,
         'ContractTerm' => \App\Models\ContractTerm::class,
+        'OtherTerm' => \App\Models\OtherTerm::class,
         'Terminal' => \App\Models\Terminal::class,
         'Depot' => \App\Models\Depot::class,
         'VesselCodeLiner' => \App\Models\VesselCodeLiner::class,

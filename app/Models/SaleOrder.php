@@ -55,9 +55,10 @@ class SaleOrder extends Model
         'incoterm_id',
         'packing_id',
         'payment_id',
-        //        payment terms
-        //        ETA
-        //        documents
+        // other_terms
+        // payment terms
+        // ETA
+        // documents
         'shipment_schedule',
         'shipment_schedule_prefix',
         'loading_requirement',
@@ -67,7 +68,7 @@ class SaleOrder extends Model
         'note_id',
         'additional_conditions',
 
-        'quality_photos'
+        'quality_photos',
     ];
 
     protected $casts = [
@@ -106,6 +107,7 @@ class SaleOrder extends Model
                 'packing',
                 'payment',
                 'paymentTerms',
+                'otherTerms',
                 'sellerBank',
                 'blInstructions',
                 'note',
@@ -234,6 +236,11 @@ class SaleOrder extends Model
     public function paymentTerms()
     {
         return $this->belongsToMany(PaymentTerm::class, 'sale_order_payment_term', 'sale_order_id', 'payment_term_id');
+    }
+
+    public function otherTerms()
+    {
+        return $this->belongsToMany(OtherTerm::class, 'sale_order_other_term', 'sale_order_id', 'other_term_id');
     }
 
     public function sellerBank()

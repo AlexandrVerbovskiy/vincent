@@ -57,6 +57,7 @@ class UpdateRequest extends FormRequest
             'seller_bank.address' => ['string'],
             'bl_instructions' => ['array'],
             'contract_terms' => ['array', 'nullable'],
+            'other_terms' => ['array', 'nullable'],
             'bl_instructions.id' => ['numeric', 'nullable'],
             'bl_instructions.hs_code' => ['string', 'nullable'],
             'bl_instructions.shipper' => ['array', 'nullable'],

@@ -118,6 +118,12 @@ class SaleOrderController extends Controller
                 }
             }
 
+            if ($request->validated('other_terms')) {
+                foreach ($request->validated('other_terms') as $otherTerm) {
+                    $saleOrder->otherTerms()->attach($otherTerm['id']);
+                }
+            }
+
             if ($request->validated('documents')) {
                 foreach ($request->validated('documents') as $document) {
                     $saleOrder->documents()->attach($document['id']);
@@ -209,6 +215,9 @@ class SaleOrderController extends Controller
 
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
+            $saleOrder->otherTerms()->detach();
+            $saleOrder->documents()->detach();
+
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
@@ -222,8 +231,13 @@ class SaleOrderController extends Controller
                 }
             }
 
+            if ($request->validated('other_terms')) {
+                foreach ($request->validated('other_terms') as $otherTerm) {
+                    $saleOrder->otherTerms()->attach($otherTerm['id']);
+                }
+            }
+
             if ($request->validated('documents')) {
-                $saleOrder->documents()->detach();
                 foreach ($request->validated('documents') as $document) {
                     $saleOrder->documents()->attach($document['id']);
                 }
@@ -346,6 +360,7 @@ class SaleOrderController extends Controller
             'additionalConditions' => $saleOrder->additional_conditions,
             'qualityPhotos' => $saleOrder->quality_photos,
             'etas' => $saleOrder->etas,
+            'otherTerms' => $saleOrder->otherTerms,
         ];
 
         $pdf = PDF::loadView('pdf.sale_order', $data);

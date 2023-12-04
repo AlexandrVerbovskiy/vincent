@@ -72,9 +72,15 @@
             <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
-                    @foreach($seller->streets as $street)
-                        <div>{{ $street->name }}</div>
-                    @endforeach
+
+                    <div>
+                        @foreach($seller->streets as $street)
+                            {{ $street->name }}
+                            @if(!$loop->last)
+                                {{ ', ' }}
+                            @endif
+                        @endforeach
+                    </div>
                 @endif
             </div>
         </div>
@@ -145,6 +151,11 @@
 {{--  other terms  --}}
 <div style="margin-top: 35px">
     <div><b>Other Terms :</b></div>
+    @if($otherTerms)
+        @foreach($otherTerms as $otherTerm)
+            <div>• {{ $otherTerm['title'] }}</div>
+        @endforeach
+    @endif
 </div>
 
 {{--  documents  --}}
