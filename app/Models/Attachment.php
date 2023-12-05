@@ -52,13 +52,15 @@ class Attachment extends Model
 
         $result = [];
 
-        foreach ($clonePhotos as $path) {
-            $fileName = $newPath . basename($path);
+        if($clonePhotos){
+            foreach ($clonePhotos as $path) {
+                $fileName = $newPath . basename($path);
 
-            File::copy($path, $fileName);
+                File::copy($path, $fileName);
 
-            if (File::exists($newPath)) {
-                $result[] = $fileName;
+                if (File::exists($newPath)) {
+                    $result[] = $fileName;
+                }
             }
         }
 

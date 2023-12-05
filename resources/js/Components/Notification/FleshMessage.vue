@@ -18,7 +18,7 @@ watch(
 function hideFlashMessage() {
     setTimeout(() => {
         flashMessage.value = '';
-    }, 1500); // Установите необходимое количество миллисекунд для задержки (2 секунды в этом примере)
+    }, 1500);
 }
 </script>
 
