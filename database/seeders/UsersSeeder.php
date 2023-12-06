@@ -18,6 +18,7 @@ class UsersSeeder extends Seeder
             'first_name' => 'Admin',
             'last_name' => 'Admin',
             'email' => 'admin@gmail.com',
+            'remember_token' => '5m7W4ljYcJ',
             'role_id' => 1,
             'password' => Hash::make('123123123'),
             'approved' => true,

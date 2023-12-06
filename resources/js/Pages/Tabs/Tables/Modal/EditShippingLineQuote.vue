@@ -13,6 +13,7 @@ import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vu
 import SelectRates from "@/Components/Table/ShippingLineQuotes/Rates/SelectRates.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
+import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -181,17 +182,9 @@ const prepareForm = () => {
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
         }
 
-        if (props.item.load_port){
-            form.load_port = props.item.load_port.name;
-        }
-
-        if (props.item.transshipment_port){
-            form.transshipment_port = props.item.transshipment_port.name;
-        }
-
-        if (props.item.destination_port){
-            form.destination_port = props.item.destination_port.name;
-        }
+        form.load_port = props.item.load_port;
+        form.transshipment_port = props.item.transshipment_port;
+        form.destination_port = props.item.destination_port;
 
         if (props.item.sea) {
             form.rate.sea = props.item.sea;
@@ -447,40 +440,43 @@ const recalculateRates = () => {
                         </UAutocomplete>
 
                         <!-- Load Port -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.load_port"
                             :items="models.ports"
-                            :custom-title="['name','country.name']"
                             :error="form.errors.load_port"
-                            custom-title-upper-case
                         >
                             Load Port
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- Transshipment Port -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.transshipment_port"
                             :items="models.ports"
-                            :custom-title="['name','country.name']"
                             :error="form.errors.transshipment_port"
-                            custom-title-upper-case
                         >
                             Transshipment Port
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- Destination Port -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.destination_port"
                             :items="models.ports"
-                            :custom-title="['name','country.name']"
                             :error="form.errors.destination_port"
-                            custom-title-upper-case
                         >
                             Destination Port
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- Destination Country -->
                         <div class="col-sm-6">

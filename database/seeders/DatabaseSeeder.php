@@ -17,38 +17,38 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(RolesSeeder::class);
-        $this->call(UsersSeeder::class);
 
         exec('php artisan app:fill-db-countries-and-cities');
 
         $this->call(StreetsSeeder::class);
-        $this->call(PartiesSeeder::class);
-
-        $this->call(CurrenciesSeeder::class);
-        $this->call(SettingSeeder::class);
         $this->call(TypesSeeder::class);
-        $this->call(PartnersSeeder::class);
-        $this->call(ProductsSeeder::class);
-        $this->call(LandTransportQuotesSeeder::class);
-        $this->call(ShippingLinesSeeder::class);
+        $this->call(CurrenciesSeeder::class); // need api key
+        $this->call(SettingSeeder::class);
 
-        $this->call(UnitMeasuresSeeder::class);
-        $this->call(IncotermsSeeder::class);
-        $this->call(PaymentsSeeder::class);
-        $this->call(PackingsSeeder::class);
-        $this->call(PaymentTermsSeeder::class);
-        $this->call(SellerBanksSeeder::class);
-        $this->call(DocumentsSeeder::class);
-        $this->call(ContractTermsSeeder::class);
+        //
+        $this->call(UsersSeeder::class);
 
-        $this->call(SaleOrdersSeeder::class);
+        // optional
 
-        $this->call(VesselCodeLinersSeeder::class);
-        $this->call(TerminalsSeeder::class);
-
-        $this->call(PurchaseOrdersSeeder::class);
-        $this->call(ShipmentsSeeder::class);
-
-
+//        $this->call(PartiesSeeder::class);
+//        $this->call(PartnersSeeder::class);
+//        $this->call(ProductsSeeder::class);
+//        $this->call(LandTransportQuotesSeeder::class);
+//        $this->call(PortsSeeder::class);
+//        $this->call(ContainersSeeder::class);
+//        $this->call(ShippingLinesSeeder::class);
+//        $this->call(UnitMeasuresSeeder::class);
+//        $this->call(IncotermsSeeder::class);
+//        $this->call(PaymentsSeeder::class);
+//        $this->call(PackingsSeeder::class);
+//        $this->call(PaymentTermsSeeder::class);
+//        $this->call(SellerBanksSeeder::class);
+//        $this->call(DocumentsSeeder::class);
+//        $this->call(ContractTermsSeeder::class);
+//        $this->call(SaleOrdersSeeder::class);
+//        $this->call(VesselCodeLinersSeeder::class);
+//        $this->call(TerminalsSeeder::class);
+//        $this->call(PurchaseOrdersSeeder::class);
+//        $this->call(ShipmentsSeeder::class);
     }
 }

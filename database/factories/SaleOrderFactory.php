@@ -33,7 +33,7 @@ class SaleOrderFactory extends Factory
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => Commodity::inRandomOrder()->first()->id,
+            'commodity_id' => null,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => Container::inRandomOrder()->first()->id,
@@ -46,8 +46,12 @@ class SaleOrderFactory extends Factory
             'incoterm_id' => Incoterm::inRandomOrder()->first()->id,
             'packing_id' => Packing::inRandomOrder()->first()->id,
             'payment_id' => Payment::inRandomOrder()->first()->id,
-            'payment_term_id' => PaymentTerm::inRandomOrder()->first()->id,
-            //        ETA
+
+            // other_terms
+            // payment terms
+            // ETA
+            // documents
+
             'shipment_schedule' => '2023-12-12',
             'loading_requirement' => 15,
             'seller_bank_id' => SellerBank::inRandomOrder()->first()->id,

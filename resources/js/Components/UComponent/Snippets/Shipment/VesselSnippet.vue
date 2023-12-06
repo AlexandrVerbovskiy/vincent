@@ -64,6 +64,7 @@ const reset = () => {
             :items="items"
             :item-title="'name'"
             variant="outlined"
+            :filter-keys="['raw.name','raw.imo','raw.code']"
             hide-details
             clearable
             hide-selected

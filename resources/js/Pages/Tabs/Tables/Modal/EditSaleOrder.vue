@@ -12,6 +12,8 @@ import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentQualityPhotos from "@/Pages/Tabs/Tables/Parts/AttachmentQualityPhotos.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import OtherTermInput from "@/Pages/Tabs/Tables/Parts/Orders/SaleOrder/OtherTermInput.vue";
+import VInfinityAutocomplete from "@/Components/VComponent/Lists/VInfinityAutocomplete.vue";
+import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -173,7 +175,6 @@ const prepareForm = () => {
         form.containers_quantity = props.item.containers_quantity;
         form.buyer = props.item.buyer;
         form.seller = props.item.seller;
-        form.commodity = props.item.commodity.name;
         form.quantity = props.item.quantity;
         form.quantity_tolerance = props.item.quantity_tolerance;
         form.container = props.item.container.name;
@@ -194,6 +195,10 @@ const prepareForm = () => {
 
         form.other_terms = props.item.other_terms;
 
+        if(props.item.commodity){
+            form.commodity = props.item.commodity.name;
+        }
+
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
         }
@@ -210,16 +215,12 @@ const prepareForm = () => {
             form.incoterm = props.item.incoterm.title;
         }
 
-        if (props.item.port_discharge) {
-            form.port_discharge = props.item.port_discharge.name;
-        }
-
-        if (props.item.port_destination) {
-            form.port_destination = props.item.port_destination.name;
-        }
+        form.port_discharge = props.item.port_discharge;
+        form.port_destination = props.item.port_destination;
+        form.port_loading = props.item.port_loading;
 
         if (props.item.port_loading) {
-            form.port_loading = props.item.port_loading.name;
+            form.port_test = props.item.port_loading;
         }
 
         if (props.item.bl_instructions) {
@@ -532,28 +533,42 @@ watch([
                         </UInput>
 
                         <!-- Port Loading -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.port_loading"
+                            :items="models.ports"
                             :error="form.errors.port_loading"
                         >
                             Port Loading
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- Port Destination -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.port_destination"
+                            :items="models.ports"
                             :error="form.errors.port_destination"
                         >
                             Port Destination
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
+
+<!--                        <UAutocomplete-->
+<!--                            class="col-sm-4"-->
+<!--                            :items="models.ports"-->
+<!--                            :item-title="'port_country_name'"-->
+<!--                            custom-title-upper-case-->
+<!--                            v-model="form.port_destination"-->
+<!--                            :error="form.errors.port_destination"-->
+<!--                            return-object-->
+<!--                        >-->
+<!--                            Port Destination-->
+<!--                        </UAutocomplete>-->
 
                         <!-- Packing -->
                         <UCombobox

@@ -84,9 +84,9 @@ class ShippingLineQuoteController extends Controller
                 'routing_party' => $request->validated('routing_party'),
                 'origin_country' => $request->validated('origin_country'),
 
-                'load_port_id' =>  Port::firstOrCreate(['name' => $request->validated('load_port')])->id,
-                'transshipment_port_id' =>  Port::firstOrCreate(['name' => $request->validated('transshipment_port')])->id,
-                'destination_port_id' =>  Port::firstOrCreate(['name' => $request->validated('destination_port')])->id,
+                'load_port_id' => $request->validated('load_port.id') ?: null,
+                'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
+                'destination_port_id' => $request->validated('destination_port.id') ?: null,
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
@@ -153,9 +153,9 @@ class ShippingLineQuoteController extends Controller
                 'routing_party' => $request->validated('routing_party'),
                 'origin_country' => $request->validated('origin_country'),
 
-                'load_port_id' =>  Port::firstOrCreate(['name' => $request->validated('load_port')])->id,
-                'transshipment_port_id' =>  Port::firstOrCreate(['name' => $request->validated('transshipment_port')])->id,
-                'destination_port_id' =>  Port::firstOrCreate(['name' => $request->validated('destination_port')])->id,
+                'load_port_id' => $request->validated('load_port.id') ?: null,
+                'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
+                'destination_port_id' => $request->validated('destination_port.id') ?: null,
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),

@@ -31,7 +31,7 @@ class ShipmentFactory extends Factory
             'container_id' => Container::inRandomOrder()->first()->id,
             'containers_number' => $this->faker->randomNumber(),
             'booking_status' => $this->faker->text(10),
-            'commodity_id' => Commodity::inRandomOrder()->first()->id,
+            'commodity_id' => null,
             'origin_place_id' => Country::inRandomOrder()->first()->id,
             'port_loading_id' => Port::inRandomOrder()->first()->id,
             'first_discharge_port_id' => Port::inRandomOrder()->first()->id,

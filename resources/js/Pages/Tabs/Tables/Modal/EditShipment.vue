@@ -18,6 +18,7 @@ const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 import debounce from 'lodash.debounce'
 import VesselSnippet from "@/Components/UComponent/Snippets/Shipment/VesselSnippet.vue";
+import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -153,12 +154,11 @@ const prepareForm = () => {
         form.booking_number = props.item.booking_number;
         form.containers_number = props.item.containers_number;
         form.booking_status = props.item.booking_status;
-        form.commodity = props.item.commodity.name;
         form.origin_place = props.item.origin_place;
 
-        form.port_loading = props.item.port_loading.name;
-        form.first_discharge_port = props.item.first_discharge_port.name;
-        form.port_destination = props.item.port_destination.name;
+        form.port_loading = props.item.port_loading;
+        form.first_discharge_port = props.item.first_discharge_port;
+        form.port_destination = props.item.port_destination;
 
         form.terminal = props.item.terminal;
         form.vessel = props.item.vessel;
@@ -176,12 +176,15 @@ const prepareForm = () => {
         form.hs_code = props.item.hs_code;
         form.quote_reference = props.item.quote_reference;
 
-
         form.shipper = props.item.shipper;
         form.consignee = props.item.consignee;
         form.notify_party = props.item.notify_party;
 
         form.note = props.item.note;
+
+        if(props.item.commodity){
+            form.commodity = props.item.commodity.name;
+        }
 
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
@@ -421,40 +424,43 @@ let hasModels = debounce((searchCriteria) => {
                         </UInput>
 
                         <!-- Port Loading -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.port_loading"
+                            :items="models.ports"
                             :error="form.errors.port_loading"
                         >
                             Port Loading
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
-                        <!-- port_destination -->
-                        <UAutocomplete
+                        <!-- Port Destination -->
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.port_destination"
+                            :items="models.ports"
                             :error="form.errors.port_destination"
                         >
                             Port Destination
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- first_discharge_port -->
-                        <UAutocomplete
+                        <ULazyAutocompleteInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            :item-title="'port_country_name'"
+                            :filter-keys="['raw.port_country_name','raw.un_code']"
+                            :api-route-name="'port.get'"
                             v-model="form.first_discharge_port"
+                            :items="models.ports"
                             :error="form.errors.first_discharge_port"
                         >
                             First Discharge Port
-                        </UAutocomplete>
+                        </ULazyAutocompleteInput>
 
                         <!-- empty_depot -->
                         <UCombobox

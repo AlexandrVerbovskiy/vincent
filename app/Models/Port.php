@@ -13,11 +13,17 @@ class Port extends Model
 
     protected $with = ['country'];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
+
     protected $fillable = [
         'name',
         'un_code',
         'status',
         'country_id',
+        'port_country_name',
     ];
 
     public function country()

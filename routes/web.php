@@ -184,5 +184,5 @@ Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCall
 require __DIR__ . '/auth.php';
 
 Route::get('/test', function () {
-
+    return Inertia::render('TestComponent');
 });

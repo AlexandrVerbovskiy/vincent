@@ -36,9 +36,9 @@ class StoreRequest extends FormRequest
             'routing_party' => ['string','nullable','max:255'],
             'origin_country' => ['string','nullable','max:255'],
 
-            'load_port' => ['required','string'],
-            'transshipment_port' => ['required','string'],
-            'destination_port' => ['required','string'],
+            'load_port' => ['required', 'array'],
+            'transshipment_port' => ['required', 'array'],
+            'destination_port' => ['required', 'array'],
 
             'destination_country' => ['string','nullable','max:255'],
             'free_time_port_of_loading' => ['string','nullable','max:255'],
