@@ -63,37 +63,27 @@
 {{-- buyer - seller --}}
 <div style="margin-top: 35px;">
     <div style="display: table;width: 100%">
-        <div style="display: table-cell;width: 50%;text-align: center;">
+        <div style="display: table-cell;width: 40%;text-align: center;">
             <div><b>Buyer 买方:</b></div>
             <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
 
                     <div>
-                        @foreach($buyer->streets as $street)
-                            {{ $street->name }}
-                            @if(!$loop->last)
-                                {{ ', ' }}
-                            @endif
-                        @endforeach
+                        {{ implode(', ', $buyer->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}
                     </div>
                 @endif
             </div>
         </div>
 
-        <div style="display: table-cell;width: 50%;text-align: center">
+        <div style="display: table-cell;width: 40%;text-align: center">
             <div><b>Seller 卖方:</b></div>
             <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
 
                     <div>
-                        @foreach($seller->streets as $street)
-                            {{ $street->name }}
-                            @if(!$loop->last)
-                                {{ ', ' }}
-                            @endif
-                        @endforeach
+                        {{ implode(', ', $seller->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}
                     </div>
                 @endif
             </div>
