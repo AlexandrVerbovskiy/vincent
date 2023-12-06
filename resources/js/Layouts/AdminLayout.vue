@@ -6,6 +6,8 @@ import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
 import {Link} from '@inertiajs/vue3';
 import AdminNavigationMenu from "@/Pages/Navigation/AdminNavigationMenu.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
+import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
+import NavigationMenu from "@/Pages/Navigation/NavigationMenu.vue";
 
 defineProps({
 
@@ -66,8 +68,15 @@ defineProps({
 
         <nav v-if="$page.props.auth.user_approved" id="mainnav-container" class="mainnav">
             <div class="mainnav__inner">
-
-                <AdminNavigationMenu />
+                <div class="mainnav__top-content scrollable-content pb-5">
+                    <NavigationMenu :title="`TABLES`">
+                        <MainNavigationTab
+                            :title="`USERS`"
+                            :link="'/admins/panel/users'"
+                            :img="`mdi mdi-account-group`"
+                        />
+                    </NavigationMenu>
+                </div>
             </div>
         </nav>
         <nav v-else ></nav>
