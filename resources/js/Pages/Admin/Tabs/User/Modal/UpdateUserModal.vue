@@ -2,12 +2,34 @@
 import {inject, ref} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
+import OperationButton from "@/Components/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
 
 const props = defineProps({
     roles: {
         type: Object,
+    },
+    button: {
+        title: {
+            type: String,
+        },
+        headerModal: {
+            type: String,
+        },
+        icon: {
+            type: String,
+            default: 'mdi mdi-radiobox-blank',
+        },
+        classes: {
+            type: String,
+            default() {
+                return this.icon;
+            },
+        },
+        styles: {
+            type: String,
+        }
     },
     item: Object,
 });
@@ -49,12 +71,15 @@ const open = () => {
         width="auto"
     >
         <template v-slot:activator="{ props }">
-            <button
+            <OperationButton
                 @click="open"
-                class="mdi mdi-text-box-edit-outline"
-                style="font-size: 22px"
                 v-bind="props"
-            ></button>
+                :icon="button.icon"
+                :style="button.styles"
+                :class="button.class"
+            >
+                {{ button.title }}
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">

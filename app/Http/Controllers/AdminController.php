@@ -39,7 +39,7 @@ class AdminController extends Controller
 
     public function getUsers(IndexRequest $request)
     {
-        return Inertia::render('Admin/Tables/UsersTable', [
+        return Inertia::render('Admin/Tabs/User/UsersTable', [
             'roles' => Role::all(),
             'countries' => Country::all(),
         ]);

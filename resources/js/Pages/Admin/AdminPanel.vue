@@ -5,7 +5,7 @@ import {onMounted, ref} from "vue";
 import { usePage } from '@inertiajs/vue3';
 import StatusMessage from "@/Components/Notification/StatusMessage.vue";
 import AdminLayout from "@/Layouts/AdminLayout.vue";
-import UsersTable from "@/Pages/Admin/Tables/UsersTable.vue";
+import UsersTable from "@/Pages/Admin/Tabs/User/UsersTable.vue";
 
 defineProps({
     status:{

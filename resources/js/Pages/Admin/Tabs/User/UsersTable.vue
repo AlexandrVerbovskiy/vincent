@@ -2,12 +2,13 @@
 import {Head} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
-import CreateNewUserModal from "@/Pages/Admin/Modal/CreateNewUserModal.vue";
+import CreateNewUserModal from "@/Pages/Admin/Tabs/User/Modal/CreateNewUserModal.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
 import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
 import {ref, provide, watch} from "vue";
-import UpdateUserModal from "@/Pages/Admin/Modal/UpdateUserModal.vue";
+import UpdateUserModal from "@/Pages/Admin/Tabs/User/Modal/UpdateUserModal.vue";
+import OperationUserModal from "@/Pages/Admin/Tabs/User/Part/OperationUserModal.vue";
 
 const props = defineProps({
     roles: {
@@ -20,13 +21,14 @@ const props = defineProps({
 });
 
 const headers = [
+    {text: "-/-", value: "operation"},
+
     {text: "ID", value: "id"},
     {text: "First Name", value: "first_name", sortable: true},
     {text: "Last Name", value: "last_name", sortable: true},
     {text: "Email", value: "email"},
     {text: "Role", value: "role.title", sortable: true},
     {text: "Active", value: "approved", sortable: true},
-    {text: "--/--", value: "operation"},
 ];
 
 const searchItems = [
@@ -86,12 +88,7 @@ provide('routes', routes)
             </template>
 
             <template #item-operation="item">
-                <UpdateUserModal
-                    :roles="roles"
-                    :item="item.item"
-                />
-
-                <DeleteButton :id="item.item.id"/>
+                <OperationUserModal :item="item.item"/>
             </template>
         </TableComponent>
     </AdminLayout>
