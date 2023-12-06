@@ -32,6 +32,10 @@ const props = defineProps({
         default: [],
         required: true,
     },
+    itemTitle:{
+        type: String,
+        default:'title',
+    },
     multiple: {
         type: Boolean,
         default: false,
@@ -59,7 +63,7 @@ watch(() => props.modelValue, (newValue) => {
             class="nifty-autocomplete multi-input-first"
             v-model="value"
             :items="items"
-            :item-title="'title'"
+            :item-title="itemTitle"
             variant="outlined"
             hide-details
             clearable

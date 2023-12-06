@@ -60,9 +60,15 @@
             <div>
                 @if($buyer)
                     <div>{{ $buyer->name }}</div>
-                    @foreach($buyer->streets as $street)
-                        <div>{{ $street->name }}</div>
-                    @endforeach
+
+                    <div>
+                        @foreach($buyer->streets as $street)
+                            {{ $street->name }}
+                            @if(!$loop->last)
+                                {{ ', ' }}
+                            @endif
+                        @endforeach
+                    </div>
                 @endif
             </div>
         </div>
@@ -103,7 +109,8 @@
         </div>
         <div><b>• Unit price 单价 :</b> {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
             - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
-        <div><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}</div>
+        <div><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}
+        </div>
         <div><b>• Port of Destination 目的港:</b> {{ $portDestination }}, {{ $portDestinationCountry }}</div>
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
@@ -139,12 +146,15 @@
             <div><b>• ETA 预计到达时间:</b>
                 @foreach($etas as $eta)
                     <div style="margin-left: 45px">
-                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
+                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA
+                        BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
                     </div>
                 @endforeach
             </div>
         @endif
-        <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix === "(empty)" ? null : $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $container }}</div>
+        <div><b>• Loading
+                装柜要求:</b> {{ $loadingPrefix === "(empty)" ? null : $loadingPrefix }} {{ $loading }} {{ $unitMeasure }}
+            per {{ $container }}</div>
     </div>
 </div>
 
@@ -187,39 +197,41 @@
         <div><b>• B/L INSTRUCTIOIN 提单要求:</b></div>
 
         @if($blInstructions->shipper)
-        <div style="margin-top: 10px">
-            Shipper:
+            <div style="margin-top: 10px">
+                Shipper:
                 <div style="margin-left: 35px">
                     <div>{{ $blInstructions->shipper->name }}</div>
                     <div>{{ $blInstructions->shipper->email }}</div>
                     <div>{{ $blInstructions->shipper->phone }}</div>
                     <div>{{ $blInstructions->shipper->country->name }}, {{ $blInstructions->shipper->city->name }}</div>
                 </div>
-        </div>
+            </div>
         @endif
 
         @if($blInstructions->consignee)
-        <div style="margin-top: 10px">
-            CONSIGNEE :
+            <div style="margin-top: 10px">
+                CONSIGNEE :
                 <div style="margin-left: 35px">
                     <div>{{ $blInstructions->consignee->name }}</div>
                     <div>{{ $blInstructions->consignee->email }}</div>
                     <div>{{ $blInstructions->consignee->phone }}</div>
-                    <div>{{ $blInstructions->consignee->country->name }}, {{ $blInstructions->consignee->city->name }}</div>
+                    <div>{{ $blInstructions->consignee->country->name }}
+                        , {{ $blInstructions->consignee->city->name }}</div>
                 </div>
-        </div>
+            </div>
         @endif
 
         @if($blInstructions->notifyParty)
-        <div style="margin-top: 10px">
-            NOTIFY PARTY :
+            <div style="margin-top: 10px">
+                NOTIFY PARTY :
                 <div style="margin-left: 35px">
                     <div>{{ $blInstructions->notifyParty->name }}</div>
                     <div>{{ $blInstructions->notifyParty->email }}</div>
                     <div>{{ $blInstructions->notifyParty->phone }}</div>
-                    <div>{{ $blInstructions->notifyParty->country->name }}, {{ $blInstructions->notifyParty->city->name }}</div>
+                    <div>{{ $blInstructions->notifyParty->country->name }}
+                        , {{ $blInstructions->notifyParty->city->name }}</div>
                 </div>
-        </div>
+            </div>
         @endif
 
         <div style="margin-top: 10px">
@@ -333,7 +345,7 @@
                 @endif
 
                 @if($seller)
-                    <td  style="padding-top:95px;">{{ $seller->name }}</td>
+                    <td style="padding-top:95px;">{{ $seller->name }}</td>
                 @endif
             </tr>
         </table>

@@ -13,6 +13,7 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
+use App\Http\Controllers\Snippets\DocumentController;
 use App\Http\Controllers\Snippets\DocumentHeadingController;
 use App\Http\Controllers\Snippets\OtherTermController;
 use App\Http\Controllers\Snippets\VesselController;
@@ -172,6 +173,9 @@ Route::middleware('auth')->group(function () {
 
     // other_term
     Route::post('/other-terms', [OtherTermController::class, 'store'])->name('other.term.store');
+
+    // document
+    Route::post('/documents', [DocumentController::class, 'store'])->name('document.store');
 
 
 });

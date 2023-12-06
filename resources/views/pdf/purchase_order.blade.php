@@ -86,10 +86,15 @@
             <div>
                 @if($seller)
                     <div>{{ $seller->name }}</div>
-                    @foreach($seller->streets as $street)
-                        <div>{{ $street->name }}</div>
-                    @endforeach
-                    <div>{{ $seller->country->name }}</div>
+
+                    <div>
+                        @foreach($seller->streets as $street)
+                            {{ $street->name }}
+                            @if(!$loop->last)
+                                {{ ', ' }}
+                            @endif
+                        @endforeach
+                    </div>
                 @endif
             </div>
         </div>

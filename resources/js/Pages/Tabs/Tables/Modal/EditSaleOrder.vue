@@ -14,6 +14,7 @@ import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import OtherTermInput from "@/Pages/Tabs/Tables/Parts/Orders/SaleOrder/OtherTermInput.vue";
 import VInfinityAutocomplete from "@/Components/VComponent/Lists/VInfinityAutocomplete.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
+import DocumentSnippetInput from "@/Pages/Tabs/Tables/Parts/Snippets/DocumentSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -819,15 +820,21 @@ watch([
 
                         <!-- Documents -->
                         <h3> Documents </h3>
-                        <UAutocomplete
+
+                        <DocumentSnippetInput
                             class="col-sm-12"
                             :items="models.documents"
                             v-model="form.documents"
-                            return-object
-                            multiple
-                        >
-                            Documents
-                        </UAutocomplete>
+                        />
+<!--                        <UAutocomplete-->
+<!--                            class="col-sm-12"-->
+<!--                            :items="models.documents"-->
+<!--                            v-model="form.documents"-->
+<!--                            return-object-->
+<!--                            multiple-->
+<!--                        >-->
+<!--                            Documents-->
+<!--                        </UAutocomplete>-->
 
                         <hr>
                         <!-- Note -->
