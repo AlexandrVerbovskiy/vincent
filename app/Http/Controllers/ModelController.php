@@ -15,7 +15,8 @@ class ModelController extends Controller
 
         foreach ($modelNames as $modelName){
             $model = app($modelName);
-            $result[$model->getTable()] = $model->limit(30)->get();
+//            $result[$model->getTable()] = $model->limit(30)->get();
+            $result[$model->getTable()] = $model->get();
         }
 
         return response()->json($result);
