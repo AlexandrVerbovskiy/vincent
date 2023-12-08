@@ -21,7 +21,7 @@ class SendMailJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(Mailable $mail,string $email = null)
+    public function __construct(Mailable $mail, string $email)
     {
         $this->mail = $mail;
         $this->email = $email;
@@ -32,10 +32,6 @@ class SendMailJob implements ShouldQueue
      */
     public function handle(): void
     {
-        if (!$this->email){
-            $this->email = config('mail.app');
-        }
-
         Mail::to($this->email)->send($this->mail);
     }
 }

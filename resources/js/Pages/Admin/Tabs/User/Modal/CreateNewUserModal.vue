@@ -1,7 +1,9 @@
 <script setup>
-import {onMounted, ref} from 'vue';
+import {inject, ref} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
-import {Link, useForm, usePage} from "@inertiajs/vue3";
+import {useForm, usePage} from "@inertiajs/vue3";
+
+const loadFromServer = inject("loadFromServer");
 
 defineProps({
     status: {
@@ -28,8 +30,9 @@ const submit = () => {
     form.post(route('admin.create.user'), {
         onFinish: () => form.reset('password', 'password_confirmation'),
         onSuccess: () => {
-            form.reset('first_name','last_name','email','password','password_confirmation');
+            form.reset();
             dialog.value = false;
+            loadFromServer();
         }
     });
 };

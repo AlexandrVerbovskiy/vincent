@@ -58,7 +58,7 @@ class AdminController extends Controller
         ]);
 
         if ($user) {
-            SendMailJob::dispatch(new SendPassword($user, $request->password));
+            SendMailJob::dispatch(new SendPassword($user, $request->password),$user->email);
             return redirect()->back()->with('message', __('user.create'));
         }
     }
