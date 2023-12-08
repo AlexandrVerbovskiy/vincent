@@ -29,6 +29,7 @@ const searchItems = [
     {name: 'Name', value: 'party.name'},
     {name: 'City', value: 'city.name'},
     {name: 'Country', value: 'country.name'},
+    {name: 'Post Code', value: 'party.post_code'},
     {name: 'Street', value: 'streets.name'},
     {name: 'Email', value: 'email'},
     {name: 'Phone', value: 'phone'},

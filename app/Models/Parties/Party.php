@@ -52,6 +52,7 @@ class Party extends Model
             ->groupBy('parties.id')
             ->with('types','country','city','streets','note','attachments');
 
+
         if (!empty($options['searchValue'])) {
             foreach ($options['searchValue'] as $column => $value) {
                 if (str_contains($column, '.')) {
@@ -79,20 +80,22 @@ class Party extends Model
                             });
                         }
                     }
+
+                    if (!empty($options['checkBoxes'])) {
+                        $query->where(function ($query) use ($options) {
+                            $query->whereIn("types.title", $options['checkBoxes']);
+                        });
+                    }
                 } else {
                     // If there's no dot in the column name, perform a regular OR condition
                     $query->orWhere($column, 'LIKE', "%$value%");
                 }
             }
-
+        }else{
             if (!empty($options['checkBoxes'])) {
                 $query->where(function ($query) use ($options) {
                     $query->whereIn("types.title", $options['checkBoxes']);
                 });
-            }
-        }else{
-            if (!empty($options['checkBoxes'])) {
-                $query->whereIn("types.title", $options['checkBoxes']);
             }
         }
 

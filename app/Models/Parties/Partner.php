@@ -81,20 +81,22 @@ class Partner extends Model
                             });
                         }
                     }
+
+                    if (!empty($options['checkBoxes'])) {
+                        $query->where(function ($query) use ($options) {
+                            $query->whereIn("types.title", $options['checkBoxes']);
+                        });
+                    }
                 } else {
                     // If there's no dot in the column name, perform a regular OR condition
                     $query->orWhere($column, 'LIKE', "%$value%");
                 }
             }
-
+        }else{
             if (!empty($options['checkBoxes'])) {
                 $query->where(function ($query) use ($options) {
                     $query->whereIn("types.title", $options['checkBoxes']);
                 });
-            }
-        }else{
-            if (!empty($options['checkBoxes'])) {
-                $query->whereIn("types.title", $options['checkBoxes']);
             }
         }
 
