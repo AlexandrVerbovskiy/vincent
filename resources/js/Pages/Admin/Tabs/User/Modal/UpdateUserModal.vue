@@ -1,15 +1,15 @@
 <script setup>
-import {inject, ref} from 'vue';
+import {inject, ref, useModel} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import useModels from "@/Components/composables/models.js";
+
+const {models,getModels} = useModels();
 
 const loadFromServer = inject("loadFromServer");
 
 const props = defineProps({
-    roles: {
-        type: Object,
-    },
     button: {
         title: {
             type: String,
@@ -60,6 +60,7 @@ const prepareForm = () => {
 };
 
 const open = () => {
+    getModels(['Role']);
     prepareForm();
 }
 </script>
@@ -115,7 +116,7 @@ const open = () => {
                             <div class="form-floating mb-3">
                                 <select v-model="form.role_id" class="form-select" id="floatingSelect"
                                         aria-label="Floating label select example">
-                                    <option v-for="role in roles" :value="role.id">{{ role.title }}</option>
+                                    <option v-for="role in models.roles" :value="role.id">{{ role.title }}</option>
                                 </select>
                                 <label for="floatingSelect">Choose role</label>
                             </div>
