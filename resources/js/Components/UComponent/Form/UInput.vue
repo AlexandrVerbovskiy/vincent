@@ -23,7 +23,7 @@ const props = defineProps({
     error: {
         type: [String, undefined],
         default: undefined,
-    }
+    },
 });
 
 const value = ref(props.modelValue);

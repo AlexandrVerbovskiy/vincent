@@ -13,8 +13,8 @@ const props = defineProps({
         required: true,
     },
     width:{
-        type: Number,
-        default: 1000,
+        type: String,
+        default: '80',
     }
 })
 
@@ -33,7 +33,7 @@ watch(() => props.dialog, (newValue) => {
     <v-dialog
         v-model="dialog"
         persistent
-        :width="width"
+        :width="width + '%'"
     >
         <template v-slot:activator="{ props }">
             <OperationButton

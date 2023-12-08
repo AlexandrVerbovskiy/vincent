@@ -45,27 +45,12 @@ class PartyController extends Controller
      */
     public function store(StoreRequest $request, Attachment $attachment)
     {
-        $buyer = [
-            "code" => "228",
-            "name" => "Auswaste Recycling Pty Ltd",
-            "city_id" => 2328,
-            "country_id" => 11,
-            "street_names" => "Suite 1 88 McCullough Street",
-            "email" => null,
-            "phone" => null,
-            "fax" => null,
-            "other_information" => null,
-            "sales_term" => null,
-            "post_code" => null,
-            "party_types_id" => 1,
-        ];
-
-        $buyer = Party::create($buyer);
-        $buyer->attachStreets($buyer['street_names']);
-        $buyer->types()->attach(1);
-
         $data = $request->validated();
-        $data['other_information'] = htmlspecialchars($data['other_information']);
+        $data['other_information'] =
+            $request->validated('other_information') ? htmlspecialchars($data['other_information']) : null;
+
+        $data['country_id'] = $request->validated('country.id');
+        $data['city_id'] = $request->validated('city.id');
 
         $party = Party::create($data);
         $party->createNote($request->validated('internal_note'));
@@ -98,8 +83,12 @@ class PartyController extends Controller
      */
     public function update(UpdateRequest $request, Party $party, Attachment $attachment)
     {
+        $data = $request->validated();
+        $data['country_id'] = $request->validated('country.id');
+        $data['city_id'] = $request->validated('city.id');
+
         $party->types()->sync($request->validated('party_types_id'));
-        $party->update($request->validated());
+        $party->update($data);
         $party->attachStreets($request->validated('street_names'));
         $party->updateNote($request->validated(['internal_note']));
 

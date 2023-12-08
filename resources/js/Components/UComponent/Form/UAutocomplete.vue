@@ -40,14 +40,6 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    customTitleUpperCase:{
-        type: Boolean,
-        default: false,
-    },
-    customTitle : {
-        type: [Object,Boolean],
-        default: false,
-    },
     defaultItem:{
         type: [Number,Boolean],
         default: false,
@@ -75,55 +67,10 @@ watch(() => props.items, (items) => {
         value.value = items[0];
     }
 });
-
-const getItemText = (item) => {
-    return props.customTitle.map(title => {
-        let keys = title.split('.');
-        let value = item;
-
-        for (let key of keys) {
-            if (value[key]){
-                value = value[key];
-            }
-        }
-
-        if (props.customTitleUpperCase && value) {
-            value = value.toUpperCase();
-        }
-
-        return value;
-    }).join(', ');
-}
 </script>
 
 <template>
-    <div v-if="customTitle">
-        <label class="form-input-label">
-            <slot></slot>
-        </label>
-        <v-autocomplete
-            class="nifty-autocomplete"
-            v-model="value"
-            :items="items"
-            :item-title="getItemText"
-            :item-value="itemValue"
-            variant="outlined"
-            hide-details
-            clearable
-            :hide-selected="hideSelected"
-            :return-object="returnObject"
-            :multiple="multiple"
-        >
-            <template v-slot:selection="{ item }">
-                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
-            </template>
-        </v-autocomplete>
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
-    </div>
-    <div v-else>
+    <div>
         <label class="form-input-label">
             <slot></slot>
         </label>
@@ -144,6 +91,7 @@ const getItemText = (item) => {
                 {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
             </template>
         </v-autocomplete>
+
         <InputError
             class="mt-2"
             :message="error"

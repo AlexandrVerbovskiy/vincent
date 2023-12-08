@@ -14,4 +14,18 @@ class CityController extends Controller
             return response()->json($cities);
         }
     }
+
+    public function get(Request $request)
+    {
+        $like = $request->input('like');
+
+        $query = City::query()->skip($request->input('offset'))->take($request->input('limit'));
+
+        if ($like) {
+            $query
+                ->orWhere('name','LIKE',"%$like%");
+        }
+
+        return response()->json($query->get());
+    }
 }

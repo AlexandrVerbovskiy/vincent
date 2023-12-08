@@ -13,6 +13,8 @@ import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import UEditDialog from "@/Components/UComponent/UEditDialog.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import useModels from "@/Components/composables/models.js";
+import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -52,15 +54,13 @@ const props = defineProps({
 
 const dialog = ref(false);
 
-const selectedCountryID = ref('');
-const selectedCityID = ref('');
 const selectedTypesID = ref([]);
 
 const form = useForm({
     code: '',
     name: '',
-    city_id: '',
-    country_id: '',
+    city: null,
+    country: null,
     street_names: '',
     post_code: '',
     email: '',
@@ -86,7 +86,6 @@ const post = () => {
     form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
-            selectedCountryID.value = '';
             dialog.value = false;
             loadFromServer();
         }
@@ -103,13 +102,12 @@ const put = () => {
 };
 
 const prepareForm = () => {
-    if (props.item){
+    if (props.item) {
         form.code = props.item.code;
         form.name = props.item.name;
-        form.city_id = props.item.city_id;
 
-        form.country_id = props.item.country_id;
-        getCitiesByCountry(props.item.country_id);
+        form.city = props.item.city;
+        form.country = props.item.country;
 
         form.street_names = props.item.street_names;
         form.post_code = props.item.post_code;
@@ -120,9 +118,13 @@ const prepareForm = () => {
         form.sales_term = props.item.sales_term;
         form.internal_note = props.item.note;
 
-        selectedCountryID.value = props.item.country_name;
-        selectedCityID.value = props.item.city_name;
-        selectedTypesID.value = props.item.types.map(type => type.id);
+        if (props.item.country){
+            getCitiesByCountry(props.item.country.id);
+        }
+
+        if ( props.item.type){
+            selectedTypesID.value = props.item.types.map(type => type.id);
+        }
     }
 }
 
@@ -138,9 +140,9 @@ const updateStreets = (streets) => {
     }
 }
 
-watch(selectedCityID, (newValue) => {
-    if (typeof newValue === "number") {
-        form.city_id = newValue;
+watch(() => form.city, (newValue) => {
+    if (newValue) {
+        form.city = newValue;
     }
 })
 
@@ -148,14 +150,14 @@ watch(selectedTypesID, (newValue) => {
     form.party_types_id = newValue;
 })
 
-watch(selectedCountryID, (newValue) => {
-    if (typeof newValue === "number") {
-        form.country_id = newValue;
-        selectedCityID.value = '';
-        getCitiesByCountry(selectedCountryID.value);
+watch(() => form.country, (newValue) => {
+    if (newValue){
+        form.country = newValue;
+        getCitiesByCountry(form.country.id);
+    }else {
+        form.city = null;
     }
 })
-
 
 watch(dialog, (open) => {
     if (open) {
@@ -163,12 +165,8 @@ watch(dialog, (open) => {
         getModels(['Country']);
         getTypes(expectedTypes);
         prepareForm();
-    }else {
+    } else {
         // close dialog
-        if (props.action === 'create') {
-            selectedCountryID.value = '';
-            selectedCityID.value = '';
-        }
         form.errors = '';
         form.reset();
     }
@@ -204,87 +202,65 @@ watch(dialog, (open) => {
                         </UInput>
 
                         <!-- Name -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Name</label>
-                            <input
-                                v-model="form.name"
-                                type="text"
-                                class="form-control"
-                                placeholder="Name"
-                                aria-label="Name"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.name"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.name"
+                            :message="form.errors.name"
+                        >
+                            Name
+                        </UInput>
+
                         <!-- Email -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Email</label>
-                            <input
-                                v-model="form.email"
-                                type="email" class="form-control"
-                                placeholder="Email"
-                                aria-label="Email"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.email"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            type="email"
+                            v-model="form.email"
+                            :message="form.errors.email"
+                        >
+                            Email
+                        </UInput>
 
                         <!-- Country -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Country</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="selectedCountryID"
-                                :items="models.countries"
-                                item-title="name"
-                                item-value="id"
-                                variant="outlined"
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.country_id"
-                            />
-                        </div>
+                        <ULazyAutocompleteInput
+                            class="col-sm-4"
+                            v-model="form.country"
+                            api-route-name="countries.get"
+                            :items="models.countries"
+                            :error="form.errors.country"
+                        >
+                            Country
+                        </ULazyAutocompleteInput>
+
                         <!-- City -->
                         <div class="col-sm-4">
                             <label class="form-input-label">City</label>
 
                             <v-autocomplete
                                 class="nifty-autocomplete"
-                                v-model="selectedCityID"
+                                v-model="form.city"
                                 :items="cities"
                                 item-title="name"
                                 item-value="id"
                                 variant="outlined"
                                 hide-details
                                 hide-selected
+                                return-object
                             ></v-autocomplete>
+
                             <InputError
                                 class="mt-2"
-                                :message="form.errors.city_id"
+                                :message="form.errors.city"
                             />
                         </div>
+
                         <!-- Post Code -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Post Code</label>
-                            <input
-                                v-model="form.post_code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Post Code"
-                                aria-label="Post Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.post_code"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.post_code"
+                            :error="form.errors.post_code"
+                        >
+                            Post Code
+                        </UInput>
 
                         <!-- Street -->
                         <StreetInputComponent
@@ -293,87 +269,54 @@ watch(dialog, (open) => {
                         ></StreetInputComponent>
 
                         <!-- Phone -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Phone</label>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.phone"
+                            :error="form.errors.phone"
+                        >
+                            Phone
+                        </UInput>
 
-                            <input
-                                v-model="form.phone"
-                                type="tel" class="form-control"
-                                placeholder="Phone"
-                                aria-label="Phone">
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.phone"
-                            />
-                        </div>
                         <!-- Fax -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Fax</label>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.fax"
+                            :error="form.errors.fax"
+                        >
+                            Fax
+                        </UInput>
 
-                            <input
-                                v-model="form.fax"
-                                type="text" class="form-control"
-                                placeholder="Fax"
-                                aria-label="Fax"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.fax"
-                            />
-                        </div>
                         <!-- Sales term -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Sales term</label>
-
-                            <input
-                                v-model="form.sales_term"
-                                type="text" class="form-control"
-                                placeholder="Sales term"
-                                aria-label="Sales term"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.sales_term"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.sales_term"
+                            :error="form.errors.sales_term"
+                        >
+                            Sales term
+                        </UInput>
 
                         <!-- Party type -->
-                        <div class="col-sm-12">
-                            <label class="form-input-label">Party type</label>
-
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="selectedTypesID"
-                                :items="types"
-                                item-title="title"
-                                item-value="id"
-                                variant="outlined"
-                                multiple
-                                chips
-                                clearable
-                                hide-details
-                                hide-selected
-                                closable-chips
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.party_types_id"
-                            />
-                        </div>
+                        <UAutocomplete
+                            v-model="selectedTypesID"
+                            :items="types"
+                            item-title="title"
+                            item-value="id"
+                            multiple
+                            :error="form.errors.party_types_id"
+                        >
+                            Party type
+                        </UAutocomplete>
 
                         <!-- Other Information -->
-                        <div class="col-sm-12 ">
-                            <label class="form-input-label">Other Information</label>
-                            <textarea
-                                v-model="form.other_information"
-                                type="text"
-                                class="form-control min-h-180 h-180"
-                                placeholder="Other Information"
-                                aria-label="Other Information"
-                                style="min-height: 180px"
-                            ></textarea>
-                            <InputError class="mt-2" :message="form.errors.other_information"/>
-                        </div>
+                        <UInput
+                            class="col-sm-12"
+                            type="textarea"
+                            style="min-height: 200px"
+                            v-model="form.other_information"
+                            :error="form.errors.other_information"
+                        >
+                            Other Information
+                        </UInput>
 
                         <InternalNotesComponent
                             :note="props.item.note"
