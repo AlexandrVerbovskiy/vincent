@@ -11,13 +11,15 @@ import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import UEditDialog from "@/Components/UComponent/UEditDialog.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import useModels from "@/Components/composables/models.js";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
+const {models, getModels} = useModels();
 const {cities, getCitiesByCountry} = useCities();
-const {countries, getCountries} = useCountries();
 const {types, getTypes} = useTypes();
 
 const props = defineProps({
@@ -101,22 +103,27 @@ const put = () => {
 };
 
 const prepareForm = () => {
-    form.code = props.item.code;
-    form.name = props.item.name;
-    form.city_id = props.item.city_id;
-    form.country_id = props.item.country_id;
-    form.street_names = props.item.street_names;
-    form.post_code = props.item.post_code;
-    form.email = props.item.email;
-    form.phone = props.item.phone;
-    form.fax = props.item.fax;
-    form.other_information = props.item.other_information;
-    form.sales_term = props.item.sales_term;
-    form.internal_note = props.item.note;
+    if (props.item){
+        form.code = props.item.code;
+        form.name = props.item.name;
+        form.city_id = props.item.city_id;
 
-    selectedCountryID.value = props.item.country_name;
-    selectedCityID.value = props.item.city_name;
-    selectedTypesID.value = props.item.types.map(type => type.id);
+        form.country_id = props.item.country_id;
+        getCitiesByCountry(props.item.country_id);
+
+        form.street_names = props.item.street_names;
+        form.post_code = props.item.post_code;
+        form.email = props.item.email;
+        form.phone = props.item.phone;
+        form.fax = props.item.fax;
+        form.other_information = props.item.other_information;
+        form.sales_term = props.item.sales_term;
+        form.internal_note = props.item.note;
+
+        selectedCountryID.value = props.item.country_name;
+        selectedCityID.value = props.item.city_name;
+        selectedTypesID.value = props.item.types.map(type => type.id);
+    }
 }
 
 const updateNote = (note) => {
@@ -150,17 +157,12 @@ watch(selectedCountryID, (newValue) => {
 })
 
 
-watch(dialog, (value) => {
-    if (value) {
+watch(dialog, (open) => {
+    if (open) {
         // open dialog
-        getCountries();
+        getModels(['Country']);
         getTypes(expectedTypes);
-
-        if (props.item.country_id) {
-            getCitiesByCountry(props.item.country_id);
-            prepareForm();
-        }
-
+        prepareForm();
     }else {
         // close dialog
         if (props.action === 'create') {
@@ -193,20 +195,14 @@ watch(dialog, (value) => {
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
                         <!-- Code -->
-                        <div class="col-sm-2">
-                            <label class="form-input-label">Code</label>
-                            <input
-                                v-model="form.code"
-                                type="text" class="form-control"
-                                placeholder="Code"
-                                aria-label="Code"
-                                autofocus=""
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.code"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-2"
+                            v-model="form.code"
+                            :message="form.errors.code"
+                        >
+                            Code
+                        </UInput>
+
                         <!-- Name -->
                         <div class="col-sm-4">
                             <label class="form-input-label">Name</label>
@@ -243,7 +239,7 @@ watch(dialog, (value) => {
                             <v-autocomplete
                                 class="nifty-autocomplete"
                                 v-model="selectedCountryID"
-                                :items="countries"
+                                :items="models.countries"
                                 item-title="name"
                                 item-value="id"
                                 variant="outlined"

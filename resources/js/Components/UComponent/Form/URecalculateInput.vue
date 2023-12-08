@@ -20,7 +20,7 @@ const props = defineProps({
     },
     chargeUnits: {
         type: [Object, undefined],
-        default: {},
+        default: [],
     },
     error: {
         type: [String, undefined],
@@ -106,7 +106,6 @@ onMounted(() => {
             <v-combobox
                 style="width: 30%"
                 class="nifty-autocomplete recalculate-autocomplete"
-                v-if="chargeUnits.length"
                 v-model="chargeUnit"
                 :items="chargeUnits"
                 :item-title="'name'"
