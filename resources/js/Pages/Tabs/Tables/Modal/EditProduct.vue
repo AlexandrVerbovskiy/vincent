@@ -173,7 +173,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.type_commodity"
-                            :message="form.errors.type_commodity"
+                            :error="form.errors.type_commodity"
                         >
                             Type Commodity
                         </UInput>
@@ -182,7 +182,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.product_code"
-                            :message="form.errors.product_code"
+                            :error="form.errors.product_code"
                         >
                             Product Code
                         </UInput>
@@ -191,7 +191,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.vendor_product_code"
-                            :message="form.errors.vendor_product_code"
+                            :error="form.errors.vendor_product_code"
                         >
                             Vendor Product Code
                         </UInput>
@@ -211,7 +211,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.suppliers"
-                            :message="form.errors.suppliers"
+                            :error="form.errors.suppliers"
                         >
                             Suppliers
                         </UInput>
@@ -220,7 +220,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.hs_code"
-                            :message="form.errors.hs_code"
+                            :error="form.errors.hs_code"
                         >
                              HS Code
                         </UInput>
@@ -229,7 +229,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.weight_uom"
-                            :message="form.errors.weight_uom"
+                            :error="form.errors.weight_uom"
                         >
                             Weight (uom)
                         </UInput>
@@ -238,7 +238,7 @@ const prepareForm = () => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.packing_uom"
-                            :message="form.errors.packing_uom"
+                            :error="form.errors.packing_uom"
                         >
                             Packing (uom)
                         </UInput>
@@ -249,7 +249,7 @@ const prepareForm = () => {
                             type="number"
                             step="0.1"
                             v-model="form.prices"
-                            :message="form.errors.prices"
+                            :error="form.errors.prices"
                         >
                             Prices
                         </UInput>
@@ -260,7 +260,7 @@ const prepareForm = () => {
                             type="number"
                             step="0.1"
                             v-model="form.unit_net_weight"
-                            :message="form.errors.unit_net_weight"
+                            :error="form.errors.unit_net_weight"
                         >
                             Unit Net Weigh
                         </UInput>
@@ -271,7 +271,7 @@ const prepareForm = () => {
                             type="number"
                             step="0.1"
                             v-model="form.unit_gross_weight"
-                            :message="form.errors.unit_gross_weight"
+                            :error="form.errors.unit_gross_weight"
                         >
                             Unit Gross Weight
                         </UInput>
@@ -306,7 +306,7 @@ const prepareForm = () => {
                             type="textarea"
                             style="min-height: 200px"
                             v-model="form.vendor_product_description"
-                            :message="form.errors.vendor_product_description"
+                            :error="form.errors.vendor_product_description"
                         >
                             Vendor Product Description
                         </UInput>
@@ -317,7 +317,7 @@ const prepareForm = () => {
                             type="textarea"
                             style="min-height: 200px"
                             v-model="form.product_description"
-                            :message="form.errors.product_description"
+                            :error="form.errors.product_description"
                         >
                             Product Description
                         </UInput>
