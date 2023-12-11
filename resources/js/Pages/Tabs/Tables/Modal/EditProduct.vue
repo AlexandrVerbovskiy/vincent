@@ -1,19 +1,19 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
-import {useForm, usePage} from "@inertiajs/vue3";
+import {inject, ref} from 'vue';
+import {useForm} from "@inertiajs/vue3";
 
-import useCountries from "@/Components/composables/countries.js";
 import AttachmentsComponent from "@/Pages/Tabs/Tables/Parts/AttachmentsComponent.vue";
-import useCurrencies from "@/Components/composables/currencies.js";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
+import useModels from "@/Components/composables/models.js";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
-const {countries, getCountries} = useCountries();
-const {currencies, getCurrencies} = useCurrencies();
+const {models, getModels} = useModels();
 
 const props = defineProps({
     item: {
@@ -53,10 +53,6 @@ const props = defineProps({
 
 const dialog = ref(false);
 
-const selectedCountryID = ref('');
-const selectedSellingCurrency = ref('');
-const selectedPurchasingCurrency = ref('');
-
 const form = useForm({
     type_commodity: '',
     product_code: '',
@@ -70,9 +66,9 @@ const form = useForm({
     prices: '',
     unit_net_weight: '',
     unit_gross_weight: '',
-    origin_country_id: '',
-    purchasing_currency_id: '',
-    selling_currency_id: '',
+    origin_country: null,
+    purchasing_currency: null,
+    selling_currency: null,
     attachment: [],
 });
 
@@ -89,7 +85,6 @@ const post = () => {
     form.post(route(routes.store), {
         onSuccess: () => {
             form.reset();
-            selectedCountryID.value = '';
             dialog.value = false;
             loadFromServer();
         }
@@ -106,18 +101,12 @@ const put = () => {
 };
 
 const open = () => {
-    getCountries();
-    getCurrencies();
+    getModels(['Country','Currency']);
 
     prepareForm();
 }
 
 const close = () => {
-    if (props.action.method === 'create') {
-        selectedCountryID.value = '';
-        selectedSellingCurrency.value = '';
-        selectedPurchasingCurrency.value = '';
-    }
     form.errors = '';
     form.reset();
     dialog.value = false
@@ -137,55 +126,19 @@ const prepareForm = () => {
         form.prices = props.item.prices;
         form.unit_net_weight = props.item.unit_net_weight;
         form.unit_gross_weight = props.item.unit_gross_weight;
-        form.origin_country_id = props.item.origin_country_id;
-        form.purchasing_currency_id = props.item.purchasing_currency_id;
-        form.selling_currency_id = props.item.selling_currency_id;
+        form.origin_country = props.item.country;
 
-
-        if (props.item.country) {
-            selectedCountryID.value = props.item.country.name;
-        }
-
-        if (props.item.selling_currency) {
-            selectedSellingCurrency.value = props.item.selling_currency.id;
-        }
-
-        if (props.item.purchasing_currency) {
-            selectedPurchasingCurrency.value = props.item.purchasing_currency.id;
-        }
+        form.selling_currency = props.item.selling_currency;
+        form.purchasing_currency = props.item.purchasing_currency;
     }
 }
-
-watch(selectedCountryID, (newValue) => {
-    if (typeof newValue === "number") {
-        form.origin_country_id = newValue;
-    } else {
-        form.origin_country_i = null;
-    }
-})
-
-watch(selectedPurchasingCurrency, (newValue) => {
-    if (typeof newValue === "number") {
-        form.purchasing_currency_id = newValue;
-    } else {
-        form.purchasing_currency_id = null;
-    }
-})
-
-watch(selectedSellingCurrency, (newValue) => {
-    if (typeof newValue === "number") {
-        form.selling_currency_id = newValue;
-    } else {
-        form.selling_currency_id = null;
-    }
-})
 </script>
 
 <template>
     <v-dialog
         v-model="dialog"
         persistent
-        width="1000px"
+        :width="'80%'"
     >
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -217,240 +170,157 @@ watch(selectedSellingCurrency, (newValue) => {
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
                         <!-- Type Commodity -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Type Commodity</label>
-                            <input
-                                v-model="form.type_commodity"
-                                type="text" class="form-control"
-                                placeholder="Type Commodity"
-                                aria-label="Type Commodity"
-                                autofocus=""
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.type_commodity"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.type_commodity"
+                            :message="form.errors.type_commodity"
+                        >
+                            Type Commodity
+                        </UInput>
+
                         <!-- Product Code -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Product Code</label>
-                            <input
-                                v-model="form.product_code"
-                                type="text"
-                                class="form-control"
-                                placeholder="Product Code"
-                                aria-label="Product Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.product_code"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.product_code"
+                            :message="form.errors.product_code"
+                        >
+                            Product Code
+                        </UInput>
+
                         <!-- Vendor Product Code -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Vendor Product Code</label>
-                            <input
-                                v-model="form.vendor_product_code"
-                                type="text" class="form-control"
-                                placeholder="Vendor Product Code"
-                                aria-label="Vendor Product Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.vendor_product_code"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.vendor_product_code"
+                            :message="form.errors.vendor_product_code"
+                        >
+                            Vendor Product Code
+                        </UInput>
 
                         <!-- Origin Country -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Origin Country</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="selectedCountryID"
-                                :items="countries"
-                                item-title="name"
-                                item-value="id"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.origin_country_id"
-                            />
-                        </div>
+                        <ULazyAutocompleteInput
+                            class="col-sm-4"
+                            v-model="form.origin_country"
+                            api-route-name="countries.get"
+                            :items="models.countries"
+                            :error="form.errors.origin_country"
+                        >
+                            Origin Country
+                        </ULazyAutocompleteInput>
+
                         <!-- Suppliers -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Suppliers</label>
-                            <input
-                                v-model="form.suppliers"
-                                type="text" class="form-control"
-                                placeholder="Suppliers"
-                                aria-label="Suppliers"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.suppliers"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.suppliers"
+                            :message="form.errors.suppliers"
+                        >
+                            Suppliers
+                        </UInput>
+
                         <!-- HS Code -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">HS Code</label>
-                            <input
-                                v-model="form.hs_code"
-                                type="text" class="form-control"
-                                placeholder="HS Code"
-                                aria-label="HS Code"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.hs_code"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.hs_code"
+                            :message="form.errors.hs_code"
+                        >
+                             HS Code
+                        </UInput>
 
                         <!-- Weight (uom) -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Weight (uom)</label>
-                            <input
-                                v-model="form.weight_uom"
-                                type="text" class="form-control"
-                                placeholder="Weight (uom)"
-                                aria-label="Weight (uom)"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.weight_uom"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.weight_uom"
+                            :message="form.errors.weight_uom"
+                        >
+                            Weight (uom)
+                        </UInput>
+
                         <!-- Packing (uom) -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Packing (uom)</label>
-                            <input
-                                v-model="form.packing_uom"
-                                type="text" class="form-control"
-                                placeholder="Packing (uom)"
-                                aria-label="Packing (uom)"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.packing_uom"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.packing_uom"
+                            :message="form.errors.packing_uom"
+                        >
+                            Packing (uom)
+                        </UInput>
+
                         <!-- Prices -->
-                        <div class="col-sm-4">
-                            <label class="form-input-label">Prices</label>
-                            <input
-                                v-model="form.prices"
-                                type="number" class="form-control"
-                                placeholder="Prices"
-                                aria-label="Prices"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.prices"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            step="0.1"
+                            v-model="form.prices"
+                            :message="form.errors.prices"
+                        >
+                            Prices
+                        </UInput>
 
                         <!-- Unit Net Weight -->
-                        <div class="col-sm-3">
-                            <label class="form-input-label">Unit Net Weight</label>
-                            <input
-                                v-model="form.unit_net_weight"
-                                type="number" step="0.1" class="form-control"
-                                placeholder="Unit Net Weight"
-                                aria-label="Unit Net Weight"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.unit_net_weight"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            step="0.1"
+                            v-model="form.unit_net_weight"
+                            :message="form.errors.unit_net_weight"
+                        >
+                            Unit Net Weigh
+                        </UInput>
+
                         <!-- Unit Gross Weight -->
-                        <div class="col-sm-3">
-                            <label class="form-input-label">Unit Gross Weight</label>
-                            <input
-                                v-model="form.unit_gross_weight"
-                                type="number" step="0.1" class="form-control"
-                                placeholder="Unit Gross Weight"
-                                aria-label="Unit Gross Weight"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.unit_gross_weight"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            step="0.1"
+                            v-model="form.unit_gross_weight"
+                            :message="form.errors.unit_gross_weight"
+                        >
+                            Unit Gross Weight
+                        </UInput>
+
                         <!-- Purchasing Currency -->
-                        <div class="col-sm-3">
-                            <label class="form-input-label">Purchasing Currency</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="selectedPurchasingCurrency"
-                                :items="currencies"
-                                item-title="code"
-                                item-value="id"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.purchasing_currency_id"
-                            />
-                        </div>
+                        <UAutocomplete
+                            class="col-sm-2"
+                            :items="models.currencies"
+                            :item-title="'code'"
+                            v-model="form.purchasing_currency"
+                            :error="form.errors.purchasing_currency"
+                            return-object
+                        >
+                            Purchasing Currency
+                        </UAutocomplete>
+
                         <!-- Selling Currency -->
-                        <div class="col-sm-3">
-                            <label class="form-input-label">Selling Currency</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="selectedSellingCurrency"
-                                :items="currencies"
-                                item-title="code"
-                                item-value="id"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.selling_currency_id"
-                            />
-                        </div>
+                        <UAutocomplete
+                            class="col-sm-2"
+                            :items="models.currencies"
+                            :item-title="'code'"
+                            v-model="form.selling_currency"
+                            :error="form.errors.selling_currency"
+                            return-object
+                        >
+                            Selling Currency
+                        </UAutocomplete>
 
                         <!-- Vendor Product Description -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Vendor Product Description</label>
-                            <textarea
-                                v-model="form.vendor_product_description"
-                                type="text"
-                                class="form-control min-h-180 h-180"
-                                placeholder="Vendor Product Description"
-                                aria-label="Vendor Product Description"
-                                style="min-height: 180px"
-                            ></textarea>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.vendor_product_description"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-12"
+                            type="textarea"
+                            style="min-height: 200px"
+                            v-model="form.vendor_product_description"
+                            :message="form.errors.vendor_product_description"
+                        >
+                            Vendor Product Description
+                        </UInput>
+
                         <!-- Product Description -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Product Description</label>
-                            <textarea
-                                v-model="form.product_description"
-                                type="text"
-                                class="form-control min-h-180 h-180"
-                                placeholder="Product Description"
-                                aria-label="Product Description"
-                                style="min-height: 180px"
-                            ></textarea>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.product_description"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-12"
+                            type="textarea"
+                            style="min-height: 200px"
+                            v-model="form.product_description"
+                            :message="form.errors.product_description"
+                        >
+                            Product Description
+                        </UInput>
 
                         <AttachmentsComponent
                             v-model:form-error="form.processing"

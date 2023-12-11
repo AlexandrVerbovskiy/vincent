@@ -36,9 +36,9 @@ class StoreRequest extends FormRequest
             'unit_net_weight' => ['numeric','nullable'],
             'unit_gross_weight' => ['numeric','nullable'],
 
-            'origin_country_id' => ['integer','nullable'],
-            'purchasing_currency_id' => ['integer','nullable'],
-            'selling_currency_id' => ['integer','nullable'],
+            'origin_country' => ['required','array'],
+            'purchasing_currency_id' => ['array','nullable'],
+            'selling_currency_id' => ['array','nullable'],
 
             'attachment.*' => ['max:102400'],
         ];

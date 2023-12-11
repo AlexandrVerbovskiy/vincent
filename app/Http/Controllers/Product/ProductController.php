@@ -49,6 +49,10 @@ class ProductController extends Controller
         $productDescription = $request->validated('product_description');
         $vendorProductDescription = $request->validated('vendor_product_description');
 
+        $data['origin_country_id'] = $request->validated('origin_country.id');
+        $data['purchasing_currency_id'] = $request->validated('purchasing_currency.id');
+        $data['selling_currency_id'] = $request->validated('selling_currency.id');
+
         $data['product_description'] = $productDescription ? htmlspecialchars($productDescription) : null;
         $data['vendor_product_description'] = $vendorProductDescription ? htmlspecialchars($vendorProductDescription) : null;
 
@@ -80,7 +84,12 @@ class ProductController extends Controller
      */
     public function update(UpdateRequest $request, Product $product, Attachment $attachment)
     {
-        $product->update($request->validated());
+        $data = $request->validated();
+        $data['origin_country_id'] = $request->validated('origin_country.id');
+        $data['purchasing_currency_id'] = $request->validated('purchasing_currency.id');
+        $data['selling_currency_id'] = $request->validated('selling_currency.id');
+
+        $product->update($data);
 
         $attachment->store($request->file('attachment'),'product',$product->id);
 
