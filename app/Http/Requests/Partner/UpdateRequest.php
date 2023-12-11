@@ -24,8 +24,8 @@ class UpdateRequest extends FormRequest
         return [
             'partner_code' => ['required', 'string','max:255'],
             'name' => ['required', 'string','max:255'],
-            'city_id' => ['required', 'numeric'],
-            'country_id' => ['required', 'numeric'],
+            'city' => ['required','array'],
+            'country' => ['required','array'],
             'street_names' => ['nullable', 'string'],
             'email' => ['email','nullable','max:255'],
             'phone' => ['string','nullable','max:255'],

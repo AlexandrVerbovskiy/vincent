@@ -2,6 +2,7 @@
 import InputError from "@/Components/other/InputError.vue";
 import {useForm, router} from "@inertiajs/vue3";
 import {computed, onMounted, ref, watch} from "vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const props = defineProps({
     errors: {
@@ -52,63 +53,45 @@ onMounted(() => {
             </v-expansion-panel-title>
             <v-expansion-panel-text>
                 <div class="d-inline-flex row g-3" style="width: 100%">
-                    <div class="col-sm-4">
-                        <label class="form-input-label">Company number</label>
-                        <input
-                            v-model="form.company_number"
-                            type="text" class="form-control"
-                            placeholder="Company number"
-                            aria-label="Company number"
-                        >
-                        <InputError
-                            class="mt-2"
-                            :message="errors['internal_note.company_number']"
-                        />
-                    </div>
-                    <div class="col-sm-4">
-                        <label class="form-input-label">Taxation number</label>
-                        <input
-                            v-model="form.taxation_number"
-                            type="text" class="form-control"
-                            placeholder="Taxation number"
-                            aria-label="Taxation number"
-                        >
-                        <InputError
-                            class="mt-2"
-                            :message="errors['internal_note.taxation_number']"
-                        />
-                    </div>
-                    <div class="col-sm-4">
-                        <label class="form-input-label">Authority number</label>
-                        <input
-                            v-model="form.authority_number"
-                            type="text" class="form-control"
-                            placeholder="Authority number"
-                            aria-label="Authority number"
-                        >
-                        <InputError
-                            class="mt-2"
-                            :message="errors['internal_note.authority_number']"
-                        />
-                    </div>
+                    <!-- Company number -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.company_number"
+                        :error="errors['internal_note.company_number']"
+                    >
+                        Company number
+                    </UInput>
 
-                    <div class="col-sm-16 min-h-50">
-                        <label class="form-input-label">Other Note</label>
-                        <textarea
-                            v-model="form.other_note"
-                            maxlength="10000"
-                            type="text"
-                            class="form-control min-h-180 h-180"
-                            placeholder="Other Note"
-                            aria-label="Other Note"
-                            style="min-height: 180px"
-                        ></textarea>
-                        <InputError
-                            class="mt-2"
-                            :message="errors['internal_note.other_note']"
-                        />
-                    </div>
+                    <!-- Taxation number -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.taxation_number"
+                        :error="errors['internal_note.taxation_number']"
+                    >
+                        Taxation number
+                    </UInput>
 
+                    <!-- Authority number -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.authority_number"
+                        :error="errors['internal_note.authority_number']"
+                    >
+                        Authority number
+                    </UInput>
+
+                    <!-- Other Note -->
+                    <UInput
+                        class="col-sm-4"
+                        type="textarea"
+                        style="min-height: 200px;width: 100%"
+                        v-model="form.other_note"
+                        :error="errors['internal_note.other_note']"
+                    >
+                        Other Note
+                    </UInput>
+
+                    <!-- Attachments -->
                     <slot name="attachments"></slot>
                 </div>
             </v-expansion-panel-text>

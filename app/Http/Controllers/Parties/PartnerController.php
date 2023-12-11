@@ -47,6 +47,8 @@ class PartnerController extends Controller
     {
         $data = $request->validated();
         $data['other_information'] = htmlspecialchars($data['other_information']);
+        $data['country_id'] = $request->validated('country.id');
+        $data['city_id'] = $request->validated('city.id');
 
         $partner = Partner::create($data);
         $partner->createNote($request->validated('internal_note'));
@@ -79,8 +81,12 @@ class PartnerController extends Controller
      */
     public function update(UpdateRequest $request, Partner $partner, Attachment $attachment)
     {
+        $data = $request->validated();
+        $data['country_id'] = $request->validated('country.id');
+        $data['city_id'] = $request->validated('city.id');
+
         $partner->types()->sync($request->validated('partner_types_id'));
-        $partner->update($request->validated());
+        $partner->update($data);
         $partner->attachStreets($request->validated('street_names'));
         $partner->updateNote($request->validated(['internal_note']));
 
