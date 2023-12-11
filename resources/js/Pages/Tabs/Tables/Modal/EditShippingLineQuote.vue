@@ -14,6 +14,7 @@ import SelectRates from "@/Components/Table/ShippingLineQuotes/Rates/SelectRates
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
+import UMultipleInput from "@/Components/UComponent/Form/Inputs/UMultipleInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -169,7 +170,6 @@ const prepareForm = () => {
         form.quote_contract_reference = props.item.quote_contract_reference;
         form.routing_party = props.item.routing_party;
         form.origin_country = props.item.origin_country;
-        form.commodity = props.item.commodity;
         form.destination_country = props.item.destination_country;
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.container_size = props.item.container_size;
@@ -178,13 +178,17 @@ const prepareForm = () => {
 
         form.overall_freight_rate = props.item.overall_freight_rate;
 
+        form.load_port = props.item.load_port;
+        form.transshipment_port = props.item.transshipment_port;
+        form.destination_port = props.item.destination_port;
+
         if (props.item.overall_freight_selected_rate){
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
         }
 
-        form.load_port = props.item.load_port;
-        form.transshipment_port = props.item.transshipment_port;
-        form.destination_port = props.item.destination_port;
+        if (props.item.commodity) {
+            form.commodity = props.item.commodity.name;
+        }
 
         if (props.item.sea) {
             form.rate.sea = props.item.sea;
@@ -387,6 +391,7 @@ const recalculateRates = () => {
                         <UInput
                             v-model="form.shipping_company.description"
                             :type="'textarea'"
+                            style="min-height: 200px"
                             :error="form.errors['shipping_company.description']"
                         >
                             Description
@@ -479,86 +484,52 @@ const recalculateRates = () => {
                         </ULazyAutocompleteInput>
 
                         <!-- Destination Country -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Destination Country</label>
-                            <v-autocomplete
-                                class="nifty-autocomplete"
-                                v-model="form.destination_country"
-                                :items="models.countries"
-                                item-title="name"
-                                item-value="name"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                            ></v-autocomplete>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.destination_country"
-                            />
-                        </div>
+                        <UAutocomplete
+                            class="col-sm-6"
+                            :items="models.countries"
+                            v-model="form.destination_country"
+                            :error="form.errors.destination_country"
+                        >
+                            Destination Country
+                        </UAutocomplete>
+
                         <!-- Free Time Port of Loading -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Free Time Port of Loading</label>
-                            <input
-                                v-model="form.free_time_port_of_loading"
-                                type="text"
-                                class="form-control"
-                                placeholder="Free Time Port of Loading"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.free_time_port_of_loading"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.free_time_port_of_loading"
+                            :error="form.errors.free_time_port_of_loading"
+                        >
+                            Free Time Port of Loading
+                        </UInput>
+
                         <!-- Commodity -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Commodity Type</label>
-                            <v-combobox
-                                class="nifty-autocomplete"
-                                v-model="form.commodity"
-                                :items="models.commodities"
-                                item-title="name"
-                                item-value="name"
-                                variant="outlined"
-                                clearable
-                                hide-details
-                                hide-selected
-                                :return-object="false"
-                            ></v-combobox>
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.commodity"
-                            />
-                        </div>
+                        <UCombobox
+                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
+                            :items="models.commodities"
+                            v-model="form.commodity"
+                            :error="form.errors.commodity"
+                        >
+                            Commodity Type
+                        </UCombobox>
+
+
                         <!-- Container Size -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Container Size</label>
-                            <input
-                                v-model="form.container_size"
-                                type="text"
-                                class="form-control"
-                                placeholder="Container Size"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.container_size"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.container_size"
+                            :error="form.errors.container_size"
+                        >
+                            Container Size
+                        </UInput>
+
                         <!-- Container Type -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">Container Type</label>
-                            <input
-                                v-model="form.container_type"
-                                type="text"
-                                class="form-control"
-                                placeholder="Container Type"
-                            >
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.container_type"
-                            />
-                        </div>
+                        <UInput
+                            class="col-sm-6"
+                            v-model="form.container_type"
+                            :error="form.errors.container_type"
+                        >
+                            Container Type
+                        </UInput>
 
                         <!-- Currency -->
                         <UAutocomplete
@@ -575,7 +546,6 @@ const recalculateRates = () => {
 
                         <hr>
                         <h3>Rate types</h3>
-
 
                         <!-- SEA -->
                         <URecalculateInput
@@ -770,28 +740,19 @@ const recalculateRates = () => {
                         </URecalculateInput>
 
                         <!-- Overall Freight Rate -->
-                        <div class="col-sm-6">
-                            <label class="form-input-label">
-                                {{
-                                    form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'
-                                }}
-                            </label>
-
-                            <div class="input-group" style="width: 100%">
-                                <input
-                                    style="width: 30%"
-                                    v-model="form.overall_freight_rate"
-                                    type="number"
-                                    class="form-control"
-                                >
-                                <SelectRates style="width: 50%" v-model="form.overall_freight_selected_rate"/>
-                            </div>
-
-                            <InputError
-                                class="mt-2"
-                                :message="form.errors.overall_freight_rate"
-                            />
-                        </div>
+                        <UMultipleInput
+                            class="col-sm-6"
+                            :label="form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'"
+                            :error="form.errors.overall_freight_rate"
+                        >
+                            <input
+                                style="width: 30%"
+                                v-model="form.overall_freight_rate"
+                                type="number"
+                                class="form-control multi-input-first"
+                            >
+                            <SelectRates class="multi-input-last" style="width: 50%" v-model="form.overall_freight_selected_rate"/>
+                        </UMultipleInput>
                     </div>
                 </v-card-text>
 

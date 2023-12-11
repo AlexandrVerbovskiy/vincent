@@ -1,10 +1,9 @@
 <script setup>
-import {inject, onMounted, ref, watch, watchEffect} from 'vue';
+import {inject, ref, watch} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
-import {Link, useForm, usePage} from "@inertiajs/vue3";
+import {useForm} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
-import useCountries from "@/Components/composables/countries.js";
 import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Pages/Tabs/Tables/Parts/Notes/InternalNotesComponent.vue";
 import StreetInputComponent from "@/Pages/Tabs/Tables/Parts/StreetInputComponent.vue";

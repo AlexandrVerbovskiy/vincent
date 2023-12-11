@@ -1,5 +1,5 @@
 <script setup>
-import {inject, onMounted, ref, watch} from 'vue';
+import {inject, ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -12,7 +12,6 @@ import ETAInputComponent from "@/Pages/Tabs/Tables/Parts/ETAInputComponent.vue";
 import AttachmentQualityPhotos from "@/Pages/Tabs/Tables/Parts/AttachmentQualityPhotos.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 import OtherTermInput from "@/Pages/Tabs/Tables/Parts/Orders/SaleOrder/OtherTermInput.vue";
-import VInfinityAutocomplete from "@/Components/VComponent/Lists/VInfinityAutocomplete.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import DocumentSnippetInput from "@/Pages/Tabs/Tables/Parts/Snippets/DocumentSnippetInput.vue";
 
@@ -558,18 +557,6 @@ watch([
                         >
                             Port Destination
                         </ULazyAutocompleteInput>
-
-<!--                        <UAutocomplete-->
-<!--                            class="col-sm-4"-->
-<!--                            :items="models.ports"-->
-<!--                            :item-title="'port_country_name'"-->
-<!--                            custom-title-upper-case-->
-<!--                            v-model="form.port_destination"-->
-<!--                            :error="form.errors.port_destination"-->
-<!--                            return-object-->
-<!--                        >-->
-<!--                            Port Destination-->
-<!--                        </UAutocomplete>-->
 
                         <!-- Packing -->
                         <UCombobox

@@ -1,6 +1,5 @@
 <script setup>
 import {computed, inject, ref, watch, watchEffect} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -9,7 +8,6 @@ import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
-import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 import ExpansionPanel from "@/Components/UComponent/ExpansionPanels/ExpansionPanel.vue";
 import OperationButton from "@/Components/Buttons/OperationButton.vue";
 

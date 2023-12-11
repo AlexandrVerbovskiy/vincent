@@ -12,6 +12,11 @@
     border-bottom-right-radius: 0px;
 }
 
+.multi-input-last .v-input__control .v-field .v-field__outline__start{
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
 /* create new entity buttons */
 .create-input-btn{
     height: 38px !important;
