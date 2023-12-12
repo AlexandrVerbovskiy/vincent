@@ -2,9 +2,7 @@
 import ProfileDropDown from "@/Pages/Navigation/Header/ProfileDropDown.vue";
 import BrandLink from "@/Components/Nifty/Links/BrandLink.vue";
 import HeaderNavLink from "@/Components/Nifty/Links/HeaderNavLink.vue";
-import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
 import {Link} from '@inertiajs/vue3';
-import AdminNavigationMenu from "@/Pages/Navigation/AdminNavigationMenu.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import NavigationMenu from "@/Pages/Navigation/NavigationMenu.vue";
@@ -85,8 +83,6 @@ defineProps({
             <slot/>
         </div>
     </div>
-
-    <NiftyJsComponent></NiftyJsComponent>
 </template>
 
 <style scoped>

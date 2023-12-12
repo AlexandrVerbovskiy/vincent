@@ -1,15 +1,9 @@
 <script setup>
-import InputError from '@/Components/other/InputError.vue';
-import InputLabel from '@/Components/other/InputLabel.vue';
-import PrimaryButton from '@/Components/other/PrimaryButton.vue';
-import TextInput from '@/Components/other/TextInput.vue';
 import {useForm} from '@inertiajs/vue3';
 import {ref} from 'vue';
-import Checkbox from "@/Components/other/Checkbox.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const passwordInput = ref(null);
-const currentPasswordInput = ref(null);
 
 const form = useForm({
     current_password: '',
@@ -24,11 +18,9 @@ const updatePassword = () => {
         onError: () => {
             if (form.errors.password) {
                 form.reset('password', 'password_confirmation');
-                passwordInput.value.focus();
             }
             if (form.errors.current_password) {
                 form.reset('current_password');
-                currentPasswordInput.value.focus();
             }
         },
     });
@@ -56,7 +48,7 @@ const updatePassword = () => {
 
             <!-- Confirm Password -->
             <UInput
-                label="New Password"
+                label="Confirm Password"
                 v-model="form.password_confirmation"
                 type="password"
                 :error="form.errors.password_confirmation"

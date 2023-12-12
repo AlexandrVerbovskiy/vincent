@@ -3,7 +3,6 @@ import ProfileDropDown from "@/Pages/Navigation/Header/ProfileDropDown.vue";
 import BrandLink from "@/Components/Nifty/Links/BrandLink.vue";
 import HeaderNavLink from "@/Components/Nifty/Links/HeaderNavLink.vue";
 import NavigationMenu from "@/Pages/Navigation/NavigationMenu.vue";
-import NiftyJsComponent from "@/nifty/NiftyJsComponent.vue";
 import {Link} from '@inertiajs/vue3';
 import MainNavigationTab from "@/Pages/Navigation/Main/MainNavigationTab.vue";
 import FleshMessage from "@/Components/Notification/FleshMessage.vue";
@@ -66,7 +65,7 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
             </div>
         </header>
 
-        <nav v-if="$page.props.auth.user_approved" id="mainnav-container" class="mainnav">
+        <nav v-if="$page.props.auth.user_approved" class="mainnav">
             <div class="mainnav__inner">
                 <div class="mainnav__top-content scrollable-content pb-5">
                     <NavigationMenu :title="`PARTIES`">
@@ -144,8 +143,6 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
             <slot/>
         </div>
     </div>
-
-    <NiftyJsComponent></NiftyJsComponent>
 </template>
 
 <style scoped>
