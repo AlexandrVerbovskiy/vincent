@@ -1,6 +1,6 @@
 <script setup>
 import MainLayout from "@/Layouts/MainLayout.vue";
-import PurchaseOrderTable from "@/Pages/Tabs/Tables/PurchaseOrderTable.vue";
+import PurchaseOrderTable from "@/Pages/Tabs/Orders/PurchaseOrder/PurchaseOrderTable.vue";
 </script>
 
 <template>

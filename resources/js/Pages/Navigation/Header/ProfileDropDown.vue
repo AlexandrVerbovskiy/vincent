@@ -1,5 +1,5 @@
 <script setup>
-import LogoutButton from "@/Components/Buttons/LogoutButton.vue";
+import LogoutButton from "@/Components/Table/Buttons/LogoutButton.vue";
 import {Link, usePage} from "@inertiajs/vue3";
 import {onMounted, ref} from "vue";
 

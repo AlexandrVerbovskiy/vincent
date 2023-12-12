@@ -1,7 +1,7 @@
 <script setup>
 import MainLayout from "@/Layouts/MainLayout.vue";
 import {Head} from "@inertiajs/vue3";
-import ProductTable from "@/Pages/Tabs/Tables/ProductTable.vue";
+import ProductTable from "@/Pages/Tabs/Products/Product/ProductTable.vue";
 
 </script>
 

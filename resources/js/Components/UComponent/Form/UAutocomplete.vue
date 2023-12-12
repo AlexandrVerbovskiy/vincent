@@ -1,6 +1,5 @@
 <script setup>
-import InputError from "@/Components/other/InputError.vue";
-import {computed, ref, watch} from "vue";
+import {ref, watch} from "vue";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -43,6 +42,10 @@ const props = defineProps({
     defaultItem:{
         type: [Number,Boolean],
         default: false,
+    },
+    label:{
+        type:String,
+        default: '',
     }
 });
 
@@ -71,7 +74,10 @@ watch(() => props.items, (items) => {
 
 <template>
     <div>
-        <label class="form-input-label">
+        <label
+            v-if="!label"
+            class="form-input-label"
+        >
             <slot></slot>
         </label>
         <v-autocomplete
@@ -81,7 +87,8 @@ watch(() => props.items, (items) => {
             :item-title="itemTitle"
             :item-value="itemValue"
             variant="outlined"
-            hide-details
+            :label="label"
+            :error-messages="error"
             clearable
             :hide-selected="hideSelected"
             :return-object="returnObject"
@@ -91,11 +98,6 @@ watch(() => props.items, (items) => {
                 {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
             </template>
         </v-autocomplete>
-
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
     </div>
 </template>
 

@@ -24,6 +24,14 @@ const props = defineProps({
         type: [String, undefined],
         default: undefined,
     },
+    hideDetails:{
+        type: Boolean,
+        default: false,
+    },
+    label:{
+        type:String,
+        default: '',
+    }
 });
 
 const value = ref(props.modelValue);
@@ -39,16 +47,22 @@ watch(() => props.modelValue, (newValue) => {
 
 <template>
     <div>
-        <label class="form-input-label"> <slot/> </label>
-        <input
+        <label v-if="!label" class="form-input-label"> <slot/> </label>
+
+        <v-text-field
             v-if="type !== 'textarea'"
             v-model="value"
+            :label="label"
             :type="type"
             :step="step"
-            class="form-control"
-            :placeholder="placeholder"
-            :aria-label="placeholder"
-        >
+            :hide-details="hideDetails"
+            clearable
+            variant="outlined"
+            class="nifty-input"
+            :error-messages="error"
+        ></v-text-field>
+
+
         <textarea
             v-else
             class="form-control"
@@ -56,10 +70,6 @@ watch(() => props.modelValue, (newValue) => {
             v-model="value"
         >
         </textarea>
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
     </div>
 </template>
 

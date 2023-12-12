@@ -5,10 +5,10 @@ import TableComponent from "@/Components/Table/TableComponent.vue";
 import CreateNewUserModal from "@/Pages/Admin/Tabs/User/Modal/CreateNewUserModal.vue";
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
-import SendMailsButton from "@/Components/Buttons/SendMailsButton.vue";
+import SendMailsButton from "@/Components/Table/Buttons/SendMailsButton.vue";
 import {ref, provide, watch} from "vue";
 import UpdateUserModal from "@/Pages/Admin/Tabs/User/Modal/UpdateUserModal.vue";
-import OperationUserModal from "@/Pages/Admin/Tabs/User/Part/OperationUserModal.vue";
+import OperationUserModal from "@/Pages/Admin/Tabs/User/Modal/OperationUserModal.vue";
 
 const props = defineProps({
     roles: {

@@ -1,6 +1,6 @@
 <script setup>
 import MainLayout from "@/Layouts/MainLayout.vue";
-import LandTransportQuoteTable from "@/Pages/Tabs/Tables/LandTransportQuoteTable.vue";
+import LandTransportQuoteTable from "@/Pages/Tabs/LogisticQuotes/LandTransportQuote/LandTransportQuoteTable.vue";
 import {provide} from "vue";
 
 const props = defineProps({

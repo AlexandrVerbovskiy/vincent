@@ -595,5 +595,26 @@ span.header.direction-left {
     display: flex;
     justify-content: space-between;
     margin-left: 18px;
-    margin-top: 12px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.error .text-red-600{
+    padding-inline: 16px !important;
+    color: rgb(176,0,32) !important;
+}
+
+.error-border .dp__input{
+    border: 1px solid rgb(176,0,32) !important;
+}
+
+/* inputs nifty */
+.nifty-input .v-input__control .v-field {
+    height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+.nifty-input .v-input__control .v-field .v-field__field .v-field__input:focus {
+    box-shadow: none !important;
 }

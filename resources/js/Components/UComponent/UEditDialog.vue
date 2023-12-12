@@ -1,5 +1,5 @@
 <script setup>
-import OperationButton from "@/Components/Buttons/OperationButton.vue";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import {ref, watch} from "vue";
 
 const emits = defineEmits([

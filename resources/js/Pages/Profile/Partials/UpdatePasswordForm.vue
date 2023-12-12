@@ -6,6 +6,7 @@ import TextInput from '@/Components/other/TextInput.vue';
 import {useForm} from '@inertiajs/vue3';
 import {ref} from 'vue';
 import Checkbox from "@/Components/other/Checkbox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const passwordInput = ref(null);
 const currentPasswordInput = ref(null);
@@ -35,28 +36,31 @@ const updatePassword = () => {
 </script>
 
 <template>
-    <section>
-
-
+    <div>
         <form @submit.prevent="updatePassword" class="mt-6 space-y-6">
-            <div class="mb-3">
-                <input v-model="form.current_password" type="password" class="form-control"
-                       placeholder="Current Password" autofocus="">
-                <InputError :message="form.errors.current_password" class="mt-2"/>
-            </div>
+            <!-- Current Password -->
+            <UInput
+                label="Current Password"
+                v-model="form.current_password"
+                type="password"
+                :error="form.errors.current_password"
+            />
 
-            <div class="mb-3">
-                <input v-model="form.password" type="password" class="form-control" placeholder="New Password"
-                       autofocus="">
-                <InputError :message="form.errors.password" class="mt-2"/>
-            </div>
+            <!-- Current Password -->
+            <UInput
+                label="New Password"
+                v-model="form.password"
+                type="password"
+                :error="form.errors.password"
+            />
 
-
-            <div class="mb-3">
-                <input v-model="form.password_confirmation" type="password" class="form-control"
-                       placeholder="Confirm Password" autofocus="">
-                <InputError :message="form.errors.password_confirmation" class="mt-2"/>
-            </div>
+            <!-- Confirm Password -->
+            <UInput
+                label="New Password"
+                v-model="form.password_confirmation"
+                type="password"
+                :error="form.errors.password_confirmation"
+            />
 
             <div class="mt-5 reset-password-footer">
                 <button class="btn btn-success btn-lg reset-password-save" :class="{ 'opacity-25': form.processing }"
@@ -69,5 +73,5 @@ const updatePassword = () => {
 
             </div>
         </form>
-    </section>
+    </div>
 </template>

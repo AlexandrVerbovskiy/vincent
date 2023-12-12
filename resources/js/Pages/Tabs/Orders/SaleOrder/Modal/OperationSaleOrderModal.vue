@@ -1,0 +1,38 @@
+<script setup>
+import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
+import UpdateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/UpdateSaleOrderModal.vue";
+import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
+import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOrderModal.vue";
+import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
+import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
+
+const props = defineProps({
+    item: {
+        type: Object,
+    }
+})
+</script>
+
+<template>
+    <OperationModal>
+        <OperationItem title="Export">
+            <ExportPdfButton :path="'/sale-orders/export/pdf'" :item-id="item.id"/>
+        </OperationItem>
+
+        <OperationItem title="Clone">
+            <CloneSaleOrderModal :item="item"/>
+        </OperationItem>
+
+        <OperationItem title="Update">
+            <UpdateSaleOrderModal :item="item"/>
+        </OperationItem>
+
+        <OperationItem title="Delete">
+            <DeleteButton :id="item.id"/>
+        </OperationItem>
+    </OperationModal>
+</template>
+
+<style scoped>
+
+</style>

@@ -3,6 +3,7 @@ import InputError from '@/Components/other/InputError.vue';
 import {Head, Link, useForm} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
 import Checkbox from "@/Components/other/Checkbox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 defineProps({
     status: {
@@ -37,10 +38,13 @@ const submit = () => {
                 </div>
 
                 <form @submit.prevent="submit">
-                    <div class="mb-3">
-                        <input v-model="form.email" type="email" class="form-control" placeholder="Email" autofocus="">
-                        <InputError class="mt-2" :message="form.errors.email" />
-                    </div>
+                    <!--  Email -->
+                    <UInput
+                        class="col-sm-12"
+                        v-model="form.email"
+                        :error="form.errors.email"
+                        label="Email"
+                    />
 
                     <div class="d-grid mt-5">
                         <button class="btn btn-warning btn-lg" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">Reset Password</button>

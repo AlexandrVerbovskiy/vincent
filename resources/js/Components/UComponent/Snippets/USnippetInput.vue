@@ -1,7 +1,7 @@
 <script setup>
 import UDialog from "@/Components/UComponent/Dialogs/UDialog.vue";
 import { ref, watch} from "vue";
-import UMultipleInput from "@/Components/UComponent/Form/Inputs/UMultipleInput.vue";
+import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 
 const emits = defineEmits([
     'update:modelValue',

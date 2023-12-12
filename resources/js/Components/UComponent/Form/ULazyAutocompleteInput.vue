@@ -70,11 +70,7 @@ watch(() => props.modelValue, (newValue) => {
             :limit="limit"
             :multiple="multiple"
             :filter-keys="filterKeys"
-        />
-
-        <InputError
-            class="mt-2"
-            :message="error"
+            :error="error"
         />
     </div>
 </template>

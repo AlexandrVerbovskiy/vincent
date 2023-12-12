@@ -3,6 +3,7 @@ import {Head, Link, useForm} from '@inertiajs/vue3';
 import InputError from "@/Components/other/InputError.vue";
 import Checkbox from "@/Components/other/Checkbox.vue";
 import MainLayout from "@/Layouts/MainLayout.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 defineProps({
     status: {
@@ -46,15 +47,21 @@ const submit = () => {
                 </div>
 
                 <form @submit.prevent="submit">
-                    <div class="mb-3">
-                        <input v-model="form.email" type="text" class="form-control" placeholder="Email" autofocus="">
-                        <InputError class="mt-2" :message="form.errors.email"/>
-                    </div>
+                    <!-- Email -->
+                    <UInput
+                        v-model="form.email"
+                        :error="form.errors.email"
+                        label="Email"
+                    />
 
-                    <div class="mb-3">
-                        <input v-model="form.password" type="password" class="form-control" placeholder="Password">
-                        <InputError class="mt-2" :message="form.errors.password"/>
-                    </div>
+                    <!--  Password -->
+                    <UInput
+                        class="col-sm-12"
+                        type="password"
+                        v-model="form.password"
+                        :error="form.errors.password"
+                        label="Password"
+                    />
 
                     <div class="block mt-4">
                         <label class="flex items-center">

@@ -3,7 +3,7 @@ import Vue3EasyDataTable from "vue3-easy-data-table";
 import {inject, onMounted, provide, ref, watch} from "vue";
 import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
 import TableConfig from "@/Components/Table/Parts/TableConfig.vue";
-import ExportTableButton from "@/Components/Buttons/ExportTableButton.vue";
+import ExportTableButton from "@/Components/Table/Buttons/ExportTableButton.vue";
 import useTypes from "@/Components/composables/types.js";
 
 const routes = inject('routes');

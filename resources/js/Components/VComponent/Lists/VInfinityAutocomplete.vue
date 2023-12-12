@@ -38,6 +38,9 @@ const props = defineProps({
     filterKeys: {
         type: Array,
     },
+    error: {
+        type: String
+    }
 })
 
 const fetchData = async (params) => {
@@ -113,7 +116,6 @@ watch(value, () => {
     <v-autocomplete
         class="nifty-autocomplete"
         variant="outlined"
-        hide-details
         clearable
         v-model="value"
         :filter-keys="filterKeys"
@@ -123,6 +125,7 @@ watch(value, () => {
         :multiple="multiple"
         :return-object="returnObject"
 
+        :error-messages="error"
         @input.native="onInputSearch"
     >
         <template v-slot:selection="{ item }">

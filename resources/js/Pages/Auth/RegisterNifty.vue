@@ -19,7 +19,7 @@ defineProps({
 const { props } = usePage();
 
 const form = useForm({
-    role_id: '',
+    role_id: null,
     first_name: '',
     last_name: '',
     email: '',
@@ -66,20 +66,18 @@ onMounted(() => {
                         <!--  First Name -->
                         <UInput
                             class="col-sm-6"
+                            label="First Name"
                             v-model="form.first_name"
                             :error="form.errors.first_name"
-                        >
-                            First Name
-                        </UInput>
+                        />
 
                         <!--  First Name -->
                         <UInput
                             class="col-sm-6"
                             v-model="form.last_name"
                             :error="form.errors.last_name"
-                        >
-                            Last Name
-                        </UInput>
+                            label="Last Name"
+                        />
 
                         <!--  Email -->
                         <UInput
@@ -87,9 +85,8 @@ onMounted(() => {
                             type="email"
                             v-model="form.email"
                             :error="form.errors.email"
-                        >
-                            Email
-                        </UInput>
+                            label="Email"
+                        />
 
                         <!--  Password -->
                         <UInput
@@ -97,19 +94,17 @@ onMounted(() => {
                             type="password"
                             v-model="form.password"
                             :error="form.errors.password"
-                        >
-                            Password
-                        </UInput>
+                            label="Password"
+                        />
 
-                        <!--  Email -->
+                        <!--  Confirm Password -->
                         <UInput
                             class="col-sm-12"
                             type="password"
                             v-model="form.password_confirmation"
                             :error="form.errors.password_confirmation"
-                        >
-                            Confirm Password
-                        </UInput>
+                            label="Confirm Password"
+                        />
 
                         <!--  Choose your role -->
                         <UAutocomplete
@@ -117,9 +112,8 @@ onMounted(() => {
                             item-title="title"
                             item-value="id"
                             v-model="form.role_id"
-                        >
-                            Choose your role
-                        </UAutocomplete>
+                            label="Choose your role"
+                        />
                     </div>
 
                     <div class="d-grid mt-5">

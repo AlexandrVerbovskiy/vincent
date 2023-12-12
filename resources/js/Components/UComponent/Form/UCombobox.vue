@@ -71,9 +71,9 @@ onMounted(()=>{
             :items="items"
             :item-title="itemTitle"
             :item-value="itemValue"
+            :error-messages="error"
             variant="outlined"
             clearable
-            hide-details
             :return-object="returnObject"
             :hide-selected="multiple ? false : true"
             :multiple="multiple"
@@ -82,10 +82,6 @@ onMounted(()=>{
                 {{ item.title.length > 15 ? item.title.trim().slice(0, 15) + '... ' : item.title }}
             </template>
         </v-combobox>
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
     </div>
 </template>
 

@@ -82,6 +82,7 @@ const today = () => {
 
         <vue-date-picker
             v-model="value"
+            :class="{ 'error-border': error }"
             week-numbers="iso"
             :min-date="props.minDate"
             :enable-time-picker="false"
@@ -115,7 +116,7 @@ const today = () => {
         </vue-date-picker>
 
         <InputError
-            class="mt-2"
+            class="mt-2 error"
             :message="error"
         />
     </div>
