@@ -38,7 +38,6 @@ class BillOfLadingInstruction extends Model
             if (array_key_exists('id',$data)){
                 $billOfLadingInstruction = BillOfLadingInstruction::find($data['id']);
                 $billOfLadingInstruction->update($model);
-                $billOfLadingInstruction->contractTerms()->detach();
             }else{
                 $billOfLadingInstruction = BillOfLadingInstruction::create($model);
             }
