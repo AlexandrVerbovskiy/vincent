@@ -259,7 +259,6 @@ class SaleOrder extends Model
             'shipper',
             'consignee',
             'notifyParty',
-            'contractTerms'
         ]);
     }
 
