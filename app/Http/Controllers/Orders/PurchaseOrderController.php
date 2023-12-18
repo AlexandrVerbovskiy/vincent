@@ -236,6 +236,11 @@ class PurchaseOrderController extends Controller
     public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
         $purchaseOrder->etas()->detach();
+        $purchaseOrder->paymentTerms()->detach();
+        $purchaseOrder->contractTerms()->detach();
+        $purchaseOrder->otherTerms()->detach();
+        $purchaseOrder->contractTerms()->detach();
+
         $purchaseOrder->delete();
 
         return redirect()->back()->with('message', __('purchaseOrder.deleted'));

@@ -3,6 +3,7 @@
 namespace App\Models\LogisticQuotes;
 
 use App\Models\ChargeUnit;
+use App\Models\Commodity;
 use App\Models\Currency;
 use App\Models\Port;
 use App\Models\Rates\Bunker;

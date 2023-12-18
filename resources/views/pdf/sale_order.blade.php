@@ -156,6 +156,14 @@
             <div>• {{ $otherTerm['title'] }}</div>
         @endforeach
     @endif
+
+    @if(count($contractTerms))
+        <div style="margin-top: 15px">
+            @foreach($contractTerms as $contractTerm)
+                <div style="margin-top: 7px">• {{ $contractTerm->term }}</div>
+            @endforeach
+        </div>
+    @endif
 </div>
 
 {{--  documents  --}}
@@ -170,7 +178,7 @@
 
 {{--  Sellers BANK DETAILS  --}}
 @if($sellerBank)
-    <div style="margin-top: 10px">
+    <div style="margin-top: 35px">
         <div><b>• Sellers BANK DETAILS 银行资料:</b></div>
 
         <div style="margin-top: 10px;margin-left: 15px"><b>{{ $sellerBank->title }}</b></div>

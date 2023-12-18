@@ -3,7 +3,7 @@
 </script>
 
 <template>
-    <div>
+    <div style="min-width: max-content;">
         <slot></slot>
     </div>
 </template>

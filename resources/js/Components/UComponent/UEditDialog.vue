@@ -12,10 +12,12 @@ const props = defineProps({
         type: Object,
         required: true,
     },
-    width:{
+    width: {
         type: String,
         default: '80',
-    }
+    },
+    disabled: Boolean,
+    buttonTooltip: String,
 })
 
 const dialog = ref(props.dialog);
@@ -41,6 +43,8 @@ watch(() => props.dialog, (newValue) => {
                 :icon="button.icon"
                 :style="button.styles"
                 :class="button.class"
+                :disabled="disabled"
+                :tooltip="buttonTooltip"
             >
                 {{ button.title }}
             </OperationButton>

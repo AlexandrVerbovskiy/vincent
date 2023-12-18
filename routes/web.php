@@ -13,9 +13,11 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
+use App\Http\Controllers\Snippets\ContractTermController;
 use App\Http\Controllers\Snippets\DocumentController;
 use App\Http\Controllers\Snippets\DocumentHeadingController;
 use App\Http\Controllers\Snippets\OtherTermController;
+use App\Http\Controllers\Snippets\PortController;
 use App\Http\Controllers\Snippets\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
@@ -60,9 +62,12 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
     // profile
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::controller(ProfileController::class)->group(function (){
+        Route::get('/profile', 'edit')->name('profile.edit');
+        Route::patch('/profile', 'update')->name('profile.update');
+        Route::delete('/profile', 'destroy')->name('profile.destroy');
+    });
+
 
     // user
     Route::get('/users/approve', [UserController::class, 'approve'])->name('user.approve');
@@ -168,16 +173,43 @@ Route::middleware('auth')->group(function () {
     // document heading
     Route::post('/documents/title', [DocumentHeadingController::class, 'store'])->name('document.title.store');
 
-    // vessel
-    Route::post('/vessels', [VesselController::class, 'store'])->name('vessel.store');
+    //API v1
+    Route::prefix('v1')->group(function () {
+        //DocumentController
+        Route::controller(DocumentController::class)->group(function (){
+            Route::post('/documents','store')->name('v1.document.store');
+            Route::put('/documents/update/{document}','update')->name('v1.document.update');
+            Route::delete('/documents/delete','delete')->name('v1.document.delete');
+        });
 
-    // other_term
-    Route::post('/other-terms', [OtherTermController::class, 'store'])->name('other.term.store');
+        //VesselController
+        Route::controller(VesselController::class)->group(function (){
+            Route::post('/vessels','store')->name('v1.vessel.store');
+            Route::put('/vessels/update/{vesselCodeLiner}','update')->name('v1.vessel.update');
+            Route::delete('/vessels/delete','delete')->name('v1.vessel.delete');
+        });
 
-    // document
-    Route::post('/documents', [DocumentController::class, 'store'])->name('document.store');
+        //OtherTermController
+        Route::controller(OtherTermController::class)->group(function (){
+            Route::post('/other-terms','store')->name('v1.other.term.store');
+            Route::put('/other-terms/update/{otherTerm}','update')->name('v1.other.term.update');
+            Route::delete('/other-terms/delete','delete')->name('v1.other.term.delete');
+        });
 
+        //PortController
+        Route::controller(PortController::class)->group(function (){
+            Route::post('/ports','store')->name('v1.port.store');
+            Route::put('/ports/update/{port}','update')->name('v1.port.update');
+            Route::delete('/ports/delete','delete')->name('v1.port.delete');
+        });
 
+        //ContractTermController
+        Route::controller(ContractTermController::class)->group(function (){
+            Route::post('/contract-terms','store')->name('v1.contract.term.store');
+            Route::put('/contract-terms/update/{contractTerm}','update')->name('v1.contract.term.update');
+            Route::delete('/contract-terms/delete','delete')->name('v1.contract.term.delete');
+        });
+    });
 });
 
 // google auth
@@ -186,7 +218,7 @@ Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCall
 
 
 require __DIR__ . '/auth.php';
-
-Route::get('/test', function () {
-    return Inertia::render('TestComponent');
-});
+//
+//Route::get('/test', function () {
+//    return Inertia::render('TestComponent');
+//});

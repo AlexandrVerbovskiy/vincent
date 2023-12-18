@@ -174,6 +174,7 @@ const prepareForm = () => {
         form.container_type = props.item.container_type;
         form.rate_types = props.item.rate_types;
 
+        form.commodity = props.item.commodity;
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.load_port = props.item.load_port;
@@ -183,11 +184,6 @@ const prepareForm = () => {
         if (props.item.overall_freight_selected_rate){
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
         }
-
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
-        }
-
         if (props.item.sea) {
             form.rate.sea = props.item.sea;
         }

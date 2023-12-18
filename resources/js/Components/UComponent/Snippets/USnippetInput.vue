@@ -1,6 +1,5 @@
 <script setup>
-import UDialog from "@/Components/UComponent/Dialogs/UDialog.vue";
-import { ref, watch} from "vue";
+import {ref, watch} from "vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 
 const emits = defineEmits([
@@ -11,11 +10,6 @@ const emits = defineEmits([
 ]);
 
 const props = defineProps({
-    titleModal: {
-        type: String,
-        required: true,
-        default: 'Title Modal',
-    },
     label: {
         type: String,
         required: true,
@@ -32,13 +26,20 @@ const props = defineProps({
         default: [],
         required: true,
     },
-    itemTitle:{
+    itemTitle: {
         type: String,
-        default:'title',
+        default: 'title',
     },
     multiple: {
         type: Boolean,
         default: false,
+    },
+    item: {
+        type: Object,
+    },
+    filterKeys: {
+        type: Array,
+        default: [],
     }
 })
 
@@ -64,31 +65,19 @@ watch(() => props.modelValue, (newValue) => {
             v-model="value"
             :items="items"
             :item-title="itemTitle"
+            :filter-keys="filterKeys"
             variant="outlined"
             hide-details
             clearable
             return-object
             :multiple="multiple"
         >
-            <template ref="containerRef" v-slot:selection="{ item, index }">
-<!--                <span v-if="index <= 0">1 item selected</span>-->
+            <template v-if="multiple" ref="containerRef" v-slot:selection="{ item, index }">
                 <span v-if="index <= 0">{{ value.length }} item(s) selected</span>
             </template>
         </v-autocomplete>
 
-        <!-- add new-->
-        <UDialog
-            :modal-title="titleModal"
-            @save:button="emits('save:button',true)"
-            @close-dialog="emits('close:dialog',true)"
-            :close-dialog="closeFormDialog"
-            save-button
-            width="70%"
-            button-icon="mdi mdi-plus"
-            button-classes="btn btn-secondary create-input-btn"
-        >
-            <slot></slot>
-        </UDialog>
+        <slot></slot>
     </UMultipleInput>
 </template>
 

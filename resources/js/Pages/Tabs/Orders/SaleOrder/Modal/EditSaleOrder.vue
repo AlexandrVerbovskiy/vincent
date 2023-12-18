@@ -9,11 +9,12 @@ import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import AttachmentQualityPhotos from "@/Components/Table/Parts/AttachmentQualityPhotos.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
-import OtherTermInput from "@/Components/Table/Parts/Orders/SaleOrder/OtherTermInput.vue";
-import DocumentSnippetInput from "@/Components/Table/Parts/Snippets/DocumentSnippetInput.vue";
+import DocumentSnippetInput from "@/Components/Table/Snippets/Document/DocumentSnippetInput.vue";
+import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
+import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
+import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -195,12 +196,16 @@ const prepareForm = () => {
 
         form.other_terms = props.item.other_terms;
 
-        if(props.item.commodity){
+        if (props.item.commodity) {
             form.commodity = props.item.commodity.name;
         }
 
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
+        }
+
+        if (props.item.contract_terms) {
+            form.contract_terms = props.item.contract_terms;
         }
 
         if (props.item.payment_terms) {
@@ -260,7 +265,7 @@ const updatePaymentDeposits = () => {
 
         let regex = /(\d+)/g;
 
-        let resultArrays = inputString.map(inputString => {
+        inputString.map(inputString => {
             const resultArray = [];
             let match;
             while ((match = regex.exec(inputString)) !== null) {
@@ -334,7 +339,7 @@ watch([
 <template>
     <v-dialog
         v-model="dialog"
-        persistent
+        :persistent="true"
         width="80%"
     >
         <template v-slot:activator="{ props }">
@@ -357,7 +362,7 @@ watch([
                         style="font-size: 35px"
                         class="mdi mdi-close"
                         variant="text"
-                        @click="close"
+                        @click.prevent="close"
                     ></v-btn>
                 </div>
 
@@ -533,30 +538,34 @@ watch([
                         </UInput>
 
                         <!-- Port Loading -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.port_loading"
                             :items="models.ports"
                             :error="form.errors.port_loading"
-                        >
-                            Port Loading
-                        </ULazyAutocompleteInput>
+                            label="Port Loading"
+                        />
+
+                        <!--                        <ULazyAutocompleteInput-->
+                        <!--                            class="col-sm-4"-->
+                        <!--                            :item-title="'port_country_name'"-->
+                        <!--                            :filter-keys="['raw.port_country_name','raw.un_code']"-->
+                        <!--                            :api-route-name="'port.get'"-->
+                        <!--                            v-model="form.port_loading"-->
+                        <!--                            :items="models.ports"-->
+                        <!--                            :error="form.errors.port_loading"-->
+                        <!--                        >-->
+                        <!--                            Port Loading-->
+                        <!--                        </ULazyAutocompleteInput>-->
 
                         <!-- Port Destination -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.port_destination"
                             :items="models.ports"
                             :error="form.errors.port_destination"
-                        >
-                            Port Destination
-                        </ULazyAutocompleteInput>
+                            label="Port Destination"
+                        />
 
                         <!-- Packing -->
                         <UCombobox
@@ -778,20 +787,14 @@ watch([
                         </UInput>
 
                         <!-- Contract Terms -->
-                        <UAutocomplete
-                            class="col-sm-12"
+                        <ContractTermSnippetInput
                             :items="models.contract_terms"
-                            :item-title="'term'"
                             v-model="form.contract_terms"
-                            return-object
-                            multiple
                             :error="form.errors.contract_terms"
-                        >
-                            Contract Terms
-                        </UAutocomplete>
+                        />
 
                         <!-- Other Terms -->
-                        <OtherTermInput
+                        <OtherTermSnippetInput
                             :items="models.other_terms"
                             v-model="form.other_terms"
                             :error="form.errors.other_terms"

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Snippets\Document;
+namespace App\Http\Requests\Api\v1\OtherTerm;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,7 +22,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required','string','max:255'],
+            'title' => ['required', 'string', 'unique:other_terms'],
         ];
     }
 }

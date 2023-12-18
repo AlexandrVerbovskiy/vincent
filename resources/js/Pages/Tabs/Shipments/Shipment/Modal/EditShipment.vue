@@ -15,9 +15,9 @@ const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 import debounce from 'lodash.debounce'
-import VesselSnippet from "@/Components/Table/Parts/Snippets/VesselSnippet.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
+import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -181,7 +181,7 @@ const prepareForm = () => {
 
         form.note = props.item.note;
 
-        if(props.item.commodity){
+        if (props.item.commodity) {
             form.commodity = props.item.commodity.name;
         }
 
@@ -196,6 +196,8 @@ const prepareForm = () => {
         if (props.item.container) {
             form.container = props.item.container.name;
         }
+
+        console.log(props.item.shipping_line_quote);
 
         if (props.item.shipping_line_quote) {
             form.shipping_line_quote = props.item.shipping_line_quote;
@@ -288,8 +290,10 @@ let hasModels = debounce((searchCriteria) => {
         persistent
         width="80%"
     >
-        <UFlashMessage v-model="show"
-                       :message="'There is no any matched quotation found. Please add valid quotation to be used'"/>
+        <UFlashMessage
+            v-model="show"
+            :message="'There is no any matched quotation found. Please add valid quotation to be used'"
+        />
 
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -483,11 +487,12 @@ let hasModels = debounce((searchCriteria) => {
                         </UAutocomplete>
 
                         <!-- Vessel -->
-                        <VesselSnippet
+                        <VesselSnippetInput
                             class="col-sm-4"
                             v-model="form.vessel"
                             :items="models.vessel_code_liners"
                             :error="form.errors.vessel"
+                            :multiple="false"
                         />
 
                         <!-- voyage_number -->

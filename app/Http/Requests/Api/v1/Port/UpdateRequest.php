@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Vessel;
+namespace App\Http\Requests\Api\v1\Port;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreRequest extends FormRequest
+class UpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'code' => ['string','nullable'],
-            'name' => ['required','string'],
-            'imo' => ['string','nullable'],
+            'country' => ['required','array'],
+            'name' => ['required','string','max:255','unique:ports'],
+            'un_code' => ['nullable','string','max:255'],
         ];
     }
 }

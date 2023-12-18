@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Snippets;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Snippets\Document\StoreRequest;
+use App\Http\Requests\Api\v1\Document\DeleteRequest;
+use App\Http\Requests\Api\v1\Document\StoreRequest;
+use App\Http\Requests\Api\v1\Document\UpdateRequest;
 use App\Models\Document;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DocumentController extends Controller
 {
@@ -14,8 +16,35 @@ class DocumentController extends Controller
         $document = Document::create($request->validated());
 
         return redirect()->back()->with([
-            'message' => 'Document has been created',
+            'message' => __('document.created'),
             'data' => $document,
         ]);
+    }
+
+    public function update(UpdateRequest $request, Document $document)
+    {
+        $document->update([
+            'name' => $request->validated('name'),
+        ]);
+
+        return redirect()->back()->with([
+            'message' => __('document.updated'),
+            'data' => $document,
+        ]);
+    }
+
+    public function delete(DeleteRequest $request)
+    {
+        DB::transaction(function () use ($request) {
+            $deletedCount = 0;
+
+            foreach ($request->validated('items_id') as $id) {
+                $document = Document::find($id);
+                $document->delete();
+                $deletedCount++;
+            }
+
+            return redirect()->back()->with('message', __('document.deleted', ['count' => $deletedCount]));
+        });
     }
 }

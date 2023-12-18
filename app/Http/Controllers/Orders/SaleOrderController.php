@@ -118,6 +118,12 @@ class SaleOrderController extends Controller
                 }
             }
 
+            if ($request->validated('contract_terms')) {
+                foreach ($request->validated('contract_terms') as $contractTerms) {
+                    $saleOrder->contractTerms()->attach($contractTerms['id']);
+                }
+            }
+
             if ($request->validated('other_terms')) {
                 foreach ($request->validated('other_terms') as $otherTerm) {
                     $saleOrder->otherTerms()->attach($otherTerm['id']);
@@ -215,6 +221,7 @@ class SaleOrderController extends Controller
 
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
+            $saleOrder->contractTerms()->detach();
             $saleOrder->otherTerms()->detach();
             $saleOrder->documents()->detach();
 
@@ -228,6 +235,12 @@ class SaleOrderController extends Controller
             if ($request->filled('payment_terms')) {
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
+                }
+            }
+
+            if ($request->validated('contract_terms')) {
+                foreach ($request->validated('contract_terms') as $contractTerms) {
+                    $saleOrder->contractTerms()->attach($contractTerms['id']);
                 }
             }
 
@@ -257,7 +270,11 @@ class SaleOrderController extends Controller
     public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
         $saleOrder->etas()->detach();
+        $saleOrder->paymentTerms()->detach();
+        $saleOrder->contractTerms()->detach();
+        $saleOrder->otherTerms()->detach();
         $saleOrder->documents()->detach();
+
         Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
 
         $saleOrder->delete();
@@ -361,6 +378,7 @@ class SaleOrderController extends Controller
             'qualityPhotos' => $saleOrder->quality_photos,
             'etas' => $saleOrder->etas,
             'otherTerms' => $saleOrder->otherTerms,
+            'contractTerms' => $saleOrder->contractTerms ?: null,
         ];
 
         $pdf = PDF::loadView('pdf.sale_order', $data);

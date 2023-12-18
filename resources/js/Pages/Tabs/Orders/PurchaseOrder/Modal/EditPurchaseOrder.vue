@@ -10,9 +10,10 @@ import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
-import OtherTermInput from "@/Components/Table/Parts/Orders/SaleOrder/OtherTermInput.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
-import HeadingInput from "@/Components/Table/Parts/Snippets/HeadingInput.vue";
+import HeadingInput from "@/Components/Table/Snippets/HeadingInput.vue";
+import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
+import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -593,20 +594,14 @@ watch([
                         <hr>
 
                         <!-- Contract Terms -->
-                        <UAutocomplete
-                            class="col-sm-12"
+                        <ContractTermSnippetInput
                             :items="models.contract_terms"
-                            :item-title="'term'"
                             v-model="form.contract_terms"
-                            return-object
-                            multiple
                             :error="form.errors.contract_terms"
-                        >
-                            Contract Terms
-                        </UAutocomplete>
+                        />
 
                         <!-- Other Terms -->
-                        <OtherTermInput
+                        <OtherTermSnippetInput
                             :items="models.other_terms"
                             v-model="form.other_terms"
                             :error="form.errors.other_terms"

@@ -4,9 +4,8 @@ use App\Http\Controllers\CityController;
 use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
-use App\Http\Controllers\ImportController;
 use App\Http\Controllers\ModelController;
-use App\Http\Controllers\PortController;
+use App\Http\Controllers\Snippets\PortController;
 use App\Http\Controllers\TransportCompanyController;
 use App\Http\Controllers\TypeController;
 use Illuminate\Http\Request;
@@ -38,4 +37,3 @@ Route::get('/types', [TypeController::class, 'index'])->name('types.get');
 Route::get('/currencies', [CurrencyController::class, 'get'])->name('currency.get');
 Route::get('/commodities', [CommodityController::class, 'get'])->name('commodity.get');
 Route::get('/ports', [PortController::class, 'get'])->name('port.get');
-

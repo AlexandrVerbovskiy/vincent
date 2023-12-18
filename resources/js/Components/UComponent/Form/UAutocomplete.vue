@@ -1,5 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
+import InputError from "@/Components/other/InputError.vue";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -46,7 +47,13 @@ const props = defineProps({
     label:{
         type:String,
         default: '',
-    }
+    },
+
+
+    customTitle : {
+        type: [Object,Boolean],
+        default: false,
+    },
 });
 
 let value = ref(props.modelValue);
@@ -61,7 +68,6 @@ watch(() => props.modelValue, (newValue) => {
 
 // auto-select-first element
 watch(() => props.items, (items) => {
-
     if (props.defaultItem){
         value.value = props.items.find(item => item.id === props.defaultItem)
     }
@@ -70,10 +76,50 @@ watch(() => props.items, (items) => {
         value.value = items[0];
     }
 });
+
+//
+const getItemText = (item) => {
+    return props.customTitle.map(title => {
+        let keys = title.split('.');
+        let value = item;
+
+        for (let key of keys) {
+            if (value[key]){
+                value = value[key];
+            }
+        }
+
+        return value;
+    }).join(', ');
+}
+
 </script>
 
 <template>
-    <div>
+    <div v-if="customTitle">
+        <label class="form-input-label">
+            <slot></slot>
+        </label>
+        <v-autocomplete
+            class="nifty-autocomplete"
+            v-model="value"
+            :items="items"
+            :item-title="getItemText"
+            :item-value="itemValue"
+            variant="outlined"
+            hide-details
+            :hide-selected="hideSelected"
+            :return-object="returnObject"
+            :multiple="multiple"
+        >
+        </v-autocomplete>
+        <InputError
+            class="mt-2"
+            :message="error"
+        />
+    </div>
+
+    <div v-else>
         <label
             v-if="!label"
             class="form-input-label"

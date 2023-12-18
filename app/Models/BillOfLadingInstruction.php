@@ -43,23 +43,12 @@ class BillOfLadingInstruction extends Model
                 $billOfLadingInstruction = BillOfLadingInstruction::create($model);
             }
 
-            if ($request->filled('contract_terms')){
-                foreach ($request->validated('contract_terms') as $contractTerm) {
-                    $billOfLadingInstruction->contractTerms()->attach($contractTerm['id']);
-                }
-            }
-
             $billOfLadingInstruction->save();
 
             return $billOfLadingInstruction;
         }
 
         return null;
-    }
-
-    public function contractTerms()
-    {
-        return $this->belongsToMany(ContractTerm::class, 'bl_instruction_contract_term', 'bl_instruction_id', 'contract_term_id');
     }
 
     public function shipper()

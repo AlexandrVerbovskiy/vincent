@@ -107,6 +107,7 @@ class SaleOrder extends Model
                 'packing',
                 'payment',
                 'paymentTerms',
+                'contractTerms',
                 'otherTerms',
                 'sellerBank',
                 'blInstructions',
@@ -238,6 +239,10 @@ class SaleOrder extends Model
         return $this->belongsToMany(PaymentTerm::class, 'sale_order_payment_term', 'sale_order_id', 'payment_term_id');
     }
 
+    public function contractTerms()
+    {
+        return $this->belongsToMany(ContractTerm::class, 'sale_order_contract_term', 'sale_order_id', 'contract_term_id');
+    }
     public function otherTerms()
     {
         return $this->belongsToMany(OtherTerm::class, 'sale_order_other_term', 'sale_order_id', 'other_term_id');

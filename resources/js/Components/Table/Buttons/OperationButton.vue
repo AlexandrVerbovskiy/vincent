@@ -1,6 +1,6 @@
 <script setup>
 
-const props = defineProps({
+const variables = defineProps({
     icon: {
         type: String,
         default: 'mdi mdi-text-box-edit-outline',
@@ -8,13 +8,44 @@ const props = defineProps({
     class: {
         type: String,
         default:'btn btn-light operation-btn'
-    }
+    },
+    disabled:{
+        type:Boolean,
+        default: false,
+    },
+    tooltip:{
+        type:String,
+        default: 'Some Tooltip',
+    },
 });
 </script>
 
 <template>
+    <v-tooltip
+        v-if="disabled"
+        location="start"
+        :disabled="!disabled"
+    >
+        <template v-slot:activator="{ props }">
+            <div v-bind="props">
+                <button
+                    @click.prevent
+                    :class="variables.class"
+                    :disabled="disabled"
+                >
+                    <slot></slot>
+                    <span :class="`${icon} operation-btn-img`"></span>
+                </button>
+            </div>
+        </template>
+        <span>{{ tooltip }}</span>
+    </v-tooltip>
+
     <button
-        :class="props.class"
+        @click.prevent
+        v-else
+        :class="variables.class"
+        :disabled="disabled"
     >
         <slot></slot>
         <span :class="`${icon} operation-btn-img`"></span>
