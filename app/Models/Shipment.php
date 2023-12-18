@@ -15,7 +15,6 @@ class Shipment extends Model
     protected $table = 'shipments';
 
     protected $hidden = [
-        'shipping_line_quote_id',
         'container_id',
         'commodity_id',
         'type_of_commodity_id',

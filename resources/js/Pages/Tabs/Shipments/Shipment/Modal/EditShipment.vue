@@ -197,8 +197,6 @@ const prepareForm = () => {
             form.container = props.item.container.name;
         }
 
-        console.log(props.item.shipping_line_quote);
-
         if (props.item.shipping_line_quote) {
             form.shipping_line_quote = props.item.shipping_line_quote;
             form.shipping_company = props.item.shipping_line_quote.shipping_company;
