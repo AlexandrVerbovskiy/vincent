@@ -4,15 +4,18 @@ import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditVessel from "@/Components/Table/Snippets/Vessel/EditVessel.vue";
 import EditOtherTerm from "@/Components/Table/Snippets/OtherTerms/EditOtherTerm.vue";
+import {el} from "vuetify/locale";
 
 const emits = defineEmits([
     'update:modelValue'
 ]);
 
 const props = defineProps({
-    modelValue: Object,
+    modelValue: {
+        type: Object,
+        default: [],
+    },
     error: String,
     items: Array,
 })
@@ -26,7 +29,12 @@ const updatedItem = ref({});
 const closeFormDialog = ref(false);
 
 const create = (item) => {
-    modalValue.value.push(item);
+    if (modalValue.value) {
+        modalValue.value.push(item);
+    } else {
+        modalValue.value = [modalValue.value];
+    }
+
     items.value.push(item);
 }
 
@@ -51,13 +59,13 @@ watch(modalValue, (newValue) => {
     if (newValue && modalValue.value.length === 1) {
         // if multiple
         updatedItem.value = modalValue.value[0];
-    }else if(newValue){
+    } else if (newValue) {
         //if single
         updatedItem.value = newValue;
     }
 
     emits('update:modelValue', modalValue.value);
-}, {immediate: true})
+}, {immediate: true, deep: true})
 
 watch(() => props.modelValue, (newValue) => {
     modalValue.value = newValue;

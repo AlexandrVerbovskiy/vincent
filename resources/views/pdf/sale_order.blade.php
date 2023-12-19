@@ -239,21 +239,23 @@
         <div style="margin-top: 10px">
             HS CODE : {{ $blInstructions->hs_code }}
         </div>
-
-        {{--   images     --}}
-        @if($qualityPhotos)
-            <div style="margin-top: 65px;width: 100%;text-align: center;">
-                @foreach($qualityPhotos as $photo)
-                    <img style="margin-top: 25px;width: 300px;height: 300px" src="{{ public_path($photo) }}">
-                @endforeach
-            </div>
-        @endif
     </div>
 
-    {{--  contract terms  --}}
-    <div style="margin-top: 35px">
-        @foreach($blInstructions->contractTerms as $item)
-            <div style="margin-top: 10px">{{ $item->term }}</div>
+    @if($blInstructions->contractTerms)
+        {{--  contract terms  --}}
+        <div style="margin-top: 35px">
+            @foreach($blInstructions->contractTerms as $item)
+                <div style="margin-top: 10px">{{ $item->term }}</div>
+            @endforeach
+        </div>
+    @endif
+@endif
+
+{{--   images     --}}
+@if($qualityPhotos)
+    <div style="margin-top: 65px;width: 100%;text-align: center;">
+        @foreach($qualityPhotos as $photo)
+            <img style="margin-top: 25px;width: 300px;height: 300px" src="{{ public_path($photo) }}">
         @endforeach
     </div>
 @endif

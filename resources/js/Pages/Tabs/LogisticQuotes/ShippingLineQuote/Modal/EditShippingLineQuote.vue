@@ -732,6 +732,7 @@ const recalculateRates = () => {
                                 style="width: 30%"
                                 v-model="form.overall_freight_rate"
                                 type="number"
+                                step="0.01"
                                 class="form-control multi-input-first"
                             >
                             <SelectRates class="multi-input-last" style="width: 50%" v-model="form.overall_freight_selected_rate"/>
