@@ -12,7 +12,10 @@ const emits = defineEmits([
 ]);
 
 const props = defineProps({
-    modelValue: Object,
+    modelValue: {
+        type: Object,
+        default: [],
+    },
     error: String,
     items: Array,
 })
@@ -26,7 +29,13 @@ const updatedItem = ref({});
 const closeFormDialog = ref(false);
 
 const create = (item) => {
-    modalValue.value.push(item);
+    // if multiple snippet
+    if (modalValue.value) {
+        modalValue.value.push(item);
+    } else {
+        modalValue.value = [item];
+    }
+
     items.value.push(item);
 }
 
@@ -57,7 +66,7 @@ watch(modalValue, (newValue) => {
     }
 
     emits('update:modelValue', modalValue.value);
-}, {immediate: true})
+}, {immediate: true, deep: true})
 
 watch(() => props.modelValue, (newValue) => {
     modalValue.value = newValue;

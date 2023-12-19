@@ -6,6 +6,7 @@ import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationS
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditOtherTerm from "@/Components/Table/Snippets/OtherTerms/EditOtherTerm.vue";
 
+
 const emits = defineEmits([
     'update:modelValue'
 ]);
@@ -19,6 +20,7 @@ const props = defineProps({
     items: Array,
 })
 
+
 const modalValue = ref(props.modelValue);
 
 const items = ref(props.items);
@@ -28,10 +30,11 @@ const updatedItem = ref({});
 const closeFormDialog = ref(false);
 
 const create = (item) => {
+    // if multiple snippet
     if (modalValue.value) {
         modalValue.value.push(item);
     } else {
-        modalValue.value = [modalValue.value];
+        modalValue.value = [item];
     }
 
     items.value.push(item);

@@ -11,7 +11,6 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
-import HeadingInput from "@/Components/Table/Snippets/HeadingInput.vue";
 import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";

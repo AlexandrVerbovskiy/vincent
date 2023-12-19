@@ -11,7 +11,10 @@ const emits = defineEmits([
 ]);
 
 const props = defineProps({
-    modelValue: Object,
+    modelValue: {
+        type: Object,
+        default: [],
+    },
     error: String,
     items: Array,
 })
@@ -34,7 +37,13 @@ const updateButton = ref({
 });
 
 const create = (item) => {
-    modalValue.value.push(item);
+    // if multiple snippet
+    if (modalValue.value) {
+        modalValue.value.push(item);
+    } else {
+        modalValue.value = [item];
+    }
+
     items.value.push(item);
 }
 
@@ -57,11 +66,15 @@ const onDelete = (deletedItems) => {
 watch(modalValue, (newValue) => {
     // set updated selected
     if (newValue && modalValue.value.length === 1) {
+        // if multiple
         updatedItem.value = modalValue.value[0];
+    } else if (newValue) {
+        //if single
+        updatedItem.value = newValue;
     }
 
     emits('update:modelValue', modalValue.value);
-}, {immediate: true})
+}, {immediate: true, deep: true})
 
 watch(() => props.modelValue, (newValue) => {
     modalValue.value = newValue;
