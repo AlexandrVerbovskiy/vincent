@@ -15,6 +15,7 @@ import HeadingInput from "@/Components/Table/Snippets/HeadingInput.vue";
 import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
+import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -170,6 +171,8 @@ const prepareForm = () => {
         form.loading_prefix = props.item.loading_prefix;
         form.loading_suffix = props.item.loading_suffix;
 
+        form.port_loading = props.item.port_loading
+
         form.other_terms = props.item.other_terms;
 
         if (props.item.contract_terms) {
@@ -204,10 +207,6 @@ const prepareForm = () => {
 
         if(props.item.type_of_commodity){
             form.type_of_commodity = props.item.type_of_commodity.name;
-        }
-
-        if (props.item.port_loading) {
-            form.port_loading = props.item.port_loading.name;
         }
 
         if (props.item.note) {
@@ -450,16 +449,14 @@ watch([
                         </UAutocomplete>
 
                         <!-- Port Loading -->
-                        <UAutocomplete
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :items="models.ports"
-                            :custom-title="['name','country.name']"
-                            custom-title-upper-case
+                            label="Port Loading"
+
                             v-model="form.port_loading"
                             :error="form.errors.port_loading"
-                        >
-                            Port Loading
-                        </UAutocomplete>
+                            :items="models.ports"
+                        />
 
                         <!-- Incoterm -->
                         <UCombobox

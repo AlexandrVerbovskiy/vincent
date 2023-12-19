@@ -546,18 +546,6 @@ watch([
                             label="Port Loading"
                         />
 
-                        <!--                        <ULazyAutocompleteInput-->
-                        <!--                            class="col-sm-4"-->
-                        <!--                            :item-title="'port_country_name'"-->
-                        <!--                            :filter-keys="['raw.port_country_name','raw.un_code']"-->
-                        <!--                            :api-route-name="'port.get'"-->
-                        <!--                            v-model="form.port_loading"-->
-                        <!--                            :items="models.ports"-->
-                        <!--                            :error="form.errors.port_loading"-->
-                        <!--                        >-->
-                        <!--                            Port Loading-->
-                        <!--                        </ULazyAutocompleteInput>-->
-
                         <!-- Port Destination -->
                         <PortSnippetInput
                             class="col-sm-4"

@@ -18,6 +18,7 @@ import debounce from 'lodash.debounce'
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
+import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -373,45 +374,33 @@ watch([
                         </UInput>
 
                         <!-- Port Loading -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.port_loading"
                             :items="models.ports"
                             :error="form.errors.port_loading"
-                        >
-                            Port Loading
-                        </ULazyAutocompleteInput>
+                            label="Port Loading"
+                        />
 
                         <!-- Port Destination -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.port_destination"
                             :items="models.ports"
                             :error="form.errors.port_destination"
-                        >
-                            Port Destination
-                        </ULazyAutocompleteInput>
+                            label="Port Destination"
+                        />
 
-                        <!-- first_discharge_port -->
-                        <ULazyAutocompleteInput
+                        <!-- First Discharge Port -->
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.first_discharge_port"
                             :items="models.ports"
                             :error="form.errors.first_discharge_port"
-                        >
-                            First Discharge Port
-                        </ULazyAutocompleteInput>
+                            label="First Discharge Port"
+                        />
 
-                        <!-- empty_depot -->
+                        <!-- Empty Depot -->
                         <UCombobox
                             class="col-sm-4"
                             :items="models.depots"
@@ -421,7 +410,7 @@ watch([
                             Empty Depot
                         </UCombobox>
 
-                        <!-- terminal -->
+                        <!-- Terminal -->
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.terminals"

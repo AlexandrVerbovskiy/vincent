@@ -34,7 +34,10 @@ class UpdateRequest extends FormRequest
             'unit_price' => ['numeric','nullable'],
             'currency' => ['required','array'],
             'unit_measure' => ['required','array'],
-            'port_loading' => ['required','string'],
+
+            'port_loading' => ['required','array'],
+            'port_loading.id' => ['numeric'],
+
             'incoterm' => ['required','string'],
             'packing' => ['required','string'],
             'payment' => ['required','string'],

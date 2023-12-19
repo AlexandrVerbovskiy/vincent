@@ -13,6 +13,7 @@ import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
+import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -439,43 +440,31 @@ const recalculateRates = () => {
                         </UAutocomplete>
 
                         <!-- Load Port -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.load_port"
                             :items="models.ports"
                             :error="form.errors.load_port"
-                        >
-                            Load Port
-                        </ULazyAutocompleteInput>
+                            label="Load Port"
+                        />
 
                         <!-- Transshipment Port -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.transshipment_port"
                             :items="models.ports"
                             :error="form.errors.transshipment_port"
-                        >
-                            Transshipment Port
-                        </ULazyAutocompleteInput>
+                            label="Transshipment Port"
+                        />
 
                         <!-- Destination Port -->
-                        <ULazyAutocompleteInput
+                        <PortSnippetInput
                             class="col-sm-4"
-                            :item-title="'port_country_name'"
-                            :filter-keys="['raw.port_country_name','raw.un_code']"
-                            :api-route-name="'port.get'"
                             v-model="form.destination_port"
                             :items="models.ports"
                             :error="form.errors.destination_port"
-                        >
-                            Destination Port
-                        </ULazyAutocompleteInput>
+                            label="Destination Port"
+                        />
 
                         <!-- Destination Country -->
                         <UAutocomplete

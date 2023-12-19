@@ -23,7 +23,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'booking_number' => ['string', 'nullable'],
-            'shipping_line_quote' => ['array','nullable'],
+            'shipping_line_quote' => ['required','array'],
             'shipping_company' => ['required', 'array'],
             'container' => ['required', 'string'],
             'containers_number' => ['numeric', 'nullable'],
@@ -59,7 +59,7 @@ class UpdateRequest extends FormRequest
     public function messages()
     {
         return [
-            'shipping_line_quote.required' => 'The shipping line quote field is required please check the (loading port + destination port + shipping company + container ) with the shipping line quote that exists',
+            'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( Shipping Company + Container + Port Loading + Port Destination ) with the shipping line quote that exists',
             'commodity.required' => 'The cargo commodity field is required.',
         ];
     }
