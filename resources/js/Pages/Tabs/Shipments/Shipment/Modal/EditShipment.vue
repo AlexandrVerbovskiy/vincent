@@ -208,91 +208,39 @@ const updateETA = (value) => {
     form.ETA = value;
 }
 
-const filterRate = (searchCriteria) => {
-    let array = models.value.shipping_line_quotes;
-
-    function filterObjects(obj) {
-        return searchCriteria.every(criteria => {
-            if (criteria.key.includes('.')) {
-                // Если ключ содержит точку, разбиваем его на части
-                const keys = criteria.key.split('.');
-
-                let nestedObj = obj;
-
-                // Проходим по вложенным свойствам объекта
-                for (const keyPart of keys) {
-                    if (nestedObj && nestedObj.hasOwnProperty(keyPart)) {
-                        nestedObj = nestedObj[keyPart];
-                    } else {
-                        return false; // Если вложенного свойства нет, возвращаем false
-                    }
-                }
-
-                return nestedObj === criteria.value;
-            } else {
-                // Если ключ не содержит точку, просто сравниваем свойство объекта
-                return obj[criteria.key] === criteria.value;
-            }
-        });
-    }
-
-    return array.filter(filterObjects);
-}
-
-const show = ref(false);
-
+//watcher for rate matches
 watch([
     () => form.shipping_company,
     () => form.container,
     () => form.port_loading,
     () => form.port_destination,
-], (newValue) => {
+], debounce((newValue) => {
 
-    let searchCriteria = [
-        {key: 'container_type', value: form.container},
-        {key: 'load_port.name', value: form.port_loading},
-        {key: 'destination_port.name', value: form.port_destination},
-        {key: 'shipping_company.name', value: form.shipping_company ? form.shipping_company.name : ''},
-    ];
+    let getMatchesForm = useForm({
+        container_type: form.container,
+        load_port: form.port_loading,
+        destination_port: form.port_destination,
+        shipping_company: form.shipping_company,
+    });
 
     let hasNullValue = newValue.some((value) => value === null);
 
     if (!hasNullValue) {
-        hasModels(searchCriteria)
+        getMatchesForm.post(route('v1.shipping.line.quote.get.matches'), {
+            onSuccess: (response) => {
+                rates.value = response.props.data;
+            }
+        });
     }
-});
-
-const updateRates = debounce((quotes) => {
-    if (quotes.length) {
-        rates.value = quotes;
-    } else {
-        // clear form and show error
-        show.value = true;
-        rates.value = [];
-    }
-}, 3000)
-
-let hasModels = debounce((searchCriteria) => {
-    if (Object.keys(models.value).length > 0) {
-        updateRates(filterRate(searchCriteria))
-    } else {
-        hasModels(searchCriteria);
-    }
-}, 1500);
-
+},2500));
 </script>
 
 <template>
     <v-dialog
         v-model="dialog"
-        persistent
+        :persistent="true"
         width="80%"
     >
-        <UFlashMessage
-            v-model="show"
-            :message="'There is no any matched quotation found. Please add valid quotation to be used'"
-        />
-
         <template v-slot:activator="{ props }">
             <OperationButton
                 @click="open"
@@ -555,6 +503,7 @@ let hasModels = debounce((searchCriteria) => {
                             :items="rates"
                             :custom-title="['shipping_company.name','load_port.name','destination_port.name','overall_freight_rate']"
                             return-object
+                            clearable
                             :error="form.errors.shipping_line_quote"
                         >
                             Rate

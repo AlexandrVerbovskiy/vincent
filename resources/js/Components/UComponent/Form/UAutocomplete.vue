@@ -48,7 +48,10 @@ const props = defineProps({
         type:String,
         default: '',
     },
-
+    clearable:{
+        type: Boolean,
+        required:false,
+    },
 
     customTitle : {
         type: [Object,Boolean],
@@ -111,6 +114,7 @@ const getItemText = (item) => {
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
+            :clearable="clearable"
         >
         </v-autocomplete>
         <InputError

@@ -8,6 +8,7 @@ use App\Actions\LogisticQuotes\ShippingLineQuotes\CalculateOverallFreightRateAct
 use App\Exports\Excel\ShippingLineQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\DeleteRequest;
+use App\Http\Requests\LogisticQuotes\ShippingLineQuote\FindMatchesRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\ImportRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
@@ -57,6 +58,37 @@ class ShippingLineQuoteController extends Controller
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
         return response()->json($parties);
+    }
+
+    function getMatches(FindMatchesRequest $request)
+    {
+        $containerType = $request->validated('container_type');
+        $loadPortName = $request->validated('load_port.name');
+        $destinationPortName = $request->validated('destination_port.name');
+        $shippingCompanyName = $request->validated('shipping_company.name');
+
+        $shippingLineQuotes = ShippingLineQuote::where('container_type', $containerType)
+            ->whereHas('loadPort', function ($query) use ($loadPortName) {
+                $query->where('name', $loadPortName);
+            })
+            ->whereHas('destinationPort', function ($query) use ($destinationPortName) {
+                $query->where('name', $destinationPortName);
+            })
+            ->whereHas('shippingCompany', function ($query) use ($shippingCompanyName) {
+                $query->where('name', $shippingCompanyName);
+            })
+            ->get();
+
+        if (count($shippingLineQuotes)){
+            $message = __('shippingLineQuote.matches.found',['count' => count($shippingLineQuotes)]);
+        }else{
+            $message = __('shippingLineQuote.matches.not.found');
+        }
+
+        return redirect()->back()->with([
+            'message' => $message,
+            'data' => $shippingLineQuotes,
+        ]);
     }
 
     /**
@@ -117,7 +149,7 @@ class ShippingLineQuoteController extends Controller
             ]);
         });
 
-        return redirect()->back()->with('message', __('shippingLine.created'));
+        return redirect()->back()->with('message', __('shippingLineQuote.created'));
     }
 
     /**
@@ -187,7 +219,7 @@ class ShippingLineQuoteController extends Controller
             ]);
         });
 
-        return redirect()->back()->with('message', __('shippingLine.updated'));
+        return redirect()->back()->with('message', __('shippingLineQuote.updated'));
     }
 
     /**
@@ -197,7 +229,7 @@ class ShippingLineQuoteController extends Controller
     {
         $shippingLine->delete();
 
-        return redirect()->back()->with('message', __('shippingLine.deleted'));
+        return redirect()->back()->with('message', __('shippingLineQuote.deleted'));
     }
 
     public function exportToExcel(Request $request)
@@ -233,6 +265,6 @@ class ShippingLineQuoteController extends Controller
             $shippingLineQuote = ShippingLineQuote::create($mergedArray);
         };
 
-        return redirect()->back()->with('message', __('landTransportQuote.imported'));
+        return redirect()->back()->with('message', __('shippingLineQuote.imported'));
     }
 }

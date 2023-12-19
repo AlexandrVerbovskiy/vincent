@@ -5,7 +5,7 @@ use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ModelController;
-use App\Http\Controllers\Snippets\PortController;
+use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\TransportCompanyController;
 use App\Http\Controllers\TypeController;
 use Illuminate\Http\Request;

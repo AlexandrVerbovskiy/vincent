@@ -13,12 +13,12 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
-use App\Http\Controllers\Snippets\ContractTermController;
-use App\Http\Controllers\Snippets\DocumentController;
-use App\Http\Controllers\Snippets\DocumentHeadingController;
-use App\Http\Controllers\Snippets\OtherTermController;
-use App\Http\Controllers\Snippets\PortController;
-use App\Http\Controllers\Snippets\VesselController;
+use App\Http\Controllers\API\ContractTermController;
+use App\Http\Controllers\API\DocumentController;
+use App\Http\Controllers\API\DocumentHeadingController;
+use App\Http\Controllers\API\OtherTermController;
+use App\Http\Controllers\API\PortController;
+use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Application;
@@ -175,6 +175,10 @@ Route::middleware('auth')->group(function () {
 
     //API v1
     Route::prefix('v1')->group(function () {
+        //ShippingLineQuoteController
+        Route::controller(ShippingLineQuoteController::class)->group(function (){
+            Route::post('/shipping-line-quotes/get-matches','getMatches')->name('v1.shipping.line.quote.get.matches');
+        });
         //DocumentController
         Route::controller(DocumentController::class)->group(function (){
             Route::post('/documents','store')->name('v1.document.store');

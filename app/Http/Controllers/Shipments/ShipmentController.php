@@ -120,7 +120,6 @@ class ShipmentController extends Controller
      */
     public function update(UpdateRequest $request, Shipment $shipment)
     {
-
         DB::transaction(function () use ($request,$shipment) {
             $shipingLineQuote =  $request->validated('shipping_line_quote.id');
 

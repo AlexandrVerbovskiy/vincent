@@ -12,7 +12,7 @@ const props = defineProps({
         type: [Object, null],
     },
     defaultCurrency: {
-        type: [Object,null],
+        type: [Object, null],
     },
     currencies: {
         type: [Object, undefined],
@@ -58,17 +58,17 @@ const recalculateInput = () => {
 watch(() => props.defaultCurrency, () => {
     defaultCurrency.value = props.defaultCurrency;
     currency.value = props.defaultCurrency;
-},{immediate:true});
+}, {immediate: true});
 
 watch([value, defaultCurrency, currency, chargeUnit], () => {
     recalculateInput();
 });
 
 onMounted(() => {
-    if (props.modelValue){
+    if (props.modelValue) {
         value.value = props.modelValue.value;
 
-        if (props.modelValue.charge_unit){
+        if (props.modelValue.charge_unit) {
             chargeUnit.value = props.modelValue.charge_unit.name;
         }
     }
@@ -77,6 +77,7 @@ onMounted(() => {
         currency.value = defaultCurrency.value;
     }
 })
+
 </script>
 
 <template>
