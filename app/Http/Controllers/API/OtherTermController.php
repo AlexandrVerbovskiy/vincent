@@ -23,11 +23,7 @@ class OtherTermController extends Controller
 
     public function update(UpdateRequest $request, OtherTerm $otherTerm)
     {
-        $otherTerm->update([
-            'code' => $request->validated('code'),
-            'name' => $request->validated('name'),
-            'imo' => $request->validated('imo'),
-        ]);
+        $otherTerm->update($request->validated());
 
         return redirect()->back()->with([
             'message' => __('otherTerm.updated'),

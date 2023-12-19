@@ -5,7 +5,6 @@ import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue"
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditOtherTerm from "@/Components/Table/Snippets/OtherTerms/EditOtherTerm.vue";
-import {el} from "vuetify/locale";
 
 const emits = defineEmits([
     'update:modelValue'
