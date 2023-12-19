@@ -14,6 +14,7 @@ import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.
 import HeadingInput from "@/Components/Table/Snippets/HeadingInput.vue";
 import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
+import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -302,7 +303,7 @@ watch([
                     <div class="d-inline-flex row g-3 mb-4 w-100">
 
                         <!-- Heading -->
-                        <HeadingInput
+                        <DocumentHeadingSnippetInput
                             class="col-sm-6"
                             :error="form.errors.heading"
                             :items="models.document_titles"

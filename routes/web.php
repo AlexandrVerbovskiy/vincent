@@ -170,8 +170,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/delete/file/{attachment}', [FileController::class, 'delete'])->name('file.delete');
 
     //  # Snippets #
-    // document heading
-    Route::post('/documents/title', [DocumentHeadingController::class, 'store'])->name('document.title.store');
 
     //API v1
     Route::prefix('v1')->group(function () {
@@ -212,6 +210,13 @@ Route::middleware('auth')->group(function () {
             Route::post('/contract-terms','store')->name('v1.contract.term.store');
             Route::put('/contract-terms/update/{contractTerm}','update')->name('v1.contract.term.update');
             Route::delete('/contract-terms/delete','delete')->name('v1.contract.term.delete');
+        });
+
+        //DocumentHeadingController
+        Route::controller(DocumentHeadingController::class)->group(function (){
+            Route::post('/document-headings','store')->name('v1.document.heading.store');
+            Route::put('/document-headings/update/{documentTitle}','update')->name('v1.document.heading.update');
+            Route::delete('/document-headings/delete','delete')->name('v1.document.heading.delete');
         });
     });
 });

@@ -1,10 +1,8 @@
 <?php
 
-namespace App\Http\Requests\DocumentHeading;
+namespace App\Http\Requests\Api\v1\DocumentHeading;
 
-use App\Models\DocumentTitle;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
 {

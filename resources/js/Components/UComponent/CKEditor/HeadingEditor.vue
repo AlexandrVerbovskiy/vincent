@@ -17,9 +17,9 @@ const editor = ClassicEditor;
 
 const value = ref('');
 
-// watch(() => props.modelValue, (newValue) => {
-//     value.value = newValue;
-// });
+watch(() => props.modelValue, (newValue) => {
+    value.value = newValue;
+},{immediate:true});
 
 watch(value, () => {
     emits('update:modelValue',value.value)

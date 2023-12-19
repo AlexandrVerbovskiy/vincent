@@ -64,15 +64,13 @@ class PortController extends Controller
     public function delete(DeleteRequest $request)
     {
         DB::transaction(function () use ($request) {
-            $deletedCount = 0;
 
             foreach ($request->validated('items_id') as $id) {
                 $port = Port::find($id);
                 $port->delete();
-                $deletedCount++;
             }
 
-            return redirect()->back()->with('message', __('port.deleted', ['count' => $deletedCount]));
+            return redirect()->back()->with('message', __('port.deleted'));
         });
     }
 }
