@@ -343,6 +343,7 @@ const recalculateRates = () => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
+                        <h3>Shipping Company</h3>
                         <!-- Shipping Line Code -->
                         <UInput
                             class="col-sm-6"
