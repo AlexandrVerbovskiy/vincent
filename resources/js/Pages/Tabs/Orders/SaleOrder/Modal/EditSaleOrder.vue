@@ -273,6 +273,7 @@ const updatePaymentDeposits = () => {
             }
             deposits.value = resultArray;
         });
+        console.log(deposits.value);
     }
 }
 
@@ -646,7 +647,7 @@ watch([
                                 </div>
                                 <div style="margin-left: 5px">
                                     {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                    {{ depositRounded(form.contract_value / deposit) }}
+                                    {{ depositRounded( (deposit / 100) * form.contract_value) }}
                                     {{
                                         form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
                                     }}
