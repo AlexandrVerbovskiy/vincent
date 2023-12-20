@@ -70,7 +70,6 @@ class SaleOrderController extends Controller
         DB::transaction(function () use ($request, $attachment) {
             $loadingPrefix = $request->validated('loading_prefix');
             $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
-
             $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $saleOrder = SaleOrder::create([
@@ -176,14 +175,7 @@ class SaleOrderController extends Controller
             $sellerBank->save();
 
             $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
-
-            $note = null;
-
-            if ($request->has('note.id')) {
-                $note = Note::find($request->validated('note.id'));
-                $note->update(['other_note' => $request->validated('note.other_note')]);
-                $note->save();
-            }
+            $note = $saleOrder->createOrUpdateNote($request);
 
             $saleOrder->update([
                 'title' => $request->validated('title'),
@@ -215,7 +207,7 @@ class SaleOrderController extends Controller
                     'title' => $loadingPrefix])->title : null,
                 'seller_bank_id' => $sellerBank->id,
                 'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
-                'note_id' => $note ? $note->id : null,
+                'note_id' => $note?->id,
                 'additional_conditions' => $request->validated('additional_conditions'),
             ]);
 

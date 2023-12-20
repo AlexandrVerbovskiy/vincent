@@ -56,13 +56,6 @@ watch(searchField, (newValue) => {
                                     <span v-if="index <= 4">{{ item.title }},</span>
                                     <span v-else-if="index === 5"> ... </span>
                                 </template>
-
-<!--                                <template v-slot:item="{ props, item }">-->
-<!--                                    <v-list-item-->
-<!--                                        v-bind="props"-->
-<!--                                        :title="item?.raw?.name"-->
-<!--                                    ></v-list-item>-->
-<!--                                </template>-->
                             </v-autocomplete>
                         </div>
                     </div>

@@ -5,8 +5,7 @@ import CreatePurchaseOrderModal from "@/Pages/Tabs/Orders/PurchaseOrder/Modal/Cr
 import OperationPurchaseOrderModal from "@/Pages/Tabs/Orders/PurchaseOrder/Modal/OperationPurchaseOrderModal.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
-import {provide, ref, watch} from "vue";
-import LandTransportQuoteNoteModal from "@/Components/Table/Parts/Notes/LandTransportQuoteNoteModal.vue";
+import {provide, ref} from "vue";
 
 const headers = [
     {text: "-/-", value: "operation",props:{ disabled: true }},
@@ -29,7 +28,6 @@ const headers = [
     {text: "Packing", value: "packing.name", sortable: true, sortBy: 'packings.name', width: 150},
     {text: "Payment", value: "payment.name",sortable: true, sortBy: 'payments.name', width: 150},
     {text: "ETA", value: "etas", width: 200},
-    {text: "Note", value: "note"},
 ];
 
 const searchItems = [
@@ -69,7 +67,6 @@ const routes = {
 
 const customTableSlots = [
     'item-operation',
-    'item-note',
 
     'item-buyer',
     'item-seller',
@@ -93,13 +90,6 @@ provide('routes',routes);
     >
         <template #header-table>
             <CreatePurchaseOrderModal />
-        </template>
-
-        <template #item-note="props">
-            <LandTransportQuoteNoteModal
-                v-if="props.item.note"
-                :note="props.item.note"
-            />
         </template>
 
         <template #item-buyer="props">

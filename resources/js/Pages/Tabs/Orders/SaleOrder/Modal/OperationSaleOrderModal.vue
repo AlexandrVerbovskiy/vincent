@@ -5,6 +5,7 @@ import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
 import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOrderModal.vue";
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
+import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
 
 const props = defineProps({
     item: {
@@ -15,6 +16,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem v-if="item.note">
+            <InfoModal :text="item.note.other_note">Note</InfoModal>
+        </OperationItem>
+
         <OperationItem title="Export">
             <ExportPdfButton :path="'/sale-orders/export/pdf'" :item-id="item.id"/>
         </OperationItem>

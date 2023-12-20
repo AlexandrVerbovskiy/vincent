@@ -154,19 +154,9 @@ class PurchaseOrderController extends Controller
     public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $purchaseOrder, $attachment) {
-            $noteID = null;
+            $note = $purchaseOrder->createOrUpdateNote($request);
             $loadingPrefix = $request->validated('loading_prefix');
             $loadingSuffix = $request->validated('loading_suffix');
-
-            if ($request->validated('note.id')) {
-                $note = Note::find($request->validated('note.id'));
-                $note->update(['other_note' => $request->validated('note.other_note')]);
-                $note->save();
-                $noteID = $note->id;
-            } else if ($request->validated('note.other_note')) {
-                $noteID = Note::create(['other_note' => $request->validated('note.other_note')])->id;
-            }
-
 
             $purchaseOrder->update([
                 'po_number' => $request->validated('po_number'),
@@ -191,7 +181,7 @@ class PurchaseOrderController extends Controller
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
                 'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
                 'latest_date_shipment' => $request->validated('latest_date_shipment'),
-                'note_id' => $noteID,
+                'note_id' => $note?->id,
                 'additional_conditions' => $request->validated('additional_conditions'),
                 'document_heading_id' => $request->validated('heading.id') ?: null,
             ]);

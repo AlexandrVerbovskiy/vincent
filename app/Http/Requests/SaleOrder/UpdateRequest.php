@@ -64,8 +64,11 @@ class UpdateRequest extends FormRequest
             'bl_instructions.consignee' => ['array', 'nullable'],
             'bl_instructions.notify_party' => ['array', 'nullable'],
             'bl_instructions.description' => ['string', 'nullable'],
+
             'note' => ['array', 'nullable'],
             'note.id' => ['numeric', 'nullable'],
+            'note.other_note' => ['string', 'nullable'],
+
             'additional_conditions' => ['boolean'],
             'documents' => ['array', 'nullable'],
             'attachments' => ['array', 'nullable'],

@@ -6,6 +6,7 @@ import ClonePurchaseOrderModal from "@/Pages/Tabs/Orders/PurchaseOrder/Modal/Clo
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import AttachmentsModal from "@/Components/Table/Parts/AttachmentsModal.vue";
+import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
 
 const props = defineProps({
     item: {
@@ -17,6 +18,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem v-if="item.note">
+            <InfoModal :text="item.note.other_note">Note</InfoModal>
+        </OperationItem>
+
         <OperationItem title="Attachments" v-if="item.attachments.length > 0">
             <AttachmentsModal :attachments="item.attachments"/>
         </OperationItem>

@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App\Models\Parties\Party;
+use App\Traits\NoteTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PurchaseOrder extends Model
 {
-    use HasFactory;
+    use HasFactory, NoteTrait;
 
     protected $table = 'purchase_orders';
 

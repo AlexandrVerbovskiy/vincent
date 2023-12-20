@@ -5,8 +5,6 @@ import OperationLandTransportQuoteModal from "@/Pages/Tabs/LogisticQuotes/LandTr
 import AddNewLandTransportQuotes
     from "@/Pages/Tabs/LogisticQuotes/LandTransportQuote/Modal/AddNewLandTransportQuotes.vue";
 import {provide} from "vue";
-import LandTransportQuoteNoteModal from "@/Components/Table/Parts/Notes/LandTransportQuoteNoteModal.vue";
-import AttachmentsModal from "@/Components/Table/Parts/AttachmentsModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation",props:{ disabled: true }},
@@ -27,8 +25,6 @@ const headers = [
     {text: "Booking Fee", value: "booking_fee",sortable: true},
     {text: "Container Chain Fee", value: "container_chain_fee",sortable: true},
     {text: "Other Fee", value: "other_fee",sortable: true},
-    {text: "Note", value: "note",width: 75},
-    {text: "Supporting Document", value: "attachments",width: 75},
 ];
 
 const searchItems = [
@@ -62,8 +58,6 @@ const routes = {
 
 const customTableSlots = [
     'item-operation',
-    'item-note',
-    'item-attachments',
 
     // headers
     'header-item.total_rate_before_au_gst',
@@ -93,17 +87,6 @@ provide('routes',routes)
 
         <template #header-total_rate_after_au_gst="header">
             <div>Total Rate<div style="font-size: 9px">( After AU gst )</div></div>
-        </template>
-
-        <template #item-note="props">
-            <LandTransportQuoteNoteModal
-                v-if="props.item.note"
-                :note="props.item.note"
-            />
-        </template>
-
-        <template #item-attachments="props">
-            <AttachmentsModal v-if="props.item.attachments.length > 0" :attachments="props.item.attachments"></AttachmentsModal>
         </template>
 
         <template #item-operation="props">

@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App\Models\Parties\Party;
+use App\Traits\NoteTrait;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class SaleOrder extends Model
 {
-    use HasFactory;
+    use HasFactory, NoteTrait;
 
     protected $table = 'sale_orders';
 
@@ -123,20 +124,20 @@ class SaleOrder extends Model
                     $relations = explode('.', $column);
 
                     //  if model has not relation has not
-                    if (count($relations) <= 2){
+                    if (count($relations) <= 2) {
                         $relation = $relations[0];
                         $field = $relations[1];
 
                         $query->orWhereHas($relation, function ($query) use ($field, $value) {
                             $query->where($field, 'LIKE', "%$value%");
                         });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
+                    } else {
+                        for ($i = 0; $i < count($relations) - 2; $i++) {
                             $currentRelation = $relations[$i];
                             $nextRelation = $relations[$i + 1];
                             $field = $relations[count($relations) - 1];
 
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
                                 $query->whereHas($nextRelation, function ($query) use ($field, $value) {
                                     $query->where($field, 'LIKE', "%$value%");
                                 });
@@ -166,7 +167,7 @@ class SaleOrder extends Model
 
     public function saleOrder()
     {
-        return $this->belongsTo(SaleOrder::class,'id','id');
+        return $this->belongsTo(SaleOrder::class, 'id', 'id');
     }
 
     public function buyer()
@@ -243,6 +244,7 @@ class SaleOrder extends Model
     {
         return $this->belongsToMany(ContractTerm::class, 'sale_order_contract_term', 'sale_order_id', 'contract_term_id');
     }
+
     public function otherTerms()
     {
         return $this->belongsToMany(OtherTerm::class, 'sale_order_other_term', 'sale_order_id', 'other_term_id');

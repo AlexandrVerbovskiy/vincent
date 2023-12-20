@@ -6,7 +6,6 @@ import OperationSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/Operati
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import {ref,provide} from "vue";
-import LandTransportQuoteNoteModal from "@/Components/Table/Parts/Notes/LandTransportQuoteNoteModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation",props:{ disabled: true }},
@@ -33,7 +32,6 @@ const headers = [
     {text: "Shipment Schedule", value: "shipment_schedule", sortable: true,width: 100},
     {text: "Loading Requirement", value: "loading_requirement", sortable: true,width: 150},
     {text: "Seller Bank", value: "seller_bank.bank_name", sortable: true,width: 150},
-    {text: "Note", value: "note"},
 ];
 
 const searchItems = [
@@ -75,7 +73,6 @@ const routes = {
 
 const customTableSlots = [
     'item-operation',
-    'item-note',
 
     'item-buyer',
     'item-seller',
@@ -99,13 +96,6 @@ provide('routes',routes);
     >
         <template #header-table>
             <CreateSaleOrderModal/>
-        </template>
-
-        <template #item-note="props">
-            <LandTransportQuoteNoteModal
-                v-if="props.item.note"
-                :note="props.item.note"
-            />
         </template>
 
         <template #item-buyer="props" >
