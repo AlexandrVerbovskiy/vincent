@@ -25,6 +25,6 @@ class VerifiedUser
         $token = $user->token_approve;
         $link = config('app.url') . "users/approve?token=$token";
 
-        SendMailJob::dispatch(new UserRegisterConfirmation($user, $link));
+        SendMailJob::dispatch(new UserRegisterConfirmation($user, $link),$user->email);
     }
 }

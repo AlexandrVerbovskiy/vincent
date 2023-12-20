@@ -175,6 +175,7 @@ class SaleOrderController extends Controller
             $sellerBank->save();
 
             $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
+
             $note = $saleOrder->createOrUpdateNote($request);
 
             $saleOrder->update([
