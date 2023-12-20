@@ -149,7 +149,7 @@ class LandTransportQuoteController extends Controller
             $mergedArray = [];
             $mergedArray['rate_start_date'] = $rateStartDate;
             $mergedArray['rate_end_date'] = $rateStartEnd;
-            $mergedArray['transport_company_id'] = TransportCompany::firstOrCreate(['name' => $item['Transport Company']])->id;
+            $mergedArray['transport_company_id'] = TransportCompany::firstOrCreate(['name' => $request->validated('headers.transport_company')])->id;
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
                 if (array_key_exists($currentHeader, $item)) {

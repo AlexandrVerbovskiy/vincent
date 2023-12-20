@@ -34,6 +34,22 @@ class EmsScc extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('ems_scc', $array) &&
+            !empty($array['ems_scc']) &&
+            !is_string($array['ems_scc'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['ems_scc'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

@@ -34,6 +34,22 @@ class DestinationDocFee extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('destination_doc_fee', $array) &&
+            !empty($array['destination_doc_fee']) &&
+            !is_string($array['destination_doc_fee'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['destination_doc_fee'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

@@ -34,12 +34,11 @@ const form = useForm({
         quote_contract_reference: null,
         routing_party: null,
         origin_country: null,
-        load_port_code: null,
-        load_port_name: null,
-        transshipment_port_code: null,
-        transshipment_port_name: null,
-        destination_port_code: null,
-        destination_port_name: null,
+
+        load_port: null,
+        transshipment_port: null,
+        discharge_port: null,
+
         destination_country: null,
         free_time_port_of_loading: null,
         commodity: null,
@@ -112,9 +111,9 @@ const updateHeaders = (array, objectToRemove) => {
 
 const openForm = () => {
     getModels([
-            'ShippingCompany',
-            'Currency'
-        ]);
+        'ShippingCompany',
+        'Currency'
+    ]);
 }
 </script>
 
@@ -196,50 +195,26 @@ const openForm = () => {
 
                         <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.load_port_code"
+                            v-model="form.headers.load_port"
                             :items="currentHeaders"
                         >
-                            Load Port Code
+                            Load Port
                         </UAutocomplete>
 
                         <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.load_port_name"
+                            v-model="form.headers.transshipment_port"
                             :items="currentHeaders"
                         >
-                            Load Port Name
+                            Transshipment Port
                         </UAutocomplete>
 
                         <UAutocomplete
                             class="col-sm-12"
-                            v-model="form.headers.transshipment_port_code"
+                            v-model="form.headers.discharge_port"
                             :items="currentHeaders"
                         >
-                            Transshipment Port Code
-                        </UAutocomplete>
-
-                        <UAutocomplete
-                            class="col-sm-12"
-                            v-model="form.headers.transshipment_port_name"
-                            :items="currentHeaders"
-                        >
-                            Transshipment Port Name
-                        </UAutocomplete>
-
-                        <UAutocomplete
-                            class="col-sm-12"
-                            v-model="form.headers.destination_port_code"
-                            :items="currentHeaders"
-                        >
-                            Destination Port Code
-                        </UAutocomplete>
-
-                        <UAutocomplete
-                            class="col-sm-12"
-                            v-model="form.headers.destination_port_name"
-                            :items="currentHeaders"
-                        >
-                            Destination Port Name
+                            Discharge Port
                         </UAutocomplete>
 
                         <UAutocomplete

@@ -34,6 +34,22 @@ class CustomsDocFeeDestination extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('customs_doc_fee_destination', $array) &&
+            !empty($array['customs_doc_fee_destination']) &&
+            !is_string($array['customs_doc_fee_destination'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['customs_doc_fee_destination'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

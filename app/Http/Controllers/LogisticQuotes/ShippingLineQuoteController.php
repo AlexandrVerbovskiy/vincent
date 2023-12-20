@@ -243,7 +243,8 @@ class ShippingLineQuoteController extends Controller
     {
         $offset = $request->validated('header_offset');
         $file = $request->file('file')[0]->getRealPath();
-        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
+
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency.code'))->first();
 
         $data = PrepareSheetToImportAction::run($file, $offset);
 
@@ -262,7 +263,51 @@ class ShippingLineQuoteController extends Controller
 
             $mergedArray = CalculateOverallFreightRateAction::run($mergedArray);
 
-            $shippingLineQuote = ShippingLineQuote::create($mergedArray);
+            DB::transaction(function () use ($mergedArray,$defaultCurrency){
+                ShippingLineQuote::create([
+                    'shipping_company_id' => $mergedArray['shipping_company_id'],
+
+                    'rate_start_date' => $mergedArray['rate_start_date'],
+                    'rate_end_date' => $mergedArray['rate_end_date'],
+
+                    'routing_party' => $mergedArray['routing_party'],
+                    'origin_country' => $mergedArray['origin_country'],
+
+                    // need update ports logic
+                    // 'load_port_id' => $request->validated('load_port.id') ?: null,
+                    // 'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
+                    // 'destination_port_id' => $request->validated('destination_port.id') ?: null,
+
+                    'destination_country' => $mergedArray['destination_country'],
+                    'free_time_port_of_loading' => $mergedArray['free_time_port_of_loading'],
+                    'commodity' => $mergedArray['commodity'],
+                    'container_size' => $mergedArray['container_size'],
+                    'container_type' => $mergedArray['container_type'],
+
+                    'currency_id' => $defaultCurrency->id,
+
+                    'sea_id' => Sea::createAndGetId($mergedArray),
+                    'bunker_id' => Bunker::createAndGetId($mergedArray),
+                    'othc_id' => Othc::createAndGetId($mergedArray),
+                    'carrier_security_fee_id' => CarrierSecurityFee::createAndGetId($mergedArray),
+                    'ems_scc_id' => EmsScc::createAndGetId($mergedArray),
+
+                    'destination_land_freight_id' => DestinationLandFreight::createAndGetId($mergedArray),
+                    'document_fee_id' => DocumentFee::createAndGetId($mergedArray),
+                    'destination_thc_id' => DestinationThc::createAndGetId($mergedArray),
+                    'destination_doc_fee_id' => DestinationDocFee::createAndGetId($mergedArray),
+                    'equipment_maintenance_fee_id' => EquipmentMaintenanceFee::createAndGetId($mergedArray),
+                    'cleaning_charge_destination_id' => CleaningChargeDestination::createAndGetId($mergedArray),
+                    'customs_doc_fee_destination_id' => CustomsDocFeeDestination::createAndGetId($mergedArray),
+                    'local_supplementary_charge_dest_id' => LocalSupplementaryChargeDest::createAndGetId($mergedArray),
+                    'cargo_release_fee_id' => CargoReleaseFee::createAndGetId($mergedArray),
+                    'sealing_charge_destination_id' => SealingChargeDestination::createAndGetId($mergedArray),
+                    'tax_import_id' => TaxImport::createAndGetId($mergedArray),
+
+                    'overall_freight_rate' => $mergedArray['overall_freight_rate'],
+                ]);
+
+            });
         };
 
         return redirect()->back()->with('message', __('shippingLineQuote.imported'));

@@ -85,7 +85,10 @@ const updateHeaders = (array, objectToRemove) => {
 }
 
 const openForm = () => {
-    getModels(['Currency'])
+    getModels([
+        'Currency',
+        'ShippingCompany',
+    ])
 }
 </script>
 
@@ -109,7 +112,7 @@ const openForm = () => {
                         <UCombobox
                             class="col-sm-12"
                             v-model="form.headers.transport_company"
-                            :items="currentHeaders"
+                            :items="models.shipping_companies"
                             :error="form.errors['headers.transport_company']"
                         >
                             Transport Company
@@ -129,6 +132,7 @@ const openForm = () => {
                             :item-title="'code'"
                             :item-value="'code'"
                             :error="form.errors.default_currency"
+                            return-object
                         >
                             Default Currency
                         </UAutocomplete>

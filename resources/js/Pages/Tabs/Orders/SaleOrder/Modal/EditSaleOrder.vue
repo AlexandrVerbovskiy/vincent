@@ -273,7 +273,6 @@ const updatePaymentDeposits = () => {
             }
             deposits.value = resultArray;
         });
-        console.log(deposits.value);
     }
 }
 

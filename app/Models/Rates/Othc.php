@@ -34,6 +34,22 @@ class Othc extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('othc', $array) &&
+            !empty($array['othc']) &&
+            !is_string($array['othc'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['othc'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

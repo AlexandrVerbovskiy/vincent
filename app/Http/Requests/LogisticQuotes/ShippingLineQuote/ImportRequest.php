@@ -32,12 +32,11 @@ class ImportRequest extends FormRequest
 
             'headers.routing_party' => ['string', 'nullable'],
             'headers.origin_country' => ['string', 'nullable'],
-            'headers.load_port_code' => ['string', 'nullable'],
-            'headers.load_port_name' => ['string', 'nullable'],
-            'headers.transshipment_port_code' => ['string', 'nullable'],
-            'headers.transshipment_port_name' => ['string', 'nullable'],
-            'headers.destination_port_code' => ['string', 'nullable'],
-            'headers.destination_port_name' => ['string', 'nullable'],
+
+            'headers.load_port' => ['string', 'nullable'],
+            'headers.transshipment_port' => ['string', 'nullable'],
+            'headers.discharge_port' => ['string', 'nullable'],
+
             'headers.destination_country' => ['string', 'nullable'],
             'headers.free_time_port_of_loading' => ['string', 'nullable'],
             'headers.commodity' => ['required','string'],

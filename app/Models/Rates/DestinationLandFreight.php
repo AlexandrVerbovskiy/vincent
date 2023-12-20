@@ -34,6 +34,22 @@ class DestinationLandFreight extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('destination_land_freight', $array) &&
+            !empty($array['destination_land_freight']) &&
+            !is_string($array['destination_land_freight'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['destination_land_freight'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

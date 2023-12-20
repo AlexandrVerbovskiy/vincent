@@ -34,6 +34,22 @@ class SealingChargeDestination extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('sealing_charge_destination', $array) &&
+            !empty($array['sealing_charge_destination']) &&
+            !is_string($array['sealing_charge_destination'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['sealing_charge_destination'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

@@ -34,6 +34,22 @@ class TaxImport extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('tax_import', $array) &&
+            !empty($array['tax_import']) &&
+            !is_string($array['tax_import'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['tax_import'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

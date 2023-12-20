@@ -34,6 +34,22 @@ class EquipmentMaintenanceFee extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('equipment_maintenance_fee', $array) &&
+            !empty($array['equipment_maintenance_fee']) &&
+            !is_string($array['equipment_maintenance_fee'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['equipment_maintenance_fee'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);

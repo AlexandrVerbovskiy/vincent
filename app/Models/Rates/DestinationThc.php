@@ -34,6 +34,22 @@ class DestinationThc extends Model
         }
     }
 
+    public static function createAndGetId(array $array): null|int
+    {
+        if (
+            key_exists('destination_thc', $array) &&
+            !empty($array['destination_thc']) &&
+            !is_string($array['destination_thc'])
+        ) {
+            return self::firstOrCreate([
+                'value' => $array['destination_thc'],
+                'charge_unit_id' => ChargeUnit::firstOrCreate(['name' => 'PER CONTAINER'])->id
+            ])->id;
+        } else {
+            return null;
+        }
+    }
+
     public function chargeUnit()
     {
         return $this->belongsTo(ChargeUnit::class);
