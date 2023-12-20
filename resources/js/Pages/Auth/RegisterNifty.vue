@@ -1,8 +1,6 @@
 <script setup>
-import InputError from '@/Components/other/InputError.vue';
-import {Head, Link, router, useForm, usePage} from '@inertiajs/vue3';
+import {Head, Link, useForm, usePage} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
-import {onMounted} from "vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 
@@ -20,11 +18,11 @@ const { props } = usePage();
 
 const form = useForm({
     role_id: null,
-    first_name: '',
-    last_name: '',
-    email: '',
-    password: '',
-    password_confirmation: '',
+    first_name: null,
+    last_name: null,
+    email: null,
+    password: null,
+    password_confirmation: null,
 });
 
 const icons = {
@@ -36,13 +34,12 @@ const icons = {
 
 const submit = () => {
     form.post(route('register'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
+        onSuccess: () => {
+            form.reset();
+            console.log(form)
+        },
     });
 };
-
-onMounted(() => {
-
-});
 </script>
 
 <template>

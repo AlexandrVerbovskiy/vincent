@@ -52,7 +52,8 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         return Inertia::render('Auth/RegisterNifty', [
-            'status' => 'The confirmation email was sent to your box'
+            'status' => 'The confirmation email was sent to your box',
+            'roles' => Role::all(),
         ]);
     }
 }
