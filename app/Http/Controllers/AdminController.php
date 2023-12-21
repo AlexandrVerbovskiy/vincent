@@ -48,17 +48,17 @@ class AdminController extends Controller
     public function createUser(CreateUserRequest $request)
     {
         $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'email' => $request->email,
-            'role_id' => $request->role_id,
-            'password' => Hash::make($request->password),
+            'first_name' => $request->validated('first_name'),
+            'last_name' => $request->validated('last_name'),
+            'email' => $request->validated('email'),
+            'role_id' => $request->validated('role_id'),
+            'password' => Hash::make($request->validated('password')),
             'approved' => true,
             'email_verified_at' => Carbon::now(),
         ]);
 
         if ($user) {
-            SendMailJob::dispatch(new SendPassword($user, $request->password),$user->email);
+            SendMailJob::dispatch(new SendPassword($user, $request->validated('password')),$user->email);
             return redirect()->back()->with('message', __('user.create'));
         }
     }

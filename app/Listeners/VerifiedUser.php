@@ -23,8 +23,10 @@ class VerifiedUser
     {
         $user = $event->user;
         $token = $user->token_approve;
-        $link = config('app.url') . "users/approve?token=$token";
+        $link = config('app.url') . "/users/approve?token=$token";
 
-        SendMailJob::dispatch(new UserRegisterConfirmation($user, $link),$user->email);
+        $appEmail = config('mail.app');
+
+        SendMailJob::dispatch(new UserRegisterConfirmation($user, $link),$appEmail);
     }
 }

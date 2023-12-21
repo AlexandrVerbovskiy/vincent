@@ -14,8 +14,8 @@ class SendPassword extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private User $user;
-    private string $password;
+    public User $user;
+    public string $password;
 
     /**
      * Create a new message instance.
