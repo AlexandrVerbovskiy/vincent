@@ -52,7 +52,7 @@ class SocialController extends Controller
                 'email' => $googleData->user['email'],
                 'email_verified_at' => Carbon::now(),
                 'google_id' => $googleData->id,
-                'password' => bcrypt($password),
+                'password' => Hash::make($password),
                 'token_approve' => Hash::make($googleData->user['email']),
             ]);
 

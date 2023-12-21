@@ -1,13 +1,12 @@
 <script setup>
-import InputError from "@/Components/other/InputError.vue";
 
 const props = defineProps({
-    error: String,
     label: {
         type: String,
         default: 'Label',
     }
 });
+
 </script>
 
 <template>

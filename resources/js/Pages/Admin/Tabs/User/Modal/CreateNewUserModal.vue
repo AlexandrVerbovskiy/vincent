@@ -25,8 +25,6 @@ const form = useForm({
     first_name: '',
     last_name: '',
     email: '',
-    password: '',
-    password_confirmation: '',
 });
 const submit = () => {
     form.post(route('admin.create.user'), {
@@ -102,7 +100,7 @@ const close = () => {
                             Email
                         </UInput>
 
-                        <!-- Email -->
+                        <!-- Choose role -->
                         <UAutocomplete
                             :items="roles"
                             class="col-sm-12"

@@ -14,6 +14,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
@@ -47,18 +48,20 @@ class AdminController extends Controller
 
     public function createUser(CreateUserRequest $request)
     {
+        $password = Str::random(32);
+
         $user = User::create([
             'first_name' => $request->validated('first_name'),
             'last_name' => $request->validated('last_name'),
             'email' => $request->validated('email'),
             'role_id' => $request->validated('role_id'),
-            'password' => Hash::make($request->validated('password')),
+            'password' => Hash::make($password),
             'approved' => true,
             'email_verified_at' => Carbon::now(),
         ]);
 
         if ($user) {
-            SendMailJob::dispatch(new SendPassword($user, $request->validated('password')),$user->email);
+            SendMailJob::dispatch(new SendPassword($user, $password),$user->email);
             return redirect()->back()->with('message', __('user.create'));
         }
     }
