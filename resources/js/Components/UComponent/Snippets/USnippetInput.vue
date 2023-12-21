@@ -57,20 +57,19 @@ watch(() => props.modelValue, (newValue) => {
 <template>
     <UMultipleInput
         :label="label"
-        :error="error"
     >
         <!-- select -->
         <v-autocomplete
-            class="nifty-autocomplete multi-input-first"
+            class="nifty-autocomplete multi-input-first error-border"
             v-model="value"
             :items="items"
             :item-title="itemTitle"
             :filter-keys="filterKeys"
             variant="outlined"
-            hide-details
             clearable
             return-object
             :multiple="multiple"
+            :error-messages="error"
         >
             <template v-if="multiple" ref="containerRef" v-slot:selection="{ item, index }">
                 <span v-if="index <= 0">{{ value.length }} item(s) selected</span>

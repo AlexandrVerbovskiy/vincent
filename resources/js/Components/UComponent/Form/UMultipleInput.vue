@@ -18,10 +18,6 @@ const props = defineProps({
         <div class="input-group" style="width: 100%">
             <slot/>
         </div>
-        <InputError
-            class="mt-2"
-            :message="error"
-        />
     </div>
 </template>
 
