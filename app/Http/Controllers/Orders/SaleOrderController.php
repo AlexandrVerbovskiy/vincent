@@ -300,7 +300,7 @@ class SaleOrderController extends Controller
 
     public function exportToExcel(Request $request)
     {
-        $fileName = 'land_transport_quotes_' . now() . '.xlsx';
+        $fileName = 'sale_orders_' . now() . '.xlsx';
 
         return Excel::download(new SaleOrderExport($request->input()), $fileName);
     }

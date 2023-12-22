@@ -575,11 +575,6 @@ watch([
                             Loading Suffix
                         </UCombobox>
 
-                        <v-checkbox
-                            label="Additional Conditions"
-                            v-model="form.additional_conditions"
-                        />
-
                         <hr>
                         <!-- ETA -->
                         <ETAInputComponent
@@ -602,6 +597,12 @@ watch([
                             :items="models.other_terms"
                             v-model="form.other_terms"
                             :error="form.errors.other_terms"
+                        />
+
+                        <v-checkbox
+                            label="Additional Conditions"
+                            v-model="form.additional_conditions"
+                            hide-details
                         />
                         <hr>
 

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\Invoices\CommercialInvoiceController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
 use App\Http\Controllers\MailController;
@@ -151,6 +152,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/shipments/{shipment}', [ShipmentController::class, 'delete'])->name('shipment.delete');
     Route::post('/shipments/update/{shipment}', [ShipmentController::class, 'update'])->name('shipment.update');
 
+    //commercial invoice
+    Route::controller(CommercialInvoiceController::class)->group(function (){
+        Route::get('/commercial-invoices', 'index')->name('commercial.invoice.index');
+        Route::post('/commercial-invoices/get',  'get')->name('commercial.invoice.get');
+        Route::post('/commercial-invoices', 'store')->name('commercial.invoice.store');
+        Route::delete('/commercial-invoices/{commercialInvoice}', 'delete')->name('commercial.invoice.delete');
+        Route::post('/commercial-invoices/update/{commercialInvoice}', 'update')->name('commercial.invoice.update');
+//        Route::delete('/delete/sale-order/quality-photo/{saleOrder}', 'deleteQualityPhoto')->name('sale.order.delete.quality.photo');
+    });
+
     // export model
     Route::post('/parties/export/excel', [PartyController::class, 'exportToExcel'])->name('export.party.excel');
     Route::post('/partners/export/excel', [PartnerController::class, 'exportToExcel'])->name('export.partner.excel');
@@ -161,7 +172,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/sale-orders/export/excel', [SaleOrderController::class, 'exportToExcel'])->name('sale.order.excel');
     Route::post('/purchase-orders/export/excel', [PurchaseOrderController::class, 'exportToExcel'])->name('purchase.order.excel');
     Route::post('/shipments/export/excel', [ShipmentController::class, 'exportToExcel'])->name('shipment.excel');
+    Route::post('/commercial-invoices/export/excel', [CommercialInvoiceController::class, 'exportToExcel'])->name('commercial.invoice.excel');
 
+
+    // other
     //import
     Route::post('/import/get-headers-excel', [ImportController::class, 'getHeadersExcel'])->name('get.headers.excel');
 

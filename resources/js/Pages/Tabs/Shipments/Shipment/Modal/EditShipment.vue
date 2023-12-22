@@ -12,10 +12,8 @@ import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 import debounce from 'lodash.debounce'
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";

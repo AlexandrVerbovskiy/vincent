@@ -36,7 +36,6 @@ const submit = () => {
     form.post(route('register'), {
         onSuccess: () => {
             form.reset();
-            console.log(form)
         },
     });
 };

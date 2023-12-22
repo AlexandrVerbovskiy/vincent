@@ -126,6 +126,20 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                         />
                     </NavigationMenu>
 
+                    <NavigationMenu :title="`INVOICES`">
+                        <MainNavigationTab
+                            :title="`COMMERCIAL INVOICES`"
+                            :link="'/commercial-invoices'"
+                            :img="`mdi mdi-receipt-text-arrow-right`"
+                        />
+
+<!--                        <MainNavigationTab-->
+<!--                            :title="`PURCHASE ORDERS`"-->
+<!--                            :link="'/purchase-orders'"-->
+<!--                            :img="`mdi mdi-cash-minus`"-->
+<!--                        />-->
+                    </NavigationMenu>
+
                     <NavigationMenu :title="`ALLOCATIONS`">
                         <li class="nav-item">
                             <Link href="/" class="mininav-toggle nav-link">

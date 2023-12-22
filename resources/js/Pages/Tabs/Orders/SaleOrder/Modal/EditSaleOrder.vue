@@ -17,7 +17,6 @@ import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {models, getModels} = useModels();
@@ -789,13 +788,6 @@ watch([
                         />
 
                         <hr>
-
-                        <v-checkbox
-                            :key="134"
-                            label="Additional Conditions"
-                            v-model="form.additional_conditions"
-                        />
-
                         <!-- Documents -->
                         <h3> Documents </h3>
 
@@ -803,6 +795,12 @@ watch([
                             class="col-sm-12"
                             :items="models.documents"
                             v-model="form.documents"
+                        />
+
+                        <v-checkbox
+                            label="Additional Conditions"
+                            v-model="form.additional_conditions"
+                            hide-details
                         />
 
                         <hr>
