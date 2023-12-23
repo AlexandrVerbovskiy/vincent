@@ -5,6 +5,9 @@ import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
 import TableConfig from "@/Components/Table/Parts/TableConfig.vue";
 import ExportTableButton from "@/Components/Table/Buttons/ExportTableButton.vue";
 import useTypes from "@/Components/composables/types.js";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
+import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
+import debounce from "lodash.debounce";
 
 const routes = inject('routes');
 const {types, getTypes} = useTypes();
@@ -55,11 +58,9 @@ const updated = ref(null);
 const headers = ref(props.headers);
 const updatedTableColumns = ref(props.headers);
 
-const timer = ref(false);
-
 const loading = ref(false);
 const itemsSelected = ref([]);
-const searchField = ref({});
+const searchField = ref([]);
 const filters = ref(props.filters)
 const searchValue = ref('');
 const checkBoxes = ref([]);
@@ -99,14 +100,15 @@ const loadFromServer = async () => {
     loading.value = false;
 };
 
-const onSearchFieldUpdated = (newValue) => {
+watch(searchField, debounce((newValue) => {
+    console.log(newValue)
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
         searchField.value = newValue;
         loadFromServer();
     } else {
         searchField.value = newValue;
     }
-};
+},1000))
 
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
@@ -142,19 +144,16 @@ function searchSortByValue(objects, name) {
 }
 
 // watcher for checkbox change
-watch(checkBoxes, (newValue) => {
+watch(checkBoxes, debounce((newValue) => {
     checkBoxes.value = newValue;
     loadFromServer();
-});
+},1000));
 
 // watcher for search value
-watch(searchValue, () => {
-    if (timer.value) {
-        clearTimeout(timer.value)
-    }
+watch(searchValue, debounce(() => {
+    loadFromServer();
+},1000))
 
-    timer.value = setTimeout(loadFromServer, 2000)
-})
 // watcher for filters
 watch(filters.value, (value) => {
     serverFilters.value = value;
@@ -219,14 +218,14 @@ provide('updateHeaders', updateHeaders);
     </HeaderTab>
 
     <div class="custom-table">
-        <TableConfig
-            :checkbox="checkbox"
-            :search-items="searchItems"
-            :on-update-search-field="onSearchFieldUpdated"
-            :expected-types="expectedTypes"
-        />
+<!--        <TableConfig-->
+<!--            :search-items="searchItems"-->
+<!--            :on-update-search-field="onSearchFieldUpdated"-->
+<!--        />-->
 
         <div class="table-top d-flex">
+            <CustomizeTableColumns/>
+
             <div v-if="checkbox" class="d-flex">
                 <v-checkbox
                     color="indigo"
@@ -242,13 +241,34 @@ provide('updateHeaders', updateHeaders);
                 </v-checkbox>
             </div>
 
-            <div class="input-searcher ml-auto p-2">
-                <input
-                    type="text"
-                    v-model="searchValue"
-                    placeholder="Search in table..."
-                    class="form-control"
+            <div style="padding-right: 0px !important;" class="input-searcher ml-auto p-2">
+                <v-autocomplete
+                    class="nifty-autocomplete"
+                    v-model="searchField"
+                    :items="searchItems"
+                    item-title="name"
+                    item-value="value"
+                    variant="outlined"
+                    label="search by..."
+                    multiple
+                    clearable
+                    hide-details
                 >
+                    <template v-slot:selection="{ item, index }">
+                        <span v-if="index <= 4">{{ item.title }},</span>
+                        <span v-else-if="index === 5"> ... </span>
+                    </template>
+                </v-autocomplete>
+            </div>
+
+            <div class="input-searcher p-2">
+                <UInput
+                    class="nifty-autocomplete"
+                    v-model="searchValue"
+                    label="Search in table..."
+                    hide-details
+                >
+                </UInput>
             </div>
         </div>
 

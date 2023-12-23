@@ -8,13 +8,6 @@ const update = inject('updateHeaders');
 const headers = ref(tableHeaders.value.map((item, index) => ({...item, position: index})));
 const selectedColumns = ref([]);
 
-const staticItems = ref([]);
-
-const staticColumns = ref([
-    '-/-',
-]);
-
-
 const likesAllItem = computed(() => selectedColumns.value.length === headers.value.length);
 const likesSomeItem = computed(() => selectedColumns.value.length > 0);
 
@@ -35,36 +28,22 @@ watch(selectedColumns, (value) => {
 })
 
 onMounted(() => {
-
     if (headers.value.length > updatedColumns.value.length){
         selectedColumns.value = updatedColumns.value;
     }else{
         selectedColumns.value = headers.value;
     }
-
-    // selectedColumns.value.shift();
-
-    // items.value.forEach((item, index) => {
-    //     // Проверка наличия значения в массиве staticColumns
-    //     if (staticColumns.value.includes(item.text) && staticItems.value.some(staticItem => staticItem.text === item.text)) {
-    //         // Удаление элемента из items.value
-    //         items.value.splice(index, 1);
-    //
-    //         // Добавление элемента в staticItems
-    //         staticItems.value.push(item);
-    //     };
-    // });
 });
 </script>
 
 <template>
-    <div style="width: 185px;">
+    <div class="customize-table-row">
         <v-select
             class="nifty-autocomplete"
             v-model="selectedColumns"
             :items="headers"
             item-title="text"
-            label="Customize row"
+            label="Customize rows"
             variant="outlined"
             return-object
             multiple

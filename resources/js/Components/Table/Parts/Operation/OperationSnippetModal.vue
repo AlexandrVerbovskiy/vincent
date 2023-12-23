@@ -7,7 +7,7 @@
         <button
             type="button"
             style="height: 36px"
-            class="btn btn-secondary create-input-btn"
+            class="btn btn-primary create-input-btn"
             data-bs-toggle="dropdown"
             aria-expanded="false"
         >

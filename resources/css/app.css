@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 
+* {
+    font-size: 12px;
+    font-family: "Ubuntu", sans-serif !important;
+}
+
+
 /*multi inputs*/
 
 /* autocomplete */
@@ -21,6 +27,8 @@
 .create-input-btn {
     height: 38px !important;
     border-radius: 0 5px 5px 0 !important; /* Set border-radius for top-right and bottom-right corners */
+
+    color: white !important;
 
     border-right: 1px solid #00000030 !important;
     border-top: 1px solid #00000030 !important;
@@ -52,6 +60,10 @@
 
 .dp__action_buttons {
     min-width: 74%;
+}
+
+.dp__active_date {
+    background: #0f375f !important;
 }
 
 /**/
@@ -106,11 +118,6 @@
 
 .v-combobox__selection-text:hover {
     overflow: visible; /* Display the full content on hover */
-}
-
-* {
-    font-size: 14px;
-    font-family: "Ubuntu", sans-serif !important;
 }
 
 .table-top {
@@ -553,7 +560,6 @@ span.header.direction-left {
     align-items: center;
 }
 
-
 .nifty-autocomplete .v-label {
     font-size: 14px;
 }
@@ -622,4 +628,10 @@ span.header.direction-left {
 
 .nifty-input .v-input__control .v-field .v-field__field .v-field__input:focus {
     box-shadow: none !important;
+}
+
+.customize-table-row{
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
 }
