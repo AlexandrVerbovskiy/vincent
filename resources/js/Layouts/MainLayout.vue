@@ -126,28 +126,28 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                         />
                     </NavigationMenu>
 
-                    <NavigationMenu :title="`INVOICES`">
-                        <MainNavigationTab
-                            :title="`COMMERCIAL INVOICES`"
-                            :link="'/commercial-invoices'"
-                            :img="`mdi mdi-receipt-text-arrow-right`"
-                        />
-
+<!--                    <NavigationMenu :title="`INVOICES`">-->
 <!--                        <MainNavigationTab-->
-<!--                            :title="`PURCHASE ORDERS`"-->
-<!--                            :link="'/purchase-orders'"-->
-<!--                            :img="`mdi mdi-cash-minus`"-->
+<!--                            :title="`COMMERCIAL INVOICES`"-->
+<!--                            :link="'/commercial-invoices'"-->
+<!--                            :img="`mdi mdi-receipt-text-arrow-right`"-->
 <!--                        />-->
-                    </NavigationMenu>
 
-                    <NavigationMenu :title="`ALLOCATIONS`">
-                        <li class="nav-item">
-                            <Link href="/" class="mininav-toggle nav-link">
-                                <span style="font-size: 25px" class="mdi mdi-table-large"></span>
-                                <span style="font-size: 16px" class="nav-label ms-1">ALLOCATION</span>
-                            </Link>
-                        </li>
-                    </NavigationMenu>
+<!--&lt;!&ndash;                        <MainNavigationTab&ndash;&gt;-->
+<!--&lt;!&ndash;                            :title="`PURCHASE ORDERS`"&ndash;&gt;-->
+<!--&lt;!&ndash;                            :link="'/purchase-orders'"&ndash;&gt;-->
+<!--&lt;!&ndash;                            :img="`mdi mdi-cash-minus`"&ndash;&gt;-->
+<!--&lt;!&ndash;                        />&ndash;&gt;-->
+<!--                    </NavigationMenu>-->
+
+<!--                    <NavigationMenu :title="`ALLOCATIONS`">-->
+<!--                        <li class="nav-item">-->
+<!--                            <Link href="/" class="mininav-toggle nav-link">-->
+<!--                                <span style="font-size: 25px" class="mdi mdi-table-large"></span>-->
+<!--                                <span style="font-size: 16px" class="nav-label ms-1">ALLOCATION</span>-->
+<!--                            </Link>-->
+<!--                        </li>-->
+<!--                    </NavigationMenu>-->
                 </div>
             </div>
         </nav>

@@ -249,7 +249,7 @@ provide('updateHeaders', updateHeaders);
                     item-title="name"
                     item-value="value"
                     variant="outlined"
-                    label="search by..."
+                    label="Search by..."
                     multiple
                     clearable
                     hide-details
