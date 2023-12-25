@@ -7,7 +7,7 @@
 /storage/*.key
 /storage/logs/*
 
-/storage/fonts/
+/storage/fonts/*
 !/storage/fonts/Noto
 
 /vendor
