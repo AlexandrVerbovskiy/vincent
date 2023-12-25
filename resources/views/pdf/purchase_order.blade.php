@@ -7,13 +7,13 @@
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: normal;
-            src: url({{ storage_path('fonts/NotoSerifHK-ExtraLight.ttf') }}) format('truetype');
+            src: url({{ storage_path('fonts/Noto/NotoSerifHK-ExtraLight.ttf') }}) format('truetype');
         }
 
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: bold;
-            src: url({{ storage_path('fonts/NotoSerifHK-Bold.ttf') }}) format('truetype');
+            src: url({{ storage_path('fonts/Noto/NotoSerifHK-Bold.ttf') }}) format('truetype');
         }
 
         body {
