@@ -8,7 +8,7 @@
 /storage/logs/*
 
 /storage/fonts/
-!/storage/fonts/Noto/
+!/storage/fonts/Noto
 
 /vendor
 package-lock.json
