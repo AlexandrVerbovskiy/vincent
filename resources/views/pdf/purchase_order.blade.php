@@ -6,13 +6,13 @@
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: normal;
-            src: url("/public/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
+            src: url("/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
         }
 
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: bold;
-            src: url("/public/fonts/NotoSerifHK-Bold.ttf") format('truetype');
+            src: url("/fonts/NotoSerifHK-Bold.ttf") format('truetype');
         }
 
         body {
