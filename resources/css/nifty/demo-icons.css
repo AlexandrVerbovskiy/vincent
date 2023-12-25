@@ -2,7 +2,7 @@
   font-family: "nifty-demo-icons";
   font-style: normal;
   font-weight: 400;
-  src: url("/public/fonts/nifty-demo-icons.woff2") format("woff2");
+  src: url("/fonts/nifty-demo-icons.woff2") format("woff2");
 }
 
 [class^="demo-pli-"],
