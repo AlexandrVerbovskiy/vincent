@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Shipment;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
 {
@@ -44,7 +45,10 @@ class StoreRequest extends FormRequest
             'fcl_cutoff' => ['string','nullable'],
             'estimated_departure_date' => ['string','nullable'],
             'cargo_cutoff' => ['string','nullable'],
+
             'ETA' => ['required','array'],
+            'ETA.*.date' => ['required','string'],
+            'ETA.*.quantity' => ['required','numeric'],
             //
             'shipper' => ['array','nullable'],
             'consignee' => ['array','nullable'],

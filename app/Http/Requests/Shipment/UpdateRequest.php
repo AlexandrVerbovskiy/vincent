@@ -44,7 +44,10 @@ class UpdateRequest extends FormRequest
             'fcl_cutoff' => ['string', 'nullable'],
             'estimated_departure_date' => ['string', 'nullable'],
             'cargo_cutoff' => ['string', 'nullable'],
-            'ETA' => ['required', 'array'],
+
+            'ETA' => ['required','array'],
+            'ETA.*.date' => ['required','string'],
+            'ETA.*.quantity' => ['required','numeric'],
             //
             'shipper' => ['array', 'nullable'],
             'consignee' => ['array', 'nullable'],

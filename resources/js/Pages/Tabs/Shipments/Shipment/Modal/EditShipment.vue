@@ -502,7 +502,7 @@ watch([
                         <ETAInputComponent
                             @update-item="updateETA"
                             :items="form.ETA"
-                            :error="form.errors.ETA"
+                            :error="form.errors"
                         />
 
                         <hr>

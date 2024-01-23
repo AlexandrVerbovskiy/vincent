@@ -60,8 +60,7 @@ watch(() => props.modelValue, (newValue) => {
             variant="outlined"
             class="nifty-input"
             :error-messages="error"
-        ></v-text-field>
-
+        />
 
         <textarea
             v-else

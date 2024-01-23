@@ -64,38 +64,43 @@ onMounted(() => {
         </div>
 
         <div
-            style="display: flex;align-items: flex-end"
             v-for="(item, index) in items"
             :key="index"
-            class="mt-3"
         >
-            <div class="ml-8 mb-2"> ETA {{ index }}</div>
+            <div class="d-flex mt-3">
+                <div class="ml-8 d-flex align-center"> ETA {{ index }}</div>
 
-            <UInput
-                class="ml-8"
-                :type="'number'"
-                :hide-details="true"
-                v-model="items[index].quantity"
-            >
-                Quantity
-            </UInput>
+                <UInput
+                    style="width: 300px"
+                    class="ml-8"
+                    :type="'number'"
+                    v-model="items[index].quantity"
+                    :error="error[`ETA.${index}.quantity`]"
+                >
+                    Quantity
+                </UInput>
 
-            <UDatePicker
-                class="ml-8"
-                v-model="items[index].date"
-            >
-                Before Date
-            </UDatePicker>
+                <UDatePicker
+                    class="ml-8"
+                    v-model="items[index].date"
+                    :error="error[`ETA.${index}.date`]"
+                >
+                    Before Date
+                </UDatePicker>
 
-            <button
-                class="btn btn-danger ml-8"
-                @click.prevent="removeItem(index)">Remove
-            </button>
+                <div class="d-flex align-center">
+                    <button
+                        class="btn btn-danger ml-8"
+                        @click.prevent="removeItem(index)">Remove
+                    </button>
+                </div>
+            </div>
+
+<!--            <div>-->
+<!--                <InputError class="error" :message="error[`ETA.${index}.quantity`]"></InputError>-->
+<!--                <InputError class="error" :message="error[`ETA.${index}.date`]"></InputError>-->
+<!--            </div>-->
         </div>
-        <InputError
-            class="mt-2 error"
-            :message="error"
-        />
     </div>
 </template>
 

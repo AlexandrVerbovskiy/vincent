@@ -3,6 +3,7 @@
 namespace App\Http\Requests\SaleOrder;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -45,7 +46,19 @@ class UpdateRequest extends FormRequest
             'payment_terms' => ['array', 'nullable'],
             'contract_terms' => ['array','nullable'],
             'other_terms' => ['array', 'nullable'],
+
             'ETA' => ['array', 'nullable'],
+            'ETA.*.date' => [
+                Rule::requiredIf(function () {
+                    return request()->has('ETA') && !empty(request()->input('ETA'));
+                }),
+            ],
+            'ETA.*.quantity' => [
+                Rule::requiredIf(function () {
+                    return request()->has('ETA') && !empty(request()->input('ETA'));
+                }),
+            ],
+
             'shipment_schedule' => ['string', 'nullable'],
             'shipment_schedule_prefix' => ['string','nullable'],
             'loading_requirement' => ['required', 'numeric'],

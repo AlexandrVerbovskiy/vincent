@@ -630,8 +630,13 @@ span.header.direction-left {
     box-shadow: none !important;
 }
 
-.customize-table-row{
+.customize-table-row {
     display: flex;
     align-items: center;
     margin-left: 12px;
+}
+
+.v-messages__message {
+    font-family: Ubuntu, sans-serif;
+    font-size: 14px;
 }
