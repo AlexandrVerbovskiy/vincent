@@ -567,7 +567,7 @@ watch([
 
                         <!-- Shipment Schedule Prefix -->
                         <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-6 col-sm-12"
                             :items="models.shipment_schedule_prefixes"
                             :item-title="'title'"
                             v-model="form.shipment_schedule_prefix"
@@ -577,7 +577,7 @@ watch([
 
                         <!-- Shipment Schedule -->
                         <UDatePicker
-                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-6 col-sm-12"
                             v-model="form.shipment_schedule"
                             :error="form.errors.shipment_schedule"
                         >
@@ -586,7 +586,7 @@ watch([
 
                         <!-- Loading Prefix -->
                         <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-6 col-sm-12"
                             :items="models.loading_prefixes"
                             :item-title="'title'"
                             v-model="form.loading_prefix"
@@ -596,7 +596,7 @@ watch([
 
                         <!-- Loading Requirement -->
                         <UInput
-                            class="col-xxl-2 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-6 col-sm-12"
                             type="number"
                             v-model="form.loading_requirement"
                             :error="form.errors.loading_requirement"
