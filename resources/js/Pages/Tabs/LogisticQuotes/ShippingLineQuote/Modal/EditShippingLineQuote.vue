@@ -259,6 +259,7 @@ const prepareForm = () => {
         if (props.item.shipping_company) {
             form.shipping_company.id = props.item.shipping_company.id;
             form.shipping_company.code = props.item.shipping_company.code;
+            form.shipping_company.phone = props.item.shipping_company.phone;
             form.shipping_company.name = props.item.shipping_company.name;
             form.shipping_company.email = props.item.shipping_company.email;
             form.shipping_company.description = props.item.shipping_company.description;
