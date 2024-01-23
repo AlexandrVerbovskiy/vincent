@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Events\Registered;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\User\RegistrationRequest;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -29,24 +30,16 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request)
+    public function store(RegistrationRequest $request)
     {
-        $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:' . User::class,
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'role_id' => ['required', 'integer'],
-        ]);
-
         $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'email' => $request->email,
-            'role_id' => $request->role_id,
-            'password' => Hash::make($request->password),
-            'token_approve' => Hash::make($request->email),
-            'token_email' => Hash::make($request->email),
+            'first_name' => $request->validated('first_name'),
+            'last_name' => $request->validated('last_name'),
+            'email' => $request->validated('email'),
+            'role_id' => $request->validated('role_id'),
+            'password' => Hash::make($request->validated('password')),
+            'token_approve' => Hash::make($request->validated('email')),
+            'token_email' => Hash::make($request->validated('email')),
         ]);
 
         event(new Registered($user));

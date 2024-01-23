@@ -108,6 +108,7 @@ const submit = () => {
                             item-title="title"
                             item-value="id"
                             v-model="form.role_id"
+                            :error="form.errors.role_id"
                             label="Choose your role"
                         />
                     </div>
