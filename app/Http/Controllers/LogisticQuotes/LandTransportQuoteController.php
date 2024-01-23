@@ -67,6 +67,8 @@ class LandTransportQuoteController extends Controller
             'name' => $request->validated('transport_company'),
         ])->id;
 
+        $data['transport_rate'] = $request->validated('total_rate_before_au_gst');
+
         if ($request->validated('note.other_note')) {
             $data['note_id'] = Note::create($request->validated('note'))->id;
         }
@@ -97,7 +99,11 @@ class LandTransportQuoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote, Attachment $attachment)
+    public function update(
+        UpdateRequest $request,
+        LandTransportQuote $landTransportQuote,
+        Attachment $attachment
+    )
     {
         DB::transaction(function () use ($landTransportQuote, $request, $attachment) {
             $data = $request->validated();
@@ -105,6 +111,8 @@ class LandTransportQuoteController extends Controller
             $data['transport_company_id'] = TransportCompany::firstOrCreate([
                 'name' => $request->validated('transport_company'),
             ])->id;
+
+            $data['transport_rate'] = $request->validated('total_rate_before_au_gst');
 
             if ($request->has('note.id') && $request->validated('note.other_note')) {
                 $note = Note::find($request->validated('note.id'));

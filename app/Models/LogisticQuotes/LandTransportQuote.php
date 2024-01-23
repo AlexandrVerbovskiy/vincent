@@ -36,8 +36,8 @@ class LandTransportQuote extends Model
     ];
 
     protected $casts = [
-        'rate_start_date'  => 'date:d-m-Y',
-        'rate_end_date'  => 'date:d-m-Y',
+        'rate_start_date' => 'date:d-m-Y',
+        'rate_end_date' => 'date:d-m-Y',
     ];
 
     public static function getAllWithFilter(array $options)
@@ -54,20 +54,20 @@ class LandTransportQuote extends Model
                     $relations = explode('.', $column);
 
                     //  if model has not relation has not
-                    if (count($relations) <= 2){
+                    if (count($relations) <= 2) {
                         $relation = $relations[0];
                         $field = $relations[1];
 
                         $query->orWhereHas($relation, function ($query) use ($field, $value) {
                             $query->where($field, 'LIKE', "%$value%");
                         });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
+                    } else {
+                        for ($i = 0; $i < count($relations) - 2; $i++) {
                             $currentRelation = $relations[$i];
                             $nextRelation = $relations[$i + 1];
                             $field = $relations[count($relations) - 1];
 
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
+                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
                                 $query->whereHas($nextRelation, function ($query) use ($field, $value) {
                                     $query->where($field, 'LIKE', "%$value%");
                                 });
@@ -86,7 +86,7 @@ class LandTransportQuote extends Model
 
     public function landTransportQuote()
     {
-        return $this->hasMany(LandTransportQuote::class,'id','id');
+        return $this->hasMany(LandTransportQuote::class, 'id', 'id');
     }
 
     public function attachments()
@@ -96,7 +96,7 @@ class LandTransportQuote extends Model
 
     public function note()
     {
-        return $this->belongsTo(Note::class,'note_id','id');
+        return $this->belongsTo(Note::class, 'note_id', 'id');
     }
 
     public function transportCompany()
