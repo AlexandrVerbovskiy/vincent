@@ -289,7 +289,7 @@ watchEffect(() => {
                             :step="'0.01'"
                             :type="'number'"
                         >
-                            Total Rate Before AU gst (
+                            Total Rate Before AU gst
                         </UInput>
 
                         <!-- Total Rate After AU gst -->
