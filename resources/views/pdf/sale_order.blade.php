@@ -105,25 +105,28 @@
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
         <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
+
         @if(count($deposits))
-            <div><b>• Payment terms:</b>
+            <div><b>• Payment terms 支付条件:</b>
                 <@foreach($deposits as $index => $deposit)
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
                             {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
-                    @elseif($index > 0 && $index < count($deposits) - 1)
+                    @elseif($deposit > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
-                            {{  number_format(round($contractValue / $deposit), 2, '.', ',') }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ round($contractValue / $deposit) }}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
-                    @elseif(isset($paymentTerms[$index]))
-                        <div style="margin-left: 45px">
-                            balance: {{ $paymentTerms[$index]->name }}
-                        </div>
+                    @else
+                        @if(isset($paymentTerms[$index]))
+                            <div style="margin-left: 45px">
+                                balance: {{ $paymentTerms[$index]->name }}
+                            </div>
+                        @endif
                     @endif
                 @endforeach
             </div>

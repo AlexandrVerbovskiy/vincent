@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,7 +19,7 @@
             font-family: 'NotoSerifHK-ExtraLight', sans-serif;
         }
 
-        .bold{
+        .bold {
             font-weight: bold;
         }
     </style>
@@ -107,30 +106,33 @@
             - {{ $portLoading }} , {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
         <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
-        @if(count($deposits) && $paymentTerms)
+
+        @if(count($deposits))
             <div><b>• Payment terms 支付条件:</b>
                 <@foreach($deposits as $index => $deposit)
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
                             {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif($deposit > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
                             {{ round($contractValue / $deposit) }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
                     @else
-                        <div style="margin-left: 45px">
-                            balance: {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
-                        </div>
+                        @if(isset($paymentTerms[$index]))
+                            <div style="margin-left: 45px">
+                                balance: {{ $paymentTerms[$index]->name }}
+                            </div>
+                        @endif
                     @endif
-
                 @endforeach
             </div>
         @endif
+
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
 
         @if($latestShipment)
@@ -141,12 +143,14 @@
             <div><b>• ETA 预计到达时间:</b>
                 @foreach($etas as $eta)
                     <div style="margin-left: 45px">
-                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
+                        {{ $eta['quantity'] }}{{ $unitMeasure }} ETA
+                        BEFORE {{ \Carbon\Carbon::parse($eta['date'])->format('jS F Y') }}
                     </div>
                 @endforeach
             </div>
         @endif
-        <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}</div>
+        <div><b>• Loading 装柜要求:</b> {{ $loadingPrefix }} {{ $loading }} {{ $unitMeasure }} per {{ $loadingSuffix }}
+        </div>
     </div>
 </div>
 
@@ -156,9 +160,9 @@
 
     @if($otherTerms)
         <div style="margin-top: 15px">
-        @foreach($otherTerms as $otherTerm)
-            <div>• {{ $otherTerm['title'] }}</div>
-        @endforeach
+            @foreach($otherTerms as $otherTerm)
+                <div>• {{ $otherTerm['title'] }}</div>
+            @endforeach
         </div>
     @endif
 

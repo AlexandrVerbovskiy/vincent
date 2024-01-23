@@ -268,7 +268,7 @@ class PurchaseOrderController extends Controller
             'heading' => $purchaseOrder->documentHeading ? $purchaseOrder->documentHeading->template : null,
             'date' => $date->format("d F Y"),
             'seller' => $purchaseOrder->seller ?: null,
-            'buyer' => $purchaseOrder->buyer ? : null,
+            'buyer' => $purchaseOrder->buyer ?: null,
             'poNumber' => $purchaseOrder->po_number ?: "",
             'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
             'typeOfCommodity' => $purchaseOrder->typeOfCommodity ? $purchaseOrder->typeOfCommodity->name : "",

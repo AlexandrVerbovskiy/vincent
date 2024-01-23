@@ -22,9 +22,11 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 /*
@@ -243,5 +245,5 @@ Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCall
 require __DIR__ . '/auth.php';
 //
 //Route::get('/test', function () {
-//    return Inertia::render('TestComponent');
+//
 //});
