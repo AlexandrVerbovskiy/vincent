@@ -52,7 +52,7 @@ class Attachment extends Model
 
         $result = [];
 
-        if($clonePhotos){
+        if ($clonePhotos) {
             foreach ($clonePhotos as $path) {
                 $fileName = $newPath . basename($path);
 
@@ -109,7 +109,7 @@ class Attachment extends Model
     {
         if (!empty($attachments) && $attachments) {
             foreach ($attachments as $file) {
-                $originalName = $this->getFileName($file);
+                $originalName = str_replace(' ', '_', $this->getFileName($file));
 
                 $projectFolder = "attachments/$modelName/$id";
 
@@ -118,7 +118,7 @@ class Attachment extends Model
                 }
                 Storage::putFileAs($projectFolder, $file, $originalName, 'public');
 
-                $fileUrl = Storage::url("$modelName/$id/$originalName");
+                $fileUrl = Storage::url("attachments/$modelName/$id/$originalName");
                 $relationModel = $modelName . '_id';
 
                 $this->create([
