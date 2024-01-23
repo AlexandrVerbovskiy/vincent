@@ -39,12 +39,13 @@ use Inertia\Inertia;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::get('/', function () {
     return Inertia::render('Welcome', [
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-})->name('home')->middleware('approved');
+})->name('home')->middleware(['approved','hasRole']);
 
 
 Route::get('/truncate', function (Request $request) {
@@ -59,18 +60,13 @@ Route::get('/truncate', function (Request $request) {
 //    DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 });
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     // profile
-    Route::controller(ProfileController::class)->group(function (){
+    Route::controller(ProfileController::class)->middleware('hasRole')->group(function (){
         Route::get('/profile', 'edit')->name('profile.edit');
         Route::patch('/profile', 'update')->name('profile.update');
         Route::delete('/profile', 'destroy')->name('profile.destroy');
     });
-
 
     // user
     Route::get('/users/approve', [UserController::class, 'approve'])->name('user.approve');
@@ -243,7 +239,3 @@ Route::get('/login/google/callback', [SocialController::class, 'handleGoogleCall
 
 
 require __DIR__ . '/auth.php';
-//
-//Route::get('/test', function () {
-//
-//});
