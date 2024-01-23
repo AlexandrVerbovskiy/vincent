@@ -96,10 +96,7 @@ onMounted(() => {
                 </div>
             </div>
 
-<!--            <div>-->
-<!--                <InputError class="error" :message="error[`ETA.${index}.quantity`]"></InputError>-->
-<!--                <InputError class="error" :message="error[`ETA.${index}.date`]"></InputError>-->
-<!--            </div>-->
+            <InputError class="error" :message="error['ETA']"></InputError>
         </div>
     </div>
 </template>

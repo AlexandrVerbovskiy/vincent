@@ -65,6 +65,7 @@ class StoreRequest extends FormRequest
         return [
             'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( Shipping Company + Container + Port Loading + Port Destination ) with the shipping line quote that exists',
             'commodity.required' => 'The cargo commodity field is required.',
+            'ETA.required' => 'ETA field is required',
         ];
     }
 }
