@@ -26,7 +26,7 @@ class UpdateRequest extends FormRequest
             'rate_start_date' => ['required','date'],
             'rate_end_date' => ['required','date'],
 
-            'transport_company' => ['string', 'nullable', 'max:255'],
+            'transport_company' => ['required','string','max:255'],
             'site' => ['string','nullable','max:255'],
             'suburb' => ['string','nullable','max:255'],
             'equipment' => ['string','nullable','max:255'],
