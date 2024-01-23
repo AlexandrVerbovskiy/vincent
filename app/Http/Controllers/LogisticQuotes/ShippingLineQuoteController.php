@@ -14,6 +14,7 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
+use App\Models\Container;
 use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Port;
@@ -67,7 +68,9 @@ class ShippingLineQuoteController extends Controller
         $destinationPortName = $request->validated('destination_port.name');
         $shippingCompanyName = $request->validated('shipping_company.name');
 
-        $shippingLineQuotes = ShippingLineQuote::where('container_type', $containerType)
+        $shippingLineQuotes = ShippingLineQuote::whereHas('container', function ($query) use ($containerType) {
+            $query->where('name', $containerType);
+        })
             ->whereHas('loadPort', function ($query) use ($loadPortName) {
                 $query->where('name', $loadPortName);
             })
@@ -123,8 +126,9 @@ class ShippingLineQuoteController extends Controller
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity' => $request->validated('commodity'),
-                'container_size' => $request->validated('container_size'),
-                'container_type' => $request->validated('container_type'),
+                'container_id' =>
+                    $request->validated('container') ?
+                        Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
 
                 'currency_id' => $request->validated('currency.id'),
 
@@ -192,8 +196,9 @@ class ShippingLineQuoteController extends Controller
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity' => $request->validated('commodity'),
-                'container_size' => $request->validated('container_size'),
-                'container_type' => $request->validated('container_type'),
+                'container_id' =>
+                    $request->validated('container') ?
+                        Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
 
                 'currency_id' => $request->validated('currency.id'),
 

@@ -1,6 +1,8 @@
 <script setup>
 import {ref, watch} from "vue";
 import InputError from "@/Components/other/InputError.vue";
+import {isNull} from "lodash";
+import {el} from "vuetify/locale";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -89,6 +91,8 @@ const getItemText = (item) => {
         for (let key of keys) {
             if (value[key]){
                 value = value[key];
+            }else {
+                value = 0;
             }
         }
 

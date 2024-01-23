@@ -4,6 +4,7 @@ namespace App\Models\LogisticQuotes;
 
 use App\Models\ChargeUnit;
 use App\Models\Commodity;
+use App\Models\Container;
 use App\Models\Currency;
 use App\Models\Port;
 use App\Models\Rates\Bunker;
@@ -60,8 +61,7 @@ class ShippingLineQuote extends Model
         'destination_country',
         'free_time_port_of_loading',
         'commodity',
-        'container_size',
-        'container_type',
+        'container_id',
         'rate_types',
         'currency_id',
 
@@ -90,6 +90,7 @@ class ShippingLineQuote extends Model
     {
         $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
+            ->leftJoin('containers', 'containers.id', '=', 'shipping_line_quotes.container_id')
             ->leftJoin('ports as loadPort', 'loadPort.id', '=', 'shipping_line_quotes.load_port_id')
             ->leftJoin('ports as transshipmentPort', 'transshipmentPort.id', '=', 'shipping_line_quotes.transshipment_port_id')
             ->leftJoin('ports as destinationPort', 'destinationPort.id', '=', 'shipping_line_quotes.destination_port_id')
@@ -98,6 +99,7 @@ class ShippingLineQuote extends Model
             ->with(
                 'shippingCompany',
                 'currency',
+                'container',
 
                 'loadPort',
                 'transshipmentPort',
@@ -166,6 +168,11 @@ class ShippingLineQuote extends Model
     public function currency()
     {
         return $this->belongsTo(Currency::class);
+    }
+
+    public function container()
+    {
+        return $this->belongsTo(Container::class);
     }
 
     public function shippingCompany()

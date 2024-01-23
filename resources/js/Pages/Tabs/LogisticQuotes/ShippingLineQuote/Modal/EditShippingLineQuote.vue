@@ -80,8 +80,7 @@ const form = useForm({
     destination_country: null,
     free_time_port_of_loading: '',
     commodity: null,
-    container_size: '',
-    container_type: '',
+    container: '',
     currency: null,
     shipping_company: {
         name: '',
@@ -152,6 +151,7 @@ const open = () => {
         'Commodity',
         'ShippingCompany',
         'ChargeUnit',
+        'Container'
     ]);
     prepareForm();
 }
@@ -171,8 +171,6 @@ const prepareForm = () => {
         form.origin_country = props.item.origin_country;
         form.destination_country = props.item.destination_country;
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
-        form.container_size = props.item.container_size;
-        form.container_type = props.item.container_type;
         form.rate_types = props.item.rate_types;
 
         form.commodity = props.item.commodity;
@@ -181,6 +179,10 @@ const prepareForm = () => {
         form.load_port = props.item.load_port;
         form.transshipment_port = props.item.transshipment_port;
         form.destination_port = props.item.destination_port;
+
+        if(props.item.container){
+            form.container = props.item.container.name;
+        }
 
         if (props.item.overall_freight_selected_rate){
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
@@ -497,23 +499,26 @@ const recalculateRates = () => {
                         </UCombobox>
 
 
-                        <!-- Container Size -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.container_size"
-                            :error="form.errors.container_size"
-                        >
-                            Container Size
-                        </UInput>
+<!--                        &lt;!&ndash; Container Size &ndash;&gt;-->
+<!--                        <UInput-->
+<!--                            class="col-sm-6"-->
+<!--                            v-model="form.container_size"-->
+<!--                            :error="form.errors.container_size"-->
+<!--                        >-->
+<!--                            Container Size-->
+<!--                        </UInput>-->
 
-                        <!-- Container Type -->
-                        <UInput
+                        <!-- Container -->
+                        <UCombobox
                             class="col-sm-6"
-                            v-model="form.container_type"
-                            :error="form.errors.container_type"
+                            v-model="form.container"
+                            :items="models.containers"
+                            :item-title="'name'"
+                            :item-value="'name'"
+                            :error="form.errors.container"
                         >
-                            Container Type
-                        </UInput>
+                            Container
+                        </UCombobox>
 
                         <!-- Currency -->
                         <UAutocomplete

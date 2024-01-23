@@ -11,8 +11,8 @@ const headers = [
 
     {text: "Shipping Line Сode", value: "shipping_company.code", sortable: true, sortBy: 'shipping_companies.code', width: 150},
     {text: "Shipping Line Name", value: "shipping_company.name", sortable: true, sortBy: 'shipping_companies.name', width: 150},
-    {text: "Rate Start Date", value: "rate_start_date", sortable: true,sortBy: 'countries.name', width: 150},
-    {text: "Rate End Date", value: "rate_end_date", sortable: true,sortBy: 'countries.name', width: 150},
+    {text: "Rate Start Date", value: "rate_start_date", sortable: true, width: 150},
+    {text: "Rate End Date", value: "rate_end_date", sortable: true, width: 150},
     {text: "Quote Contract Reference", value: "quote_contract_reference", sortable: true, width: 150},
     {text: "Routing Party", value: "routing_party", sortable: true, width: 150},
     {text: "Commodity", value: "commodity", sortable: true, width: 150},
@@ -23,8 +23,7 @@ const headers = [
     {text: "Transshipment Port", value: "transshipment_port.name", sortBy: 'transshipmentPort.name', sortable: true, width: 150},
     {text: "Destination Port", value: "destination_port.name", sortBy: 'destinationPort.name', sortable: true, width: 150},
 
-    {text: "Container Size", value: "container_size", sortable: true, width: 150},
-    {text: "Container Type", value: "container_type", sortable: true, width: 150},
+    {text: "Container", value: "container.name", sortable: true,sortBy: 'containers.name', width: 150},
     {text: "Origin Country", value: "origin_country", sortable: true, width: 150},
     {text: "Destination Country", value: "destination_country", sortable: true, width: 150},
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email', width: 150},
@@ -68,8 +67,7 @@ const searchItems = [
     {name: 'Destination Country', value: 'destination_country'},
     {name: 'Free Time Port of Loading', value: 'free_time_port_of_loading'},
     {name: 'Commodity', value: 'commodity'},
-    {name: 'Container Size', value: 'container_size'},
-    {name: "Container Type", value: 'container_type'},
+    {name: "Container", value: 'container.name'},
 
     {name: 'Rate Types', value: 'rate_types'},
     {name: 'Currency', value: 'currency.code'},
