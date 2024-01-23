@@ -304,7 +304,7 @@ watchEffect(() => {
                         </UInput>
 
                         <ExpansionPanel
-                            :title="'RATE PER QTY'"
+                            :title="'Transport Rate'"
                         >
                             <div class="d-inline-flex row g-3 mb-4">
                                 <!-- Wharf Fee-->

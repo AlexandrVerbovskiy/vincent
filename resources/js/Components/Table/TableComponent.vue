@@ -101,7 +101,6 @@ const loadFromServer = async () => {
 };
 
 watch(searchField, debounce((newValue) => {
-    console.log(newValue)
     if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
         searchField.value = newValue;
         loadFromServer();
