@@ -13,6 +13,7 @@ use App\Http\Requests\LogisticQuotes\LandTransportQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
+use App\Models\Currency;
 use App\Models\LogisticQuotes\LandTransportQuote;
 use App\Models\Note;
 use App\Models\Setting;
@@ -141,7 +142,7 @@ class LandTransportQuoteController extends Controller
         $file = $request->file('file')[0]->getRealPath();
         $rateStartDate = $request->validated('validity')[0];
         $rateStartEnd = $request->validated('validity')[0];
-        $defaultCurrency = $request->validated('default_currency');
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
         $data = PrepareSheetToImportAction::run($file, $offset);
 
         foreach ($data as $item) {

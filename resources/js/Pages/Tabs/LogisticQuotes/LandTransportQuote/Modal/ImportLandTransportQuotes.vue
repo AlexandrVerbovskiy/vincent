@@ -132,7 +132,6 @@ const openForm = () => {
                             :item-title="'code'"
                             :item-value="'code'"
                             :error="form.errors.default_currency"
-                            return-object
                         >
                             Default Currency
                         </UAutocomplete>

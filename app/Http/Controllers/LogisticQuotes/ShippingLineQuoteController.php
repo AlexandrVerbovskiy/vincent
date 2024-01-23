@@ -244,7 +244,7 @@ class ShippingLineQuoteController extends Controller
         $offset = $request->validated('header_offset');
         $file = $request->file('file')[0]->getRealPath();
 
-        $defaultCurrency = Currency::where('code', $request->validated('default_currency.code'))->first();
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
 
         $data = PrepareSheetToImportAction::run($file, $offset);
 
@@ -257,7 +257,7 @@ class ShippingLineQuoteController extends Controller
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
                 if (array_key_exists($currentHeader, $item)) {
-                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $request->validated('default_currency'));
+                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $defaultCurrency);
                 }
             }
 

@@ -23,9 +23,7 @@ const form = useForm({
     file: null,
     header_offset: null,
     validity: null,
-    default_currency: {
-        code: 'USD',
-    },
+    default_currency: 'USD',
 
     headers: {
         shipping_company: null,
@@ -155,8 +153,8 @@ const openForm = () => {
                             v-model="form.default_currency"
                             :items="models.currencies"
                             :item-title="'code'"
+                            :item-value="'code'"
                             :error="form.errors.default_currency"
-                            return-object
                         >
                             Default Currency
                         </UAutocomplete>
