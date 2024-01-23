@@ -55,6 +55,7 @@ watch(() => props.modelValue, (newValue) => {
             :label="label"
             :type="type"
             :step="step"
+            :min="0"
             :hide-details="hideDetails"
             clearable
             variant="outlined"
