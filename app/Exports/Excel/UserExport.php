@@ -32,7 +32,15 @@ class UserExport implements FromCollection, WithHeadings, WithMapping
     public function headings(): array
     {
         // Заголовки для столбцов в Excel
-        return ['ID', 'First Name', 'Last Name', 'Email', 'Approved', 'Created'];
+        return [
+            'ID',
+            'First Name',
+            'Last Name',
+            'Email',
+            'Role',
+            'Approved',
+            'Created'
+        ];
     }
 
     public function map($model): array
@@ -42,6 +50,7 @@ class UserExport implements FromCollection, WithHeadings, WithMapping
             $model->first_name,
             $model->last_name,
             $model->email,
+            $model->role ? $model->role->title : null ,
             $model->approved,
             $model->created_at->format('Y-m-d H:i:s')
         ];
