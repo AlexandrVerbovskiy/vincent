@@ -51,7 +51,6 @@ const props = defineProps({
 
 const dialog = ref(false);
 
-const rateStartDate = computed(() => form.rate_start_date);
 const totalRateBeforeAuGst = computed(() => form.total_rate_before_au_gst);
 const totalRateCoefficient = Number(settings.TOTAL_RATE_COEFFICIENT);
 
@@ -153,8 +152,14 @@ const prepareForm = () => {
     }
 }
 
-watch(rateStartDate, (value) => {
-    form.rate_end_date = value;
+watch(() => form.rate_start_date, (value) => {
+    console.log(value)
+    let startDate = new Date(form.rate_start_date);
+    let endDate = new Date(form.rate_end_date);
+
+    if (startDate > endDate){
+        form.rate_end_date = value;
+    }
 });
 
 watch(totalRateBeforeAuGst, (newValue) => {
@@ -233,19 +238,17 @@ watchEffect(() => {
 
                         <!-- Rate Start Date -->
                         <UDatePicker
-                            v-model="form.rate_start_date"
-                            :error="form.errors.rate_start_date"
                             class="col-sm-6"
+                            v-model="form.rate_start_date"
                         >
                             Rate Start Date
                         </UDatePicker>
 
                         <!-- Rate End Date -->
                         <UDatePicker
+                            class="col-sm-6"
                             v-model="form.rate_end_date"
                             :min-date="form.rate_start_date"
-                            :error="form.errors.rate_end_date"
-                            class="col-sm-6"
                         >
                             Rate End Date
                         </UDatePicker>

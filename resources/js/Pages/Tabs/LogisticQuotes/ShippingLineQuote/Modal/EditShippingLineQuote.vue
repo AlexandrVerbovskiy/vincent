@@ -180,11 +180,11 @@ const prepareForm = () => {
         form.transshipment_port = props.item.transshipment_port;
         form.destination_port = props.item.destination_port;
 
-        if(props.item.container){
+        if (props.item.container) {
             form.container = props.item.container.name;
         }
 
-        if (props.item.overall_freight_selected_rate){
+        if (props.item.overall_freight_selected_rate) {
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
         }
         if (props.item.sea) {
@@ -290,7 +290,12 @@ watch(() => form.shipping_company, (value) => {
 });
 
 watch(() => form.rate_start_date, (value) => {
-    form.rate_end_date = value;
+    let startDate = new Date(form.rate_start_date);
+    let endDate = new Date(form.rate_end_date);
+
+    if (startDate > endDate){
+        form.rate_end_date = value;
+    }
 });
 
 watch(() => form.overall_freight_selected_rate, () => {
@@ -411,6 +416,7 @@ const recalculateRates = () => {
                         <UDatePicker
                             class="col-sm-6"
                             v-model="form.rate_end_date"
+                            :min-date="form.rate_start_date"
                         >
                             Rate End Date
                         </UDatePicker>
@@ -500,14 +506,14 @@ const recalculateRates = () => {
                         </UCombobox>
 
 
-<!--                        &lt;!&ndash; Container Size &ndash;&gt;-->
-<!--                        <UInput-->
-<!--                            class="col-sm-6"-->
-<!--                            v-model="form.container_size"-->
-<!--                            :error="form.errors.container_size"-->
-<!--                        >-->
-<!--                            Container Size-->
-<!--                        </UInput>-->
+                        <!--                        &lt;!&ndash; Container Size &ndash;&gt;-->
+                        <!--                        <UInput-->
+                        <!--                            class="col-sm-6"-->
+                        <!--                            v-model="form.container_size"-->
+                        <!--                            :error="form.errors.container_size"-->
+                        <!--                        >-->
+                        <!--                            Container Size-->
+                        <!--                        </UInput>-->
 
                         <!-- Container -->
                         <UCombobox
@@ -742,7 +748,8 @@ const recalculateRates = () => {
                                 step="0.01"
                                 class="form-control multi-input-first"
                             >
-                            <SelectRates class="multi-input-last" style="width: 50%" v-model="form.overall_freight_selected_rate"/>
+                            <SelectRates class="multi-input-last" style="width: 50%"
+                                         v-model="form.overall_freight_selected_rate"/>
                         </UMultipleInput>
                     </div>
                 </v-card-text>

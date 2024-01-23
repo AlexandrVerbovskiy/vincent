@@ -35,10 +35,10 @@ class LandTransportQuote extends Model
         'total_rate_after_au_gst',
     ];
 
-    protected $casts = [
-        'rate_start_date' => 'date:d-m-Y',
-        'rate_end_date' => 'date:d-m-Y',
-    ];
+//    protected $casts = [
+//        'rate_start_date' => 'date:d-m-Y',
+//        'rate_end_date' => 'date:d-m-Y',
+//    ];
 
     public static function getAllWithFilter(array $options)
     {
