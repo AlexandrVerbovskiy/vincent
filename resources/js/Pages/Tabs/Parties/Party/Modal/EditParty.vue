@@ -120,7 +120,7 @@ const prepareForm = () => {
             getCitiesByCountry(props.item.country.id);
         }
 
-        if ( props.item.type){
+        if (props.item.types){
             selectedTypesID.value = props.item.types.map(type => type.id);
         }
     }
@@ -295,6 +295,7 @@ watch(dialog, (open) => {
                             item-title="title"
                             item-value="id"
                             multiple
+                            :hide-selected="false"
                             :error="form.errors.party_types_id"
                         >
                             Party type
