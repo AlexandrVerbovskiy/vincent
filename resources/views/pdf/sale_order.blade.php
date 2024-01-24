@@ -182,7 +182,7 @@
 {{--  Sellers BANK DETAILS  --}}
 @if($sellerBank)
     <div style="margin-top: 35px">
-        <div><b>• Sellers BANK DETAILS 银行资料:</b></div>
+        <div><b>• Seller's BANK DETAILS 银行资料:</b></div>
 
         <div style="margin-top: 10px;margin-left: 15px"><b>{{ $sellerBank->title }}</b></div>
         <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
