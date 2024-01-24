@@ -113,13 +113,13 @@
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
-                            {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
+                            {{ number_format((round($contractValue * $deposit) / 100), 2, '.', ',') }}
                             {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
                     @elseif($deposit > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
-                            {{ round($contractValue / $deposit) }}
+                            {{ (round($contractValue * $deposit) / 100) }}
                             {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
                     @else

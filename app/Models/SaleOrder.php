@@ -21,7 +21,6 @@ class SaleOrder extends Model
         'container_id',
         'currency_id',
         'unit_measure_id',
-        'port_discharge_id',
         'port_destination_id',
         'port_loading_id',
         'incoterm_id',
@@ -50,7 +49,6 @@ class SaleOrder extends Model
         'unit_measure_id',
         'total_value',
         'contract_value',
-        'port_discharge_id',
         'port_destination_id',
         'port_loading_id',
         'incoterm_id',
@@ -80,7 +78,6 @@ class SaleOrder extends Model
     {
         $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
-            ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'sale_orders.port_discharge_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'sale_orders.commodity_id')
