@@ -5,6 +5,7 @@ namespace App\Http\Controllers\LogisticQuotes;
 use App\Actions\LogisticQuotes\Import\CheckImportValueAction;
 use App\Actions\LogisticQuotes\Import\PrepareSheetToImportAction;
 use App\Actions\LogisticQuotes\LandTransportQuote\CalculateTotalRateAction;
+use App\DTO\LogisticQuotes\LandTransportQuoteDTO;
 use App\Exports\Excel\LandTransportQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
@@ -111,17 +112,14 @@ class LandTransportQuoteController extends Controller
     )
     {
         DB::transaction(function () use ($landTransportQuote, $request, $attachment, $note) {
-            $data = $request->validated();
-
-            $data['transport_company_id'] = TransportCompany::firstOrCreate([
+            $landTransportQuoteDto = new LandTransportQuoteDTO($request->validated());
+            $landTransportQuoteDto->transport_company_id = TransportCompany::firstOrCreate([
                 'name' => $request->validated('transport_company'),
             ])->id;
+            $landTransportQuoteDto->transport_rate = $request->validated('total_rate_before_au_gst');
+            $landTransportQuoteDto->note_id = $note->createOrUpdate($request);
 
-            $data['transport_rate'] = $request->validated('total_rate_before_au_gst');
-
-            $data['note_id'] = $note->createOrUpdate($request);
-
-            $landTransportQuote->update($data);
+            $landTransportQuote->update($landTransportQuoteDto->all());
 
             $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
         });
