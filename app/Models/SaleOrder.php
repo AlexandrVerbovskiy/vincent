@@ -101,7 +101,6 @@ class SaleOrder extends Model
                 'container',
                 'currency',
                 'unitMeasure',
-                'portDischarge',
                 'portDestination',
                 'portLoading',
                 'incoterm',
@@ -203,11 +202,6 @@ class SaleOrder extends Model
     public function unitMeasure()
     {
         return $this->belongsTo(UnitMeasure::class);
-    }
-
-    public function portDischarge()
-    {
-        return $this->belongsTo(Port::class);
     }
 
     public function portDestination()
