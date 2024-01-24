@@ -29,7 +29,7 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
         // Заголовки для столбцов в Excel
         return [
             'BOOKING NUMBER',
-            'SHIPPING LINE QUOTE',
+            'SHIPPING LINE COMPANY',
             'CONTAINER',
             'CONTAINERS NUMBER',
             'BOOKING STATUS',
@@ -69,7 +69,7 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
 
         return [
             $model->booking_number,
-            $model->shippingLine ? $model->shippingLine->shippingCompany->name : null,
+            $model->shippingLineQuote ? $model->shippingLineQuote->shippingCompany->name : null,
             $model->container ? $model->container->name : null,
             $model->containers_number,
             $model->booking_status,
