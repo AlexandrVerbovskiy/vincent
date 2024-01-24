@@ -86,7 +86,7 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell {{ $typeOfCommodity }} to
+        We, <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell {{ $typeOfCommodity }} to
         <b>{{ $buyer->name }}</b> under the following terms and conditions:
     </div>
 
