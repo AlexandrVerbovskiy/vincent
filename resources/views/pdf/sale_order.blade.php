@@ -332,11 +332,11 @@
             above.
         </div>
 
-        <div style="font-weight: bold;margin-top: 40px;">
+        <div style="font-weight: bold;margin-top: 20px;">
             Thanks & best regards,
         </div>
 
-        <table style="width: 100%;margin-top: 45px">
+        <table style="width: 100%;margin-top: 25px">
             <tr style="width: 50%; text-align: center">
                 <td>THE BUYER</td>
                 <td>THE SELLER</td>
