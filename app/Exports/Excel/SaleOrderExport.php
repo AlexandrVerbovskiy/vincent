@@ -30,7 +30,6 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
     {
         // Заголовки для столбцов в Excel
         return [
-            'HEADING',
             'TITLE',
             'CONTRACT NUMBER',
             'CONTRACT DATE',
@@ -67,7 +66,6 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
         }
 
         return [
-            $model->heading,
             $model->title,
             $model->contract_number,
             $model->contract_date,
