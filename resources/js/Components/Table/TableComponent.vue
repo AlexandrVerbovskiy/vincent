@@ -83,7 +83,7 @@ const loadFromServer = async () => {
 
     updateServerOptions();
 
-    if (searchValue.value.length < 1) {
+    if (searchValue.value === null) {
         serverOptions.value.searchValue = {};
     }
 
@@ -101,11 +101,10 @@ const loadFromServer = async () => {
 };
 
 watch(searchField, debounce((newValue) => {
-    if (searchField.value.length !== newValue.length && searchValue.value.length >= 1) {
-        searchField.value = newValue;
+    searchField.value = newValue;
+
+    if (searchValue.value){
         loadFromServer();
-    } else {
-        searchField.value = newValue;
     }
 },1000))
 
@@ -217,11 +216,6 @@ provide('updateHeaders', updateHeaders);
     </HeaderTab>
 
     <div class="custom-table">
-<!--        <TableConfig-->
-<!--            :search-items="searchItems"-->
-<!--            :on-update-search-field="onSearchFieldUpdated"-->
-<!--        />-->
-
         <div class="table-top d-flex">
             <CustomizeTableColumns/>
 
@@ -254,8 +248,7 @@ provide('updateHeaders', updateHeaders);
                     hide-details
                 >
                     <template v-slot:selection="{ item, index }">
-                        <span v-if="index <= 4">{{ item.title }},</span>
-                        <span v-else-if="index === 5"> ... </span>
+                        <span v-if="index <= 0">{{ searchField.length }} item(s) selected</span>
                     </template>
                 </v-autocomplete>
             </div>
