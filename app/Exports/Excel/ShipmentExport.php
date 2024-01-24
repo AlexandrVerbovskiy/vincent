@@ -91,7 +91,7 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
             rtrim($formattedEta),
             $model->shipper ? $model->shipper->name : null,
             $model->consignee ? $model->consignee->name : null,
-            $model->notify_party ? $model->notify_party->name : null,
+            $model->notifyParty ? $model->notifyParty->name : null,
             $model->created_at->format('Y-m-d H:i:s')
         ];
     }
