@@ -1,0 +1,137 @@
+<script setup>
+import TableComponent from "@/Components/Table/TableComponent.vue";
+import {Head} from "@inertiajs/vue3";
+import {provide} from "vue";
+
+const headers = [
+    {text: "-/-", value: "operation", props: {disabled: true}},
+
+    // Row 1
+    {text: 'Export Beneficiary', value: 'export_beneficiary.name', sortable: true, width: 150},
+    {text: 'Phone', value: 'phone', sortable: true, width: 150},
+    {text: 'Fax', value: 'fax', sortable: true, width: 150},
+    {text: 'Export Declaration Number', value: 'export_declaration_number', sortable: true, width: 150},
+    {text: 'Invoice Number', value: 'invoice_number', sortable: true, width: 150},
+    {text: 'Import Permit Number', value: 'import_permit_number', sortable: true, width: 150},
+    {text: 'Invoice Issue Date', value: 'invoice_issue_date', sortable: true, width: 150},
+    {text: 'Contract Number', value: 'contract_number', sortable: true, width: 150},
+    {text: 'Agent Reference', value: 'agent_reference', sortable: true, width: 150},
+    {text: 'SS CO BKG', value: 'ss_co_bkg', sortable: true, width: 150},
+
+    // Row 2
+    {text: 'Consignee', value: 'consignee.name', sortable: true, width: 150},
+    {text: 'Buyer', value: 'buyer.name', sortable: true, width: 150},
+    {text: 'Shipping Company', value: 'shipping_company.name', sortable: true, width: 150},
+
+    // Row 3
+    {text: 'Notify Party', value: 'notify_party.name', sortable: true, width: 150},
+    {text: 'Vessel', value: 'vessel.name', sortable: true, width: 150},
+    {text: 'Port Loading', value: 'port_loading.name', sortable: true, width: 150},
+    {text: 'Port Discharge', value: 'port_discharge.name', sortable: true, width: 150},
+    {text: 'Origin Country', value: 'origin_country.name', sortable: true, width: 150},
+    {text: 'Destination Country', value: 'destination_country.name', sortable: true, width: 150},
+    {text: 'BL MAWB Number', value: 'bl_mawb_number', sortable: true, width: 150},
+    {text: 'Terms of Delivery & Payment', value: 'terms_delivery_payment', sortable: true, width: 150},
+
+    // Row 4
+    {text: 'Final Destination', value: 'final_destination.name', sortable: true, width: 150},
+    {text: 'Insured Value', value: 'insured_value', sortable: true, width: 150},
+
+    // Row 5
+    {text: 'Shipping Mark', value: 'shipping_mark', sortable: true, width: 150},
+    {text: 'Packages', value: 'packages', sortable: true, width: 150},
+
+    // Row 6
+    {text: 'Unit Measure', value: 'unit_measure.name', sortable: true, width: 150},
+    {text: 'Commodity', value: 'commodity.name', sortable: true, width: 150},
+    {text: 'Payment', value: 'payment.name', sortable: true, width: 150},
+    {text: 'Deposit Term', value: 'deposit_term.name', sortable: true, width: 150},
+    {text: 'Unit Price', value: 'unit_price', sortable: true, width: 150},
+    {text: 'Total Weight', value: 'total_weight', sortable: true, width: 150},
+
+    // Row 7
+    {text: 'GST', value: 'gst', sortable: true, width: 150},
+
+    // Row 8
+    {text: 'Bank', value: 'bank.title', sortable: true, width: 150}
+];
+
+const searchItems = [
+    {'name': 'Export Beneficiary', 'value': 'exportBeneficiary.name'},
+    {'name': 'Phone', 'value': 'phone'},
+    {'name': 'Fax', 'value': 'fax'},
+    {'name': 'Export Declaration Number', 'value': 'export_declaration_number'},
+    {'name': 'Invoice Number', 'value': 'invoice_number'},
+    {'name': 'Import Permit Number', 'value': 'import_permit_number'},
+    {'name': 'Invoice Issue Date', 'value': 'invoice_issue_date'},
+    {'name': 'Contract Number', 'value': 'contract_number'},
+    {'name': 'Agent Reference', 'value': 'agent_reference'},
+    {'name': 'SS CO BKG', 'value': 'ss_co_bkg'},
+    {'name': 'Consignee', 'value': 'consignee.name'},
+    {'name': 'Buyer', 'value': 'buyer.name'},
+    {'name': 'Shipping Company', 'value': 'shippingCompany.name'},
+    {'name': 'Notify Party', 'value': 'notifyParty.name'},
+    {'name': 'Vessel', 'value': 'vessel.name'},
+    {'name': 'Port Loading', 'value': 'portLoading.name'},
+    {'name': 'Port Discharge', 'value': 'portDischarge.name'},
+    {'name': 'Origin Country', 'value': 'originCountry.name'},
+    {'name': 'Destination Country', 'value': 'destinationCountry.name'},
+    {'name': 'BL MAWB Number', 'value': 'bl_mawb_number'},
+    {'name': 'Terms of Delivery & Payment', 'value': 'terms_delivery_payment'},
+    {'name': 'Final Destination', 'value': 'finalDestination.name'},
+    {'name': 'Insured Value', 'value': 'insured_value'},
+    {'name': 'Shipping Mark', 'value': 'shipping_mark'},
+    {'name': 'Packages', 'value': 'packages'},
+    {'name': 'Unit Measure', 'value': 'unitMeasure.name'},
+    {'name': 'Commodity', 'value': 'commodity.name'},
+    {'name': 'Payment', 'value': 'payment.name'},
+    {'name': 'Deposit Term', 'value': 'depositTerm.name'},
+    {'name': 'Unit Price', 'value': 'unit_price'},
+    {'name': 'Total Weight', 'value': 'total_weight'},
+    {'name': 'GST', 'value': 'gst'},
+    {'name': 'Bank', 'value': 'bank.title'}
+];
+
+const routes = {
+    get: 'proforma.invoice.get',
+    store: 'proforma.invoice.store',
+    delete: 'proforma.invoice.delete',
+    update: 'proforma.invoice.update',
+    export: '/proforma-invoices/export/excel',
+};
+
+const customTableSlots = [
+    'item-operation',
+];
+
+provide('routes', routes);
+</script>
+
+<template>
+    <Head title="Proforma Invoice"/>
+
+    <TableComponent
+        :multiselect="false"
+        :table-title="`PROFORMA INVOICES`"
+        :custom-slots="customTableSlots"
+        :search-items="searchItems"
+        :headers="headers"
+        v-model:filters="filterItems"
+    >
+        <template #header-table>
+            <!--            <CreateCommercialInvoiceModal/>-->
+        </template>
+
+        <template #item-buyer="props">
+            <div v-if="props.item.buyer">{{ props.item.buyer.name }}</div>
+        </template>
+
+        <template #item-seller="props">
+            <div v-if="props.item.seller">{{ props.item.seller.name }}</div>
+        </template>
+
+        <template #item-operation="props">
+            <!--            <OperationCommercialInvoiceModal :item="props.item"/>-->
+        </template>
+    </TableComponent>
+</template>

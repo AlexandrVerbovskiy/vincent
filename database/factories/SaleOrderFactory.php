@@ -11,7 +11,7 @@ use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
-use App\Models\SellerBank;
+use App\Models\Bank;
 use App\Models\UnitMeasure;
 use Database\Factories\Parties\PartyFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -54,7 +54,7 @@ class SaleOrderFactory extends Factory
 
             'shipment_schedule' => '2023-12-12',
             'loading_requirement' => 15,
-            'seller_bank_id' => SellerBank::inRandomOrder()->first()->id,
+            'seller_bank_id' => Bank::inRandomOrder()->first()->id,
             'bl_instruction_id'=> null,
             'note_id' => null,
             'additional_conditions' => false,

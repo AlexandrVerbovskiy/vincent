@@ -106,7 +106,7 @@ class SaleOrder extends Model
                 'paymentTerms',
                 'contractTerms',
                 'otherTerms',
-                'sellerBank',
+                'bank',
                 'blInstructions',
                 'note',
                 'etas',
@@ -241,9 +241,9 @@ class SaleOrder extends Model
         return $this->belongsToMany(OtherTerm::class, 'sale_order_other_term', 'sale_order_id', 'other_term_id');
     }
 
-    public function sellerBank()
+    public function bank()
     {
-        return $this->belongsTo(SellerBank::class);
+        return $this->belongsTo(Bank::class,'seller_bank_id');
     }
 
     public function blInstructions()

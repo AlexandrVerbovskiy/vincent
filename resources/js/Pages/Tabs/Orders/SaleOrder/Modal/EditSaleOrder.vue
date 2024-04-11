@@ -89,6 +89,7 @@ let form = useForm({
     loading_requirement: null,
     loading_prefix: null,
     seller_bank: {
+        id: null,
         title: null,
         bank_name: null,
         swift_code: null,
@@ -645,7 +646,7 @@ watch([
                                 </div>
                                 <div style="margin-left: 5px">
                                     {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                    {{ depositRounded( (deposit / 100) * form.contract_value) }}
+                                    {{ depositRounded((deposit / 100) * form.contract_value) }}
                                     {{
                                         form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
                                     }}
@@ -675,7 +676,7 @@ watch([
                         <!-- Seller Bank -->
                         <UCombobox
                             class="col-sm-4"
-                            :items="models.seller_banks"
+                            :items="models.banks"
                             :item-title="'title'"
                             v-model="form.seller_bank.title"
                             :error="form.errors['seller_bank.title']"

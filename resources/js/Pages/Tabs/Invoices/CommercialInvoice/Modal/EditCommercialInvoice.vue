@@ -9,11 +9,7 @@ import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-import AttachmentQualityPhotos from "@/Components/Table/Parts/AttachmentQualityPhotos.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
-import DocumentSnippetInput from "@/Components/Table/Snippets/Document/DocumentSnippetInput.vue";
-import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
-import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
@@ -562,7 +558,7 @@ watch(() => form.bank.title, (value) => {
                         <!-- Bank Details -->
                         <UCombobox
                             class="col-sm-4"
-                            :items="models.seller_banks"
+                            :items="models.banks"
                             :item-title="'title'"
                             v-model="form.bank.title"
                             :error="form.errors['bank.title']"

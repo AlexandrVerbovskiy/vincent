@@ -126,19 +126,25 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                         />
                     </NavigationMenu>
 
-<!--                    <NavigationMenu :title="`INVOICES`">-->
-<!--                        <MainNavigationTab-->
-<!--                            :title="`COMMERCIAL INVOICES`"-->
-<!--                            :link="'/commercial-invoices'"-->
-<!--                            :img="`mdi mdi-receipt-text-arrow-right`"-->
-<!--                        />-->
+                    <NavigationMenu :title="`INVOICES`">
+                        <MainNavigationTab
+                            :title="`PROFORMA INVOICES`"
+                            :link="'/proforma-invoices'"
+                            :img="`mdi mdi-receipt-text-arrow-right`"
+                        />
 
-<!--&lt;!&ndash;                        <MainNavigationTab&ndash;&gt;-->
-<!--&lt;!&ndash;                            :title="`PURCHASE ORDERS`"&ndash;&gt;-->
-<!--&lt;!&ndash;                            :link="'/purchase-orders'"&ndash;&gt;-->
-<!--&lt;!&ndash;                            :img="`mdi mdi-cash-minus`"&ndash;&gt;-->
-<!--&lt;!&ndash;                        />&ndash;&gt;-->
-<!--                    </NavigationMenu>-->
+                        <MainNavigationTab
+                            :title="`COMMERCIAL INVOICES`"
+                            :link="'/commercial-invoices'"
+                            :img="`mdi mdi-receipt-text-check`"
+                        />
+
+<!--                        <MainNavigationTab-->
+<!--                            :title="`PURCHASE ORDERS`"-->
+<!--                            :link="'/purchase-orders'"-->
+<!--                            :img="`mdi mdi-cash-minus`"-->
+<!--                        />-->
+                    </NavigationMenu>
 
 <!--                    <NavigationMenu :title="`ALLOCATIONS`">-->
 <!--                        <li class="nav-item">-->

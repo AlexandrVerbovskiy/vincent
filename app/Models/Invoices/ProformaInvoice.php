@@ -1,0 +1,224 @@
+<?php
+
+namespace App\Models\Invoices;
+
+use App\Models\Bank;
+use App\Models\BaseModel;
+use App\Models\Commodity;
+use App\Models\Country;
+use App\Models\Parties\Party;
+use App\Models\Payment;
+use App\Models\PaymentTerm;
+use App\Models\Port;
+use App\Models\ShippingCompany;
+use App\Models\UnitMeasure;
+use App\Models\VesselCodeLiner;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class ProformaInvoice extends BaseModel
+{
+    use HasFactory;
+
+    protected $table = 'proforma_invoices';
+
+    protected $hidden = [
+        'export_beneficiary_id',
+        'consignee_id',
+        'buyer_id',
+        'shipping_company_id',
+        'notify_party_id',
+        'vessel_id',
+        'port_loading_id',
+        'port_discharge_id',
+        'origin_country_id',
+        'destination_country_id',
+        'final_destination_id',
+        'unit_measure_id',
+        'commodity_id',
+        'payment_id',
+        'deposit_term_id',
+        'bank_id'
+    ];
+
+    protected $fillable = [
+        // row 1
+        'export_beneficiary_id',
+        'phone',
+        'fax',
+        'export_declaration_number',
+        'invoice_number',
+        'import_permit_number',
+        'invoice_issue_date',
+        'contract_number',
+        'agent_reference',
+        'ss_co_bkg',
+
+        // row 2
+        'consignee_id',
+        'buyer_id',
+        'shipping_company_id',
+
+        // row 3
+        'notify_party_id',
+        'vessel_id',
+        'port_loading_id',
+        'port_discharge_id',
+        'origin_country_id',
+        'destination_country_id',
+        'bl_mawb_number',
+        'terms_delivery_payment',
+
+        // row 4
+        'final_destination_id',
+        'insured_value',
+
+        // row 5
+        'shipping_mark',
+        'packages',
+
+        // row 6
+        'unit_measure_id',
+        'commodity_id',
+        'payment_id',
+        'deposit_term_id',
+        'unit_price',
+        'total_weight',
+
+        // row 7
+        'gst',
+
+        // row 8
+        'bank_id'
+    ];
+
+    private static function leftJoinRelations(): Builder
+    {
+        return self::query()
+            ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'proforma_invoices.port_discharge_id')
+            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'proforma_invoices.port_loading_id')
+            ->leftJoin('ports as final_destination', 'final_destination.id', '=', 'proforma_invoices.final_destination_id')
+            ->leftJoin('unit_measures as unit_measure', 'unit_measure.id', '=', 'proforma_invoices.unit_measure_id')
+            ->leftJoin('parties as export_beneficiary', 'export_beneficiary.id', '=', 'proforma_invoices.export_beneficiary_id')
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'proforma_invoices.buyer_id')
+            ->leftJoin('parties as consignee', 'consignee.id', '=', 'proforma_invoices.consignee_id')
+            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'proforma_invoices.notify_party_id')
+            ->leftJoin('shipping_companies as shipping_company', 'shipping_company.id', '=', 'proforma_invoices.shipping_company_id')
+            ->leftJoin('vessel_code_liners as vessel', 'vessel.id', '=', 'proforma_invoices.vessel_id')
+            ->leftJoin('countries as origin_country', 'origin_country.id', '=', 'proforma_invoices.origin_country_id')
+            ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'proforma_invoices.destination_country_id')
+            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'proforma_invoices.commodity_id')
+            ->leftJoin('payments as payment', 'payment.id', '=', 'proforma_invoices.payment_id')
+            ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'proforma_invoices.deposit_term_id')
+            ->leftJoin('banks as bank', 'bank.id', '=', 'proforma_invoices.bank_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
+            ->select('proforma_invoices.*')
+            ->with([
+                'exportBeneficiary',
+                'consignee',
+                'buyer',
+                'shippingCompany',
+                'notifyParty',
+                'vessel',
+                'portLoading',
+                'portDischarge',
+                'originCountry',
+                'destinationCountry',
+                'finalDestination',
+                'unitMeasure',
+                'commodity',
+                'payment',
+                'depositTerm',
+                'bank',
+            ]);
+
+        $query = self::searchByFilterValues($options, $query);
+
+        return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public function exportBeneficiary()
+    {
+        return $this->belongsTo(Party::class, 'export_beneficiary_id');
+    }
+
+    public function consignee()
+    {
+        return $this->belongsTo(Party::class, 'consignee_id');
+    }
+
+    public function buyer()
+    {
+        return $this->belongsTo(Party::class, 'buyer_id');
+    }
+
+    public function shippingCompany()
+    {
+        return $this->belongsTo(ShippingCompany::class, 'shipping_company_id');
+    }
+
+    public function notifyParty()
+    {
+        return $this->belongsTo(Party::class, 'notify_party_id');
+    }
+
+    public function vessel()
+    {
+        return $this->belongsTo(VesselCodeLiner::class, 'vessel_id');
+    }
+
+    public function portLoading()
+    {
+        return $this->belongsTo(Port::class, 'port_loading_id');
+    }
+
+    public function portDischarge()
+    {
+        return $this->belongsTo(Port::class, 'port_discharge_id');
+    }
+
+    public function originCountry()
+    {
+        return $this->belongsTo(Country::class, 'origin_country_id');
+    }
+
+    public function destinationCountry()
+    {
+        return $this->belongsTo(Country::class, 'destination_country_id');
+    }
+
+    public function finalDestination()
+    {
+        return $this->belongsTo(Port::class, 'final_destination_id');
+    }
+
+    public function unitMeasure()
+    {
+        return $this->belongsTo(UnitMeasure::class, 'unit_measure_id');
+    }
+
+    public function commodity()
+    {
+        return $this->belongsTo(Commodity::class, 'commodity_id');
+    }
+
+    public function payment()
+    {
+        return $this->belongsTo(Payment::class, 'payment_id');
+    }
+
+    public function depositTerm()
+    {
+        return $this->belongsTo(PaymentTerm::class, 'deposit_term_id');
+    }
+
+    public function bank()
+    {
+        return $this->belongsTo(Bank::class, 'bank_id');
+    }
+
+}

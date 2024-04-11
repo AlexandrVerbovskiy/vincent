@@ -202,7 +202,7 @@ return [
         'Packing' => \App\Models\Packing::class,
         'Payment' => \App\Models\Payment::class,
         'PaymentTerm' => \App\Models\PaymentTerm::class,
-        'SellerBank' => \App\Models\SellerBank::class,
+        'SellerBank' => \App\Models\Bank::class,
         'BLInstuction' => \App\Models\BillOfLadingInstruction::class,
         'Document' => \App\Models\Document::class,
         'ContractTerm' => \App\Models\ContractTerm::class,

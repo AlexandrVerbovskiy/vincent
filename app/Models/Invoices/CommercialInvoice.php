@@ -8,7 +8,7 @@ use App\Models\Incoterm;
 use App\Models\Parties\Party;
 use App\Models\PaymentTerm;
 use App\Models\Port;
-use App\Models\SellerBank;
+use App\Models\Bank;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -101,7 +101,7 @@ class CommercialInvoice extends Model
                     // Split the column by dot and get the table and field names
                     $relations = explode('.', $column);
 
-                    //  if model has not relation has not
+                    //  if model has not relation
                     if (count($relations) <= 2) {
                         $relation = $relations[0];
                         $field = $relations[1];
@@ -220,7 +220,7 @@ class CommercialInvoice extends Model
 
     public function bank()
     {
-        return $this->belongsTo(SellerBank::class);
+        return $this->belongsTo(Bank::class);
     }
 
 }

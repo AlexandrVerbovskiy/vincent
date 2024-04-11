@@ -1,8 +1,6 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import CreateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CreateSaleOrderModal.vue";
-import OperationSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/OperationSaleOrderModal.vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import {ref,provide} from "vue";

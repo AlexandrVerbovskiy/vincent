@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\SellerBank;
+use App\Models\Bank;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -24,7 +24,7 @@ class SellerBanksSeeder extends Seeder
         ];
 
         foreach ($banks as $bank) {
-            SellerBank::create($bank);
+            Bank::create($bank);
         }
     }
 }

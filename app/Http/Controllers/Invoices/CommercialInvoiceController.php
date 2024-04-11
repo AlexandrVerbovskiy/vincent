@@ -11,7 +11,7 @@ use App\Http\Requests\Invoices\CommercialInvoice\UpdateCommercialInvoiceRequest;
 use App\Models\EstimatedTimeAccomplishment;
 use App\Models\Invoices\CommercialInvoice;
 use App\Models\PaymentTerm;
-use App\Models\SellerBank;
+use App\Models\Bank;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -84,7 +84,7 @@ class CommercialInvoiceController extends Controller
                 'deposit_paid' => $request->validated('deposit_paid'),
                 'balance_due' => $request->validated('balance_due'),
                 //ETAS
-                'bank_id' => SellerBank::firstOrCreate($request->validated('bank'))->id,
+                'bank_id' => Bank::firstOrCreate($request->validated('bank'))->id,
                 'additional_information' => $request->validated('additional_information'),
                 'lc_number' => $request->validated('lc_number'),
             ]);
@@ -159,7 +159,7 @@ class CommercialInvoiceController extends Controller
                 'deposit_paid' => $request->validated('deposit_paid'),
                 'balance_due' => $request->validated('balance_due'),
                 //ETAS
-                'bank_id' => SellerBank::firstOrCreate($request->validated('bank'))->id,
+                'bank_id' => Bank::firstOrCreate($request->validated('bank'))->id,
                 'additional_information' => $request->validated('additional_information'),
                 'lc_number' => $request->validated('lc_number'),
             ]);

@@ -117,7 +117,7 @@ const updateServerOptions = () => {
             obj[key] = searchValue.value;
             return obj;
         }, {})
-    } else {
+    } else if (searchValue.value) {
         serverOptions.value.searchValue = allFields.reduce((obj, key) => {
             obj[key] = searchValue.value;
             return obj;

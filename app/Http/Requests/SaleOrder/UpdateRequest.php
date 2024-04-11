@@ -63,6 +63,7 @@ class UpdateRequest extends FormRequest
             'shipment_schedule_prefix' => ['string','nullable'],
             'loading_requirement' => ['required', 'numeric'],
             'loading_prefix' => ['string', 'nullable'],
+
             'seller_bank' => ['array'],
             'seller_bank.id' => ['numeric'],
             'seller_bank.title' => ['string'],
@@ -70,6 +71,7 @@ class UpdateRequest extends FormRequest
             'seller_bank.account_number' => ['string'],
             'seller_bank.swift_code' => ['string'],
             'seller_bank.address' => ['string'],
+
             'bl_instructions' => ['array'],
             'bl_instructions.id' => ['numeric', 'nullable'],
             'bl_instructions.hs_code' => ['string', 'nullable'],
