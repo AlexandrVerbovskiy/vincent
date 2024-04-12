@@ -1,9 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
-import UInput from "@/Components/UComponent/Form/UInput.vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import {useForm} from "@inertiajs/vue3";
-import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 
 const emits = defineEmits([

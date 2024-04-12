@@ -153,7 +153,6 @@ const prepareForm = () => {
 }
 
 watch(() => form.rate_start_date, (value) => {
-    console.log(value)
     let startDate = new Date(form.rate_start_date);
     let endDate = new Date(form.rate_end_date);
 

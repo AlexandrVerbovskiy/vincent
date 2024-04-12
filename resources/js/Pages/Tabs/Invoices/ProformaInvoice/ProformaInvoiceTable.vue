@@ -2,6 +2,9 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
+import OperationProformaInvoiceModal
+    from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/OperationProformaInvoiceModal.vue";
+import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
@@ -116,22 +119,13 @@ provide('routes', routes);
         :custom-slots="customTableSlots"
         :search-items="searchItems"
         :headers="headers"
-        v-model:filters="filterItems"
     >
         <template #header-table>
-            <!--            <CreateCommercialInvoiceModal/>-->
-        </template>
-
-        <template #item-buyer="props">
-            <div v-if="props.item.buyer">{{ props.item.buyer.name }}</div>
-        </template>
-
-        <template #item-seller="props">
-            <div v-if="props.item.seller">{{ props.item.seller.name }}</div>
+            <CreateProformaInvoiceModal/>
         </template>
 
         <template #item-operation="props">
-            <!--            <OperationCommercialInvoiceModal :item="props.item"/>-->
+            <OperationProformaInvoiceModal :item="props.item"/>
         </template>
     </TableComponent>
 </template>

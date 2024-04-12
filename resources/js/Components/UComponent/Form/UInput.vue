@@ -29,6 +29,10 @@ const props = defineProps({
     label:{
         type:String,
         default: '',
+    },
+    withoutLabel:{
+        type: Boolean,
+        default: false,
     }
 });
 
@@ -45,7 +49,7 @@ watch(() => props.modelValue, (newValue) => {
 
 <template>
     <div>
-        <label v-if="!label" class="form-input-label"> <slot/> </label>
+        <label v-if="!label && !withoutLabel" class="form-input-label"> <slot/> </label>
 
         <v-text-field
             v-if="type !== 'textarea'"

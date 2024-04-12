@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Invoices;
 
 use App\Exports\Excel\ProformaInvoiceExport;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Invoices\ProformaInvoice\DeleteRequest;
 use App\Http\Requests\Invoices\ProformaInvoice\SortRequest;
+use App\Http\Requests\ProformaInvoice\StoreRequest;
+use App\Http\Requests\ProformaInvoice\UpdateRequest;
 use App\Models\Invoices\ProformaInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -36,15 +39,17 @@ class ProformaInvoiceController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreRequest $request)
     {
-        //
+        $proformaInvoice = ProformaInvoice::create($request->validated());
+
+        return redirect()->back()->with('message', __('purchaseOrder.created'));
     }
 
     /**
@@ -66,17 +71,21 @@ class ProformaInvoiceController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, ProformaInvoice $proformaInvoice)
+    public function update(UpdateRequest $request, ProformaInvoice $proformaInvoice)
     {
-        //
+        $proformaInvoice->update($request->validated());
+
+        return redirect()->back()->with('message', __('proformaInvoice.updated'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ProformaInvoice $proformaInvoice)
+    public function delete(DeleteRequest $request, ProformaInvoice $proformaInvoice)
     {
-        //
+        $proformaInvoice->delete();
+
+        return redirect()->back()->with('message', __('proformaInvoice.deleted'));
     }
 
     public function exportToExcel(Request $request)

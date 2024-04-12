@@ -13,11 +13,11 @@ const emits = defineEmits([
 
 const props = defineProps({
     modelValue: {
-        type: Object,
-        default: [],
+        type: [Object, Number],
     },
     error: String,
     items: Array,
+    label: String,
 })
 
 const modalValue = ref(props.modelValue);
@@ -30,10 +30,10 @@ const closeFormDialog = ref(false);
 
 const create = (item) => {
     // if multiple snippet
-    if (modalValue.value) {
+    if (modalValue.value && typeof modalValue.value === "object") {
         modalValue.value.push(item);
     } else {
-        modalValue.value = [item];
+        modalValue.value = item.id;
     }
 
     items.value.push(item);
@@ -60,7 +60,7 @@ watch(modalValue, (newValue) => {
     if (newValue && modalValue.value.length === 1) {
         // if multiple
         updatedItem.value = modalValue.value[0];
-    }else if(newValue){
+    } else if (newValue && typeof newValue === "object") {
         //if single
         updatedItem.value = newValue;
     }
@@ -74,9 +74,15 @@ watch(() => props.modelValue, (newValue) => {
 
 // update items in list
 watch(() => props.items, (newItems) => {
+    if (typeof modalValue.value === "number" && props.items) {
+        //if just element id
+        const foundItem = newItems.find(item => item.id === modalValue.value);
+
+        updatedItem.value = foundItem ? foundItem : null;
+    }
+
     items.value = newItems;
 }, {immediate: true})
-
 
 // changed
 const createButton = ref({

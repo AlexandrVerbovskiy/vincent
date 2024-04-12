@@ -22,25 +22,6 @@ class ProformaInvoice extends BaseModel
 
     protected $table = 'proforma_invoices';
 
-    protected $hidden = [
-        'export_beneficiary_id',
-        'consignee_id',
-        'buyer_id',
-        'shipping_company_id',
-        'notify_party_id',
-        'vessel_id',
-        'port_loading_id',
-        'port_discharge_id',
-        'origin_country_id',
-        'destination_country_id',
-        'final_destination_id',
-        'unit_measure_id',
-        'commodity_id',
-        'payment_id',
-        'deposit_term_id',
-        'bank_id'
-    ];
-
     protected $fillable = [
         // row 1
         'export_beneficiary_id',

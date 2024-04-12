@@ -4,10 +4,6 @@ import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditVessel from "@/Components/Table/Snippets/Vessel/EditVessel.vue";
-import EditOtherTerm from "@/Components/Table/Snippets/OtherTerms/EditOtherTerm.vue";
-import EditContractTerm from "@/Components/Table/Snippets/ContractTerms/EditContractTerm.vue";
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import EditPort from "@/Components/Table/Snippets/Ports/EditPort.vue";
 
 const emits = defineEmits([
@@ -16,8 +12,7 @@ const emits = defineEmits([
 
 const props = defineProps({
     modelValue: {
-        type: Object,
-        default: [],
+        type: [Object, Number],
     },
     error: String,
     items: Array,
@@ -34,10 +29,10 @@ const closeFormDialog = ref(false);
 
 const create = (item) => {
     // if multiple snippet
-    if (modalValue.value) {
+    if (modalValue.value && typeof modalValue.value === "object") {
         modalValue.value.push(item);
     } else {
-        modalValue.value = [item];
+        modalValue.value = item.id;
     }
 
     items.value.push(item);
@@ -64,7 +59,7 @@ watch(modalValue, (newValue) => {
     if (newValue && modalValue.value.length === 1) {
         // if multiple
         updatedItem.value = modalValue.value[0];
-    }else if(newValue){
+    } else if (newValue && typeof newValue === "object") {
         //if single
         updatedItem.value = newValue;
     }
@@ -78,11 +73,18 @@ watch(() => props.modelValue, (newValue) => {
 
 // update items in list
 watch(() => props.items, (newItems) => {
+    if (typeof modalValue.value === "number" && props.items) {
+        //if just element id
+        const foundItem = newItems.find(item => item.id === modalValue.value);
+
+        updatedItem.value = foundItem ? foundItem : null;
+    }
+
     items.value = newItems;
 }, {immediate: true})
 
 
-// changed
+// ## changed
 const createButton = ref({
     title: 'Add new port',
     icon: 'mdi mdi-plus-box-outline',

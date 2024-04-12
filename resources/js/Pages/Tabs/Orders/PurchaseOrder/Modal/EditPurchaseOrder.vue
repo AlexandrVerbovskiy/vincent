@@ -239,7 +239,6 @@ const updatePaymentDeposits = () => {
                 resultArray.push(parseInt(match[1], 10));
             }
             deposits.value = resultArray;
-            console.log(deposits.value)
         });
     }
 }

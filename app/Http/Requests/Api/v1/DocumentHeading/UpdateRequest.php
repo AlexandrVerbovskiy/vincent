@@ -22,7 +22,7 @@ class UpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        $documentTitleId = $this->route('documentTitle')->id; // Получаем идентификатор текущей записи
+        $documentTitleId = $this->route('documentTitle')->id;
 
         return [
             'heading' => ['array'],

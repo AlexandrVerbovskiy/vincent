@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\API\BankController;
+use App\Http\Controllers\API\CommodityController;
+use App\Http\Controllers\API\PaymentController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
-use App\Http\Controllers\Invoices\CommercialInvoiceController;
 use App\Http\Controllers\Invoices\ProformaInvoiceController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
@@ -171,15 +173,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/shipments/export/excel', 'exportToExcel')->name('shipment.excel');
     });
 
-    //proforma invoice
+    // Proforma invoice
     Route::controller(ProformaInvoiceController::class)->group(function () {
         Route::get('/proforma-invoices', 'index')->name('proforma.invoice.index');
         Route::post('/proforma-invoices/get', 'get')->name('proforma.invoice.get');
         Route::post('/proforma-invoices', 'store')->name('proforma.invoice.store');
         Route::delete('/proforma-invoices/{proformaInvoice}', 'delete')->name('proforma.invoice.delete');
         Route::post('/proforma-invoices/update/{proformaInvoice}', 'update')->name('proforma.invoice.update');
-//        Route::delete('/delete/sale-order/quality-photo/{saleOrder}', 'deleteQualityPhoto')->name('sale.order.delete.quality.photo');
-        Route::post('/proforma-invoices/export/excel', [ProformaInvoiceController::class, 'exportToExcel'])->name('proforma.invoice.excel');
+        Route::post('/proforma-invoices/export/excel', 'exportToExcel')->name('proforma.invoice.excel');
     });
 
     //commercial invoice
@@ -253,6 +254,27 @@ Route::middleware('auth')->group(function () {
             Route::post('/document-headings', 'store')->name('v1.document.heading.store');
             Route::put('/document-headings/update/{documentTitle}', 'update')->name('v1.document.heading.update');
             Route::delete('/document-headings/delete', 'delete')->name('v1.document.heading.delete');
+        });
+
+        //CommodityController
+        Route::controller(CommodityController::class)->group(function () {
+            Route::post('/commodities', 'store')->name('v1.commodity.store');
+            Route::put('/commodities/update/{commodity}', 'update')->name('v1.commodity.update');
+            Route::delete('/commodities/delete', 'delete')->name('v1.commodity.delete');
+        });
+
+        //PaymentController
+        Route::controller(PaymentController::class)->group(function () {
+            Route::post('/payments', 'store')->name('v1.payment.store');
+            Route::put('/payments/update/{payment}', 'update')->name('v1.payment.update');
+            Route::delete('/payments/delete', 'delete')->name('v1.payment.delete');
+        });
+
+        //PaymentController
+        Route::controller(BankController::class)->group(function () {
+            Route::post('/banks', 'store')->name('v1.bank.store');
+            Route::put('/banks/update/{bank}', 'update')->name('v1.bank.update');
+            Route::delete('/banks/delete', 'delete')->name('v1.bank.delete');
         });
 
         ##   ##

@@ -4,8 +4,6 @@ import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditVessel from "@/Components/Table/Snippets/Vessel/EditVessel.vue";
-import EditOtherTerm from "@/Components/Table/Snippets/OtherTerms/EditOtherTerm.vue";
 import EditContractTerm from "@/Components/Table/Snippets/ContractTerms/EditContractTerm.vue";
 
 const emits = defineEmits([

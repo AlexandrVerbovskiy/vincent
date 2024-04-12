@@ -1,6 +1,6 @@
 <script setup>
 import {ref} from "vue";
-import EditCommercialInvoice from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/EditCommercialInvoice.vue";
+import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
 
 const props = defineProps({
     item:{
@@ -11,12 +11,12 @@ const props = defineProps({
 
 const button = ref({
     title:'Update',
-    headerModal:'Update Commercial Invoice',
+    headerModal:'Update Proforma Invoice',
 });
 </script>
 
 <template>
-    <EditCommercialInvoice
+    <EditProformaInvoice
         :item="item"
         :button="button"
         :action="'update'"

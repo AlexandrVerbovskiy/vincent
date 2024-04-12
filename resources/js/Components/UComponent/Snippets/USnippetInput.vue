@@ -1,5 +1,5 @@
 <script setup>
-import {ref, watch} from "vue";
+import {onMounted, ref, watch} from "vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 
 const emits = defineEmits([
@@ -15,7 +15,7 @@ const props = defineProps({
         required: true,
         default: 'Label',
     },
-    modelValue: [Object],
+    modelValue: [Object, Number],
     error: String,
     closeFormDialog: {
         type: Boolean,
@@ -29,6 +29,10 @@ const props = defineProps({
     itemTitle: {
         type: String,
         default: 'title',
+    },
+    itemValue: {
+        type: String,
+        default: 'id',
     },
     multiple: {
         type: Boolean,
@@ -64,6 +68,7 @@ watch(() => props.modelValue, (newValue) => {
             v-model="value"
             :items="items"
             :item-title="itemTitle"
+            :item-value="itemValue"
             :filter-keys="filterKeys"
             :multiple="multiple"
             :error-messages="error"

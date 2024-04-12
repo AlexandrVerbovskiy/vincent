@@ -1,17 +1,17 @@
 <script setup>
 import {ref} from "vue";
-import EditCommercialInvoice from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/EditCommercialInvoice.vue";
+import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
 
 const button = ref({
-    title: 'Add New Commercial Invoice',
-    headerModal:'Add New Commercial Invoice',
+    title: 'Add New Proforma Invoice',
+    headerModal:'Add New Proforma Invoice',
     class:'btn btn-primary hstack gap-2 align-self-center header-buttons',
     icon:'demo-psi-add fs-5'
 });
 </script>
 
 <template>
-    <EditCommercialInvoice
+    <EditProformaInvoice
         :button="button"
         :action="'create'"
     />

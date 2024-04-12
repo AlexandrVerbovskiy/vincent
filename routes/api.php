@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\CityController;
-use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ModelController;

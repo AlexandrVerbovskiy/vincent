@@ -9,7 +9,7 @@ const emits = defineEmits([
 
 const props = defineProps({
     selectedItems: {
-        type: [Object, undefined],
+        type: [Object, Number, undefined],
     },
     routeName: {
         type: String,
@@ -40,9 +40,13 @@ const destroy = () => {
 watch(() => props.selectedItems, (newValue) => {
     if (newValue && newValue.length) {
         form.items_id = newValue.map(item => item.id);
-    } else if(newValue){
-        form.items_id = [newValue.id];
-    }else{
+    } else if (newValue) {
+        if (typeof newValue === "object"){
+            form.items_id = [newValue.id];
+        }else {
+            form.items_id = [newValue];
+        }
+    } else {
         form.items_id = [];
 
     }
