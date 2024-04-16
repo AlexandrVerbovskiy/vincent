@@ -26,7 +26,11 @@ class UpdateRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
             'export_declaration_number' => ['required', 'string', 'max:255'],
+
+            'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
             'invoice_number' => ['nullable', 'string', 'max:255'],
+            'suffix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
+
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],
             'contract_number' => ['nullable', 'string', 'max:255'],

@@ -28,7 +28,11 @@ class ProformaInvoice extends BaseModel
         'phone',
         'fax',
         'export_declaration_number',
+
+        'prefix_invoice_number',
         'invoice_number',
+        'suffix_invoice_number',
+
         'import_permit_number',
         'invoice_issue_date',
         'contract_number',

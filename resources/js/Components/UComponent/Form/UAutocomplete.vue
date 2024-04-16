@@ -30,11 +30,11 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    multiple:{
+    multiple: {
         type: Boolean,
         default: false,
     },
-    hideSelected:{
+    hideSelected: {
         type: Boolean,
         default: true,
     },
@@ -42,23 +42,26 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    defaultItem:{
-        type: [Number,Boolean],
+    defaultItem: {
+        type: [Number, Boolean],
         default: false,
     },
-    label:{
-        type:String,
+    label: {
+        type: String,
         default: '',
     },
-    clearable:{
+    clearable: {
         type: Boolean,
-        required:false,
+        required: false,
     },
-
-    customTitle : {
-        type: [Object,Boolean],
+    customTitle: {
+        type: [Object, Boolean],
         default: false,
     },
+    withoutLabel: {
+        type: Boolean,
+        default: false,
+    }
 });
 
 let value = ref(props.modelValue);
@@ -73,7 +76,7 @@ watch(() => props.modelValue, (newValue) => {
 
 // auto-select-first element
 watch(() => props.items, (items) => {
-    if (props.defaultItem){
+    if (props.defaultItem) {
         value.value = props.items.find(item => item.id === props.defaultItem)
     }
 
@@ -89,9 +92,9 @@ const getItemText = (item) => {
         let value = item;
 
         for (let key of keys) {
-            if (value[key]){
+            if (value[key]) {
                 value = value[key];
-            }else {
+            } else {
                 value = 0;
             }
         }
@@ -129,7 +132,7 @@ const getItemText = (item) => {
 
     <div v-else>
         <label
-            v-if="!label"
+            v-if="!label && !withoutLabel"
             class="form-input-label"
         >
             <slot></slot>

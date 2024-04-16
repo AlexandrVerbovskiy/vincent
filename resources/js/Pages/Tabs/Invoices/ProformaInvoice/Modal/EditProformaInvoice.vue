@@ -62,7 +62,9 @@ const form = useForm({
     phone: null,
     fax: null,
     export_declaration_number: null,
+    prefix_invoice_number: 'AUS',
     invoice_number: null,
+    suffix_invoice_number: null,
     import_permit_number: null,
     invoice_issue_date: null,
     contract_number: null,
@@ -146,7 +148,9 @@ const prepareForm = () => {
         form.phone = props.item.phone;
         form.fax = props.item.fax;
         form.export_declaration_number = props.item.export_declaration_number;
+        form.prefix_invoice_number = props.item.prefix_invoice_number;
         form.invoice_number = props.item.invoice_number;
+        form.suffix_invoice_number = props.item.suffix_invoice_number;
         form.import_permit_number = props.item.import_permit_number;
         form.invoice_issue_date = props.item.invoice_issue_date;
         form.contract_number = props.item.contract_number;
@@ -177,19 +181,6 @@ const prepareForm = () => {
         form.bank_id = props.item.bank_id;
     }
 }
-
-const invoicePrefix = ref('AUS');
-const invoiceNumber = ref(null);
-const invoiceSuffix = ref('A');
-
-// getting invoice number
-watchEffect(() => {
-    if (invoiceNumber.value) {
-        form.invoice_number = invoicePrefix.value + invoiceNumber.value + invoiceSuffix.value;
-    } else {
-        form.invoice_number = null;
-    }
-});
 </script>
 
 <template>
@@ -264,17 +255,30 @@ watchEffect(() => {
 
                         <!-- Invoice Number -->
                         <UMultipleInput label="Invoice Number" class="col-sm-4">
-                            <UInput v-model="invoicePrefix" withoutLabel/>
+                            <UInput
+                                style="width: 25%"
+                                v-model="form.prefix_invoice_number"
+                                :error="form.errors.prefix_invoice_number"
+                                withoutLabel
+                            />
 
                             <UInput
                                 class="col-sm-6"
-                                v-model="invoiceNumber"
+                                style="width: 50%"
+                                type="number"
+                                v-model="form.invoice_number"
                                 :error="form.errors.invoice_number"
                                 withoutLabel
                             />
 
                             <!-- Suffix -->
-                            <UInput v-model="invoiceSuffix" withoutLabel/>
+                            <UAutocomplete
+                                style="width: 25%"
+                                :items="['A','B','C','D','E','F','G']"
+                                v-model="form.suffix_invoice_number"
+                                :error="form.errors.suffix_invoice_number"
+                                withoutLabel
+                            />
                         </UMultipleInput>
 
                         <!-- Import Permit Number -->

@@ -640,3 +640,11 @@ span.header.direction-left {
     font-family: Ubuntu, sans-serif;
     font-size: 14px;
 }
+
+.v-autocomplete__selection{
+    font-size: 1rem;
+}
+
+.v-autocomplete__selection-text{
+    font-size: 1rem;
+}
