@@ -57,14 +57,6 @@ const filterItems = ref({
     etaRange : null,
 });
 
-const routes = {
-    get: 'purchase.order.get',
-    store: 'purchase.order.store',
-    delete: 'purchase.order.delete',
-    update: 'purchase.order.update',
-    export: '/purchase-orders/export/excel',
-};
-
 const customTableSlots = [
     'item-operation',
 
@@ -74,7 +66,13 @@ const customTableSlots = [
     'header-etas'
 ];
 
-provide('routes',routes);
+provide('routes',{
+    get: 'purchase.order.get',
+    store: 'purchase.order.store',
+    delete: 'purchase.order.delete',
+    update: 'purchase.order.update',
+    export: '/purchase-orders/export/excel',
+});
 </script>
 
 <template>

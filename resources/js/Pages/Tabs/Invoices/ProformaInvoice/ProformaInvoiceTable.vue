@@ -95,19 +95,17 @@ const searchItems = [
     {'name': 'Bank', 'value': 'bank.title'}
 ];
 
-const routes = {
+const customTableSlots = [
+    'item-operation',
+];
+
+provide('routes', {
     get: 'proforma.invoice.get',
     store: 'proforma.invoice.store',
     delete: 'proforma.invoice.delete',
     update: 'proforma.invoice.update',
     export: '/proforma-invoices/export/excel',
-};
-
-const customTableSlots = [
-    'item-operation',
-];
-
-provide('routes', routes);
+});
 </script>
 
 <template>

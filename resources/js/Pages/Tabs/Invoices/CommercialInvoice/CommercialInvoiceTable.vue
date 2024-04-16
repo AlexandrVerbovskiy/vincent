@@ -91,14 +91,6 @@ const filterItems = ref({
     etaRange : null,
 });
 
-const routes = {
-    get: 'commercial.invoice.get',
-    store: 'commercial.invoice.store',
-    delete: 'commercial.invoice.delete',
-    update: 'commercial.invoice.update',
-    export: '/commercial-invoices/export/excel',
-};
-
 const customTableSlots = [
     'item-operation',
 
@@ -106,7 +98,13 @@ const customTableSlots = [
     'header-etas'
 ];
 
-provide('routes',routes);
+provide('routes',{
+    get: 'commercial.invoice.get',
+    store: 'commercial.invoice.store',
+    delete: 'commercial.invoice.delete',
+    update: 'commercial.invoice.update',
+    export: '/commercial-invoices/export/excel',
+});
 </script>
 
 <template>

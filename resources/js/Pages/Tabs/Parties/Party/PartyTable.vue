@@ -35,11 +35,7 @@ const searchItems = [
 ];
 
 const routes = {
-    get: 'party.get',
-    store: 'party.store',
-    delete: 'party.delete',
-    update: 'party.update',
-    export: '/parties/export/excel',
+
 };
 
 const customTableSlots = [
@@ -50,15 +46,20 @@ const customTableSlots = [
     'item-type_names'
 ];
 
-const expectedTypes = [
+provide('routes',{
+    get: 'party.get',
+    store: 'party.store',
+    delete: 'party.delete',
+    update: 'party.update',
+    export: '/parties/export/excel',
+})
+
+provide('expectedTypes', [
     'buyer',
     'consignee',
     'exporter',
     'notify party',
-];
-
-provide('routes',routes)
-provide('expectedTypes', expectedTypes);
+]);
 </script>
 
 <template>

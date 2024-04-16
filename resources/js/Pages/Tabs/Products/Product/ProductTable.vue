@@ -39,19 +39,17 @@ const searchItems = [
     {name: 'Selling Currency', value: 'sellingCurrency.code'},
 ];
 
-const routes = {
+const customTableSlots = [
+    'item-operation',
+];
+
+provide('routes',{
     get: 'product.get',
     store: 'product.store',
     delete: 'product.delete',
     update: 'product.update',
     export: '/products/export/excel',
-};
-
-const customTableSlots = [
-    'item-operation',
-];
-
-provide('routes',routes);
+});
 </script>
 
 <template>

@@ -73,20 +73,18 @@ const searchItems = [
     {name: 'Currency', value: 'currency.code'},
 ];
 
-const routes = {
-    get: 'shipping.line.quote.get',
-    update: 'shipping.line.quote.update',
-    delete: 'shipping.line.quote.delete',
-    store: 'shipping.line.quote.store',
-    export: '/shipping-line-quotes/export/excel',
-};
-
 const customTableSlots = [
     'item-operation',
     'item-description'
 ];
 
-provide('routes',routes)
+provide('routes',{
+    get: 'shipping.line.quote.get',
+    update: 'shipping.line.quote.update',
+    delete: 'shipping.line.quote.delete',
+    store: 'shipping.line.quote.store',
+    export: '/shipping-line-quotes/export/excel',
+})
 </script>
 
 <template>
