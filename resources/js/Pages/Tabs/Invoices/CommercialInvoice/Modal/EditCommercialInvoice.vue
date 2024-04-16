@@ -406,7 +406,6 @@ watch(() => form.bank.title, (value) => {
                             v-model="form.vessel"
                             :items="models.vessel_code_liners"
                             :error="form.errors.vessel"
-                            :multiple="false"
                         />
 
                         <!-- Port Loading -->

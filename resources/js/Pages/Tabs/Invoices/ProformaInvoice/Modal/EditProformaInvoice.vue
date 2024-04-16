@@ -376,7 +376,6 @@ const prepareForm = () => {
                             v-model="form.vessel_id"
                             :items="models.vessel_code_liners"
                             :error="form.errors.vessel_id"
-                            :multiple="false"
                         />
 
                         <!-- Port Loading -->
@@ -386,7 +385,7 @@ const prepareForm = () => {
                             v-model="form.port_loading_id"
                             :items="models.ports"
                             :error="form.errors.port_loading_id"
-                            :multiple="false"
+                            return-id
                         />
 
                         <!-- Port Discharge -->
@@ -396,7 +395,7 @@ const prepareForm = () => {
                             v-model="form.port_discharge_id"
                             :items="models.ports"
                             :error="form.errors.port_discharge_id"
-                            :multiple="false"
+                            return-id
                         />
 
                         <!-- Origin Country -->
@@ -437,7 +436,7 @@ const prepareForm = () => {
                             v-model="form.final_destination_id"
                             :items="models.ports"
                             :error="form.errors.final_destination_id"
-                            :multiple="false"
+                            return-id
                         />
 
                         <!-- Insured Value -->
@@ -487,7 +486,7 @@ const prepareForm = () => {
                             v-model="form.commodity_id"
                             :items="models.commodities"
                             :error="form.errors.commodity_id"
-                            :multiple="false"
+                            return-id
                         />
 
                         <!-- Payment -->
@@ -497,7 +496,6 @@ const prepareForm = () => {
                             v-model="form.payment_id"
                             :items="models.payments"
                             :error="form.errors.payment_id"
-                            :multiple="false"
                         />
 
                         <!-- Deposit Term -->
@@ -563,7 +561,7 @@ const prepareForm = () => {
                             v-model="form.bank_id"
                             :items="models.banks"
                             :error="form.errors.bank_id"
-                            :multiple="false"
+                            return-id
                         />
                     </div>
                 </v-card-text>

@@ -99,7 +99,7 @@ class SaleOrderController extends Controller
                         'title' => $shipmentSchedulePrefix])->title : null,
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => Bank::firstOrCreate($request->validated('seller_bank'))->id,
+                'seller_bank_id' => $request->validated('seller_bank_id'),
                 'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
                 'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
                 'additional_conditions' => $request->validated('additional_conditions'),
@@ -170,8 +170,6 @@ class SaleOrderController extends Controller
             $loadingPrefix = $request->validated('loading_prefix');
             $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
 
-            Bank::updateById($request->validated('seller_bank'));
-
             $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
             $note = $saleOrder->createOrUpdateNote($request);
@@ -204,7 +202,7 @@ class SaleOrderController extends Controller
                 'loading_requirement' => $request->validated('loading_requirement'),
                 'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
                     'title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => $request->validated('seller_bank.id'),
+                'seller_bank_id' => $request->validated('seller_bank_id'),
                 'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
                 'note_id' => $note?->id,
                 'additional_conditions' => $request->validated('additional_conditions'),

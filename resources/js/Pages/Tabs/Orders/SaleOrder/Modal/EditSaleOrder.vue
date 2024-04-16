@@ -15,6 +15,7 @@ import DocumentSnippetInput from "@/Components/Table/Snippets/Document/DocumentS
 import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -88,14 +89,7 @@ let form = useForm({
     shipment_schedule_prefix: null,
     loading_requirement: null,
     loading_prefix: null,
-    seller_bank: {
-        id: null,
-        title: null,
-        bank_name: null,
-        swift_code: null,
-        account_number: null,
-        address: null,
-    },
+    seller_bank_id: null,
     bl_instructions: {},
     note: {
         other_note: null,
@@ -192,7 +186,7 @@ const prepareForm = () => {
         form.shipment_schedule_prefix = props.item.shipment_schedule_prefix;
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
-        form.seller_bank = props.item.seller_bank;
+        form.seller_bank_id = props.item.seller_bank_id;
 
         form.other_terms = props.item.other_terms;
 
@@ -278,28 +272,6 @@ const updatePaymentDeposits = () => {
 
 const deposits = ref([]);
 
-// seller bank watcher
-watch(() => form.seller_bank.title, (value) => {
-    if (typeof value === 'object' && value != null) {
-        form.seller_bank.title = value.title;
-        form.seller_bank.bank_name = value.bank_name;
-        form.seller_bank.swift_code = value.swift_code;
-        form.seller_bank.swift_code = value.swift_code;
-        form.seller_bank.account_number = value.account_number;
-        form.seller_bank.address = value.address;
-    } else if (typeof value === 'string') {
-        form.seller_bank.title = value;
-    } else {
-        form.seller_bank = {
-            title: null,
-            bank_name: null,
-            swift_code: null,
-            account_number: null,
-            address: null,
-        };
-    }
-})
-
 watch(() => form.bl_instructions.shipper, (value) => {
     if (value) {
         form.bl_instructions.shipper_id = value.id
@@ -315,7 +287,6 @@ watch(() => form.bl_instructions.notify_party, (value) => {
         form.bl_instructions.notify_party_id = value.id
     }
 })
-
 watch([
     () => form.quantity,
     () => form.unit_price
@@ -671,55 +642,16 @@ watch([
                             :error="form.errors"
                         />
 
-                        <hr>
-                        <h3> Seller Bank </h3>
                         <!-- Seller Bank -->
-                        <UCombobox
-                            class="col-sm-4"
+                        <BankSnippetInput
+                            class="col-sm-6"
+                            label="Bank"
+                            v-model="form.seller_bank_id"
                             :items="models.banks"
-                            :item-title="'title'"
-                            v-model="form.seller_bank.title"
-                            :error="form.errors['seller_bank.title']"
-                            return-object
-                        >
-                            Bank Title
-                        </UCombobox>
-
-                        <!-- Bank Name -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.bank_name"
-                            :error="form.errors['seller_bank.bank_name']"
-                        >
-                            Bank Name
-                        </UInput>
-
-                        <!-- Account Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.account_number"
-                            :error="form.errors['seller_bank.account_number']"
-                        >
-                            Account Number
-                        </UInput>
-
-                        <!-- Swift Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.swift_code"
-                            :error="form.errors['seller_bank.swift_code']"
-                        >
-                            Swift Code
-                        </UInput>
-
-                        <!-- Address -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.address"
-                            :error="form.errors['seller_bank.address']"
-                        >
-                            Address
-                        </UInput>
+                            :error="form.errors.seller_bank_id"
+                            :multiple="false"
+                            return-id
+                        />
 
                         <hr>
 

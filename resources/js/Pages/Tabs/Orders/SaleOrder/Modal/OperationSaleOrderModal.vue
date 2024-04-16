@@ -6,6 +6,9 @@ import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOr
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
+import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
+import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
+import CloneProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CloneProformaInvoiceModal.vue";
 
 const props = defineProps({
     item: {
@@ -16,6 +19,14 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CloneProformaInvoiceModal
+                title="Create Proforma Invoice"
+                header-modal="Create Proforma Invoice"
+                :item="item"
+            />
+        </OperationItem>
+
         <OperationItem v-if="item.note">
             <InfoModal :text="item.note.other_note">Note</InfoModal>
         </OperationItem>

@@ -14,23 +14,6 @@ class SaleOrder extends Model
 
     protected $table = 'sale_orders';
 
-    protected $hidden = [
-        'buyer_id',
-        'seller_id',
-        'commodity_id',
-        'container_id',
-        'currency_id',
-        'unit_measure_id',
-        'port_destination_id',
-        'port_loading_id',
-        'incoterm_id',
-        'packing_id',
-        'payment_id',
-        'seller_bank_id',
-        'note_id',
-        'updated_at',
-    ];
-
     protected $fillable = [
         'heading',
         'title',

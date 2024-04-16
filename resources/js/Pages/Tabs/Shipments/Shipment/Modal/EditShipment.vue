@@ -425,7 +425,6 @@ watch([
                             v-model="form.vessel"
                             :items="models.vessel_code_liners"
                             :error="form.errors.vessel"
-                            :multiple="false"
                         />
 
                         <!-- voyage_number -->
