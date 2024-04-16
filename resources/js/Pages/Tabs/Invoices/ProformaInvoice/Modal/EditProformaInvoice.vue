@@ -52,10 +52,12 @@ const props = defineProps({
     autoClose: {
         type: Boolean,
         default: true,
-    }
+    },
 });
 
 const dialog = ref(false);
+
+const GST = ref(10); // default value
 
 const form = useForm({
     export_beneficiary_id: null,
@@ -91,7 +93,7 @@ const form = useForm({
     deposit_term_id: null,
     unit_price: null,
     total_weight: null,
-    gst: 10,
+    gst: GST.value,
     bank_id: null,
 });
 
@@ -143,8 +145,9 @@ const close = () => {
 }
 
 const prepareForm = () => {
+    console.log(props.item)
     if (props.item) {
-        form.export_beneficiary_id = props.item.export_beneficiary_id;
+        form.export_beneficiary_id = props.item.export_beneficiary_id || props.item.seller_id;
         form.phone = props.item.phone;
         form.fax = props.item.fax;
         form.export_declaration_number = props.item.export_declaration_number;
@@ -156,10 +159,10 @@ const prepareForm = () => {
         form.contract_number = props.item.contract_number;
         form.agent_reference = props.item.agent_reference;
         form.ss_co_bkg = props.item.ss_co_bkg;
-        form.consignee_id = props.item.consignee_id;
+        form.consignee_id = props.item.consignee_id || props.item.bl_instructions.consignee_id;
         form.buyer_id = props.item.buyer_id;
         form.shipping_company_id = props.item.shipping_company_id;
-        form.notify_party_id = props.item.notify_party_id;
+        form.notify_party_id = props.item.notify_party_id || props.item.bl_instructions.notify_party_id;
         form.vessel_id = props.item.vessel_id;
         form.port_loading_id = props.item.port_loading_id;
         form.port_discharge_id = props.item.port_discharge_id;
@@ -167,7 +170,7 @@ const prepareForm = () => {
         form.destination_country_id = props.item.destination_country_id;
         form.bl_mawb_number = props.item.bl_mawb_number;
         form.terms_delivery_payment = props.item.terms_delivery_payment;
-        form.final_destination_id = props.item.final_destination_id;
+        form.final_destination_id = props.item.final_destination_id || props.item.port_destination_id;
         form.insured_value = props.item.insured_value;
         form.shipping_mark = props.item.shipping_mark;
         form.packages = props.item.packages;
@@ -176,9 +179,9 @@ const prepareForm = () => {
         form.payment_id = props.item.payment_id;
         form.deposit_term_id = props.item.deposit_term_id;
         form.unit_price = props.item.unit_price;
-        form.total_weight = props.item.total_weight;
-        form.gst = props.item.gst;
-        form.bank_id = props.item.bank_id;
+        form.total_weight = props.item.total_weight || props.item.quantity;
+        form.gst = props.item.gst || GST.value;
+        form.bank_id = props.item.bank_id || props.item.seller_bank_id;
     }
 }
 </script>

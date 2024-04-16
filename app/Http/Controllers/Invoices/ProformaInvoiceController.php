@@ -49,7 +49,7 @@ class ProformaInvoiceController extends Controller
     {
         $proformaInvoice = ProformaInvoice::create($request->validated());
 
-        return redirect()->back()->with('message', __('purchaseOrder.created'));
+        return redirect()->back()->with('message', __('proformaInvoice.created'));
     }
 
     /**

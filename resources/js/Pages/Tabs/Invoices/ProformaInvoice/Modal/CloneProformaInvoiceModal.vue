@@ -1,5 +1,5 @@
 <script setup>
-import {ref} from "vue";
+import {provide, ref} from "vue";
 import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
 
 const props = defineProps({
@@ -26,11 +26,14 @@ const button = ref({
     icon: props.icon,
 });
 
+provide('routes', {
+    store: 'proforma.invoice.store',
+});
 </script>
 
 <template>
     <EditProformaInvoice
-        :item="props.item"
+        :item="item"
         :button="button"
         :action="'create'"
         :auto-close="false"

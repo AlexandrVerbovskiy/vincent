@@ -641,6 +641,7 @@ span.header.direction-left {
     font-size: 14px;
 }
 
+/* text width */
 .v-autocomplete__selection{
     font-size: 1rem;
 }
@@ -648,3 +649,12 @@ span.header.direction-left {
 .v-autocomplete__selection-text{
     font-size: 1rem;
 }
+
+.v-combobox__selection-text{
+    font-size: 1rem;
+}
+
+.v-autocomplete__selection span{
+    font-size: 1rem;
+}
+/* ### */

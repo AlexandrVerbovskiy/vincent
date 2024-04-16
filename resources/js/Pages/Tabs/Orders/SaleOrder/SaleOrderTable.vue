@@ -31,7 +31,7 @@ const headers = [
     {text: "ETA", value: "etas", width: 200 },
     {text: "Shipment Schedule", value: "shipment_schedule", sortable: true,width: 100},
     {text: "Loading Requirement", value: "loading_requirement", sortable: true,width: 150},
-    {text: "Seller Bank", value: "seller_bank.bank_name", sortable: true,width: 150},
+    {text: "Seller Bank", value: "bank.bank_name", sortable: true,width: 150},
 ];
 
 const searchItems = [
@@ -56,20 +56,12 @@ const searchItems = [
 
     {name: 'Shipment Schedule', value: 'shipment_schedule'},
     {name: 'Loading Requirement', value: 'loading_requirement'},
-    {name: 'Seller Bank', value: 'sellerBank.bank_name'},
+    {name: 'Seller Bank', value: 'bank.bank_name'},
 ];
 
 const filterItems = ref({
     etaRange : null,
 });
-
-const routes = {
-    get: 'sale.order.get',
-    store: 'sale.order.store',
-    delete: 'sale.order.delete',
-    update: 'sale.order.update',
-    export: '/sale-orders/export/excel',
-};
 
 const customTableSlots = [
     'item-operation',
@@ -80,7 +72,13 @@ const customTableSlots = [
     'header-etas'
 ];
 
-provide('routes',routes);
+provide('routes',{
+    get: 'sale.order.get',
+    store: 'sale.order.store',
+    delete: 'sale.order.delete',
+    update: 'sale.order.update',
+    export: '/sale-orders/export/excel',
+});
 </script>
 
 <template>
