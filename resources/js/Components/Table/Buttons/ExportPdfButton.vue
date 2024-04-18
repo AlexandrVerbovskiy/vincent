@@ -14,7 +14,7 @@ const props = defineProps({
     },
     icon: {
         type: String,
-        default: 'mdi mdi-file-download-outline',
+        default: 'mdi mdi-file-pdf-box',
     },
     class: {
         type: String,

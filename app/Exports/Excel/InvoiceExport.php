@@ -9,6 +9,10 @@ class InvoiceExport implements FromView
 {
     public function view(): View
     {
-        return view('excel.invoice');
+        $data = [
+            'invoiceTitle' => 'Proforma Invoice Test'
+        ];
+
+        return view('excel.invoice',$data);
     }
 }

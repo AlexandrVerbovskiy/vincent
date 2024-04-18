@@ -9,7 +9,10 @@ use App\Http\Requests\Invoices\ProformaInvoice\SortRequest;
 use App\Http\Requests\ProformaInvoice\StoreRequest;
 use App\Http\Requests\ProformaInvoice\UpdateRequest;
 use App\Models\Invoices\ProformaInvoice;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -88,11 +91,33 @@ class ProformaInvoiceController extends Controller
         return redirect()->back()->with('message', __('proformaInvoice.deleted'));
     }
 
-    public function exportToExcel(Request $request)
+    public function exportToListExcel(Request $request)
     {
         $fileName = 'proforma_invoices_' . now()->format('Y-m-d') . '.xlsx';
 
         return Excel::download(new ProformaInvoiceExport($request->input()), $fileName);
+    }
+
+    public function exportToPdf(Request $request, ProformaInvoice $proformaInvoice)
+    {
+        $now = Carbon::now();
+        $date = Carbon::create($proformaInvoice->created_at);
+
+        $fileNameHtml = "proforma_invoice_$proformaInvoice->export_declaration_number" . '_' . $now->format('Y-m-d_H-i-s');
+        $filePath = "temp/pdf/$fileNameHtml.pdf";
+
+        $data = [
+            'invoiceTitle' => 'Proforma Invoice',
+            'invoice' => $proformaInvoice,
+        ];
+
+        $pdf = PDF::loadView('excel.invoice', $data);
+
+        $link = Storage::url($filePath);
+
+        Storage::put($filePath, $pdf->output());
+
+        return response()->json(['link' => $link]);
     }
 
 }

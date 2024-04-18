@@ -104,7 +104,7 @@ provide('routes', {
     store: 'proforma.invoice.store',
     delete: 'proforma.invoice.delete',
     update: 'proforma.invoice.update',
-    export: '/proforma-invoices/export/excel',
+    export: '/proforma-invoices/export/list/excel',
 });
 </script>
 
