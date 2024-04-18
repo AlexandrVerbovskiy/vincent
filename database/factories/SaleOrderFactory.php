@@ -41,7 +41,6 @@ class SaleOrderFactory extends Factory
             'currency_id' => Currency::inRandomOrder()->first()->id,
             'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
             'contract_value' => $this->faker->randomFloat(2, 10000, 50000),
-            'port_discharge_id' => Port::inRandomOrder()->first()->id,
             'port_destination_id' => Port::inRandomOrder()->first()->id,
             'incoterm_id' => Incoterm::inRandomOrder()->first()->id,
             'packing_id' => Packing::inRandomOrder()->first()->id,

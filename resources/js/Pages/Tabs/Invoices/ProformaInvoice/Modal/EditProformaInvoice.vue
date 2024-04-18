@@ -145,7 +145,6 @@ const close = () => {
 }
 
 const prepareForm = () => {
-    console.log(props.item)
     if (props.item) {
         form.export_beneficiary_id = props.item.export_beneficiary_id || props.item.seller_id;
         form.phone = props.item.phone;

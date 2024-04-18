@@ -43,8 +43,7 @@ class ShippingLineQuoteFactory extends Factory
             'destination_country' => $this->faker->country,
             'free_time_port_of_loading' => $this->faker->text(10),
             'commodity' => $this->faker->text(6),
-            'container_size' => $this->faker->word,
-            'container_type' => Container::inRandomOrder()->first()->name,
+            'container_id' => Container::inRandomOrder()->first()->id,
             'rate_types' => $this->faker->word,
             'currency_id' => Currency::inRandomOrder()->first()->id,
         ];

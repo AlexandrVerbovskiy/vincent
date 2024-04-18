@@ -17,10 +17,25 @@ class PaymentsSeeder extends Seeder
             [
                 'name' => '30/70 TT at sight'
             ],
+            [
+                'name' => '20/80 TT at sight'
+            ],
+            [
+                'name' => '10/30/70 TT at sight'
+            ],
+            [
+                'name' => '25/75 TT at sight'
+            ],
+            [
+                'name' => '15/15/70 TT at sight'
+            ],
+            [
+                'name' => '50/50 TT at sight'
+            ],
         ];
 
         foreach ($payments as $payment){
-            Payment::create($payment);
+            Payment::firstOrCreate($payment);
         }
     }
 }

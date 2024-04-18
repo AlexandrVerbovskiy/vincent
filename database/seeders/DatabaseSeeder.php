@@ -3,10 +3,6 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\Document;
-use App\Models\SaleOrder;
-use App\Models\Street;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -21,14 +17,15 @@ class DatabaseSeeder extends Seeder
         $this->call(CountriesSeeder::class);
         $this->call(StreetsSeeder::class);
         $this->call(TypesSeeder::class);
-        $this->call(CurrenciesSeeder::class); // need api key
+        $this->call(CurrenciesSeeder::class); // need api key (fastforex.io)
         $this->call(SettingSeeder::class);
 
         //
         $this->call(UsersSeeder::class);
 
-        // optional
+        // fake data
 
+        $this->call(CommoditySeeder::class);
         $this->call(PartiesSeeder::class);
         $this->call(PartnersSeeder::class);
         $this->call(ProductsSeeder::class);
@@ -49,5 +46,6 @@ class DatabaseSeeder extends Seeder
         $this->call(TerminalsSeeder::class);
         $this->call(PurchaseOrdersSeeder::class);
         $this->call(ShipmentsSeeder::class);
+        $this->call(ProformaInvoiceSeeder::class);
     }
 }

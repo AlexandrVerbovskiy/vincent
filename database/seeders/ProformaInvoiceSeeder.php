@@ -21,7 +21,9 @@ class ProformaInvoiceSeeder extends Seeder
                 'phone' => $faker->phoneNumber,
                 'fax' => $faker->phoneNumber,
                 'export_declaration_number' => $faker->ean13,
-                'invoice_number' => $this->generateInvoiceNumber(),
+                'prefix_invoice_number' => 'AUS',
+                'invoice_number' => str_pad(rand(1, 99999), 5, '0', STR_PAD_LEFT),
+                'suffix_invoice_number' => chr(rand(65, 90)),
                 'import_permit_number' => $faker->ean13,
                 'invoice_issue_date' => $faker->date('Y-m-d'),
                 'contract_number' => $faker->randomNumber(6, true), // Adjust number length if needed
@@ -48,8 +50,8 @@ class ProformaInvoiceSeeder extends Seeder
                 'packages' => 'BALES',
 
                 'unit_measure_id' => $faker->numberBetween(1, 4),
-                'commodity_id' => $faker->numberBetween(3, 6),
-                'payment_id' => $faker->numberBetween(1, 5),
+                'commodity_id' => $faker->numberBetween(1, 10),
+                'payment_id' => $faker->numberBetween(1, 6),
                 'deposit_term_id' => 1,
                 'unit_price' => $faker->numberBetween(125, 750),
                 'total_weight' => $faker->numberBetween(10, 100),
@@ -59,19 +61,5 @@ class ProformaInvoiceSeeder extends Seeder
                 'bank_id' => 1,
             ]);
         }
-    }
-
-    /**
-     * Generate a random invoice number.
-     *
-     * @return string
-     */
-    private function generateInvoiceNumber(): string
-    {
-        // Generate a random invoice number (e.g., prefix + random digits)
-        $prefix = 'AUS';
-        $suffix =  chr(rand(65, 90));
-        $randomDigits = str_pad(rand(1, 99999), 5, '0', STR_PAD_LEFT); // Generate 5-digit random number
-        return $prefix . $randomDigits . $suffix;
     }
 }

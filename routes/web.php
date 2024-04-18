@@ -1,5 +1,6 @@
 <?php
 
+use App\Exports\Excel\InvoiceExport;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
 use App\Http\Controllers\API\CommodityController;
@@ -25,12 +26,11 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 /*
 |--------------------------------------------------------------------------
@@ -280,6 +280,28 @@ Route::middleware('auth')->group(function () {
         ##   ##
     });
 });
+
+//Route::get('/test',function (){
+//
+//    return view('excel.invoice');
+////    return view('pdf.invoice');
+//});
+//
+//Route::get('/test2',function (){
+//    return Excel::download(new InvoiceExport(), 'proforma_invoice.xlsx');
+//});
+//
+//Route::get('/test1',function (){
+//    $filePath = "temp/pdf/test.pdf";
+//
+//    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('excel.invoice');
+//
+//    $link = Storage::url($filePath);
+//
+//    Storage::put($filePath, $pdf->output());
+//
+//    echo "<a href='$link'>$link</a>";
+//});
 
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
