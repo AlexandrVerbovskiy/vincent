@@ -24,6 +24,18 @@ class UpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', Rule::unique('commodities')->ignore($this->payment->id)],
+
+            'deposit' => ['required','numeric'],
+            'next_payment_1' => ['nullable','numeric'],
+            'next_payment_2' => ['nullable','numeric'],
+            'next_payment_3' => ['nullable','numeric'],
+            'next_payment_4' => ['nullable','numeric'],
+            'next_payment_5' => ['nullable','numeric'],
+            'balance' => ['required','numeric'],
+            'payment_count' => ['required','numeric'],
+            'payment_type' => ['required','string','max:255'],
+            'payment_suffix' => ['required','string'],
+
             'description' => ['string', 'nullable', 'max:255'],
         ];
     }

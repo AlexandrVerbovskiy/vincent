@@ -33,6 +33,10 @@ const props = defineProps({
     withoutLabel:{
         type: Boolean,
         default: false,
+    },
+    readonly:{
+        type: Boolean,
+        default: false,
     }
 });
 
@@ -63,6 +67,7 @@ watch(() => props.modelValue, (newValue) => {
             variant="outlined"
             class="nifty-input"
             :error-messages="error"
+            :disabled="readonly"
         />
 
         <textarea

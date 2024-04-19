@@ -86,7 +86,7 @@
             <br><br>
             @if($invoice->consignee)
                 <div>{{$invoice->consignee->name}}</div><br>
-                <div>{{ implode(', ', $invoice->exportBeneficiary->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</div>
+                <div>{{ implode(', ', $invoice->consignee->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</div>
                 <br>
                 <div>E MAIL : {{$invoice->consignee->email}}</div>
             @endif
@@ -135,7 +135,7 @@
             @endif
         </td>
     </tr>
-    <!-- Row 8 -->
+    <!-- Row 4 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="4">
             <div><b>BILL of LADING/ MAWB</b></div>
@@ -143,17 +143,17 @@
             <div>{{ $invoice->bl_mawb_number }}</div>
         </td>
     </tr>
-    <!-- Row 9 -->
+    <!-- Row 5 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-bottom: none;" colspan="4">
-            <div><b>TERMS OF DELIVERY / PAYMENT</b></div>
+            <div><b>TERMS OF DELIVERY / PAYMENT</b></div><br>
         </td>
     </tr>
-    <!-- Row 10 -->
+    <!-- Row 6 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>VESSEL</b></div>
-            <br>
+            <br><br>
             @if($invoice->vessel)
                 <div>{{ $invoice->vessel->name }}</div>
             @endif
@@ -163,17 +163,17 @@
             {{ $invoice->terms_delivery_payment }}
         </td>
     </tr>
-    <!-- Row 11 -->
+    <!-- Row 7 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>PORT OF LOADING</b></div>
-            <br>
+            <br><br>
             @if($invoice->portLoading)
                 <div>{{ $invoice->portLoading->port_country_name }}</div>
             @endif
         </td>
     </tr>
-    <!-- Row 12 -->
+    <!-- Row 8 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>PORT OF DISCHARGE</b></div>
@@ -183,7 +183,7 @@
             @endif
         </td>
     </tr>
-    <!-- Row 13 -->
+    <!-- Row 9 -->
     <tr>
         <td style='vertical-align: top;text-align: left;border: 1px solid black;' colspan="5">
             <div><b>FINAL DESTINATION</b></div>
@@ -198,9 +198,9 @@
             <div>{{ $invoice->insured_value }}</div>
         </td>
     </tr>
-    <!-- Row 14 -->
+    <!-- Row 10 -->
     <tr>
-        <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px" colspan="2">
+        <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px" >
             <div><b>MARKS</b></div>
             <br><br>
             <div>{{ $invoice->shipping_mark }}</div>
@@ -210,7 +210,7 @@
             <br><br>
             <div>{{ $invoice->packages }}</div>
         </td>
-        <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="6">
+        <td colspan="5" style="vertical-align: top;text-align: left;border: 1px solid black" >
             <div><b>DESCRIPTION OF GOODS</b></div>
             <br><br>
             @if($invoice->commodity)
@@ -218,14 +218,14 @@
             @endif
         </td>
     </tr>
-    <!-- Row 15 -->
+    <!-- Row 11 -->
     <tr>
-        <td style="vertical-align: top;text-align: right;border: 1px solid black;border-bottom: none;" colspan="2">
+        <td colspan="3" style="vertical-align: top;text-align: right;border: 1px solid black;border-bottom: none;">
             <div><b>NETT/ GROSS CARGO WT</b></div>
             <br><br>
             <div>{{ number_format($invoice->total_weight, 2) }}</div>
         </td>
-        <td style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px" rowspan="2" colspan="5">
+        <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px"  >
             <div><b>(ITEM) Description of Goods</b></div>
             <br><br>
             @if($invoice->commodity)
@@ -233,7 +233,7 @@
             @endif
 
             @if($invoice->depositTerm && $invoice->payment)
-                @php $depositValue = getDepositValueFromTerm($invoice->payment) @endphp
+                @php $depositValue = $invoice->payment->deposit @endphp
                 <div>{{ $depositValue }}% {{ $invoice->depositTerm->name }}</div><br>
             @endif
         </td>
@@ -249,17 +249,17 @@
             <div>USD {{ number_format($totalDepositValue, 2) }}</div>
         </td>
     </tr>
-    <!-- Row 16 -->
+    <!-- Row 12 -->
     <tr>
-        <td colspan="2"
-            style="vertical-align: bottom;text-align: left;border: 1px solid black;border-right: none;border-top: none">
+        <td colspan="3"
+            style="vertical-align: bottom;text-align: right;border: 1px solid black;border-right: none;border-top: none">
             <div>TOTAL WEIGHT/MT {{ number_format($invoice->total_weight, 2) }}</div><br>
             @if($invoice->unit_measure)
                 <div>{{ $invoice->unit_measure->name }}</div>
             @endif
         </td>
     </tr>
-    <!-- Row 16 -->
+    <!-- Row 13 -->
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <div><b>+ GST {{$invoice->gst}}%</b></div>
@@ -272,13 +272,13 @@
             <div><b>USD {{ number_format($totalDepositValue, 2) }}</b></div>
         </td>
     </tr>
-    <!-- Row 17 -->
+    <!-- Row 14 -->
     <tr>
         <td style="border: 1px solid black;" colspan="7"></td>
         <td style="text-align: center;background-color: #0b69c6;border: 1px solid black;">ETA</td>
         <td style="border: 1px solid black;"></td>
     </tr>
-    <!-- Row 18 -->
+    <!-- Row 15 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="9">
             <div><b>ADDITIONAL INFORMATION</b></div>

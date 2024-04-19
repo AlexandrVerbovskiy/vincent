@@ -24,10 +24,7 @@ class PaymentController extends Controller
 
     public function update(UpdateRequest $request, Payment $payment)
     {
-        $payment->update([
-            'name' => $request->validated('name'),
-            'description' => $request->validated('description'),
-        ]);
+        $payment->update($request->validated());
 
         return redirect()->back()->with([
             'message' => __('payment.updated'),

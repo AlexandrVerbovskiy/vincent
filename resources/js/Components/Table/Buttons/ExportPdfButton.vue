@@ -28,7 +28,7 @@ const props = defineProps({
         :class="props.class"
         @click="doPrint(path + '/' + itemId)"
     >
-        <slot>Export</slot>
+        <slot>Export PDF</slot>
         <span :class="`${icon} operation-btn-img`"></span>
     </button>
 </template>

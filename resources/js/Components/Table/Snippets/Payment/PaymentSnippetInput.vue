@@ -1,12 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
-import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
-import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditPort from "@/Components/Table/Snippets/Ports/EditPort.vue";
-import EditCommodity from "@/Components/Table/Snippets/Commodity/EditCommodity.vue";
-import EditBank from "@/Components/Table/Snippets/Bank/EditBank.vue";
 import EditPayment from "@/Components/Table/Snippets/Payment/EditPayment.vue";
 
 const emits = defineEmits([

@@ -5,6 +5,7 @@ import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue"
 import UpdateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/UpdateProformaInvoiceModal.vue";
 import CloneProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CloneProformaInvoiceModal.vue";
 import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
+import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue";
 
 const props = defineProps({
     item: {
@@ -16,7 +17,7 @@ const props = defineProps({
 <template>
     <OperationModal>
         <OperationItem title="Export Excel">
-<!--            <ExportPdfButton :icon="'mdi mdi-file-excel-box'" :path="'proforma-invoices/export/excel'" :item-id="item.id"/>-->
+            <ExportExcelButton :path="'proforma-invoices/export/excel'" :item-id="item.id"/>
         </OperationItem>
 
         <OperationItem title="Export Pdf">

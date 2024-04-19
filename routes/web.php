@@ -182,6 +182,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/proforma-invoices/update/{proformaInvoice}', 'update')->name('proforma.invoice.update');
         Route::post('/proforma-invoices/export/list/excel', 'exportToListExcel')->name('proforma.invoice.list.excel');
         Route::get('/proforma-invoices/export/pdf/{proformaInvoice}', 'exportToPdf')->name('proforma.invoice.export.pdf');
+        Route::get('/proforma-invoices/export/excel/{proformaInvoice}', 'exportToExcel')->name('proforma.invoice.export.excel');
     });
 
     //commercial invoice
@@ -284,28 +285,6 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test',function (){
 
-    return view('excel.invoice');
-//    return view('pdf.invoice');
-});
-
-Route::get('/test2',function (){
-    return Excel::download(new InvoiceExport(), 'proforma_invoice.xlsx');
-});
-
-Route::get('/test1',function (){
-    $filePath = "temp/pdf/test.pdf";
-
-    $data = [
-        'invoiceTitle' => 'Proforma Invoice TEST'
-    ];
-
-    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('excel.invoice',$data);
-
-    $link = Storage::url($filePath);
-
-    Storage::put($filePath, $pdf->output());
-
-    echo "<a href='$link'>$link</a>";
 });
 
 // google auth

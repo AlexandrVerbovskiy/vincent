@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Invoices;
 
+use App\Exports\Excel\InvoiceExport;
 use App\Exports\Excel\ProformaInvoiceExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Invoices\ProformaInvoice\DeleteRequest;
@@ -118,6 +119,13 @@ class ProformaInvoiceController extends Controller
         Storage::put($filePath, $pdf->output());
 
         return response()->json(['link' => $link]);
+    }
+
+    public function exportToExcel(Request $request, ProformaInvoice $proformaInvoice)
+    {
+        $fileName= "proforma_invoice_$proformaInvoice->export_declaration_number" . '_' . Carbon::now()->format('Y-m-d_H-i-s');
+
+        return Excel::download(new InvoiceExport($proformaInvoice), "$fileName.xlsx");
     }
 
 }

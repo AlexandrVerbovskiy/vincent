@@ -94,7 +94,7 @@ watch(() => props.form, (newForm) => {
             </div>
 
             <v-card-text class="edit-modal-body">
-                <div>
+                <div class="d-inline-flex row w-full">
                     <slot></slot>
                 </div>
             </v-card-text>
