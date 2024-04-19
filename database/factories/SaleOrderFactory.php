@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\BillOfLadingInstruction;
 use App\Models\Commodity;
 use App\Models\Container;
 use App\Models\Currency;
@@ -9,11 +10,9 @@ use App\Models\Incoterm;
 use App\Models\Packing;
 use App\Models\Parties\Party;
 use App\Models\Payment;
-use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\Bank;
 use App\Models\UnitMeasure;
-use Database\Factories\Parties\PartyFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -33,7 +32,7 @@ class SaleOrderFactory extends Factory
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => null,
+            'commodity_id' => Commodity::inRandomOrder()->first()->id,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => Container::inRandomOrder()->first()->id,
@@ -42,6 +41,7 @@ class SaleOrderFactory extends Factory
             'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
             'contract_value' => $this->faker->randomFloat(2, 10000, 50000),
             'port_destination_id' => Port::inRandomOrder()->first()->id,
+            'port_loading_id' => Port::inRandomOrder()->first()->id,
             'incoterm_id' => Incoterm::inRandomOrder()->first()->id,
             'packing_id' => Packing::inRandomOrder()->first()->id,
             'payment_id' => Payment::inRandomOrder()->first()->id,
@@ -54,7 +54,7 @@ class SaleOrderFactory extends Factory
             'shipment_schedule' => '2023-12-12',
             'loading_requirement' => 15,
             'seller_bank_id' => Bank::inRandomOrder()->first()->id,
-            'bl_instruction_id'=> null,
+            'bl_instruction_id'=> BillOfLadingInstruction::inRandomOrder()->first()->id,
             'note_id' => null,
             'additional_conditions' => false,
         ];

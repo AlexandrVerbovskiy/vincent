@@ -29,7 +29,7 @@ class PartyFactory extends Factory
         return [
             'code' => $this->faker->randomNumber(6),
             'name' => $this->faker->name,
-            'post_code' => Str::random(5),
+            'post_code' => $this->faker->postcode,
             'city_id' => $city->id,
             'country_id' => $country->id,
             'email' => $this->faker->email,

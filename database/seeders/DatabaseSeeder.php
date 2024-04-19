@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(CommoditySeeder::class);
         $this->call(PartiesSeeder::class);
+        $this->call(BlInsturctionsSeeder::class);
         $this->call(PartnersSeeder::class);
         $this->call(ProductsSeeder::class);
         $this->call(LandTransportQuotesSeeder::class);

@@ -14,6 +14,7 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
+import {el} from "vuetify/locale";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -135,7 +136,9 @@ const open = () => {
         'SellerBank',
         'Commodity',
         'Payment',
+        'SaleOrder',
     ]);
+
     prepareForm();
 }
 const close = () => {
@@ -143,46 +146,67 @@ const close = () => {
     form.reset();
     dialog.value = false
 }
+const prepareForm = (item) => {
+    let renderItem;
 
-const prepareForm = () => {
-    if (props.item) {
-        form.export_beneficiary_id = props.item.export_beneficiary_id || props.item.seller_id;
-        form.phone = props.item.phone;
-        form.fax = props.item.fax;
-        form.export_declaration_number = props.item.export_declaration_number;
-        form.prefix_invoice_number = props.item.prefix_invoice_number;
-        form.invoice_number = props.item.invoice_number;
-        form.suffix_invoice_number = props.item.suffix_invoice_number;
-        form.import_permit_number = props.item.import_permit_number;
-        form.invoice_issue_date = props.item.invoice_issue_date;
-        form.contract_number = props.item.contract_number;
-        form.agent_reference = props.item.agent_reference;
-        form.ss_co_bkg = props.item.ss_co_bkg;
-        form.consignee_id = props.item.consignee_id || props.item.bl_instructions.consignee_id;
-        form.buyer_id = props.item.buyer_id;
-        form.shipping_company_id = props.item.shipping_company_id;
-        form.notify_party_id = props.item.notify_party_id || props.item.bl_instructions.notify_party_id;
-        form.vessel_id = props.item.vessel_id;
-        form.port_loading_id = props.item.port_loading_id;
-        form.port_discharge_id = props.item.port_discharge_id;
-        form.origin_country_id = props.item.origin_country_id;
-        form.destination_country_id = props.item.destination_country_id;
-        form.bl_mawb_number = props.item.bl_mawb_number;
-        form.terms_delivery_payment = props.item.terms_delivery_payment;
-        form.final_destination_id = props.item.final_destination_id || props.item.port_destination_id;
-        form.insured_value = props.item.insured_value;
-        form.shipping_mark = props.item.shipping_mark;
-        form.packages = props.item.packages;
-        form.unit_measure_id = props.item.unit_measure_id;
-        form.commodity_id = props.item.commodity_id;
-        form.payment_id = props.item.payment_id;
-        form.deposit_term_id = props.item.deposit_term_id;
-        form.unit_price = props.item.unit_price;
-        form.total_weight = props.item.total_weight || props.item.quantity;
-        form.gst = props.item.gst || GST.value;
-        form.bank_id = props.item.bank_id || props.item.seller_bank_id;
+    if (!props.item && !item){
+        return false;
     }
+
+    if (props.item) {
+        renderItem = props.item
+    }
+
+    if (item){
+        renderItem = item
+    }
+
+    form.export_beneficiary_id = renderItem.export_beneficiary_id || renderItem.seller_id;
+    form.phone = renderItem.phone;
+    form.fax = renderItem.fax;
+    form.export_declaration_number = renderItem.export_declaration_number;
+    form.prefix_invoice_number = renderItem.prefix_invoice_number;
+    form.invoice_number = renderItem.invoice_number;
+    form.suffix_invoice_number = renderItem.suffix_invoice_number;
+    form.import_permit_number = renderItem.import_permit_number;
+    form.invoice_issue_date = renderItem.invoice_issue_date;
+    form.contract_number = renderItem.contract_number;
+    form.agent_reference = renderItem.agent_reference;
+    form.ss_co_bkg = renderItem.ss_co_bkg;
+    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions.consignee_id;
+    form.buyer_id = renderItem.buyer_id;
+    form.shipping_company_id = renderItem.shipping_company_id;
+    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions.notify_party_id;
+    form.vessel_id = renderItem.vessel_id;
+    form.port_loading_id = renderItem.port_loading_id;
+    form.port_discharge_id = renderItem.port_discharge_id;
+    form.origin_country_id = renderItem.origin_country_id;
+    form.destination_country_id = renderItem.destination_country_id;
+    form.bl_mawb_number = renderItem.bl_mawb_number;
+    form.terms_delivery_payment = renderItem.terms_delivery_payment;
+    form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id;
+    form.insured_value = renderItem.insured_value;
+    form.shipping_mark = renderItem.shipping_mark;
+    form.packages = renderItem.packages;
+    form.unit_measure_id = renderItem.unit_measure_id;
+    form.commodity_id = renderItem.commodity_id;
+    form.payment_id = renderItem.payment_id;
+    form.deposit_term_id = renderItem.deposit_term_id;
+    form.unit_price = renderItem.unit_price;
+    form.total_weight = renderItem.total_weight || renderItem.quantity;
+    form.gst = renderItem.gst || GST.value;
+    form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
 }
+
+const salesOrder = ref();
+
+watch(salesOrder, () => {
+    if (salesOrder.value){
+        prepareForm(salesOrder.value);
+    }else {
+        form.reset();
+    }
+})
 </script>
 
 <template>
@@ -217,6 +241,17 @@ const prepareForm = () => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
+                        <!-- Sale Order -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            :items="models.sale_orders"
+                            :custom-title="['title','contract_number']"
+                            v-model="salesOrder"
+                            return-object
+                        >
+                            Sale Order
+                        </UAutocomplete>
+
                         <!-- Export Benificiary -->
                         <UAutocomplete
                             class="col-sm-4"
@@ -498,6 +533,7 @@ const prepareForm = () => {
                             v-model="form.payment_id"
                             :items="models.payments"
                             :error="form.errors.payment_id"
+                            return-id
                         />
 
                         <!-- Deposit Term -->

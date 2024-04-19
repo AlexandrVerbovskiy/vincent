@@ -217,6 +217,7 @@ return [
         'ChargeUnit' => \App\Models\ChargeUnit::class,
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,
+        'SaleOrder' => \App\Models\SaleOrder::class,
     ])->toArray(),
 
 ];

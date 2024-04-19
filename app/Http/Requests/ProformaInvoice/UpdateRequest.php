@@ -27,9 +27,9 @@ class UpdateRequest extends FormRequest
             'fax' => ['nullable', 'string', 'max:255'],
             'export_declaration_number' => ['required', 'string', 'max:255'],
 
-            'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
+            'prefix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
             'invoice_number' => ['nullable', 'string', 'max:255'],
-            'suffix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
+            'suffix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
 
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],
@@ -53,12 +53,21 @@ class UpdateRequest extends FormRequest
             'packages' => ['nullable', 'string', 'max:255'],
             'unit_measure_id' => ['nullable', 'integer', 'exists:unit_measures,id'],
             'commodity_id' => ['nullable', 'integer', 'exists:commodities,id'],
+
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],
-            'deposit_term_id' => ['nullable', 'integer', 'exists:payment_terms,id'],
+            'deposit_term_id' => ['required_with:payment_id', 'nullable', 'integer', 'exists:payment_terms,id'],
+
             'unit_price' => ['nullable', 'numeric'],
             'total_weight' => ['nullable', 'numeric'],
             'gst' => ['nullable', 'numeric'],
             'bank_id' => ['nullable', 'integer', 'exists:banks,id']
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'deposit_term_id.required_with' => 'The deposit term field is required when payment is present.',
         ];
     }
 }

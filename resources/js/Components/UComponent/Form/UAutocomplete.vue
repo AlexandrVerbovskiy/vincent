@@ -121,7 +121,7 @@ const getItemText = (item) => {
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
-            :clearable="clearable"
+            clearable
         >
         </v-autocomplete>
         <InputError

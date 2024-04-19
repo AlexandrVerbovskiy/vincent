@@ -232,9 +232,8 @@
                 <div>{{ $invoice->commodity->name }}</div><br>
             @endif
 
-            @if($invoice->depositTerm && $invoice->payment)
-                @php $depositValue = $invoice->payment->deposit @endphp
-                <div>{{ $depositValue }}% {{ $invoice->depositTerm->name }}</div><br>
+            @if($invoice->payment)
+                <div>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm){{ $invoice->depositTerm->name }} @endif</div><br>
             @endif
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
@@ -245,8 +244,10 @@
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>TOTAL</b></div>
             <br><br>
-            @php $totalDepositValue =  ($depositValue / 100 ) * ($invoice->unit_price * $invoice->total_weight)@endphp
-            <div>USD {{ number_format($totalDepositValue, 2) }}</div>
+            @if($invoice->payment)
+                @php $totalDepositValue =  ($invoice->payment->deposit / 100 ) * ($invoice->unit_price * $invoice->total_weight)@endphp
+                <div>USD {{ number_format($totalDepositValue, 2) }}</div>
+            @endif
         </td>
     </tr>
     <!-- Row 12 -->

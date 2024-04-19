@@ -5,14 +5,38 @@ namespace App\Models;
 use App\Models\Parties\Party;
 use App\Traits\NoteTrait;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class SaleOrder extends Model
+class SaleOrder extends BaseModel
 {
     use HasFactory, NoteTrait;
 
     protected $table = 'sale_orders';
+
+    protected $with = [
+        'buyer',
+        'seller',
+        'commodity',
+        'typeOfCommodity',
+        'container',
+        'currency',
+        'unitMeasure',
+        'portDestination',
+        'portLoading',
+        'incoterm',
+        'packing',
+        'payment',
+        'paymentTerms',
+        'contractTerms',
+        'otherTerms',
+        'bank',
+        'blInstructions',
+        'note',
+        'etas',
+        'documents'
+    ];
 
     protected $fillable = [
         'heading',
@@ -57,9 +81,10 @@ class SaleOrder extends Model
         'quality_photos' => 'array',
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
+        return self::query()
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
@@ -70,76 +95,16 @@ class SaleOrder extends Model
             ->leftJoin('incoterms', 'incoterms.id', '=', 'sale_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'sale_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'sale_orders.payment_id')
-            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'sale_orders.unit_measure_id')
+            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'sale_orders.unit_measure_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select('sale_orders.*')
-            ->groupBy('sale_orders.id')
-            ->with(
-                'buyer',
-                'seller',
-                'commodity',
-                'typeOfCommodity',
-                'container',
-                'currency',
-                'unitMeasure',
-                'portDestination',
-                'portLoading',
-                'incoterm',
-                'packing',
-                'payment',
-                'paymentTerms',
-                'contractTerms',
-                'otherTerms',
-                'bank',
-                'blInstructions',
-                'note',
-                'etas',
-                'documents'
-            );
+            ->groupBy('sale_orders.id');
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2) {
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    } else {
-                        for ($i = 0; $i < count($relations) - 2; $i++) {
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
