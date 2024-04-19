@@ -102,7 +102,6 @@ class ProformaInvoiceController extends Controller
     public function exportToPdf(Request $request, ProformaInvoice $proformaInvoice)
     {
         $now = Carbon::now();
-        $date = Carbon::create($proformaInvoice->created_at);
 
         $fileNameHtml = "proforma_invoice_$proformaInvoice->export_declaration_number" . '_' . $now->format('Y-m-d_H-i-s');
         $filePath = "temp/pdf/$fileNameHtml.pdf";
