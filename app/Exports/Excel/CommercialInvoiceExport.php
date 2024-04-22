@@ -28,89 +28,79 @@ class CommercialInvoiceExport implements FromCollection, WithHeadings, WithMappi
     {
         // Заголовки для столбцов в Excel
         return [
-//            'LOGO',
-            'TITLE',
+            'EXPORT BENEFICIARY',
+            'PHONE',
+            'FAX',
+            'EXPORT DECLARATION NUMBER',
             'INVOICE NUMBER',
+            'IMPORT PERMIT NUMBER',
             'INVOICE ISSUE DATE',
             'CONTRACT NUMBER',
-            'BUYER',
-            'EXPORTER',
+            'AGENT REFERENCE',
+            'SS CO BKG',
             'CONSIGNEE',
-            'NOTIFY PARTY',
+            'BUYER',
             'SHIPPING COMPANY',
-            'ORIGIN COUNTRY',
-            'DESTINATION COUNTRY',
-            // BILL OF LADING // ( none)
-            'INCOTERM',
-            // PAYMENT TERMS
+            'NOTIFY PARTY',
             'VESSEL',
             'PORT LOADING',
-            'PORT DESTINATION',
             'PORT DISCHARGE',
+            'ORIGIN COUNTRY',
+            'DESTINATION COUNTRY',
+            'BL MAWB NUMBER',
+            'TERMS DELIVERY PAYMENT',
+            'FINAL DESTINATION',
             'INSURED VALUE',
-            'MARK',
-            'NUMBER OF PACKING',
+            'SHIPPING MARK',
+            'PACKAGES',
             'UNIT MEASURE',
-            'DESCRIPTION OF GOODS',
-            'NET CARGO WEIGHT',
+            'COMMODITY',
+            'PAYMENT',
+            'DEPOSIT TERM',
             'UNIT PRICE',
-            'TOTAL VALUE',
-            'DEPOSIT PAID',
-            'BALANCE DUE',
-            'ETAS',
+            'TOTAL WEIGHT',
+            'GST',
             'BANK',
-            'ADDITIONAL INFORMATION',
-            'LC NUMBER',
-            'CREATED AT',
+            'CREATED_AT',
         ];
     }
 
     public function map($model): array
     {
-        $formattedEta = '';
-
-        foreach ($model->etas as $eta) {
-            $formattedEta .= $eta->quantity . $model->unitMeasure->name . $eta->date . "\n";
-        }
-
         return [
-            $model->title,
-            $model->invoice_numer,
+            $model->exportBeneficiary ? $model->exportBeneficiary->name : '',
+            $model->phone,
+            $model->fax,
+            $model->export_declaration_number,
+            $model->invoice_number ? $model->prefix_invoice_number . $model->invoice_number  . $model->suffix_invoice_number : '',
+            $model->import_permit_number,
             $model->invoice_issue_date,
             $model->contract_number,
-
-            $model->buyer ? $model->buyer->name : '',
-            $model->exporter ? $model->exporter->name : '',
+            $model->agent_reference,
+            $model->ss_co_bkg,
             $model->consignee ? $model->consignee->name : '',
-            $model->notifyParty ? $model->notifyParty->name : '',
+            $model->buyer ? $model->buyer->name : '',
             $model->shippingCompany ? $model->shippingCompany->name : '',
-            $model->originCountry ? $model->originCountry->name : '',
-            $model->destinationCountry ? $model->destinationCountry->name : '',
-            $model->incoterm ? $model->incoterm->name : '',
+            $model->notifyParty ? $model->notifyParty->name : '',
             $model->vessel ? $model->vessel->name : '',
             $model->portLoading ? $model->portLoading->name : '',
-            $model->portDestination ? $model->portDestination->name : '',
             $model->portDischarge ? $model->portDischarge->name : '',
-
+            $model->originCountry ? $model->originCountry->name : '',
+            $model->destinationCountry ? $model->destinationCountry->name : '',
+            $model->bl_mawb_number,
+            $model->terms_delivery_payment,
+            $model->finalDestination ? $model->finalDestination->name : '',
             $model->insured_value,
-            $model->mark,
-            $model->number_of_packing,
-
+            $model->shipping_mark,
+            $model->packages,
             $model->unitMeasure ? $model->unitMeasure->name : '',
-
-            $model->description_of_goods,
-            $model->net_cargo_weight,
+            $model->commodity ? $model->commodity->name : '',
+            $model->payment ? $model->payment->name : '',
+            $model->depositTerm ? $model->depositTerm->name : '',
             $model->unit_price,
-            $model->total_value,
-            $model->deposit_paid,
-            $model->balance_due,
-
-            rtrim($formattedEta),
-            $model->bank ? $model->bank->bank_name : '',
-
-            $model->additional_information,
-            $model->lc_number,
-
+            $model->total_weight,
+            $model->gst,
+            $model->bank ? $model->bank->name : '',
             $model->created_at->format('Y-m-d H:i:s')
         ];
     }

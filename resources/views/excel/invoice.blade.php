@@ -40,7 +40,7 @@
         <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 170px" colspan="2">
             <div><b>INVOICE Number</b></div>
             <br><br>
-            <div>{{ $invoice->suffix_invoice_number }}{{$invoice->invoice_number}}{{$invoice->prefix_invoice_number}}</div>
+            <div>{{ $invoice->prefix_invoice_number }}{{$invoice->invoice_number}}{{$invoice->suffix_invoice_number}}</div>
         </td>
     </tr>
     <tr>
@@ -270,7 +270,9 @@
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>N/A</b></div>
             <br><br>
-            <div><b>USD {{ number_format($totalDepositValue, 2) }}</b></div>
+            @if($invoice->payment)
+                <div><b>USD {{ number_format($totalDepositValue, 2) }}</b></div>
+            @endif
         </td>
     </tr>
     <!-- Row 14 -->

@@ -1,18 +1,28 @@
 <script setup>
-import {ref} from "vue";
+import {provide, ref} from "vue";
 import EditCommercialInvoice from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/EditCommercialInvoice.vue";
 
-const button = ref({
+const props = defineProps({
+    button: {
+        type: Object,
+    }
+})
+
+const manualButton = ref({
     title: 'Add New Commercial Invoice',
     headerModal:'Add New Commercial Invoice',
     class:'btn btn-primary hstack gap-2 align-self-center header-buttons',
     icon:'demo-psi-add fs-5'
 });
+
+provide('routes', {
+    store: 'commercial.invoice.store',
+})
 </script>
 
 <template>
     <EditCommercialInvoice
-        :button="button"
+        :button="button ? button : manualButton"
         :action="'create'"
     />
 </template>

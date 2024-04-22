@@ -6,6 +6,11 @@ import UpdateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Mo
 import CloneProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CloneProformaInvoiceModal.vue";
 import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
 import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue";
+import CreateCommercialInvoiceModal
+    from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+import useCreateButton from "@/Components/composables/buttons/create.js";
+
+const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
 
 const props = defineProps({
     item: {
@@ -16,6 +21,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
+        </OperationItem>
+
         <OperationItem title="Export Excel">
             <ExportExcelButton :path="'proforma-invoices/export/excel'" :item-id="item.id"/>
         </OperationItem>

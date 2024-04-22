@@ -6,9 +6,13 @@ import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOr
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
-import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
+import useCreateButton from "@/Components/composables/buttons/create.js";
 import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
-import CloneProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CloneProformaInvoiceModal.vue";
+import CreateCommercialInvoiceModal
+    from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+
+const { createButton: createProformaInvoiceButton } = useCreateButton('Proforma Invoice', 'proformaInvoice');
+const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
 
 const props = defineProps({
     item: {
@@ -20,11 +24,11 @@ const props = defineProps({
 <template>
     <OperationModal>
         <OperationItem>
-            <CloneProformaInvoiceModal
-                title="Create Proforma Invoice"
-                header-modal="Create Proforma Invoice"
-                :item="item"
-            />
+            <CreateProformaInvoiceModal :item="item" :button="createProformaInvoiceButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
         </OperationItem>
 
         <OperationItem v-if="item.note">

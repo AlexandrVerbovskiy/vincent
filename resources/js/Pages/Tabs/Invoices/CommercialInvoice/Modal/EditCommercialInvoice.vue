@@ -5,14 +5,15 @@ import {useForm} from "@inertiajs/vue3";
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
-import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
+import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
+import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -51,59 +52,48 @@ const props = defineProps({
     autoClose: {
         type: Boolean,
         default: true,
-    }
+    },
 });
 
 const dialog = ref(false);
 
+const GST = ref(10); // default value
+
 const form = useForm({
-    logo: null,
-    title: null,
+    export_beneficiary_id: null,
+    phone: null,
+    fax: null,
+    export_declaration_number: null,
+    prefix_invoice_number: 'AUS',
     invoice_number: null,
+    import_permit_number: null,
     invoice_issue_date: null,
     contract_number: null,
-
-    buyer: null,
-    exporter: null,
-    consignee: null,
-    notify_party: null,
-    shipping_company: null,
-    origin_country: null,
-    destination_country: null,
-
-    // BILL OF LADING // ( none)
-    incoterm: null,
-    payment_terms: null,
-    vessel: null,
-    port_loading: null,
-    port_discharge: null,
-    port_destination: null,
-
+    agent_reference: null,
+    ss_co_bkg: null,
+    consignee_id: null,
+    buyer_id: null,
+    shipping_company_id: null,
+    notify_party_id: null,
+    vessel_id: null,
+    port_loading_id: null,
+    port_discharge_id: null,
+    origin_country_id: null,
+    destination_country_id: null,
+    bl_mawb_number: null,
+    terms_delivery_payment: null,
+    final_destination_id: null,
     insured_value: null,
-    mark: null,
-    number_of_packing: null,
-
-    unit_measure: null,
-
-    description_of_goods: null,
-    net_cargo_weight: null,
+    shipping_mark: null,
+    packages: null,
+    unit_measure_id: null,
+    commodity_id: null,
+    payment_id: null,
+    deposit_term_id: null,
     unit_price: null,
-    total_value: null,
-    deposit_paid: null,
-    balance_due: null,
-
-    ETA: null,
-
-    bank: {
-        title: null,
-        bank_name: null,
-        swift_code: null,
-        account_number: null,
-        address: null,
-    },
-
-    additional_information: null,
-    lc_number: null,
+    total_weight: null,
+    gst: GST.value,
+    bank_id: null,
 });
 
 const submit = () => {
@@ -131,7 +121,6 @@ const put = () => {
         }
     });
 };
-
 const open = () => {
     getModels([
         'Party',
@@ -143,89 +132,76 @@ const open = () => {
         'Port',
         'UnitMeasure',
         'SellerBank',
+        'Commodity',
+        'Payment',
+        'SaleOrder',
     ]);
+
     prepareForm();
 }
-
 const close = () => {
     form.errors = '';
     form.reset();
     dialog.value = false
 }
+const prepareForm = (item) => {
+    let renderItem;
 
-const prepareForm = () => {
-    if (props.item) {
-        form.logo = props.item.logo;
-        form.title = props.item.title;
-        form.invoice_number = props.item.invoice_number;
-        form.invoice_issue_date = props.item.invoice_issue_date;
-        form.contract_number = props.item.contract_number;
-
-        form.buyer = props.item.buyer;
-        form.exporter = props.item.exporter;
-        form.consignee = props.item.consignee;
-        form.notify_party = props.item.notify_party;
-        form.shipping_company = props.item.shipping_company;
-        form.origin_country = props.item.origin_country;
-        form.destination_country = props.item.destination_country;
-
-        // BILL OF LADING // ( none)
-        form.incoterm = props.item.incoterm;
-
-        if (props.item.payment_terms) {
-            form.payment_terms = props.item.payment_terms.map(term => term.name);
-        }
-
-        form.vessel = props.item.vessel;
-        form.port_loading = props.item.port_loading;
-        form.port_discharge = props.item.port_discharge;
-        form.port_destination = props.item.port_destination;
-
-        form.insured_value = props.item.insured_value;
-        form.mark = props.item.mark;
-        form.number_of_packing = props.item.number_of_packing;
-
-        form.unit_measure = props.item.unit_measure;
-
-        form.description_of_goods = props.item.description_of_goods;
-        form.net_cargo_weight = props.item.net_cargo_weight;
-        form.unit_price = props.item.unit_price;
-        form.total_value = props.item.total_value;
-        form.deposit_paid = props.item.deposit_paid;
-        form.balance_due = props.item.balance_due;
-
-        form.ETA = props.item.etas;
-
-        form.bank = props.item.bank;
-
-        form.additional_information = props.item.additional_information;
-        form.lc_number = props.item.lc_number;
+    if (!props.item && !item){
+        return false;
     }
+
+    if (props.item) {
+        renderItem = props.item
+    }
+
+    if (item){
+        renderItem = item
+    }
+
+    form.export_beneficiary_id = renderItem.export_beneficiary_id || renderItem.seller_id;
+    form.phone = renderItem.phone;
+    form.fax = renderItem.fax;
+    form.export_declaration_number = renderItem.export_declaration_number;
+    form.prefix_invoice_number = renderItem.prefix_invoice_number;
+    form.invoice_number = renderItem.invoice_number;
+    form.import_permit_number = renderItem.import_permit_number;
+    form.invoice_issue_date = renderItem.invoice_issue_date;
+    form.contract_number = renderItem.contract_number;
+    form.agent_reference = renderItem.agent_reference;
+    form.ss_co_bkg = renderItem.ss_co_bkg;
+    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions.consignee_id;
+    form.buyer_id = renderItem.buyer_id;
+    form.shipping_company_id = renderItem.shipping_company_id;
+    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions.notify_party_id;
+    form.vessel_id = renderItem.vessel_id;
+    form.port_loading_id = renderItem.port_loading_id;
+    form.port_discharge_id = renderItem.port_discharge_id;
+    form.origin_country_id = renderItem.origin_country_id;
+    form.destination_country_id = renderItem.destination_country_id;
+    form.bl_mawb_number = renderItem.bl_mawb_number;
+    form.terms_delivery_payment = renderItem.terms_delivery_payment;
+    form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id;
+    form.insured_value = renderItem.insured_value;
+    form.shipping_mark = renderItem.shipping_mark;
+    form.packages = renderItem.packages;
+    form.unit_measure_id = renderItem.unit_measure_id;
+    form.commodity_id = renderItem.commodity_id;
+    form.payment_id = renderItem.payment_id;
+    form.deposit_term_id = renderItem.deposit_term_id;
+    form.unit_price = renderItem.unit_price;
+    form.total_weight = renderItem.total_weight || renderItem.quantity;
+    form.gst = renderItem.gst || GST.value;
+    form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
 }
 
-const updateETA = (value) => {
-    form.ETA = value;
-}
+const salesOrder = ref();
 
-//bank watcher
-watch(() => form.bank.title, (value) => {
-    if (typeof value === 'object' && value != null) {
-        form.bank.title = value.title;
-        form.bank.bank_name = value.bank_name;
-        form.bank.swift_code = value.swift_code;
-        form.bank.swift_code = value.swift_code;
-        form.bank.account_number = value.account_number;
-        form.bank.address = value.address;
-    } else if (typeof value === 'string') {
-        form.bank.title = value;
-    } else {
-        form.bank = {
-            title: null,
-            bank_name: null,
-            swift_code: null,
-            account_number: null,
-            address: null,
-        };
+watch(salesOrder, () => {
+    if (salesOrder.value){
+        prepareForm(salesOrder.value);
+    }else {
+        form.reset();
     }
 })
 </script>
@@ -262,22 +238,81 @@ watch(() => form.bank.title, (value) => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
-                        <!-- Title -->
+                        <!-- Sale Order -->
+                        <UAutocomplete
+                            class="col-sm-12"
+                            :items="models.sale_orders"
+                            :custom-title="['title','contract_number']"
+                            v-model="salesOrder"
+                            return-object
+                        >
+                            Sale Order
+                        </UAutocomplete>
+
+                        <!-- Export Benificiary -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.parties"
+                            :item-value="'id'"
+                            v-model="form.export_beneficiary_id"
+                            :error="form.errors.export_beneficiary_id"
+                        >
+                            Export/Beneficiary
+                        </UAutocomplete>
+
+                        <!-- Phone -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.title"
-                            :error="form.errors.title"
+                            v-model="form.phone"
+                            :error="form.errors.phone"
                         >
-                            Title
+                            Phone
+                        </UInput>
+
+                        <!-- Fax -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.fax"
+                            :error="form.errors.fax"
+                        >
+                            Fax
+                        </UInput>
+
+                        <!-- Export Declaration Number -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.export_declaration_number"
+                            :error="form.errors.export_declaration_number"
+                        >
+                            Export Declaration Number
                         </UInput>
 
                         <!-- Invoice Number -->
+                        <UMultipleInput label="Invoice Number" class="col-sm-4">
+                            <UInput
+                                style="width: 25%"
+                                v-model="form.prefix_invoice_number"
+                                :error="form.errors.prefix_invoice_number"
+                                withoutLabel
+                            />
+
+                            <UInput
+                                class="col-sm"
+                                style="width: 50%"
+                                type="number"
+                                v-model="form.invoice_number"
+                                :error="form.errors.invoice_number"
+                                withoutLabel
+                            />
+                        </UMultipleInput>
+
+                        <!-- Import Permit Number -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.invoice_number"
-                            :error="form.errors.invoice_number"
+                            v-model="form.import_permit_number"
+                            :error="form.errors.import_permit_number"
                         >
-                            Invoice Number
+                            Import Permit Number
                         </UInput>
 
                         <!-- Invoice Issue Date -->
@@ -285,7 +320,6 @@ watch(() => form.bank.title, (value) => {
                             class="col-sm-4"
                             v-model="form.invoice_issue_date"
                             :error="form.errors.invoice_issue_date"
-                            :default-date="new Date()"
                         >
                             Invoice Issue Date
                         </UDatePicker>
@@ -293,336 +327,268 @@ watch(() => form.bank.title, (value) => {
                         <!-- Contract Number -->
                         <UInput
                             class="col-sm-4"
-                            type="number"
                             v-model="form.contract_number"
                             :error="form.errors.contract_number"
                         >
                             Contract Number
                         </UInput>
 
-                        <!-- Buyer -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.buyer"
-                            :error="form.errors.buyer"
-                            return-object
+                        <!-- Agent Reference -->
+                        <UInput
+                            class="col-sm-2"
+                            v-model="form.agent_reference"
+                            :error="form.errors.agent_reference"
                         >
-                            Buyer
-                        </UAutocomplete>
+                            Agent Reference
+                        </UInput>
 
-                        <!-- Exporter -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.exporter"
-                            :error="form.errors.exporter"
-                            return-object
+                        <!-- SS/CO/BKG -->
+                        <UInput
+                            class="col-sm-2"
+                            v-model="form.ss_co_bkg"
+                            :error="form.errors.ss_co_bkg"
                         >
-                            Exporter
-                        </UAutocomplete>
+                            SS/CO/BKG
+                        </UInput>
 
                         <!-- Consignee -->
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.consignee"
-                            :error="form.errors.consignee"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.consignee_id"
+                            :error="form.errors.consignee_id"
                         >
                             Consignee
                         </UAutocomplete>
 
-                        <!-- Notify Party -->
+                        <!-- Buyer -->
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.notify_party"
-                            :error="form.errors.notify_party"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.buyer_id"
+                            :error="form.errors.buyer_id"
                         >
-                            Notify Party
+                            Buyer
                         </UAutocomplete>
 
                         <!-- Shipping Company -->
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.shipping_companies"
-                            v-model="form.shipping_company"
-                            :error="form.errors.shipping_company"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.shipping_company_id"
+                            :error="form.errors.shipping_company_id"
                         >
                             Shipping Company
                         </UAutocomplete>
 
-                        <!-- Origin Country -->
-                        <ULazyAutocompleteInput
+                        <!-- Notify Party -->
+                        <UAutocomplete
                             class="col-sm-4"
-                            api-route-name="countries.get"
-                            v-model="form.origin_country"
-                            :items="models.countries"
-                            :error="form.errors.origin_country"
+                            :items="models.parties"
+                            :item-value="'id'"
+                            v-model="form.notify_party_id"
+                            :error="form.errors.notify_party_id"
                         >
-                            Origin Country
-                        </ULazyAutocompleteInput>
-
-                        <!-- Destination Country -->
-                        <ULazyAutocompleteInput
-                            class="col-sm-4"
-                            api-route-name="countries.get"
-                            v-model="form.destination_country"
-                            :items="models.countries"
-                            :error="form.errors.destination_country"
-                        >
-                            Destination Country
-                        </ULazyAutocompleteInput>
-
-                        <!-- Incoterm -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                        >
-                            Incoterm
-                        </UCombobox>
-
-                        <!-- Payment Terms -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.payment_terms"
-                            v-model="form.payment_terms"
-                            :error="form.errors.payment_terms"
-                            multiple
-                            trim-selected-title
-                        >
-                            Payment Terms
-                        </UCombobox>
+                            Notify Party
+                        </UAutocomplete>
 
                         <!-- Vessel -->
                         <VesselSnippetInput
                             class="col-sm-4"
-                            v-model="form.vessel"
+                            v-model="form.vessel_id"
                             :items="models.vessel_code_liners"
-                            :error="form.errors.vessel"
+                            :error="form.errors.vessel_id"
                         />
 
                         <!-- Port Loading -->
                         <PortSnippetInput
                             class="col-sm-4"
-                            v-model="form.port_loading"
-                            :items="models.ports"
-                            :error="form.errors.port_loading"
                             label="Port Loading"
-                        />
-
-                        <!-- Port Destination -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.port_destination"
+                            v-model="form.port_loading_id"
                             :items="models.ports"
-                            :error="form.errors.port_destination"
-                            label="Port Destination"
+                            :error="form.errors.port_loading_id"
+                            return-id
                         />
 
                         <!-- Port Discharge -->
                         <PortSnippetInput
                             class="col-sm-4"
-                            v-model="form.port_discharge"
-                            :items="models.ports"
-                            :error="form.errors.port_discharge"
                             label="Port Discharge"
+                            v-model="form.port_discharge_id"
+                            :items="models.ports"
+                            :error="form.errors.port_discharge_id"
+                            return-id
+                        />
+
+                        <!-- Origin Country -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.countries"
+                            :item-value="'id'"
+                            v-model="form.origin_country_id"
+                            :error="form.errors.origin_country_id"
+                        >
+                            Origin Country
+                        </UAutocomplete>
+
+                        <!-- Destination Country -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.countries"
+                            :item-value="'id'"
+                            v-model="form.destination_country_id"
+                            :error="form.errors.destination_country_id"
+                        >
+                            Destination Country
+                        </UAutocomplete>
+
+                        <!-- BILL of LADING / MAWB -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.bl_mawb_number"
+                            :error="form.errors.bl_mawb_number"
+                        >
+                            BILL of LADING / MAWB
+                        </UInput>
+
+                        <!-- Final Destination -->
+                        <PortSnippetInput
+                            class="col-sm-4"
+                            label="Final Destination"
+                            v-model="form.final_destination_id"
+                            :items="models.ports"
+                            :error="form.errors.final_destination_id"
+                            return-id
                         />
 
                         <!-- Insured Value -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            step="0.01"
+                            step="0.1"
                             v-model="form.insured_value"
                             :error="form.errors.insured_value"
                         >
                             Insured Value
                         </UInput>
 
-                        <!-- Mark -->
+                        <!-- Shipping Mark -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.mark"
-                            :error="form.errors.mark"
+                            v-model="form.shipping_mark"
+                            :error="form.errors.shipping_mark"
                         >
-                            Mark
+                            Shipping Mark
                         </UInput>
 
-                        <!-- Number of Packing -->
+                        <!-- Packages -->
                         <UInput
                             class="col-sm-4"
-                            type="number"
-                            v-model="form.number_of_packing"
-                            :error="form.errors.number_of_packing"
+                            v-model="form.packages"
+                            :error="form.errors.packages"
                         >
-                            Number of Packing
+                            Packages
                         </UInput>
 
                         <!-- Unit Measure -->
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.unit_measures"
-                            v-model="form.unit_measure"
-                            :error="form.errors.unit_measure"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.unit_measure_id"
+                            :error="form.errors.unit_measure_id"
                         >
                             Unit Measure
                         </UAutocomplete>
 
-                        <!--  Description of Goods -->
-                        <UInput
-                            class="col-sm-12"
-                            style="min-height: 155px"
-                            :type="'textarea'"
-                            v-model="form.description_of_goods"
-                            :error="form.errors.description_of_goods"
-                        >
-                            Description of Goods
-                        </UInput>
-
-                        <!-- Net Cargo Weight -->
-                        <UInput
+                        <!-- Product -->
+                        <CommoditySnippetInput
                             class="col-sm-4"
-                            type="number"
-                            step="0.01"
-                            v-model="form.net_cargo_weight"
-                            :error="form.errors.net_cargo_weight"
+                            label="Product"
+                            v-model="form.commodity_id"
+                            :items="models.commodities"
+                            :error="form.errors.commodity_id"
+                            return-id
+                        />
+
+                        <!-- Payment -->
+                        <PaymentSnippetInput
+                            class="col-sm-4"
+                            label="Payment"
+                            v-model="form.payment_id"
+                            :items="models.payments"
+                            :error="form.errors.payment_id"
+                            return-id
+                        />
+
+                        <!-- Deposit Term -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.payment_terms"
+                            :item-value="'id'"
+                            v-model="form.deposit_term_id"
+                            :error="form.errors.deposit_term_id"
                         >
-                            Net Cargo Weight
-                        </UInput>
+                            Deposit Term
+                        </UAutocomplete>
 
                         <!-- Unit Price -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            step="0.01"
+                            step="0.1"
                             v-model="form.unit_price"
                             :error="form.errors.unit_price"
                         >
                             Unit Price
                         </UInput>
 
-                        <!-- Total Value -->
+                        <!-- Total Weight -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            step="0.01"
-                            v-model="form.total_value"
-                            :error="form.errors.total_value"
+                            step="0.1"
+                            v-model="form.total_weight"
+                            :error="form.errors.total_weight"
                         >
-                            Total Value
+                            Total Weight
                         </UInput>
 
-                        <!-- Deposit Paid -->
+                        <!-- GST -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            step="0.01"
-                            v-model="form.deposit_paid"
-                            :error="form.errors.deposit_paid"
+                            v-model="form.gst"
+                            :error="form.errors.gst"
                         >
-                            Deposit Paid
+                            GST (%)
                         </UInput>
 
-                        <!-- Balance Due -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.01"
-                            v-model="form.balance_due"
-                            :error="form.errors.balance_due"
-                        >
-                            Balance Due
-                        </UInput>
-
-                        <hr>
-
-                        <!-- ETA -->
-                        <ETAInputComponent
-                            @update-item="updateETA"
-                            :items="form.ETA"
-                            :error="form.errors.ETA"
-                        />
-
-                        <hr>
-
-                        <h3> Bank Details</h3>
-                        <!-- Bank Details -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.banks"
-                            :item-title="'title'"
-                            v-model="form.bank.title"
-                            :error="form.errors['bank.title']"
-                            return-object
-                        >
-                            Bank Title
-                        </UCombobox>
-
-                        <!-- Bank Name -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.bank.bank_name"
-                            :error="form.errors['bank.bank_name']"
-                        >
-                            Bank Name
-                        </UInput>
-
-                        <!-- Account Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.bank.account_number"
-                            :error="form.errors['bank.account_number']"
-                        >
-                            Account Number
-                        </UInput>
-
-                        <!-- Swift Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.bank.swift_code"
-                            :error="form.errors['bank.swift_code']"
-                        >
-                            Swift Code
-                        </UInput>
-
-                        <!-- Address -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.bank.address"
-                            :error="form.errors['bank.address']"
-                        >
-                            Address
-                        </UInput>
-
-                        <hr>
-
-                        <!--  Additional Information -->
+                        <!-- Terms Delivery & Payment -->
                         <UInput
                             class="col-sm-12"
-                            style="min-height: 155px"
-                            :type="'textarea'"
-                            v-model="form.additional_information"
-                            :error="form.errors.additional_information"
+                            style="height: 150px"
+                            type="textarea"
+                            v-model="form.terms_delivery_payment"
+                            :error="form.errors.terms_delivery_payment"
                         >
-                            Additional Information
+                            Terms Delivery & Payment
                         </UInput>
 
-                        <!--  LC Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.lc_number"
-                            :error="form.errors.lc_number"
-                        >
-                            LC Number
-                        </UInput>
+                        <h3 class="mt-8"> Additional Information</h3>
+
+                        <!-- Bank -->
+                        <BankSnippetInput
+                            class="col-sm-6"
+                            label="Bank"
+                            v-model="form.bank_id"
+                            :items="models.banks"
+                            :error="form.errors.bank_id"
+                            return-id
+                        />
                     </div>
                 </v-card-text>
 

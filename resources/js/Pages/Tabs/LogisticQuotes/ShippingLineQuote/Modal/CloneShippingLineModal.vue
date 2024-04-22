@@ -1,18 +1,13 @@
 <script setup>
-import {ref} from "vue";
 import EditShippingLineQuote from "@/Pages/Tabs/LogisticQuotes/ShippingLineQuote/Modal/EditShippingLineQuote.vue";
+import useCloneButton from "@/Components/composables/buttons/clone.js";
 
-const button = ref({
-    title:'Clone',
-    headerModal:'Clone Shipping Line Quote',
-    icon:'mdi mdi-plus-box-multiple'
-});
-
+const { cloneButton } = useCloneButton('Shipping Line Quote')
 </script>
 
 <template>
     <EditShippingLineQuote
-        :button="button"
+        :button="cloneButton"
         :action="'create'"
         :auto-close="false"
     />

@@ -1,12 +1,12 @@
 <?php
 
-use App\Exports\Excel\InvoiceExport;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
 use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\API\PaymentController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\Invoices\CommercialInvoiceController;
 use App\Http\Controllers\Invoices\ProformaInvoiceController;
 use App\Http\Controllers\LogisticQuotes\LandTransportQuoteController;
 use App\Http\Controllers\LogisticQuotes\ShippingLineQuoteController;
@@ -186,16 +186,16 @@ Route::middleware('auth')->group(function () {
     });
 
     //commercial invoice
-//    Route::controller(CommercialInvoiceController::class)->group(function (){
-//        Route::get('/commercial-invoices', 'index')->name('commercial.invoice.index');
-//        Route::post('/commercial-invoices/get',  'get')->name('commercial.invoice.get');
-//        Route::post('/commercial-invoices', 'store')->name('commercial.invoice.store');
-//        Route::delete('/commercial-invoices/{commercialInvoice}', 'delete')->name('commercial.invoice.delete');
-//        Route::post('/commercial-invoices/update/{commercialInvoice}', 'update')->name('commercial.invoice.update');
-////        Route::delete('/delete/sale-order/quality-photo/{saleOrder}', 'deleteQualityPhoto')->name('sale.order.delete.quality.photo');
-//    Route::post('/commercial-invoices/export/excel', 'exportToExcel')->name('commercial.invoice.excel');
-///
-//    });
+    Route::controller(CommercialInvoiceController::class)->group(function (){
+        Route::get('/commercial-invoices', 'index')->name('commercial.invoice.index');
+        Route::post('/commercial-invoices/get',  'get')->name('commercial.invoice.get');
+        Route::post('/commercial-invoices', 'store')->name('commercial.invoice.store');
+        Route::delete('/commercial-invoices/{commercialInvoice}', 'delete')->name('commercial.invoice.delete');
+        Route::post('/commercial-invoices/update/{commercialInvoice}', 'update')->name('commercial.invoice.update');
+        Route::post('/commercial-invoices/export/list/excel', 'exportToListExcel')->name('commercial.invoice.list.excel');
+        Route::get('/commercial-invoices/export/pdf/{commercialInvoice}', 'exportToPdf')->name('commercial.invoice.export.pdf');
+        Route::get('/commercial-invoices/export/excel/{commercialInvoice}', 'exportToExcel')->name('commercial.invoice.export.excel');
+    });
 
     // Import
     Route::controller(ImportController::class)->group(function () {

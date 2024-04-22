@@ -1,13 +1,12 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import UpdateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/UpdateSaleOrderModal.vue";
 import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
-import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOrderModal.vue";
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
-import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
 import UpdateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/UpdateCommercialInvoiceModal.vue";
+import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue";
+import CloneCommercialInvoiceModal from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CloneCommercialInvoiceModal.vue";
 
 const props = defineProps({
     item: {
@@ -18,6 +17,18 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem title="Export Excel">
+            <ExportExcelButton :path="'commercial-invoices/export/excel'" :item-id="item.id"/>
+        </OperationItem>
+
+        <OperationItem title="Export Pdf">
+            <ExportPdfButton :path="'commercial-invoices/export/pdf'" :item-id="item.id"/>
+        </OperationItem>
+
+        <OperationItem title="Clone">
+            <CloneCommercialInvoiceModal :item="item"/>
+        </OperationItem>
+
         <OperationItem title="Update">
             <UpdateCommercialInvoiceModal :item="item"/>
         </OperationItem>

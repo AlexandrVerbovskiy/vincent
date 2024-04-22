@@ -1,30 +1,9 @@
 <script setup>
-import {provide, ref} from "vue";
+import {provide} from "vue";
 import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
+import useCloneButton from "@/Components/composables/buttons/clone.js";
 
-const props = defineProps({
-    title: {
-        type: String,
-        default: 'Clone',
-    },
-    headerModal: {
-        type: String,
-        default: 'Clone Proforma Invoice',
-    },
-    icon: {
-        type: String,
-        default: 'mdi mdi-plus-box-multiple',
-    },
-    item:{
-        type: Object,
-    }
-})
-
-const button = ref({
-    title: props.title,
-    headerModal: props.headerModal,
-    icon: props.icon,
-});
+const { cloneButton } = useCloneButton('Proforma Invoice')
 
 provide('routes', {
     store: 'proforma.invoice.store',
@@ -33,8 +12,7 @@ provide('routes', {
 
 <template>
     <EditProformaInvoice
-        :item="item"
-        :button="button"
+        :button="cloneButton"
         :action="'create'"
         :auto-close="false"
     />

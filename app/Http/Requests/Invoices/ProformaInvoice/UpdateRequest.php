@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Requests\ProformaInvoice;
+namespace App\Http\Requests\Invoices\ProformaInvoice;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class StoreRequest extends FormRequest
+class UpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -25,11 +26,11 @@ class StoreRequest extends FormRequest
             'export_beneficiary_id' => ['nullable', 'integer', 'exists:parties,id'],
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
-            'export_declaration_number' => ['required', 'string', 'max:255','unique:proforma_invoices'],
+            'export_declaration_number' => ['required', 'string', 'max:255',Rule::unique('proforma_invoices')->ignore($this->proformaInvoice->id)],
 
-            'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
+            'prefix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
             'invoice_number' => ['nullable', 'string', 'max:255'],
-            'suffix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
+            'suffix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
 
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],
@@ -55,7 +56,7 @@ class StoreRequest extends FormRequest
             'commodity_id' => ['nullable', 'integer', 'exists:commodities,id'],
 
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],
-            'deposit_term_id' => ['required_with:payment_id','nullable', 'integer', 'exists:payment_terms,id'],
+            'deposit_term_id' => ['required_with:payment_id', 'nullable', 'integer', 'exists:payment_terms,id'],
 
             'unit_price' => ['nullable', 'numeric'],
             'total_weight' => ['nullable', 'numeric'],

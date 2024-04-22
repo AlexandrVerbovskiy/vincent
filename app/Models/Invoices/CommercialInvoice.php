@@ -2,23 +2,25 @@
 
 namespace App\Models\Invoices;
 
+use App\Models\BaseModel;
+use App\Models\Commodity;
 use App\Models\Country;
-use App\Models\EstimatedTimeAccomplishment;
-use App\Models\Incoterm;
 use App\Models\Parties\Party;
+use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\Bank;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class CommercialInvoice extends Model
+class CommercialInvoice extends BaseModel
 {
     use HasFactory;
+
+    protected $table = 'commercial_invoices';
 
     protected $hidden = [
         'created_at',
@@ -26,201 +28,186 @@ class CommercialInvoice extends Model
     ];
 
     protected $fillable = [
-        'logo',
-        'title',
+        // row 1
+        'export_beneficiary_id',
+        'phone',
+        'fax',
+        'export_declaration_number',
+
+        'prefix_invoice_number',
         'invoice_number',
+
+        'import_permit_number',
         'invoice_issue_date',
         'contract_number',
+        'agent_reference',
+        'ss_co_bkg',
 
-        'buyer_id',
-        'exporter_id',
+        // row 2
         'consignee_id',
-        'notify_party_id',
+        'buyer_id',
         'shipping_company_id',
-        'origin_country_id',
-        'destination_country_id',
-        // BILL OF LADING // ( none)
-        'incoterm_id',
-        // PAYMENT TERMS
+
+        // row 3
+        'notify_party_id',
         'vessel_id',
         'port_loading_id',
         'port_discharge_id',
-        'port_destination_id',
+        'origin_country_id',
+        'destination_country_id',
+        'bl_mawb_number',
+        'terms_delivery_payment',
 
+        // row 4
+        'final_destination_id',
         'insured_value',
-        'mark',
-        'number_of_packing',
 
+        // row 5
+        'shipping_mark',
+        'packages',
+
+        // row 6
         'unit_measure_id',
-
-        'description_of_goods',
-        'net_cargo_weight',
+        'commodity_id',
+        'payment_id',
+        'deposit_term_id',
         'unit_price',
-        'total_value',
-        'deposit_paid',
-        'balance_due',
+        'total_weight',
 
-        //ETAS
-        'bank_id',
+        // row 7
+        'gst',
 
-        'additional_information',
-        'lc_number',
+        // row 8
+        'bank_id'
     ];
+
+    private static function leftJoinRelations(): Builder
+    {
+        return self::query()
+            ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'commercial_invoices.port_discharge_id')
+            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'commercial_invoices.port_loading_id')
+            ->leftJoin('ports as final_destination', 'final_destination.id', '=', 'commercial_invoices.final_destination_id')
+            ->leftJoin('unit_measures as unit_measure', 'unit_measure.id', '=', 'commercial_invoices.unit_measure_id')
+            ->leftJoin('parties as export_beneficiary', 'export_beneficiary.id', '=', 'commercial_invoices.export_beneficiary_id')
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'commercial_invoices.buyer_id')
+            ->leftJoin('parties as consignee', 'consignee.id', '=', 'commercial_invoices.consignee_id')
+            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'commercial_invoices.notify_party_id')
+            ->leftJoin('shipping_companies as shipping_company', 'shipping_company.id', '=', 'commercial_invoices.shipping_company_id')
+            ->leftJoin('vessel_code_liners as vessel', 'vessel.id', '=', 'commercial_invoices.vessel_id')
+            ->leftJoin('countries as origin_country', 'origin_country.id', '=', 'commercial_invoices.origin_country_id')
+            ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'commercial_invoices.destination_country_id')
+            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'commercial_invoices.commodity_id')
+            ->leftJoin('payments as payment', 'payment.id', '=', 'commercial_invoices.payment_id')
+            ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'commercial_invoices.deposit_term_id')
+            ->leftJoin('banks as bank', 'bank.id', '=', 'commercial_invoices.bank_id');
+    }
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'commercial_invoices.port_discharge_id')
-            ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'commercial_invoices.port_destination_id')
-            ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'commercial_invoices.port_loading_id')
-            ->leftJoin('incoterms', 'incoterms.id', '=', 'commercial_invoices.incoterm_id')
-            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'commercial_invoices.unit_measure_id')
+        $query = self::leftJoinRelations()
             ->select('commercial_invoices.*')
             ->groupBy('commercial_invoices.id')
-            ->with(
-                'buyer',
-                'exporter',
+            ->with([
+                'exportBeneficiary',
                 'consignee',
-                'notifyParty',
+                'buyer',
                 'shippingCompany',
+                'notifyParty',
+                'vessel',
+                'portLoading',
+                'portDischarge',
                 'originCountry',
                 'destinationCountry',
-                'incoterm',
-                'paymentTerms',
-                'vessel',
-                'portDischarge',
-                'portDestination',
-                'portLoading',
+                'finalDestination',
                 'unitMeasure',
-                'etas',
+                'commodity',
+                'payment',
+                'depositTerm',
                 'bank',
-            );
+            ]);
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation
-                    if (count($relations) <= 2) {
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    } else {
-                        for ($i = 0; $i < count($relations) - 2; $i++) {
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
 
-    public function buyer()
+    public function exportBeneficiary()
     {
-        return $this->belongsTo(Party::class);
-    }
-
-    public function exporter()
-    {
-        return $this->belongsTo(Party::class);
+        return $this->belongsTo(Party::class, 'export_beneficiary_id');
     }
 
     public function consignee()
     {
-        return $this->belongsTo(Party::class);
+        return $this->belongsTo(Party::class, 'consignee_id');
     }
 
-    public function notifyParty()
+    public function buyer()
     {
-        return $this->belongsTo(Party::class);
+        return $this->belongsTo(Party::class, 'buyer_id');
     }
 
     public function shippingCompany()
     {
-        return $this->belongsTo(ShippingCompany::class);
+        return $this->belongsTo(ShippingCompany::class, 'shipping_company_id');
     }
 
-    public function originCountry()
+    public function notifyParty()
     {
-        return $this->belongsTo(Country::class);
-    }
-
-    public function destinationCountry()
-    {
-        return $this->belongsTo(Country::class);
-    }
-
-    public function incoterm()
-    {
-        return $this->belongsTo(Incoterm::class);
-    }
-
-    public function paymentTerms()
-    {
-        return $this->belongsToMany(PaymentTerm::class, 'commercial_invoice_payment_term', 'commercial_invoice_id', 'payment_term_id');
+        return $this->belongsTo(Party::class, 'notify_party_id');
     }
 
     public function vessel()
     {
-        return $this->belongsTo(VesselCodeLiner::class);
-    }
-
-    public function portDischarge()
-    {
-        return $this->belongsTo(Port::class);
-    }
-
-    public function portDestination()
-    {
-        return $this->belongsTo(Port::class);
+        return $this->belongsTo(VesselCodeLiner::class, 'vessel_id');
     }
 
     public function portLoading()
     {
-        return $this->belongsTo(Port::class);
+        return $this->belongsTo(Port::class, 'port_loading_id');
+    }
+
+    public function portDischarge()
+    {
+        return $this->belongsTo(Port::class, 'port_discharge_id');
+    }
+
+    public function originCountry()
+    {
+        return $this->belongsTo(Country::class, 'origin_country_id');
+    }
+
+    public function destinationCountry()
+    {
+        return $this->belongsTo(Country::class, 'destination_country_id');
+    }
+
+    public function finalDestination()
+    {
+        return $this->belongsTo(Port::class, 'final_destination_id');
     }
 
     public function unitMeasure()
     {
-        return $this->belongsTo(UnitMeasure::class);
+        return $this->belongsTo(UnitMeasure::class, 'unit_measure_id');
     }
 
-    public function etas()
+    public function commodity()
     {
-        return $this->belongsToMany(EstimatedTimeAccomplishment::class, 'commercial_invoice_estimated_time', 'commercial_invoice_id', 'estimated_time_id');
+        return $this->belongsTo(Commodity::class, 'commodity_id');
+    }
+
+    public function payment()
+    {
+        return $this->belongsTo(Payment::class, 'payment_id');
+    }
+
+    public function depositTerm()
+    {
+        return $this->belongsTo(PaymentTerm::class, 'deposit_term_id');
     }
 
     public function bank()
     {
-        return $this->belongsTo(Bank::class);
+        return $this->belongsTo(Bank::class, 'bank_id');
     }
-
 }

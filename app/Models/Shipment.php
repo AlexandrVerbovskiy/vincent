@@ -14,25 +14,6 @@ class Shipment extends Model
 
     protected $table = 'shipments';
 
-    protected $hidden = [
-        'container_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'origin_place_id',
-        'port_loading_id',
-        'first_discharge_port_id',
-        'port_destination_id',
-        'empty_depot_id',
-        'terminal_id',
-        'vessel_id',
-        'shipper_id',
-        'consignee_id',
-        'notify_party_id',
-
-        'created_at',
-        'updated_at',
-    ];
-
     protected $fillable = [
         'booking_number',
         'shipping_line_quote_id',

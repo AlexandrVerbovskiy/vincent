@@ -1,6 +1,6 @@
 <script setup>
-import {ref} from "vue";
 import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
+import useUpdateButton from "@/Components/composables/buttons/update.js";
 
 const props = defineProps({
     item:{
@@ -9,16 +9,14 @@ const props = defineProps({
     }
 });
 
-const button = ref({
-    title:'Update',
-    headerModal:'Update Proforma Invoice',
-});
+const { updateButton } = useUpdateButton('Proforma Invoice')
+
 </script>
 
 <template>
     <EditProformaInvoice
         :item="item"
-        :button="button"
+        :button="updateButton"
         :action="'update'"
     />
 </template>

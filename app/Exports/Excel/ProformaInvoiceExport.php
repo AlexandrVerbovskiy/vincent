@@ -72,7 +72,7 @@ class ProformaInvoiceExport implements FromCollection, WithHeadings, WithMapping
             $model->phone,
             $model->fax,
             $model->export_declaration_number,
-            $model->invoice_number,
+            $model->invoice_number ? $model->prefix_invoice_number . $model->invoice_number  . $model->suffix_invoice_number : '',
             $model->import_permit_number,
             $model->invoice_issue_date,
             $model->contract_number,
