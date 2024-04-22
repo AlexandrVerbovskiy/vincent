@@ -24,7 +24,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UsersSeeder::class);
 
         // fake data
-
         $this->call(CommoditySeeder::class);
         $this->call(PartiesSeeder::class);
         $this->call(BlInsturctionsSeeder::class);
