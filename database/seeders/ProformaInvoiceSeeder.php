@@ -2,7 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Commodity;
+use App\Models\Country;
 use App\Models\Invoices\ProformaInvoice;
+use App\Models\Parties\Party;
+use App\Models\Payment;
+use App\Models\Port;
+use App\Models\ShippingCompany;
+use App\Models\UnitMeasure;
+use App\Models\VesselCodeLiner;
 use Faker\Factory as FakerFactory;
 use Illuminate\Database\Seeder;
 
@@ -17,7 +25,7 @@ class ProformaInvoiceSeeder extends Seeder
 
         for ($i = 1; $i <= 50; $i++) {
             ProformaInvoice::create([
-                'export_beneficiary_id' => $faker->numberBetween(1, 100),
+                'export_beneficiary_id' => Party::inRandomOrder()->first()->id,
                 'phone' => $faker->phoneNumber,
                 'fax' => $faker->phoneNumber,
                 'export_declaration_number' => $faker->ean13,
@@ -30,28 +38,28 @@ class ProformaInvoiceSeeder extends Seeder
                 'agent_reference' => $faker->word,
                 'ss_co_bkg' => $faker->word,
 
-                'consignee_id' => $faker->numberBetween(1, 100),
-                'buyer_id' => $faker->numberBetween(1, 100),
-                'shipping_company_id' => $faker->numberBetween(1, 100),
+                'consignee_id' => Party::inRandomOrder()->first()->id,
+                'buyer_id' => Party::inRandomOrder()->first()->id,
+                'shipping_company_id' => ShippingCompany::inRandomOrder()->first()->id,
 
-                'notify_party_id' => $faker->numberBetween(1, 100),
-                'vessel_id' => $faker->numberBetween(1, 1000),
-                'port_loading_id' => $faker->numberBetween(1, 30),
-                'port_discharge_id' => $faker->numberBetween(1, 30),
-                'origin_country_id' => $faker->numberBetween(1, 220),
-                'destination_country_id' => $faker->numberBetween(1, 220),
+                'notify_party_id' => Party::inRandomOrder()->first()->id,
+                'vessel_id' => VesselCodeLiner::inRandomOrder()->first()->id,
+                'port_loading_id' => Port::inRandomOrder()->first()->id,
+                'port_discharge_id' => Port::inRandomOrder()->first()->id,
+                'origin_country_id' => Country::inRandomOrder()->first()->id,
+                'destination_country_id' => Port::inRandomOrder()->first()->id,
                 'bl_mawb_number' => $faker->ean13,
                 'terms_delivery_payment' => $faker->word,
 
-                'final_destination_id' => $faker->numberBetween(1, 30),
+                'final_destination_id' => Port::inRandomOrder()->first()->id,
                 'insured_value' => $faker->randomFloat(2, 1000, 10000),
 
                 'shipping_mark' => $faker->word,
                 'packages' => 'BALES',
 
-                'unit_measure_id' => $faker->numberBetween(1, 4),
-                'commodity_id' => $faker->numberBetween(1, 10),
-                'payment_id' => $faker->numberBetween(1, 6),
+                'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
+                'commodity_id' => Commodity::inRandomOrder()->first()->id,
+                'payment_id' => Payment::inRandomOrder()->first()->id,
                 'deposit_term_id' => 1,
                 'unit_price' => $faker->numberBetween(125, 750),
                 'total_weight' => $faker->numberBetween(10, 100),
