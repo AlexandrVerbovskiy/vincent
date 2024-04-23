@@ -138,11 +138,19 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :link="'/commercial-invoices'"
                             :img="`mdi mdi-receipt-text-check`"
                         />
+                    </NavigationMenu>
+
+                    <NavigationMenu :title="`CERTIFICATES`">
+                        <MainNavigationTab
+                            :title="`NO RADIATION CERTIFICATE`"
+                            :link="'/proforma-invoices'"
+                            :img="`mdi mdi-receipt-text-arrow-right`"
+                        />
 
 <!--                        <MainNavigationTab-->
-<!--                            :title="`PURCHASE ORDERS`"-->
-<!--                            :link="'/purchase-orders'"-->
-<!--                            :img="`mdi mdi-cash-minus`"-->
+<!--                            :title="`COMMERCIAL INVOICES`"-->
+<!--                            :link="'/commercial-invoices'"-->
+<!--                            :img="`mdi mdi-receipt-text-check`"-->
 <!--                        />-->
                     </NavigationMenu>
 

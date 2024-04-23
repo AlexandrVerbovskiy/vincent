@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 
-* {
+*:not(strong) {
     font-size: 12px;
     font-family: "Ubuntu", sans-serif !important;
 }

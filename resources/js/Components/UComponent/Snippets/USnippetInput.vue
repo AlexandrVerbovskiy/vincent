@@ -70,7 +70,7 @@ const updatedItem = ref({});
 
 const create = (item) => {
     // if multiple snippet
-    if (modalValue.value && typeof modalValue.value === "object") {
+    if (props.multiple) {
         modalValue.value.push(item);
     } else {
         modalValue.value = item;
