@@ -61,7 +61,7 @@ class ShipmentController extends Controller
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'commodity_id' => $request->validated('commodity_id'),
                 'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'origin_place_id' => $request->validated('origin_place.id'),
                 'port_loading_id' => $request->validated('port_loading.id') ?: null,
@@ -77,13 +77,12 @@ class ShipmentController extends Controller
                 'fcl_cutoff' => $request->validated('fcl_cutoff'),
                 'estimated_departure_date' => $request->validated('estimated_departure_date'),
                 'cargo_cutoff' => $request->validated('cargo_cutoff'),
-                //        <----->
 
                 // ETA (many to many)
 
-                'shipper_id' => $request->has('shipper.id') ? $request->validated('shipper.id') : null,
-                'consignee_id' => $request->has('consignee.id') ? $request->validated('consignee.id') : null,
-                'notify_party_id' => $request->has('notify_party.id') ? $request->validated('notify_party.id') : null,
+                'shipper_id' => $request->validated('shipper_id'),
+                'consignee_id' => $request->validated('consignee_id'),
+                'notify_party_id' => $request->validated('notify_party_id'),
 
                 'hs_code' => $request->validated('hs_code'),
                 'quote_reference' => $request->validated('quote_reference'),
@@ -129,7 +128,7 @@ class ShipmentController extends Controller
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_number' => $request->validated('containers_number'),
                 'booking_status' => $request->validated('booking_status'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'commodity_id' => $request->validated('commodity_id'),
                 'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'origin_place_id' => $request->validated('origin_place.id'),
                 'port_loading_id' => $request->validated('port_loading.id') ?: null,
@@ -149,9 +148,9 @@ class ShipmentController extends Controller
 
                 // ETA (many to many)
 
-                'shipper_id' => $request->has('shipper.id') ? $request->validated('shipper.id') : null,
-                'consignee_id' => $request->has('consignee.id') ? $request->validated('consignee.id') : null,
-                'notify_party_id' => $request->has('notify_party.id') ? $request->validated('notify_party.id') : null,
+                'shipper_id' => $request->validated('shipper_id'),
+                'consignee_id' => $request->validated('consignee_id'),
+                'notify_party_id' => $request->validated('notify_party_id'),
 
                 'hs_code' => $request->validated('hs_code'),
                 'quote_reference' => $request->validated('quote_reference'),

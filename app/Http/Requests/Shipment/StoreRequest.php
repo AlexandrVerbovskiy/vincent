@@ -29,7 +29,7 @@ class StoreRequest extends FormRequest
             'container' => ['required','string'],
             'containers_number' => ['numeric','nullable'],
             'booking_status' => ['string','nullable'],
-            'commodity' => ['required','string'],
+            'commodity_id' => ['required','numeric'],
             'type_of_commodity' => ['required', 'string'],
             'origin_place' => ['required','array'],
             'port_loading' => ['required', 'array'],
@@ -50,9 +50,9 @@ class StoreRequest extends FormRequest
             'ETA.*.date' => ['required','string'],
             'ETA.*.quantity' => ['required','numeric'],
             //
-            'shipper' => ['array','nullable'],
-            'consignee' => ['array','nullable'],
-            'notify_party' => ['array','nullable'],
+            'shipper_id' => ['numeric', 'nullable'],
+            'consignee_id' => ['numeric', 'nullable'],
+            'notify_party_id' => ['numeric', 'nullable'],
 
             'hs_code' => ['string','nullable'],
             'quote_reference' => ['string','nullable'],

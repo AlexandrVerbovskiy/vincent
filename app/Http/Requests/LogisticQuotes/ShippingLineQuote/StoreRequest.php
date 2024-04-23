@@ -42,7 +42,7 @@ class StoreRequest extends FormRequest
 
             'destination_country' => ['string','nullable','max:255'],
             'free_time_port_of_loading' => ['string','nullable','max:255'],
-            'commodity' => ['string','required','max:255'],
+            'commodity_id' => ['required','numeric'],
             'container' => ['string','nullable','max:255'],
             'rate_types' => ['string','nullable','max:255'],
             'currency' => ['array','required'],

@@ -15,6 +15,9 @@ import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherT
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
+import {el} from "vuetify/locale";
 
 const loadFromServer = inject("loadFromServer");
 const expectedTypes = inject('expectedTypes', null);
@@ -66,7 +69,7 @@ let form = useForm({
     contract_date: null,
     buyer: null,
     seller: null,
-    commodity: null,
+    commodity_id: null,
     type_of_commodity: null,
     quantity: null,
     quantity_tolerance: null,
@@ -78,6 +81,7 @@ let form = useForm({
     incoterm: null,
     packing: null,
     payment: null,
+    payment_id: null,
     origin_country: null,
     contract_value: null,
     payment_terms: null,
@@ -173,6 +177,8 @@ const prepareForm = () => {
         form.port_loading = props.item.port_loading
 
         form.other_terms = props.item.other_terms;
+        form.commodity_id = props.item.commodity_id;
+        form.payment_id = props.item.payment_id;
 
         if (props.item.contract_terms) {
             form.contract_terms = props.item.contract_terms;
@@ -180,6 +186,10 @@ const prepareForm = () => {
 
         if (props.item.payment_terms) {
             form.payment_terms = props.item.payment_terms.map(term => term.name);
+        }
+
+        if (props.item.payment){
+            form.payment = props.item.payment;
         }
 
         if (props.item.additional_conditions) {
@@ -193,15 +203,6 @@ const prepareForm = () => {
         if (props.item.packing) {
             form.packing = props.item.packing.name;
 
-        }
-
-        if (props.item.payment) {
-            form.payment = props.item.payment.name;
-
-        }
-
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
         }
 
         if(props.item.type_of_commodity){
@@ -228,7 +229,8 @@ const depositRounded = (value) => {
 
 const updatePaymentDeposits = () => {
     if (form.payment) {
-        let inputString = [form.payment];
+        form.payment_id = form.payment.id;
+        let inputString = [form.payment.name];
 
         let regex = /(\d+)/g;
 
@@ -240,6 +242,8 @@ const updatePaymentDeposits = () => {
             }
             deposits.value = resultArray;
         });
+    }else{
+        form.payment_id = null;
     }
 }
 
@@ -338,7 +342,7 @@ watch([
 
                         <!-- Buyer -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-6"
                             :items="models.parties"
                             v-model="form.buyer"
                             :error="form.errors.buyer"
@@ -350,7 +354,7 @@ watch([
 
                         <!-- Seller -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-6"
                             :items="models.parties"
                             v-model="form.seller"
                             :error="form.errors.seller"
@@ -360,18 +364,18 @@ watch([
                         </UAutocomplete>
 
                         <!-- Commodity -->
-                        <UCombobox
-                            class="col-sm-2"
+                        <CommoditySnippetInput
+                            class="col-sm-6"
+                            label="Commodity"
+                            v-model="form.commodity_id"
                             :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Commodity
-                        </UCombobox>
+                            :error="form.errors.commodity_id"
+                            return-id
+                        />
 
                         <!-- Type Of Commodity -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-sm-6"
                             :items="models.type_of_commodities"
                             v-model="form.type_of_commodity"
                             :error="form.errors.type_of_commodity"
@@ -488,14 +492,13 @@ watch([
                         </UCombobox>
 
                         <!-- Payment -->
-                        <UCombobox
+                        <PaymentSnippetInput
                             class="col-sm-4"
-                            :items="models.payments"
+                            label="Payment"
                             v-model="form.payment"
-                            :error="form.errors.payment"
-                        >
-                            Payment
-                        </UCombobox>
+                            :items="models.payments"
+                            :error="form.errors.payment_id"
+                        />
 
                         <!-- Payment Terms -->
                         <UCombobox

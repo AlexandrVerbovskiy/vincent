@@ -17,6 +17,7 @@ import debounce from 'lodash.debounce'
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -64,7 +65,7 @@ let form = useForm({
     container: null,
     containers_number: null,
     booking_status: null,
-    commodity: null,
+    commodity_id: null,
     type_of_commodity: null,
     origin_place: null,
     port_loading: null,
@@ -87,9 +88,9 @@ let form = useForm({
     ETA: null,
     //     ---
 
-    shipper: null,
-    consignee: null,
-    notify_party: null,
+    shipper_id: null,
+    consignee_id: null,
+    notify_party_id: null,
 
     hs_code: null,
     quote_reference: null,
@@ -174,15 +175,12 @@ const prepareForm = () => {
         form.hs_code = props.item.hs_code;
         form.quote_reference = props.item.quote_reference;
 
-        form.shipper = props.item.shipper;
-        form.consignee = props.item.consignee;
-        form.notify_party = props.item.notify_party;
+        form.shipper_id = props.item.shipper_id;
+        form.consignee_id = props.item.consignee_id;
+        form.notify_party_id = props.item.notify_party_id;
 
         form.note = props.item.note;
-
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
-        }
+        form.commodity_id = props.item.commodity_id;
 
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
@@ -310,14 +308,14 @@ watch([
                         </UAutocomplete>
 
                         <!-- Cargo Commodity -->
-                        <UCombobox
+                        <CommoditySnippetInput
                             class="col-sm-4"
+                            label="Cargo Commodity"
+                            v-model="form.commodity_id"
                             :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Cargo Commodity
-                        </UCombobox>
+                            :error="form.errors.commodity_id"
+                            return-id
+                        />
 
                         <!-- Type Of Commodity -->
                         <UCombobox
@@ -510,9 +508,9 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.shipper"
-                            :error="form.errors.shipper"
-                            return-object
+                            item-value="id"
+                            v-model="form.shipper_id"
+                            :error="form.errors.shipper_id"
                         >
                             Shipper
                         </UAutocomplete>
@@ -521,9 +519,9 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.consignee"
-                            :error="form.errors.consignee"
-                            return-object
+                            item-value="id"
+                            v-model="form.consignee_id"
+                            :error="form.errors.consignee_id"
                         >
                             Consignee
                         </UAutocomplete>
@@ -532,9 +530,9 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.notify_party"
-                            :error="form.errors.notify_party"
-                            return-object
+                            item-value="id"
+                            v-model="form.notify_party_id"
+                            :error="form.errors.notify_party_id"
                         >
                             Notify Party
                         </UAutocomplete>

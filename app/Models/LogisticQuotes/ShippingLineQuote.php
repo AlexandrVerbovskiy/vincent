@@ -2,6 +2,7 @@
 
 namespace App\Models\LogisticQuotes;
 
+use App\Models\BaseModel;
 use App\Models\ChargeUnit;
 use App\Models\Commodity;
 use App\Models\Container;
@@ -25,10 +26,11 @@ use App\Models\Rates\SealingChargeDestination;
 use App\Models\Rates\TaxImport;
 use App\Models\Shipment;
 use App\Models\ShippingCompany;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ShippingLineQuote extends Model
+class ShippingLineQuote extends BaseModel
 {
     use HasFactory;
 
@@ -60,7 +62,7 @@ class ShippingLineQuote extends Model
 
         'destination_country',
         'free_time_port_of_loading',
-        'commodity',
+        'commodity_id',
         'container_id',
         'rate_types',
         'currency_id',
@@ -86,17 +88,24 @@ class ShippingLineQuote extends Model
         'overall_freight_selected_rate'
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
+        return self::query()
+            ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipping_line_quotes.container_id')
+            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'shipping_line_quotes.commodity_id')
             ->leftJoin('ports as loadPort', 'loadPort.id', '=', 'shipping_line_quotes.load_port_id')
             ->leftJoin('ports as transshipmentPort', 'transshipmentPort.id', '=', 'shipping_line_quotes.transshipment_port_id')
-            ->leftJoin('ports as destinationPort', 'destinationPort.id', '=', 'shipping_line_quotes.destination_port_id')
+            ->leftJoin('ports as destinationPort', 'destinationPort.id', '=', 'shipping_line_quotes.destination_port_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select('shipping_line_quotes.*')
             ->groupBy('shipping_line_quotes.id')
-            ->with(
+            ->with([
                 'shippingCompany',
                 'currency',
                 'container',
@@ -105,6 +114,7 @@ class ShippingLineQuote extends Model
                 'transshipmentPort',
                 'destinationPort',
 
+                'commodity',
                 'sea',
                 'bunker',
                 'othc',
@@ -121,41 +131,9 @@ class ShippingLineQuote extends Model
                 'cargoReleaseFee',
                 'sealingChargeDestination',
                 'taxImport'
-            );
+            ]);
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2) {
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    } else {
-                        for ($i = 0; $i < count($relations) - 2; $i++) {
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
@@ -178,6 +156,11 @@ class ShippingLineQuote extends Model
     public function shippingCompany()
     {
         return $this->belongsTo(ShippingCompany::class);
+    }
+
+    public function commodity()
+    {
+        return $this->belongsTo(Commodity::class, );
     }
 
     public function sea()

@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Parties\Party;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Shipment extends Model
+class Shipment extends BaseModel
 {
     use HasFactory;
 
@@ -49,9 +50,10 @@ class Shipment extends Model
         'note',
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
+        return self::query()
+            ->leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
             ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipments.container_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'shipments.commodity_id')
@@ -64,12 +66,15 @@ class Shipment extends Model
             ->leftJoin('vessel_code_liners as vessels', 'vessels.id', '=', 'shipments.vessel_id')
             ->leftJoin('parties as shipper', 'shipper.id', '=', 'shipments.shipper_id')
             ->leftJoin('parties as consignee', 'consignee.id', '=', 'shipments.consignee_id')
-            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'shipments.notify_party_id')
-            ->select(
-                'shipments.*',
-            )
+            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'shipments.notify_party_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
+            ->select('shipments.*',)
             ->groupBy('shipments.id')
-            ->with(
+            ->with([
                 'shippingLineQuote',
                 'container',
                 'commodity',
@@ -85,52 +90,9 @@ class Shipment extends Model
                 'consignee',
                 'notifyParty',
                 'etas'
-            );
+            ]);
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
@@ -142,7 +104,7 @@ class Shipment extends Model
 
     public function shippingLineQuote()
     {
-        return $this->belongsTo(ShippingLineQuote::class,'shipping_line_quote_id')
+        return $this->belongsTo(ShippingLineQuote::class, 'shipping_line_quote_id')
             ->with(['shippingCompany']);
     }
 
@@ -163,7 +125,7 @@ class Shipment extends Model
 
     public function originPlace()
     {
-        return $this->belongsTo(Country::class,'origin_place_id');
+        return $this->belongsTo(Country::class, 'origin_place_id');
     }
 
     public function portLoading()
@@ -193,7 +155,7 @@ class Shipment extends Model
 
     public function vessel()
     {
-        return $this->belongsTo(VesselCodeLiner::class,'vessel_id');
+        return $this->belongsTo(VesselCodeLiner::class, 'vessel_id');
     }
 
     public function shipper()

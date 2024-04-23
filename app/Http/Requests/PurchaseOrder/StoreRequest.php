@@ -28,7 +28,7 @@ class StoreRequest extends FormRequest
             'contract_date' => ['string','nullable'],
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
-            'commodity' => ['required','string'],
+            'commodity_id' => ['required','numeric','exists:commodities,id'],
             'type_of_commodity' => ['required', 'string'],
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
@@ -41,7 +41,7 @@ class StoreRequest extends FormRequest
 
             'incoterm' => ['required','string'],
             'packing' => ['required','string'],
-            'payment' => ['required','string'],
+            'payment_id' => ['required','numeric','exists:payments,id'],
             'payment_terms' => ['array','nullable'],
             'other_terms' => ['array','nullable'],
 

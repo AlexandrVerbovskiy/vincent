@@ -14,6 +14,7 @@ import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -79,7 +80,7 @@ const form = useForm({
 
     destination_country: null,
     free_time_port_of_loading: '',
-    commodity: null,
+    commodity_id: null,
     container: '',
     currency: null,
     shipping_company: {
@@ -173,7 +174,7 @@ const prepareForm = () => {
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.rate_types = props.item.rate_types;
 
-        form.commodity = props.item.commodity;
+        form.commodity_id = props.item.commodity_id;
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.load_port = props.item.load_port;
@@ -496,24 +497,14 @@ const recalculateRates = () => {
                         </UInput>
 
                         <!-- Commodity -->
-                        <UCombobox
-                            class="col-xxl-6 col-xl-6 col-sm-12 col-lg-6"
+                        <CommoditySnippetInput
+                            class="col-sm-6"
+                            label="Commodity Type"
+                            v-model="form.commodity_id"
                             :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Commodity Type
-                        </UCombobox>
-
-
-                        <!--                        &lt;!&ndash; Container Size &ndash;&gt;-->
-                        <!--                        <UInput-->
-                        <!--                            class="col-sm-6"-->
-                        <!--                            v-model="form.container_size"-->
-                        <!--                            :error="form.errors.container_size"-->
-                        <!--                        >-->
-                        <!--                            Container Size-->
-                        <!--                        </UInput>-->
+                            :error="form.errors.commodity_id"
+                            return-id
+                        />
 
                         <!-- Container -->
                         <UCombobox

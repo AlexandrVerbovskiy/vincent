@@ -14,24 +14,6 @@ class PurchaseOrder extends Model
 
     protected $table = 'purchase_orders';
 
-    protected $hidden = [
-        'buyer_id',
-        'seller_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'container_id',
-        'currency_id',
-        'unit_measure_id',
-        'port_loading_id',
-        'incoterm_id',
-        'packing_id',
-        'payment_id',
-        'note_id',
-        'created_at',
-        'updated_at',
-        'document_heading_id',
-    ];
-
     protected $fillable = [
         'po_number',
         'title',

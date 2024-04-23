@@ -76,7 +76,7 @@ class SaleOrderController extends Controller
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'commodity_id' => $request->validated('commodity_id'),
                 'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
@@ -90,7 +90,7 @@ class SaleOrderController extends Controller
                 'port_loading_id' => $request->validated('port_loading.id') ?: null,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
+                'payment_id' => $request->validated('payment_id'),
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'shipment_schedule_prefix' =>
                     $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
@@ -178,7 +178,7 @@ class SaleOrderController extends Controller
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
+                'commodity_id' => $request->validated('commodity_id'),
                 'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
                 'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
@@ -192,7 +192,7 @@ class SaleOrderController extends Controller
                 'port_loading_id' => $request->validated('port_loading.id') ?: null,
                 'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
                 'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
+                'payment_id' => $request->validated('payment_id'),
                 'shipment_schedule' => $request->validated('shipment_schedule'),
                 'shipment_schedule_prefix' =>
                     $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([

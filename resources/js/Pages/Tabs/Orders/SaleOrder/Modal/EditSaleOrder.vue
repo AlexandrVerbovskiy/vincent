@@ -16,6 +16,8 @@ import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherT
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
+import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -67,7 +69,7 @@ let form = useForm({
     contract_date: null,
     buyer: null,
     seller: null,
-    commodity: null,
+    commodity_id: null,
     type_of_commodity: null,
     quantity: null,
     quantity_tolerance: null,
@@ -83,6 +85,7 @@ let form = useForm({
     incoterm: null,
     packing: null,
     payment: null,
+    payment_id: null,
     payment_terms: null,
     ETA: null,
     shipment_schedule: null,
@@ -179,7 +182,8 @@ const prepareForm = () => {
         form.contract_value = props.item.contract_value;
 
         form.packing = props.item.packing.name;
-        form.payment = props.item.payment.name;
+        form.payment = props.item.payment;
+        form.payment_id = props.item.payment_id;
 
         form.ETA = props.item.etas;
         form.shipment_schedule = props.item.shipment_schedule;
@@ -189,10 +193,7 @@ const prepareForm = () => {
         form.seller_bank_id = props.item.seller_bank_id;
 
         form.other_terms = props.item.other_terms;
-
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
-        }
+        form.commodity_id = props.item.commodity_id;
 
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
@@ -255,7 +256,8 @@ const depositRounded = (value) => {
 
 const updatePaymentDeposits = () => {
     if (form.payment) {
-        let inputString = [form.payment];
+        form.payment_id = form.payment.id;
+        let inputString = [form.payment.name];
 
         let regex = /(\d+)/g;
 
@@ -267,6 +269,8 @@ const updatePaymentDeposits = () => {
             }
             deposits.value = resultArray;
         });
+    }else{
+        form.payment_id = null;
     }
 }
 
@@ -369,7 +373,7 @@ watch([
 
                         <!-- Buyer -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-6"
                             :items="models.parties"
                             v-model="form.buyer"
                             :error="form.errors.buyer"
@@ -380,7 +384,7 @@ watch([
 
                         <!-- Seller -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-6"
                             :items="models.parties"
                             v-model="form.seller"
                             :error="form.errors.seller"
@@ -391,18 +395,18 @@ watch([
                         </UAutocomplete>
 
                         <!-- Commodity -->
-                        <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
+                        <CommoditySnippetInput
+                            class="col-sm-6"
+                            label="Commodity"
+                            v-model="form.commodity_id"
                             :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Commodity
-                        </UCombobox>
+                            :error="form.errors.commodity_id"
+                            return-id
+                        />
 
                         <!-- Type Of Commodity -->
                         <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
+                            class="col-sm-6"
                             :items="models.type_of_commodities"
                             v-model="form.type_of_commodity"
                             :error="form.errors.type_of_commodity"
@@ -577,14 +581,13 @@ watch([
                         </UInput>
 
                         <!-- Payment -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.payments"
+                        <PaymentSnippetInput
+                            class="col-sm"
+                            label="Payment"
                             v-model="form.payment"
-                            :error="form.errors.payment"
-                        >
-                            Payment
-                        </UCombobox>
+                            :items="models.payments"
+                            :error="form.errors.payment_id"
+                        />
 
                         <!-- Payment Terms -->
                         <UCombobox
@@ -602,6 +605,7 @@ watch([
 
                         <!-- Deposits -->
                         <div
+                            v-if="form.payment"
                             class="col-sm-8"
                             style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
                         >

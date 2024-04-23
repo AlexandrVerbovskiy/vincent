@@ -14,6 +14,7 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
+use App\Models\Commodity;
 use App\Models\Container;
 use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
@@ -125,7 +126,7 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity' => $request->validated('commodity'),
+                'commodity_id' => $request->validated('commodity_id'),
                 'container_id' =>
                     $request->validated('container') ?
                         Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
@@ -195,7 +196,7 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity' => $request->validated('commodity'),
+                'commodity_id' => $request->validated('commodity_id'),
                 'container_id' =>
                     $request->validated('container') ?
                         Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
@@ -285,7 +286,7 @@ class ShippingLineQuoteController extends Controller
 
                     'destination_country' => $mergedArray['destination_country'],
                     'free_time_port_of_loading' => $mergedArray['free_time_port_of_loading'],
-                    'commodity' => $mergedArray['commodity'],
+                    'commodity_id' => Commodity::firstOrCreate(['name' => $mergedArray['commodity']])->id,
                     'container_size' => $mergedArray['container_size'],
                     'container_type' => $mergedArray['container_type'],
 
