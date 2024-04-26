@@ -126,7 +126,7 @@ class SaleOrder extends BaseModel
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class);
+        return $this->belongsTo(Product::class,'commodity_id');
     }
 
     public function typeOfCommodity()

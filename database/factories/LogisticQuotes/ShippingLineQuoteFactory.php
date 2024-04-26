@@ -5,11 +5,8 @@ namespace Database\Factories\LogisticQuotes;
 use App\Models\Container;
 use App\Models\Currency;
 use App\Models\Port;
-use App\Models\RateInformation;
+use App\Models\Product;
 use App\Models\ShippingCompany;
-use Database\Factories\CommodityFactory;
-use Database\Factories\RateInformationFactory;
-use Database\Factories\ShippingCompanyFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -42,7 +39,7 @@ class ShippingLineQuoteFactory extends Factory
 
             'destination_country' => $this->faker->country,
             'free_time_port_of_loading' => $this->faker->text(10),
-            'commodity' => $this->faker->text(6),
+            'commodity_id' => Product::inRandomOrder()->first()->id,
             'container_id' => Container::inRandomOrder()->first()->id,
             'rate_types' => $this->faker->word,
             'currency_id' => Currency::inRandomOrder()->first()->id,

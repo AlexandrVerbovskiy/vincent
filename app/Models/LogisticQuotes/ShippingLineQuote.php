@@ -8,6 +8,7 @@ use App\Models\Commodity;
 use App\Models\Container;
 use App\Models\Currency;
 use App\Models\Port;
+use App\Models\Product;
 use App\Models\Rates\Bunker;
 use App\Models\Rates\CargoReleaseFee;
 use App\Models\Rates\CarrierSecurityFee;
@@ -160,7 +161,7 @@ class ShippingLineQuote extends BaseModel
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class, );
+        return $this->belongsTo(Product::class,'commodity_id');
     }
 
     public function sea()

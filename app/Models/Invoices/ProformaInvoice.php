@@ -10,6 +10,7 @@ use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
+use App\Models\Product;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -188,7 +189,7 @@ class ProformaInvoice extends BaseModel
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class, 'commodity_id');
+        return $this->belongsTo(Product::class,'commodity_id');
     }
 
     public function payment()

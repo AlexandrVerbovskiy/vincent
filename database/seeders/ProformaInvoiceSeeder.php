@@ -8,6 +8,7 @@ use App\Models\Invoices\ProformaInvoice;
 use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\Port;
+use App\Models\Product;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -58,7 +59,7 @@ class ProformaInvoiceSeeder extends Seeder
                 'packages' => 'BALES',
 
                 'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
-                'commodity_id' => Commodity::inRandomOrder()->first()->id,
+                'commodity_id' => Product::inRandomOrder()->first()->id,
                 'payment_id' => Payment::inRandomOrder()->first()->id,
                 'deposit_term_id' => 1,
                 'unit_price' => $faker->numberBetween(125, 750),

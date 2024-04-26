@@ -12,6 +12,7 @@ use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\Port;
 use App\Models\Bank;
+use App\Models\Product;
 use App\Models\UnitMeasure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -32,7 +33,7 @@ class SaleOrderFactory extends Factory
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => Commodity::inRandomOrder()->first()->id,
+            'commodity_id' => Product::inRandomOrder()->first()->id,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => Container::inRandomOrder()->first()->id,

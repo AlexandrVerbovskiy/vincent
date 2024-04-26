@@ -57,7 +57,7 @@ class CommercialInvoicesSeeder extends Seeder
                 'packages' => 'BALES',
 
                 'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
-                'commodity_id' => Commodity::inRandomOrder()->first()->id,
+                'commodity_id' => Product::inRandomOrder()->first()->id,
                 'payment_id' => Payment::inRandomOrder()->first()->id,
                 'deposit_term_id' => 1,
                 'unit_price' => $faker->numberBetween(125, 750),
