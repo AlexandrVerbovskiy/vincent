@@ -132,7 +132,7 @@ const open = () => {
         'Port',
         'UnitMeasure',
         'SellerBank',
-        'Commodity',
+        'Product',
         'Payment',
         'SaleOrder',
     ]);
@@ -509,7 +509,7 @@ watch(salesOrder, () => {
                             class="col-sm-4"
                             label="Product"
                             v-model="form.commodity_id"
-                            :items="models.commodities"
+                            :items="models.products"
                             :error="form.errors.commodity_id"
                             return-id
                         />

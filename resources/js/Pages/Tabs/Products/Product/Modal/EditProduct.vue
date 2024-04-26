@@ -53,21 +53,23 @@ const props = defineProps({
 const dialog = ref(false);
 
 const form = useForm({
-    type_commodity: '',
-    product_code: '',
-    vendor_product_code: '',
-    suppliers: '',
-    hs_code: '',
-    weight_uom: '',
-    packing_uom: '',
-    product_description: '',
-    vendor_product_description: '',
-    prices: '',
-    unit_net_weight: '',
-    unit_gross_weight: '',
-    origin_country: null,
-    purchasing_currency: null,
-    selling_currency: null,
+    name: null,
+    type_commodity_id: null,
+    product_code: null,
+    vendor_product_code:null,
+    supplier_id: null,
+    hs_code: null,
+    unit_measure_id: null,
+    weight_uom: null,
+    packing_uom: null,
+    product_description: null,
+    vendor_product_description: null,
+    price: null,
+    unit_net_weight: null,
+    unit_gross_weight: null,
+    origin_country_id: null,
+    purchasing_currency_id: null,
+    selling_currency_id: null,
     attachment: [],
 });
 
@@ -100,7 +102,13 @@ const put = () => {
 };
 
 const open = () => {
-    getModels(['Country','Currency']);
+    getModels([
+        'Country',
+        'Currency',
+        'UnitMeasure',
+        'TypeOfCommodity',
+        'Supplier',
+    ]);
 
     prepareForm();
 }
@@ -113,22 +121,24 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        form.type_commodity = props.item.type_commodity;
+        form.name = props.item.name;
+        form.type_commodity_id = props.item.type_commodity_id;
         form.product_code = props.item.product_code;
         form.vendor_product_code = props.item.vendor_product_code;
-        form.suppliers = props.item.suppliers;
+        form.supplier_id = props.item.supplier_id;
         form.hs_code = props.item.hs_code;
+        form.unit_measure_id = props.item.unit_measure_id;
         form.weight_uom = props.item.weight_uom;
         form.packing_uom = props.item.packing_uom;
         form.product_description = props.item.product_description;
         form.vendor_product_description = props.item.vendor_product_description;
-        form.prices = props.item.prices;
+        form.price = props.item.price;
         form.unit_net_weight = props.item.unit_net_weight;
         form.unit_gross_weight = props.item.unit_gross_weight;
-        form.origin_country = props.item.country;
+        form.origin_country_id = props.item.origin_country_id;
 
-        form.selling_currency = props.item.selling_currency;
-        form.purchasing_currency = props.item.purchasing_currency;
+        form.selling_currency_id = props.item.selling_currency_id;
+        form.purchasing_currency_id = props.item.purchasing_currency_id;
     }
 }
 </script>
@@ -168,14 +178,25 @@ const prepareForm = () => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
-                        <!-- Type Commodity -->
+                        <!-- Product Name -->
                         <UInput
                             class="col-sm-4"
-                            v-model="form.type_commodity"
-                            :error="form.errors.type_commodity"
+                            v-model="form.name"
+                            :error="form.errors.name"
+                        >
+                            Product Name
+                        </UInput>
+
+                        <!-- Type Commodity -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.type_of_commodities"
+                            :item-value="'id'"
+                            v-model="form.type_commodity_id"
+                            :error="form.errors.type_commodity_id"
                         >
                             Type Commodity
-                        </UInput>
+                        </UAutocomplete>
 
                         <!-- Product Code -->
                         <UInput
@@ -196,24 +217,26 @@ const prepareForm = () => {
                         </UInput>
 
                         <!-- Origin Country -->
-                        <ULazyAutocompleteInput
+                        <UAutocomplete
                             class="col-sm-4"
-                            v-model="form.origin_country"
-                            api-route-name="countries.get"
+                            v-model="form.origin_country_id"
                             :items="models.countries"
-                            :error="form.errors.origin_country"
+                            :item-value="'id'"
+                            :error="form.errors.origin_country_id"
                         >
                             Origin Country
-                        </ULazyAutocompleteInput>
+                        </UAutocomplete>
 
                         <!-- Suppliers -->
-                        <UInput
+                        <UAutocomplete
                             class="col-sm-4"
-                            v-model="form.suppliers"
-                            :error="form.errors.suppliers"
+                            :items="models.suppliers"
+                            :item-value="'id'"
+                            v-model="form.supplier_id"
+                            :error="form.errors.supplier_id"
                         >
-                            Suppliers
-                        </UInput>
+                            Supplier
+                        </UAutocomplete>
 
                         <!-- HS Code -->
                         <UInput
@@ -221,12 +244,25 @@ const prepareForm = () => {
                             v-model="form.hs_code"
                             :error="form.errors.hs_code"
                         >
-                             HS Code
+                            HS Code
                         </UInput>
+
+                        <!-- Unit Measure -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.unit_measures"
+                            :item-value="'id'"
+                            v-model="form.unit_measure_id"
+                            :error="form.errors.unit_measure_id"
+                        >
+                            Unit Measure
+                        </UAutocomplete>
 
                         <!-- Weight (uom) -->
                         <UInput
                             class="col-sm-4"
+                            type="number"
+                            step="0.1"
                             v-model="form.weight_uom"
                             :error="form.errors.weight_uom"
                         >
@@ -242,15 +278,15 @@ const prepareForm = () => {
                             Packing (uom)
                         </UInput>
 
-                        <!-- Prices -->
+                        <!-- Price -->
                         <UInput
                             class="col-sm-4"
                             type="number"
                             step="0.1"
-                            v-model="form.prices"
-                            :error="form.errors.prices"
+                            v-model="form.price"
+                            :error="form.errors.price"
                         >
-                            Prices
+                            Price
                         </UInput>
 
                         <!-- Unit Net Weight -->
@@ -280,9 +316,9 @@ const prepareForm = () => {
                             class="col-sm-2"
                             :items="models.currencies"
                             :item-title="'code'"
-                            v-model="form.purchasing_currency"
-                            :error="form.errors.purchasing_currency"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.purchasing_currency_id"
+                            :error="form.errors.purchasing_currency_id"
                         >
                             Purchasing Currency
                         </UAutocomplete>
@@ -292,9 +328,9 @@ const prepareForm = () => {
                             class="col-sm-2"
                             :items="models.currencies"
                             :item-title="'code'"
-                            v-model="form.selling_currency"
-                            :error="form.errors.selling_currency"
-                            return-object
+                            :item-value="'id'"
+                            v-model="form.selling_currency_id"
+                            :error="form.errors.selling_currency_id"
                         >
                             Selling Currency
                         </UAutocomplete>

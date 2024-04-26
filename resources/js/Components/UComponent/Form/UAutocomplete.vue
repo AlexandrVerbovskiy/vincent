@@ -122,8 +122,7 @@ const getItemText = (item) => {
             :return-object="returnObject"
             :multiple="multiple"
             clearable
-        >
-        </v-autocomplete>
+        />
         <InputError
             class="mt-2"
             :message="error"

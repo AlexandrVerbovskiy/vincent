@@ -29,6 +29,7 @@ class Product extends BaseModel
         'price',
         'unit_net_weight',
         'unit_gross_weight',
+
         'origin_country_id',
         'purchasing_currency_id',
         'selling_currency_id',

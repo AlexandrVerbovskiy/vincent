@@ -148,7 +148,7 @@ const open = () => {
         'Country',
         'Port',
         'Currency',
-        'Commodity',
+        'Product',
         'ShippingCompany',
         'ChargeUnit',
         'Container'
@@ -496,14 +496,15 @@ const recalculateRates = () => {
                         </UInput>
 
                         <!-- Commodity -->
-                        <CommoditySnippetInput
+                        <UAutocomplete
                             class="col-sm-6"
-                            label="Commodity Type"
                             v-model="form.commodity_id"
-                            :items="models.commodities"
+                            :items="models.products"
                             :error="form.errors.commodity_id"
                             return-id
-                        />
+                        >
+                            Commodity Type
+                        </UAutocomplete>
 
                         <!-- Container -->
                         <UCombobox
