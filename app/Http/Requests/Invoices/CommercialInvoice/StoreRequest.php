@@ -51,7 +51,7 @@ class StoreRequest extends FormRequest
             'shipping_mark' => ['nullable', 'string', 'max:255'],
             'packages' => ['nullable', 'string', 'max:255'],
             'unit_measure_id' => ['nullable', 'integer', 'exists:unit_measures,id'],
-            'commodity_id' => ['nullable', 'integer', 'exists:commodities,id'],
+            'commodity_id' => ['nullable', 'integer', 'exists:products,id'],
 
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],
             'deposit_term_id' => ['required_with:payment_id','nullable', 'integer', 'exists:payment_terms,id'],

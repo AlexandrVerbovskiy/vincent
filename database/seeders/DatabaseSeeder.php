@@ -48,5 +48,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PurchaseOrdersSeeder::class);
         $this->call(ShipmentsSeeder::class);
         $this->call(ProformaInvoiceSeeder::class);
+        $this->call(CommercialInvoiceSeeder::class);
     }
 }

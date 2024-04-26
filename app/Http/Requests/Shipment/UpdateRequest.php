@@ -28,7 +28,7 @@ class UpdateRequest extends FormRequest
             'container' => ['required', 'string'],
             'containers_number' => ['numeric', 'nullable'],
             'booking_status' => ['string', 'nullable'],
-            'commodity_id' => ['required', 'numeric', 'exists:commodities,id'],
+            'commodity_id' => ['required', 'numeric', 'exists:products,id'],
             'type_of_commodity' => ['required', 'string'],
             'origin_place' => ['required', 'array'],
             'port_loading' => ['required', 'array'],

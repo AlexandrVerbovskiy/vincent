@@ -28,7 +28,7 @@ class StoreRequest extends FormRequest
             'contract_date' => ['string','nullable'],
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
-            'commodity_id' => ['required','numeric','exists:commodities,id'],
+            'commodity_id' => ['required','numeric','exists:products,id'],
             'type_of_commodity' => ['required', 'string'],
             'quantity' => ['numeric','nullable'],
             'quantity_tolerance' => ['numeric','nullable'],
