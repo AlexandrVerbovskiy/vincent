@@ -33,6 +33,7 @@ use App\Models\Certificates\NoRadiation\NoRadiationCertificate;
 use App\Models\Certificates\NoRadiation\NoRadiationTitle;
 use Carbon\Carbon;
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -318,6 +319,9 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
 
+    DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+    DB::table('products')->truncate();
+    DB::statement('SET FOREIGN_KEY_CHECKS = 1');
 });
 
 // google auth

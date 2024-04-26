@@ -24,16 +24,17 @@ class DatabaseSeeder extends Seeder
         $this->call(UsersSeeder::class);
 
         // fake data
-        $this->call(CommoditySeeder::class);
+        $this->call(TypeOfCommoditiesSeeder::class);
         $this->call(PartiesSeeder::class);
         $this->call(BlInsturctionsSeeder::class);
         $this->call(PartnersSeeder::class);
+        $this->call(UnitMeasuresSeeder::class);
+
         $this->call(ProductsSeeder::class);
         $this->call(LandTransportQuotesSeeder::class);
         $this->call(PortsSeeder::class);
         $this->call(ContainersSeeder::class);
         $this->call(ShippingLinesSeeder::class);
-        $this->call(UnitMeasuresSeeder::class);
         $this->call(IncotermsSeeder::class);
         $this->call(PaymentsSeeder::class);
         $this->call(PackingsSeeder::class);
