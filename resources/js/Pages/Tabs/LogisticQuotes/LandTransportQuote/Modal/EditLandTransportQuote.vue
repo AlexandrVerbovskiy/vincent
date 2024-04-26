@@ -12,7 +12,6 @@ import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const settings = inject('settings');
 const routes = inject('routes');
 

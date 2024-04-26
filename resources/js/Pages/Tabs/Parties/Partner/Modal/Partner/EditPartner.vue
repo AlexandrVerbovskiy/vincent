@@ -1,6 +1,5 @@
 <script setup>
 import {inject, ref, watch} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
@@ -15,13 +14,11 @@ import InternalNotesComponent from "@/Components/Table/Parts/Notes/InternalNotes
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {models, getModels} = useModels();
 
 const {cities, getCitiesByCountry} = useCities();
-const {types, getTypes} = useTypes();
 
 const props = defineProps({
     item: {
@@ -107,8 +104,7 @@ const put = () => {
 };
 
 const open = () => {
-    getModels(['Country']);
-    getTypes(expectedTypes);
+    getModels(['Country','PartyType']);
 
     if (props.item.country_id) {
         getCitiesByCountry(props.item.country_id);
@@ -316,10 +312,11 @@ watch(selectedTypesID, (newValue) => {
                         <!-- Party type -->
                         <UAutocomplete
                             v-model="selectedTypesID"
-                            :items="types"
+                            :items="models.types"
                             item-title="title"
                             item-value="id"
                             multiple
+                            :hide-selected="false"
                             :error="form.errors.partner_types_id"
                         >
                             Party type

@@ -219,7 +219,7 @@ provide('updateHeaders', updateHeaders);
         <div class="table-top d-flex">
             <CustomizeTableColumns/>
 
-            <div v-if="checkbox" class="d-flex">
+            <div v-if="checkbox" class="d-flex" style="margin-left: auto">
                 <v-checkbox
                     color="indigo"
                     v-for="type in types"

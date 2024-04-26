@@ -15,12 +15,10 @@ import StreetInputComponent from "@/Components/Table/Parts/StreetInputComponent.
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {models, getModels} = useModels();
 const {cities, getCitiesByCountry} = useCities();
-const {types, getTypes} = useTypes();
 
 const props = defineProps({
     item: {
@@ -159,9 +157,7 @@ watch(() => form.country, (newValue) => {
 
 watch(dialog, (open) => {
     if (open) {
-        // open dialog
-        getModels(['Country']);
-        getTypes(expectedTypes);
+        getModels(['Country','PartyType']);
         prepareForm();
     } else {
         // close dialog
@@ -291,7 +287,7 @@ watch(dialog, (open) => {
                         <!-- Party type -->
                         <UAutocomplete
                             v-model="selectedTypesID"
-                            :items="types"
+                            :items="models.types"
                             item-title="title"
                             item-value="id"
                             multiple

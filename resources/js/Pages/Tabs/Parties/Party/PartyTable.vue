@@ -53,13 +53,6 @@ provide('routes',{
     update: 'party.update',
     export: '/parties/export/excel',
 })
-
-provide('expectedTypes', [
-    'buyer',
-    'consignee',
-    'exporter',
-    'notify party',
-]);
 </script>
 
 <template>
@@ -72,7 +65,7 @@ provide('expectedTypes', [
         :custom-slots="customTableSlots"
         :search-items="searchItems"
         :headers="headers"
-        :expected-types="expectedTypes"
+        :expected-types="[ 'buyer','consignee','exporter','notify party',]"
     >
         <template #header-table>
             <CreatePartyModal/>

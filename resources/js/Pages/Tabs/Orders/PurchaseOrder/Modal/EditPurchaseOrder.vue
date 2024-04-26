@@ -20,7 +20,6 @@ import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnip
 import {el} from "vuetify/locale";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {models, getModels} = useModels();

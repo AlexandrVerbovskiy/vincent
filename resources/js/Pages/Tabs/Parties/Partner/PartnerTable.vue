@@ -50,11 +50,6 @@ provide('routes',{
     update: 'partner.update',
     export: '/partners/export/excel',
 });
-
-provide('expectedTypes', [
-    'suppliers',
-    'shipping lines',
-]);
 </script>
 
 <template>
@@ -63,7 +58,7 @@ provide('expectedTypes', [
     <TableComponent
         :multiselect="false"
         :checkbox="true"
-        :expected-types="checkbox"
+        :expected-types="['suppliers','shipping lines']"
         :table-title="`Partners`"
         :custom-slots="customTableSlots"
         :search-items="searchItems"

@@ -10,7 +10,6 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 
 const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
 const routes = inject('routes');
 
 const {models, getModels} = useModels();

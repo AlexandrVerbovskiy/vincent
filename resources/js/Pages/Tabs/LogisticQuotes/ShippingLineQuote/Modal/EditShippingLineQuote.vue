@@ -18,7 +18,6 @@ import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/Commodi
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
-const expectedTypes = inject('expectedTypes', null);
 const {models, getModels} = useModels();
 
 const props = defineProps({

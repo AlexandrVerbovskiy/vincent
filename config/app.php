@@ -195,6 +195,7 @@ return [
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 
         'Party' => \App\Models\Parties\Party::class,
+        'PartyType' => \App\Models\Type::class,
         'Container' => \App\Models\Container::class,
         'UnitMeasure' => \App\Models\UnitMeasure::class,
         'Port' => \App\Models\Port::class,
