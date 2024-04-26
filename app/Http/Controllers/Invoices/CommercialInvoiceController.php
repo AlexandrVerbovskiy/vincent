@@ -24,7 +24,7 @@ class CommercialInvoiceController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Invoices/CommercialInvoice');
+        return Inertia::render('Tabs/Invoices/CommercialInvoice/CommercialInvoiceView');
     }
 
     /**

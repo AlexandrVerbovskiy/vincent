@@ -143,15 +143,51 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                     <NavigationMenu :title="`CERTIFICATES`">
                         <MainNavigationTab
                             :title="`NO RADIATION CERTIFICATE`"
-                            :link="'/proforma-invoices'"
-                            :img="`mdi mdi-receipt-text-arrow-right`"
+                            :link="'/no-radiation-certificates'"
+                            :img="`mdi mdi-radioactive-off`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`COMMERCIAL INVOICES`"-->
-<!--                            :link="'/commercial-invoices'"-->
-<!--                            :img="`mdi mdi-receipt-text-check`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`CERTIFICATE FOR BENEFICIARY`"
+                            :link="'/'"
+                            :img="`mdi mdi-account-file-text`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF ORIGIN`"
+                            :link="'/'"
+                            :img="`mdi mdi-certificate-outline`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`SANITATION CERTIFICATE`"
+                            :link="'/'"
+                            :img="`mdi mdi-lotion-plus-outline`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`NO WOOD CERTIFICATE`"
+                            :link="'/'"
+                            :img="`mdi mdi-leaf-off`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF MOISTURE`"
+                            :link="'/'"
+                            :img="`mdi mdi-water-plus`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`SHIPPING LINE CERTIFICATE`"
+                            :link="'/'"
+                            :img="`mdi mdi-sail-boat`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"
+                            :link="'/'"
+                            :img="`mdi mdi-counter`"
+                        />
                     </NavigationMenu>
 
 <!--                    <NavigationMenu :title="`ALLOCATIONS`">-->

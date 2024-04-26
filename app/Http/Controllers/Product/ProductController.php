@@ -21,7 +21,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Products/Product');
+        return Inertia::render('Tabs/Products/Product/ProductView');
     }
 
     public function get(SortRequest $request)

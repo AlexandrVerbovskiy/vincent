@@ -218,6 +218,10 @@ return [
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,
         'SaleOrder' => \App\Models\SaleOrder::class,
+
+        // certificates
+        'NoRadiationContent' => \App\Models\Certificates\NoRadiation\NoRadiationContent::class,
+        'NoRadiationTitle' => \App\Models\Certificates\NoRadiation\NoRadiationTitle::class,
     ])->toArray(),
 
 ];

@@ -24,7 +24,7 @@ class ProformaInvoiceController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Invoices/ProformaInvoice');
+        return Inertia::render('Tabs/Invoices/ProformaInvoice/ProformaInvoiceView');
     }
 
     /**

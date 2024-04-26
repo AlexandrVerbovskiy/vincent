@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
+use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentController;
+use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationTitleController;
 use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\API\PaymentController;
+use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\Invoices\CommercialInvoiceController;
@@ -26,11 +29,16 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
+use App\Models\Certificates\NoRadiation\NoRadiationCertificate;
+use App\Models\Certificates\NoRadiation\NoRadiationTitle;
+use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpWord\IOFactory;
+use PhpOffice\PhpWord\PhpWord;
 
 /*
 |--------------------------------------------------------------------------
@@ -186,15 +194,26 @@ Route::middleware('auth')->group(function () {
     });
 
     //commercial invoice
-    Route::controller(CommercialInvoiceController::class)->group(function (){
+    Route::controller(CommercialInvoiceController::class)->group(function () {
         Route::get('/commercial-invoices', 'index')->name('commercial.invoice.index');
-        Route::post('/commercial-invoices/get',  'get')->name('commercial.invoice.get');
+        Route::post('/commercial-invoices/get', 'get')->name('commercial.invoice.get');
         Route::post('/commercial-invoices', 'store')->name('commercial.invoice.store');
         Route::delete('/commercial-invoices/{commercialInvoice}', 'delete')->name('commercial.invoice.delete');
         Route::post('/commercial-invoices/update/{commercialInvoice}', 'update')->name('commercial.invoice.update');
         Route::post('/commercial-invoices/export/list/excel', 'exportToListExcel')->name('commercial.invoice.list.excel');
         Route::get('/commercial-invoices/export/pdf/{commercialInvoice}', 'exportToPdf')->name('commercial.invoice.export.pdf');
         Route::get('/commercial-invoices/export/excel/{commercialInvoice}', 'exportToExcel')->name('commercial.invoice.export.excel');
+    });
+
+    //No Radiation Certificate
+    Route::controller(NoRadiationCertificateController::class)->group(function () {
+        Route::get('/no-radiation-certificates', 'index')->name('no.radiation.certificate.index');
+        Route::post('/no-radiation-certificates/get', 'get')->name('no.radiation.certificate.get');
+        Route::post('/no-radiation-certificates', 'store')->name('no.radiation.certificate.store');
+        Route::delete('/no-radiation-certificates/{noRadiationCertificate}', 'delete')->name('no.radiation.certificate.delete');
+        Route::post('/no-radiation-certificates/update/{noRadiationCertificate}', 'update')->name('no.radiation.certificate.update');
+        Route::get('/no-radiation-certificates/export/pdf/{noRadiationCertificate}', 'exportToPdf')->name('no.radiation.certificate.export.pdf');
+        Route::get('/no-radiation-certificates/export/docx/{noRadiationCertificate}', 'exportToDocx')->name('no.radiation.certificate.export.docx');
     });
 
     // Import
@@ -279,11 +298,25 @@ Route::middleware('auth')->group(function () {
             Route::delete('/banks/delete', 'delete')->name('v1.bank.delete');
         });
 
+        //NoRadiationTemplate
+        Route::controller(NoRadiationContentController::class)->group(function () {
+            Route::post('/no-radiation-contents', 'store')->name('v1.no.radiation.content.store');
+            Route::put('/no-radiation-contents/update/{noRadiationContent}', 'update')->name('v1.no.radiation.content.update');
+            Route::delete('/no-radiation-contents/delete', 'delete')->name('v1.no.radiation.content.delete');
+        });
+
+        //NoRadiationTitle
+        Route::controller(NoRadiationTitleController::class)->group(function () {
+            Route::post('/no-radiation-titles', 'store')->name('v1.no.radiation.title.store');
+            Route::put('/no-radiation-titles/update/{noRadiationTitle}', 'update')->name('v1.no.radiation.title.update');
+            Route::delete('/no-radiation-titles/delete', 'delete')->name('v1.no.radiation.title.delete');
+        });
+
         ##   ##
     });
 });
 
-Route::get('/test',function (){
+Route::get('/test', function () {
 
 });
 

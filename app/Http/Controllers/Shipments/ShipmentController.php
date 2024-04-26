@@ -27,7 +27,7 @@ class ShipmentController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Shipments/Shipment');
+        return Inertia::render('Tabs/Shipments/Shipment/ShipmentView');
     }
 
     /**

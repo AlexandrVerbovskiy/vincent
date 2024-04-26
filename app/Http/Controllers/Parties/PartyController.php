@@ -21,7 +21,7 @@ class PartyController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Parties/Party');
+        return Inertia::render('Tabs/Parties/Party/PartyView');
     }
 
     public function get(SortRequest $request)

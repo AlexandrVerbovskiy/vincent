@@ -48,7 +48,7 @@ class ShippingLineQuoteController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/LogisticQuotes/ShippingLineQuote');
+        return Inertia::render('Tabs/LogisticQuotes/ShippingLineQuote/ShippingLineQuoteView');
     }
 
     /**

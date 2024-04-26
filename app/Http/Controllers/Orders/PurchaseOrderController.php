@@ -37,7 +37,7 @@ class PurchaseOrderController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Orders/PurchaseOrder');
+        return Inertia::render('Tabs/Orders/PurchaseOrder/PurchaseOrderView');
     }
 
     /**

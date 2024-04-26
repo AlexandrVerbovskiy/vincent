@@ -19,6 +19,22 @@ return new class extends Migration
             $table->foreign('document_title_id')->references('id')
                 ->on('document_titles')->nullOnDelete();
 
+            // date
+            $table->date('date');
+
+            // type
+            $table->string('type');
+
+            //  title
+            $table->unsignedBigInteger('title_id')->nullable();
+            $table->foreign('title_id')->references('id')
+                ->on('no_radiation_certificate_titles')->nullOnDelete();
+
+            //  contents
+            $table->unsignedBigInteger('content_id')->nullable();
+            $table->foreign('content_id')->references('id')
+                ->on('no_radiation_certificate_contents')->nullOnDelete();
+
             $table->timestamps();
         });
     }
