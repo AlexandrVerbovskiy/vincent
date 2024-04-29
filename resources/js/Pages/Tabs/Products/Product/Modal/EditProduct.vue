@@ -313,7 +313,7 @@ const prepareForm = () => {
 
                         <!-- Purchasing Currency -->
                         <UAutocomplete
-                            class="col-sm-2"
+                            class="col-sm-4"
                             :items="models.currencies"
                             :item-title="'code'"
                             :item-value="'id'"
@@ -325,7 +325,7 @@ const prepareForm = () => {
 
                         <!-- Selling Currency -->
                         <UAutocomplete
-                            class="col-sm-2"
+                            class="col-sm-4"
                             :items="models.currencies"
                             :item-title="'code'"
                             :item-value="'id'"

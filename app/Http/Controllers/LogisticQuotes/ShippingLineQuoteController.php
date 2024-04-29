@@ -126,7 +126,7 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity_id' => $request->validated('commodity_id'),
+                'commodity_type_id' => $request->validated('commodity_type_id'),
                 'container_id' =>
                     $request->validated('container') ?
                         Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
@@ -196,7 +196,7 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity_id' => $request->validated('commodity_id'),
+                'commodity_type_id' => $request->validated('commodity_type_id'),
                 'container_id' =>
                     $request->validated('container') ?
                         Container::firstOrCreate(['name' => $request->validated('container')])->id : null,

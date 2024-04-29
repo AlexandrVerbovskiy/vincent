@@ -79,7 +79,7 @@ const form = useForm({
 
     destination_country: null,
     free_time_port_of_loading: '',
-    commodity_id: null,
+    commodity_type_id: null,
     container: '',
     currency: null,
     shipping_company: {
@@ -151,7 +151,8 @@ const open = () => {
         'Product',
         'ShippingCompany',
         'ChargeUnit',
-        'Container'
+        'Container',
+        'TypeOfCommodity'
     ]);
     prepareForm();
 }
@@ -173,7 +174,7 @@ const prepareForm = () => {
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.rate_types = props.item.rate_types;
 
-        form.commodity_id = props.item.commodity_id;
+        form.commodity_type_id = props.item.commodity_type_id;
         form.overall_freight_rate = props.item.overall_freight_rate;
 
         form.load_port = props.item.load_port;
@@ -495,13 +496,13 @@ const recalculateRates = () => {
                             Free Time Port of Loading
                         </UInput>
 
-                        <!-- Commodity -->
+                        <!-- Type Of Commodity -->
                         <UAutocomplete
                             class="col-sm-6"
-                            v-model="form.commodity_id"
-                            :items="models.products"
-                            :error="form.errors.commodity_id"
-                            return-id
+                            v-model="form.commodity_type_id"
+                            :items="models.type_of_commodities"
+                            :item-value="'id'"
+                            :error="form.errors.commodity_type_id"
                         >
                             Commodity Type
                         </UAutocomplete>
@@ -524,8 +525,8 @@ const recalculateRates = () => {
                             v-model="form.currency"
                             :items="models.currencies"
                             :item-title="'code'"
+                            :item-value="'id'"
                             :error="form.errors.currency"
-                            return-object
                             auto-select-first
                         >
                             Balance Currency

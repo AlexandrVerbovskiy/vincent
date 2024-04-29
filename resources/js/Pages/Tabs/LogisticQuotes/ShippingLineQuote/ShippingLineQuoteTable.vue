@@ -15,7 +15,7 @@ const headers = [
     {text: "Rate End Date", value: "rate_end_date", sortable: true, width: 150},
     {text: "Quote Contract Reference", value: "quote_contract_reference", sortable: true, width: 150},
     {text: "Routing Party", value: "routing_party", sortable: true, width: 150},
-    {text: "Commodity", value: "commodity.name",sortBy: 'commodity.name', sortable: true, width: 150},
+    {text: "Commodity Type", value: "type_commodity.name",sortBy: 'typeCommodity.name', sortable: true, width: 150},
     {text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75 },
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code', width: 150},
 
@@ -49,7 +49,7 @@ const searchItems = [
 
     {name: 'Destination Country', value: 'destination_country'},
     {name: 'Free Time Port of Loading', value: 'free_time_port_of_loading'},
-    {name: 'Commodity', 'value': 'commodity.name'},
+    {name: 'Commodity', 'value': 'typeCommodity.name'},
     {name: "Container", value: 'container.name'},
 
     {name: 'Rate Types', value: 'rate_types'},

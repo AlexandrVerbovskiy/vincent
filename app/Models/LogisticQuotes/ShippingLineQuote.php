@@ -3,8 +3,6 @@
 namespace App\Models\LogisticQuotes;
 
 use App\Models\BaseModel;
-use App\Models\ChargeUnit;
-use App\Models\Commodity;
 use App\Models\Container;
 use App\Models\Currency;
 use App\Models\Port;
@@ -27,9 +25,9 @@ use App\Models\Rates\SealingChargeDestination;
 use App\Models\Rates\TaxImport;
 use App\Models\Shipment;
 use App\Models\ShippingCompany;
+use App\Models\TypeOfCommodity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
 class ShippingLineQuote extends BaseModel
 {
@@ -63,7 +61,7 @@ class ShippingLineQuote extends BaseModel
 
         'destination_country',
         'free_time_port_of_loading',
-        'commodity_id',
+        'commodity_type_id',
         'container_id',
         'rate_types',
         'currency_id',
@@ -95,7 +93,7 @@ class ShippingLineQuote extends BaseModel
             ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipping_line_quotes.container_id')
-            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'shipping_line_quotes.commodity_id')
+            ->leftJoin('type_of_commodities as typeCommodity', 'typeCommodity.id', '=', 'shipping_line_quotes.commodity_type_id')
             ->leftJoin('ports as loadPort', 'loadPort.id', '=', 'shipping_line_quotes.load_port_id')
             ->leftJoin('ports as transshipmentPort', 'transshipmentPort.id', '=', 'shipping_line_quotes.transshipment_port_id')
             ->leftJoin('ports as destinationPort', 'destinationPort.id', '=', 'shipping_line_quotes.destination_port_id');
@@ -115,7 +113,7 @@ class ShippingLineQuote extends BaseModel
                 'transshipmentPort',
                 'destinationPort',
 
-                'commodity',
+                'typeCommodity',
                 'sea',
                 'bunker',
                 'othc',
@@ -159,9 +157,9 @@ class ShippingLineQuote extends BaseModel
         return $this->belongsTo(ShippingCompany::class);
     }
 
-    public function commodity()
+    public function typeCommodity()
     {
-        return $this->belongsTo(Product::class,'commodity_id');
+        return $this->belongsTo(TypeOfCommodity::class,'commodity_type_id');
     }
 
     public function sea()

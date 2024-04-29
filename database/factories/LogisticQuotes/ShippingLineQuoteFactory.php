@@ -7,6 +7,7 @@ use App\Models\Currency;
 use App\Models\Port;
 use App\Models\Product;
 use App\Models\ShippingCompany;
+use App\Models\TypeOfCommodity;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -39,7 +40,7 @@ class ShippingLineQuoteFactory extends Factory
 
             'destination_country' => $this->faker->country,
             'free_time_port_of_loading' => $this->faker->text(10),
-            'commodity_id' => Product::inRandomOrder()->first()->id,
+            'commodity_type_id' => TypeOfCommodity::inRandomOrder()->first()->id,
             'container_id' => Container::inRandomOrder()->first()->id,
             'rate_types' => $this->faker->word,
             'currency_id' => Currency::inRandomOrder()->first()->id,
