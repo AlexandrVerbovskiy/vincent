@@ -50,6 +50,7 @@ const updateButton = ref({
         v-model="modalValue"
         :items="items"
         :item-title="'name'"
+        :filter-keys="['raw.name']"
         :error="error"
         :label="label"
         :return-id="returnId"

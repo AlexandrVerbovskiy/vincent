@@ -134,7 +134,7 @@ const put = () => {
 const open = () => {
     getModels([
         'Party',
-        'Commodity',
+        'Product',
         'TypeOfCommodity',
         'Currency',
         'Container',
@@ -399,7 +399,7 @@ watch([
                             class="col-sm-6"
                             label="Commodity"
                             v-model="form.commodity_id"
-                            :items="models.commodities"
+                            :items="models.products"
                             :error="form.errors.commodity_id"
                             return-id
                         />

@@ -11,6 +11,8 @@ use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
+use App\Models\Product;
+use App\Models\TypeOfCommodity;
 use App\Models\UnitMeasure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -31,7 +33,8 @@ class PurchaseOrderFactory extends Factory
             'contract_date' => $this->faker->date,
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => null,
+            'commodity_id' => Product::inRandomOrder()->first()->id,
+            'type_of_commodity_id' => TypeOfCommodity::inRandomOrder()->first()->id,
             'quantity' => $this->faker->numberBetween(1, 1000),
             'quantity_tolerance' => $this->faker->numberBetween(0, 10),
             'currency_id' => Currency::inRandomOrder()->first()->id,

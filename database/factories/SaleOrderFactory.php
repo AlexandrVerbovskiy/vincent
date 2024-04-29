@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\Port;
 use App\Models\Bank;
 use App\Models\Product;
+use App\Models\TypeOfCommodity;
 use App\Models\UnitMeasure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -34,6 +35,7 @@ class SaleOrderFactory extends Factory
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
             'commodity_id' => Product::inRandomOrder()->first()->id,
+            'type_of_commodity_id' => TypeOfCommodity::inRandomOrder()->first()->id,
             'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => Container::inRandomOrder()->first()->id,

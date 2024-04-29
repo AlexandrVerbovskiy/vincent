@@ -130,7 +130,7 @@ const open = () => {
         'ShippingCompany',
         'ShippingLineQuote',
         'Container',
-        'Commodity',
+        'Product',
         'TypeOfCommodity',
         'Country',
         'Depot',
@@ -312,7 +312,7 @@ watch([
                             class="col-sm-4"
                             label="Cargo Commodity"
                             v-model="form.commodity_id"
-                            :items="models.commodities"
+                            :items="models.products"
                             :error="form.errors.commodity_id"
                             return-id
                         />
