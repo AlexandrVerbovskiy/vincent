@@ -147,47 +147,47 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-radioactive-off`"
                         />
 
-                        <MainNavigationTab
-                            :title="`CERTIFICATE FOR BENEFICIARY`"
-                            :link="'/'"
-                            :img="`mdi mdi-account-file-text`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`CERTIFICATE FOR BENEFICIARY`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-account-file-text`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`CERTIFICATE OF ORIGIN`"
-                            :link="'/'"
-                            :img="`mdi mdi-certificate-outline`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`CERTIFICATE OF ORIGIN`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-certificate-outline`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`SANITATION CERTIFICATE`"
-                            :link="'/'"
-                            :img="`mdi mdi-lotion-plus-outline`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`SANITATION CERTIFICATE`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-lotion-plus-outline`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`NO WOOD CERTIFICATE`"
-                            :link="'/'"
-                            :img="`mdi mdi-leaf-off`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`NO WOOD CERTIFICATE`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-leaf-off`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`CERTIFICATE OF MOISTURE`"
-                            :link="'/'"
-                            :img="`mdi mdi-water-plus`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`CERTIFICATE OF MOISTURE`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-water-plus`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`SHIPPING LINE CERTIFICATE`"
-                            :link="'/'"
-                            :img="`mdi mdi-sail-boat`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`SHIPPING LINE CERTIFICATE`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-sail-boat`"-->
+<!--                        />-->
 
-                        <MainNavigationTab
-                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"
-                            :link="'/'"
-                            :img="`mdi mdi-counter`"
-                        />
+<!--                        <MainNavigationTab-->
+<!--                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"-->
+<!--                            :link="'/'"-->
+<!--                            :img="`mdi mdi-counter`"-->
+<!--                        />-->
                     </NavigationMenu>
 
 <!--                    <NavigationMenu :title="`ALLOCATIONS`">-->

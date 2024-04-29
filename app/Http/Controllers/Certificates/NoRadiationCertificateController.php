@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Certificates;
 
+use App\Helpers\HtmlToDocxConverter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\NoRadiationCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\NoRadiationCertificate\StoreRequest;
@@ -104,7 +105,7 @@ class NoRadiationCertificateController extends Controller
             'certificate' => $noRadiationCertificate,
         ];
 
-        $pdf = PDF::loadView('pdf.certificates.no_radiation', $data);
+        $pdf = PDF::loadView('pdf.certificates.no_radiation.template', $data);
 
         $link = Storage::url($filePath);
 
@@ -124,14 +125,13 @@ class NoRadiationCertificateController extends Controller
             'certificate' => $noRadiationCertificate,
         ];
 
-        $phpWord = new PhpWord();
-        $section = $phpWord->addSection();
-        $html = view('pdf.certificates.body.no_radiation_body', $data)->render();
-
-        \PhpOffice\PhpWord\Shared\Html::addHtml($section, $html);
-
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
-        $objWriter->save("$fileNameHtml.docx");
+        $docx = new HtmlToDocxConverter($data);
+        $docx->addHeader('pdf.certificates.no_radiation.parts.header');
+        $docx->addBlock('pdf.certificates.no_radiation.parts.dates',1,1);
+        $docx->addBlock('pdf.certificates.no_radiation.parts.title',1);
+        $docx->addBlock('pdf.certificates.no_radiation.parts.body',1);
+        $docx->addFooter('pdf.certificates.no_radiation.parts.footer');
+        $docx->saveFile($fileNameHtml);
 
         return response()->download("$fileNameHtml.docx")->deleteFileAfterSend(true);
     }

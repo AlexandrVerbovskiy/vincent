@@ -18,7 +18,7 @@ export default class ClassicEditor extends HeadingEditorBase {
 
 ClassicEditor.builtinPlugins = [
     Essentials,
-    Heading,
+    // Heading,
     Autoformat,
     Bold,
     Italic,
@@ -26,7 +26,7 @@ ClassicEditor.builtinPlugins = [
     FontFamily,
     FontSize,
     FontColor,
-    FontBackgroundColor,
+    // FontBackgroundColor,
     Alignment,
     PasteFromOffice,
     MSWordNormalizer,
@@ -95,7 +95,6 @@ const colorConfigs = {
     colorPicker: {
         format: 'hex',
     },
-    documentColors: 0,
 };
 
 ClassicEditor.defaultConfig = {

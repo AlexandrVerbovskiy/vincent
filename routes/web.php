@@ -1,5 +1,6 @@
 <?php
 
+use App\Helpers\HtmlToDocxConverter;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentController;
@@ -40,6 +41,7 @@ use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
+use PhpOffice\PhpWord\Shared\Html;
 
 /*
 |--------------------------------------------------------------------------
@@ -319,9 +321,6 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
 
-    DB::statement('SET FOREIGN_KEY_CHECKS = 0');
-    DB::table('products')->truncate();
-    DB::statement('SET FOREIGN_KEY_CHECKS = 1');
 });
 
 // google auth

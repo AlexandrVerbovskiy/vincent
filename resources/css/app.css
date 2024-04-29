@@ -658,3 +658,7 @@ span.header.direction-left {
     font-size: 1rem;
 }
 /* ### */
+
+.cke_contents{
+    margin:5px;
+}
