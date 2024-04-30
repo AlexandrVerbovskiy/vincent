@@ -308,14 +308,16 @@ watch([
                         </UAutocomplete>
 
                         <!-- Cargo Commodity -->
-                        <CommoditySnippetInput
+                        <UAutocomplete
                             class="col-sm-4"
-                            label="Cargo Commodity"
                             v-model="form.commodity_id"
                             :items="models.products"
+                            :item-title="'name'"
+                            :item-value="'id'"
                             :error="form.errors.commodity_id"
-                            return-id
-                        />
+                        >
+                            Cargo Commodity
+                        </UAutocomplete>
 
                         <!-- Type Of Commodity -->
                         <UCombobox

@@ -319,9 +319,7 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::get('/test', function () {
-
-});
+Route::get('/test', function () {});
 
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');

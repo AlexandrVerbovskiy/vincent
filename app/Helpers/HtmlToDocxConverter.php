@@ -18,9 +18,11 @@ class HtmlToDocxConverter
     {
         $this->phpWord = new PhpWord();
         $this->setDefaultParagraphStyle(['lineHeight' => 1.5]);
+
         $this->section = $this->phpWord->addSection();
         $this->header = $this->section->addHeader();
         $this->footer = $this->section->addFooter();
+
         $this->data = $data;
     }
 
