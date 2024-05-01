@@ -30,8 +30,13 @@ class StoreRequest extends FormRequest
             'contract_date' => ['string', 'nullable'],
             'buyer' => ['required', 'array'],
             'seller' => ['required', 'array'],
-            'commodity_id' => ['required', 'numeric', 'exists:products,id'],
-            'type_of_commodity' => ['required', 'string'],
+
+            'sale_order_products' => ['array'],
+            'sale_order_products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'sale_order_products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
+            'sale_order_products.*.quantity' => ['required','numeric', 'min:1'],
+            'sale_order_products.*.unit_price' => ['required','numeric', 'min:1'],
+
             'quantity' => ['numeric', 'nullable'],
             'quantity_tolerance' => ['numeric', 'nullable'],
             'container' => ['required', 'string'],
@@ -78,6 +83,18 @@ class StoreRequest extends FormRequest
             'documents' => ['array', 'nullable'],
 
             'quality_photos' => ['array', 'nullable'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'sale_order_products.*.product_id' => 'The product field is required.',
+            'sale_order_products.*.type_of_commodity_id' => 'The type of commodity field is required.',
+            'sale_order_products.*.quantity.numeric' => 'The quantity field must be a number.',
+            'sale_order_products.*.quantity.required' => 'The quantity field is required.',
+            'sale_order_products.*.unit_price.required' => 'The unit price field is required.',
+            'sale_order_products.*.unit_price.numeric' => 'The quantity field must be a number.',
         ];
     }
 }

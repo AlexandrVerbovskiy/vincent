@@ -23,13 +23,20 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'clone_id' => ['numeric', 'nullable'],
+
             'title' => ['required', 'string'],
             'contract_number' => ['string', 'nullable'],
             'contract_date' => ['string', 'nullable'],
             'buyer' => ['required', 'array'],
             'seller' => ['required', 'array'],
-            'commodity_id' => ['required', 'numeric', 'exists:products,id'],
-            'type_of_commodity' => ['required', 'string'],
+
+            'sale_order_products' => ['array'],
+            'sale_order_products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'sale_order_products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
+            'sale_order_products.*.quantity' => ['required','numeric', 'min:1'],
+            'sale_order_products.*.unit_price' => ['required','numeric', 'min:1'],
+
             'quantity' => ['numeric', 'nullable'],
             'quantity_tolerance' => ['numeric', 'nullable'],
             'container' => ['required', 'string'],
@@ -63,9 +70,7 @@ class UpdateRequest extends FormRequest
             'shipment_schedule_prefix' => ['string','nullable'],
             'loading_requirement' => ['required', 'numeric'],
             'loading_prefix' => ['string', 'nullable'],
-
             'seller_bank_id' => ['nullable', 'integer', 'exists:banks,id'],
-
             'bl_instructions' => ['array'],
             'bl_instructions.id' => ['numeric', 'nullable'],
             'bl_instructions.hs_code' => ['string', 'nullable'],
@@ -73,15 +78,23 @@ class UpdateRequest extends FormRequest
             'bl_instructions.consignee' => ['array', 'nullable'],
             'bl_instructions.notify_party' => ['array', 'nullable'],
             'bl_instructions.description' => ['string', 'nullable'],
-
             'note' => ['array', 'nullable'],
-            'note.id' => ['numeric', 'nullable'],
-            'note.other_note' => ['string', 'nullable'],
-
             'additional_conditions' => ['boolean'],
             'documents' => ['array', 'nullable'],
-            'attachments' => ['array', 'nullable'],
+
             'quality_photos' => ['array', 'nullable'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'sale_order_products.*.product_id' => 'The product field is required.',
+            'sale_order_products.*.type_of_commodity_id' => 'The type of commodity field is required.',
+            'sale_order_products.*.quantity.numeric' => 'The quantity field must be a number.',
+            'sale_order_products.*.quantity.required' => 'The quantity field is required.',
+            'sale_order_products.*.unit_price.required' => 'The unit price field is required.',
+            'sale_order_products.*.unit_price.numeric' => 'The quantity field must be a number.',
         ];
     }
 }

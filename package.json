@@ -43,6 +43,7 @@
         "@vuepic/vue-datepicker": "^6.0.3",
         "lodash": "^4.17.21",
         "lodash.debounce": "^4.0.8",
+        "pluralize": "^8.0.0",
         "vite-svg-loader": "^5.1.0",
         "vue3-easy-data-table": "^1.5.47",
         "vuetify": "^3.4.0"

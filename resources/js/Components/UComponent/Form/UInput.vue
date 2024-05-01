@@ -1,9 +1,5 @@
 <script setup>
-import {ref, watch} from "vue";
-
-const emits = defineEmits([
-    'update:modelValue'
-]);
+import useModelValue from "@/Components/composables/modelValue.js";
 
 const props = defineProps({
     modelValue: [String,Number],
@@ -40,15 +36,7 @@ const props = defineProps({
     }
 });
 
-const value = ref(props.modelValue);
-
-watch(value, () => {
-    emits('update:modelValue', value.value);
-})
-
-watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
-});
+const value = useModelValue(props)
 </script>
 
 <template>

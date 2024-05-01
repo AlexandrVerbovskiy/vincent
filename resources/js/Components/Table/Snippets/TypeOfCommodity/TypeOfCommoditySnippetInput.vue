@@ -1,16 +1,10 @@
 <script setup>
-import {ref, watch} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
-import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
-import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditPort from "@/Components/Table/Snippets/Ports/EditPort.vue";
-import EditCommodity from "@/Components/Table/Snippets/Commodity/EditCommodity.vue";
-import EditBank from "@/Components/Table/Snippets/Bank/EditBank.vue";
-
-const emits = defineEmits([
-    'update:modelValue'
-]);
+import useModelValue from "@/Components/composables/modelValue.js";
+import useCreateButton from "@/Components/composables/buttons/create.js";
+import useUpdateButton from "@/Components/composables/buttons/update.js";
+import EditTypeOfCommodity from "@/Components/Table/Snippets/TypeOfCommodity/EditTypeOfCommodity.vue";
 
 const props = defineProps({
     modelValue: {
@@ -25,24 +19,10 @@ const props = defineProps({
     }
 })
 
-const modalValue = ref(props.modelValue);
+const modalValue = useModelValue(props)
 
-watch(modalValue, (newValue) => {
-    emits('update:modelValue', newValue);
-}, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
-
-const createButton = ref({
-    title: 'Add new commodity',
-    icon: 'mdi mdi-plus-box-outline',
-});
-
-const updateButton = ref({
-    title: 'Update commodity',
-});
+const {createButton} = useCreateButton('type of commodity', 'create');
+const {updateButton} = useUpdateButton('type of commodity', 'update');
 </script>
 
 <template>
@@ -50,27 +30,28 @@ const updateButton = ref({
         v-model="modalValue"
         :items="items"
         :item-title="'name'"
-        :filter-keys="['raw.name']"
         :error="error"
         :label="label"
         :return-id="returnId"
     >
+        <!-- Add new -->
         <template v-slot:create="{ onCreate }">
-            <EditCommodity
+            <EditTypeOfCommodity
                 action="create"
-                header-form="Create new commodity"
-                route-name="v1.commodity.store"
+                header-form="Create new type of commodity"
+                route-name="v1.type.of.commodity.store"
 
                 :button="createButton"
                 @on:response="onCreate"
             />
         </template>
 
+        <!-- Update -->
         <template v-slot:update="{ onUpdate,updatedItem }">
-            <EditCommodity
+            <EditTypeOfCommodity
                 action="update"
-                header-form="Update commodity"
-                route-name="v1.commodity.update"
+                header-form="Update type of commodity"
+                route-name="v1.type.of.commodity.update"
                 button-tooltip="Need to select item"
                 :item="updatedItem"
 
@@ -80,12 +61,13 @@ const updateButton = ref({
             />
         </template>
 
+        <!-- Delete-->
         <template v-slot:delete="{ onDelete }">
             <DeleteSnippetsButton
-                route-name="v1.commodity.delete"
+                route-name="v1.type.of.commodity.delete"
                 tooltip="Need to select item"
 
-                :selected-items="modalValue"
+                :selected-items="props.modelValue"
                 :disabled="!modalValue || modalValue.length < 1"
 
                 @on:delete="onDelete"

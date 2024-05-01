@@ -14,7 +14,7 @@ import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Http\Requests\SaleOrder\StoreRequest;
+use App\Models\Orders\SaleOrder\SaleOrderProduct;
 use App\Models\Parties\Party;
+use App\Models\Preffixes\LoadingPrefix;
+use App\Models\Preffixes\ShipmentSchedulePrefix;
 use App\Traits\NoteTrait;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
 class SaleOrder extends BaseModel
 {
@@ -35,7 +37,8 @@ class SaleOrder extends BaseModel
         'blInstructions',
         'note',
         'etas',
-        'documents'
+        'documents',
+        'products',
     ];
 
     protected $fillable = [
@@ -45,13 +48,9 @@ class SaleOrder extends BaseModel
         'contract_date',
         'buyer_id',
         'seller_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'quantity',
         'quantity_tolerance',
         'container_id',
         'containers_quantity',
-        'unit_price',
         'currency_id',
         'unit_measure_id',
         'total_value',
@@ -65,6 +64,7 @@ class SaleOrder extends BaseModel
         // payment terms
         // ETA
         // documents
+        //products
         'shipment_schedule',
         'shipment_schedule_prefix',
         'loading_requirement',
@@ -109,6 +109,42 @@ class SaleOrder extends BaseModel
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
 
+    public static function createFromRequest(StoreRequest $request): SaleOrder
+    {
+        $loadingPrefix = $request->validated('loading_prefix');
+        $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+        $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
+
+        return SaleOrder::create([
+            'title' => $request->validated('title'),
+            'contract_number' => $request->validated('contract_number'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+            'containers_quantity' => $request->validated('containers_quantity'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_destination_id' => $request->validated('port_destination.id') ?: null,
+            'port_loading_id' => $request->validated('port_loading.id') ?: null,
+            'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
+            'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
+            'payment_id' => $request->validated('payment_id'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'shipment_schedule_prefix' =>
+                $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                    'title' => $shipmentSchedulePrefix])->title : null,
+            'loading_requirement' => $request->validated('loading_requirement'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+            'seller_bank_id' => $request->validated('seller_bank_id'),
+            'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
+            'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
+            'additional_conditions' => $request->validated('additional_conditions'),
+        ]);
+    }
+
     public function saleOrder()
     {
         return $this->belongsTo(SaleOrder::class, 'id', 'id');
@@ -126,7 +162,7 @@ class SaleOrder extends BaseModel
 
     public function commodity()
     {
-        return $this->belongsTo(Product::class,'commodity_id');
+        return $this->belongsTo(Product::class, 'commodity_id');
     }
 
     public function typeOfCommodity()
@@ -191,7 +227,7 @@ class SaleOrder extends BaseModel
 
     public function bank()
     {
-        return $this->belongsTo(Bank::class,'seller_bank_id');
+        return $this->belongsTo(Bank::class, 'seller_bank_id');
     }
 
     public function blInstructions()
@@ -216,5 +252,24 @@ class SaleOrder extends BaseModel
     public function note()
     {
         return $this->belongsTo(Note::class);
+    }
+
+    public function products()
+    {
+        return $this->hasMany(SaleOrderProduct::class, 'sale_order_id', 'id');
+    }
+
+    public function createSaleOrderProduct(array $saleOrderProducts = []): void
+    {
+        foreach ($saleOrderProducts as $saleOrderProduct) {
+            $saleOrderProduct['sale_order_id'] = $this->id;
+
+            SaleOrderProduct::create($saleOrderProduct);
+        }
+    }
+
+    public function updateSaleOrderProduct(array $saleOrderProducts = []): void
+    {
+        ///
     }
 }

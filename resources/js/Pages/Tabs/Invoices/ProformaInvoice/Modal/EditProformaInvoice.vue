@@ -11,7 +11,7 @@ import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import {el} from "vuetify/locale";

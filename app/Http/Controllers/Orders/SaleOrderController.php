@@ -66,42 +66,9 @@ class SaleOrderController extends Controller
     public function store(StoreRequest $request, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $attachment) {
-            $loadingPrefix = $request->validated('loading_prefix');
-            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
-            $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
+            $saleOrder = SaleOrder::createFromRequest($request);
 
-            $saleOrder = SaleOrder::create([
-                'title' => $request->validated('title'),
-                'contract_number' => $request->validated('contract_number'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_quantity' => $request->validated('containers_quantity'),
-                'unit_price' => $request->validated('unit_price'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => $request->validated('payment_id'),
-                'shipment_schedule' => $request->validated('shipment_schedule'),
-                'shipment_schedule_prefix' =>
-                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
-                        'title' => $shipmentSchedulePrefix])->title : null,
-                'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => $request->validated('seller_bank_id'),
-                'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
-                'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
-                'additional_conditions' => $request->validated('additional_conditions'),
-            ]);
+            $saleOrder->createSaleOrderProduct($request->validated('sale_order_products'));
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
@@ -178,13 +145,9 @@ class SaleOrderController extends Controller
                 'contract_date' => $request->validated('contract_date'),
                 'buyer_id' => $request->validated('buyer.id'),
                 'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
                 'quantity_tolerance' => $request->validated('quantity_tolerance'),
                 'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
                 'containers_quantity' => $request->validated('containers_quantity'),
-                'unit_price' => $request->validated('unit_price'),
                 'currency_id' => $request->validated('currency.id'),
                 'unit_measure_id' => $request->validated('unit_measure.id'),
                 'contract_value' => $request->validated('contract_value'),

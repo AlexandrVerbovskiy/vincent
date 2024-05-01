@@ -17,7 +17,7 @@ import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -69,13 +69,10 @@ let form = useForm({
     contract_date: null,
     buyer: null,
     seller: null,
-    commodity_id: null,
-    type_of_commodity: null,
-    quantity: null,
+    products: null,
     quantity_tolerance: null,
     container: null,
     containers_quantity: null,
-    unit_price: null,
     currency: null,
     unit_measure: null,
     contract_value: null,
@@ -156,7 +153,7 @@ const open = () => {
 }
 
 const close = () => {
-    form.errors = '';
+    form.errors = {};
     form.reset();
     dialog.value = false
 }
@@ -193,7 +190,8 @@ const prepareForm = () => {
         form.seller_bank_id = props.item.seller_bank_id;
 
         form.other_terms = props.item.other_terms;
-        form.commodity_id = props.item.commodity_id;
+
+        form.products = props.item.products;
 
         if (props.item.type_of_commodity) {
             form.type_of_commodity = props.item.type_of_commodity.name;
@@ -269,7 +267,7 @@ const updatePaymentDeposits = () => {
             }
             deposits.value = resultArray;
         });
-    }else{
+    } else {
         form.payment_id = null;
     }
 }
@@ -395,26 +393,11 @@ watch([
                         </UAutocomplete>
 
                         <!-- Commodity -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.commodity_id"
-                            :items="models.products"
-                            :item-title="'name'"
-                            :item-value="'id'"
-                            :error="form.errors.commodity_id"
-                        >
-                            Commodity
-                        </UAutocomplete>
-
-                        <!-- Type Of Commodity -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.type_of_commodities"
-                            v-model="form.type_of_commodity"
-                            :error="form.errors.type_of_commodity"
-                        >
-                            Type Of Commodity
-                        </UCombobox>
+                        <CommoditySnippetInput
+                            v-model="form.products"
+                            :models="models"
+                            :errors="form.errors"
+                        />
 
                         <!-- Quantity Tolerance -->
                         <UInput
@@ -422,21 +405,10 @@ watch([
                             type="number"
                             v-model="form.quantity_tolerance"
                             :error="form.errors.quantity_tolerance"
-
                         >
                             Quantity Tolerance (%)
                         </UInput>
 
-                        <!-- Quantity -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity"
-                            :error="form.errors.quantity"
-
-                        >
-                            Quantity
-                        </UInput>
 
                         <!-- Unit Measure -->
                         <UAutocomplete
@@ -493,17 +465,6 @@ watch([
                             Currency
                         </UAutocomplete>
 
-                        <!-- Unit Price -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
-
-                        >
-                            Unit Price
-                        </UInput>
-
                         <!-- Contract Value -->
                         <UInput
                             class="col-sm-4"
@@ -534,7 +495,7 @@ watch([
 
                         <!-- Packing -->
                         <UCombobox
-                            class="col-sm-4"
+                            class="col-sm-12"
                             :items="models.packings"
                             v-model="form.packing"
                             :error="form.errors.packing"
@@ -542,10 +503,9 @@ watch([
                             Packing
                         </UCombobox>
 
-
                         <!-- Shipment Schedule Prefix -->
                         <UCombobox
-                            class="col-xxl-3 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                             :items="models.shipment_schedule_prefixes"
                             :item-title="'title'"
                             v-model="form.shipment_schedule_prefix"
@@ -555,7 +515,7 @@ watch([
 
                         <!-- Shipment Schedule -->
                         <UDatePicker
-                            class="col-xxl-3 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                             v-model="form.shipment_schedule"
                             :error="form.errors.shipment_schedule"
                         >
@@ -564,7 +524,7 @@ watch([
 
                         <!-- Loading Prefix -->
                         <UCombobox
-                            class="col-xxl-3 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                             :items="models.loading_prefixes"
                             :item-title="'title'"
                             v-model="form.loading_prefix"
@@ -574,7 +534,7 @@ watch([
 
                         <!-- Loading Requirement -->
                         <UInput
-                            class="col-xxl-3 col-xl-6 col-sm-12"
+                            class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                             type="number"
                             v-model="form.loading_requirement"
                             :error="form.errors.loading_requirement"
@@ -584,7 +544,7 @@ watch([
 
                         <!-- Payment -->
                         <PaymentSnippetInput
-                            class="col-sm"
+                            class="col-sm-6"
                             label="Payment"
                             v-model="form.payment"
                             :items="models.payments"

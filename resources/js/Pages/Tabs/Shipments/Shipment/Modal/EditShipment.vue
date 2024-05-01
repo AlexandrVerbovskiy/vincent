@@ -17,7 +17,7 @@ import debounce from 'lodash.debounce'
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Commodity/CommoditySnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 
 const {models, getModels} = useModels();
 

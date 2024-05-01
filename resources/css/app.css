@@ -662,3 +662,22 @@ span.header.direction-left {
 .cke_contents{
     margin:5px;
 }
+
+.accordion-button:hover{
+    background-color: #e6ecf3 !important;
+}
+
+.accordion-button::after{
+    margin-right: 25px !important;
+}
+
+.accordion-button-title:after{
+    margin-right: 15px;
+}
+
+.accordion-button-title{
+    margin-left: 7px;
+    font-family: Ubuntu, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+}

@@ -7,6 +7,7 @@ use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentControll
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationTitleController;
 use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\API\PaymentController;
+use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
@@ -281,10 +282,17 @@ Route::middleware('auth')->group(function () {
         });
 
         //CommodityController
-        Route::controller(CommodityController::class)->group(function () {
-            Route::post('/commodities', 'store')->name('v1.commodity.store');
-            Route::put('/commodities/update/{commodity}', 'update')->name('v1.commodity.update');
-            Route::delete('/commodities/delete', 'delete')->name('v1.commodity.delete');
+//        Route::controller(CommodityController::class)->group(function () {
+//            Route::post('/commodities', 'store')->name('v1.commodity.store');
+//            Route::put('/commodities/update/{commodity}', 'update')->name('v1.commodity.update');
+//            Route::delete('/commodities/delete', 'delete')->name('v1.commodity.delete');
+//        });
+
+        //CommodityController
+        Route::controller(TypeOfCommodityController::class)->group(function () {
+            Route::post('/type-of-commodities', 'store')->name('v1.type.of.commodity.store');
+            Route::put('/type-of-commodities/update/{typeOfCommodity}', 'update')->name('v1.type.of.commodity.update');
+            Route::delete('/type-of-commodities/delete', 'delete')->name('v1.type.of.commodity.delete');
         });
 
         //PaymentController
@@ -319,7 +327,11 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::get('/test', function () {});
+Route::get('/test', function () {
+    $so = \App\Models\SaleOrder::find(101);
+
+    dd($so->products->toArray());
+});
 
 // google auth
 Route::get('/login/google', [SocialController::class, 'redirectToGoogle'])->name('login.google');
