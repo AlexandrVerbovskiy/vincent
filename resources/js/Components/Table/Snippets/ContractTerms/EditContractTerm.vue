@@ -11,7 +11,7 @@ const emits = defineEmits([
 
 const props = defineProps({
     item: {
-        type: Object,
+        type: [Array,Number,Object],
     },
     action: {
         type: String,

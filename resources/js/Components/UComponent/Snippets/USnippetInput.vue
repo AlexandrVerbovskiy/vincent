@@ -39,7 +39,7 @@ const props = defineProps({
         default: false,
     },
     item: {
-        type: Object,
+        type: [Object, Number],
     },
     filterKeys: {
         type: Array,
@@ -59,6 +59,7 @@ watch(value, () => {
 })
 watch(() => props.modelValue, (newValue) => {
     value.value = newValue;
+    modalValue.value = newValue;
 });
 // ## //
 
@@ -95,26 +96,28 @@ const onDelete = (deletedItems) => {
     modalValue.value = [];
 }
 
-watch(modalValue, (newValue) => {
+const onUpdate = () => {
     // set updated selected
-    if (newValue && modalValue.value.length === 1) {
+    if (modalValue.value && modalValue.value.length === 1) {
         // if multiple
         updatedItem.value = modalValue.value[0];
-    } else if (newValue && typeof newValue === "object") {
+    } else if (modalValue.value && typeof modalValue.value === "object") {
         //if single
-        updatedItem.value = newValue;
+        updatedItem.value = modalValue.value;
     }
+}
 
-    if (newValue && typeof newValue === "object" && props.returnId){
-        emits('update:modelValue', newValue.id); // return id
-    }else {
-        emits('update:modelValue', newValue); // return object
-    }
+watch(modalValue, (newValue) => {
+    onUpdate();
+    emits('update:modelValue', newValue);
+
+    // if (newValue && typeof newValue === "object" && props.returnId) {
+    //     emits('update:modelValue', newValue.id); // return id
+    // } else {
+    //     console.log('object')
+    //     emits('update:modelValue', newValue); // return object
+    // }
 }, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
 
 // update items in list
 watch(() => props.items, (newItems) => {
@@ -143,10 +146,11 @@ watch(() => props.items, (newItems) => {
             :item-value="itemValue"
             :filter-keys="filterKeys"
             :multiple="multiple"
-            :error-messages="error"
+            :return-object="!returnId "
 
+            :error-messages="error"
             clearable
-            return-object
+
         >
             <template v-if="multiple" ref="containerRef" v-slot:selection="{ item, index }">
                 <span v-if="index <= 0">{{ value.length }} item(s) selected</span>

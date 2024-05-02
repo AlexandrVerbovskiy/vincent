@@ -1,8 +1,7 @@
 <script setup>
-import {onMounted, ref, watch} from "vue";
+import {ref, watch} from "vue";
 import pluralize from "pluralize";
 import useModelValue from "@/Components/composables/modelValue.js";
-import {el} from "vuetify/locale";
 
 const props = defineProps({
     form: {
@@ -45,7 +44,7 @@ if (items.value){
 const addItemToForm = () => {
     countItems.value++;
     items.value[countItems.value - 1] = {...props.form};
-    hasError.value[countItems.value - 1] = false;
+    hasError.value[countItems.value] = false;
 };
 
 const hasError = ref({
@@ -74,7 +73,6 @@ watch(() => props.errors, (newValue) => {
         }
     }
 })
-
 </script>
 
 <template>
@@ -95,26 +93,26 @@ watch(() => props.errors, (newValue) => {
             <div v-for="index in countItems" class="accordion-item bg-transparent">
                 <div
                     class="accordion-header"
-                    :id="`_dm-transAccHeading-${index}`"
+                    :id="`_dm-transAccHeading-${index - 1}`"
                 >
                     <button
                         class="accordion-button bg-transparent px-0"
-                        :class="{'collapsed': !hasError[index]}"
+                        :class="{'collapsed': !hasError[index - 1]}"
                         type="button"
                         data-bs-toggle="collapse"
-                        :data-bs-target="`#_dm-transAccCollapse-${index}`"
-                        :aria-expanded="hasError[index]"
-                        :aria-controls="`_dm-transAccCollapse-${index}`"
-                        @click="hasError[index] = false"
+                        :data-bs-target="`#_dm-transAccCollapse-${index - 1}`"
+                        :aria-expanded="hasError[index - 1]"
+                        :aria-controls="`_dm-transAccCollapse-${index - 1}`"
+                        @click="hasError[index - 1] = false"
                     >
                         <div class="accordion-button-title">{{ modelTitle }} #{{ index }}</div>
                     </button>
                 </div>
                 <div
-                    :id="`_dm-transAccCollapse-${index}`"
+                    :id="`_dm-transAccCollapse-${index - 1}`"
                     class="accordion-collapse bg-transparent collapse"
-                    :class="{'show': hasError[index]}"
-                    :aria-labelledby="`_dm-transAccHeading-${index}`"
+                    :class="{'show': hasError[index - 1]}"
+                    :aria-labelledby="`_dm-transAccHeading-${index - 1}`"
                     data-bs-parent="#_dm-transAccordion"
                 >
                     <div class="accordion-body px-0">

@@ -114,17 +114,8 @@ class PurchaseOrderController extends Controller
                 }
             }
 
-            if ($request->validated('contract_terms')){
-                foreach ($request->validated('contract_terms') as $contractTerm) {
-                    $purchaseOrder->contractTerms()->attach($contractTerm['id']);
-                }
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $purchaseOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
+            $purchaseOrder->contractTerms()->attach($request->validated('contract_terms'));
+            $purchaseOrder->otherTerms()->attach($request->validated('other_terms'));
 
             $attachment->store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
         });
@@ -204,15 +195,8 @@ class PurchaseOrderController extends Controller
                 }
             }
 
-            foreach ($request->validated('contract_terms') as $contractTerm) {
-                $purchaseOrder->contractTerms()->attach($contractTerm['id']);
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $purchaseOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
+            $purchaseOrder->contractTerms()->sync($request->validated('contract_terms'));
+            $purchaseOrder->otherTerms()->sync($request->validated('other_terms'));
 
             $attachment->store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
         });
@@ -225,13 +209,15 @@ class PurchaseOrderController extends Controller
      */
     public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
-        $purchaseOrder->etas()->detach();
-        $purchaseOrder->paymentTerms()->detach();
-        $purchaseOrder->contractTerms()->detach();
-        $purchaseOrder->otherTerms()->detach();
-        $purchaseOrder->contractTerms()->detach();
+       DB::transaction(function () use ($request, $purchaseOrder) {
+           $purchaseOrder->etas()->detach();
+           $purchaseOrder->paymentTerms()->detach();
+           $purchaseOrder->contractTerms()->detach();
+           $purchaseOrder->otherTerms()->detach();
+           $purchaseOrder->contractTerms()->detach();
 
-        $purchaseOrder->delete();
+           $purchaseOrder->delete();
+       });
 
         return redirect()->back()->with('message', __('purchaseOrder.deleted'));
     }

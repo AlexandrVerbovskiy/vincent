@@ -46,16 +46,8 @@ class UpdateRequest extends FormRequest
             'other_terms' => ['array','nullable'],
 
             'ETA' => ['array', 'nullable'],
-            'ETA.*.date' => [
-                Rule::requiredIf(function () {
-                    return request()->has('ETA') && !empty(request()->input('ETA'));
-                }),
-            ],
-            'ETA.*.quantity' => [
-                Rule::requiredIf(function () {
-                    return request()->has('ETA') && !empty(request()->input('ETA'));
-                }),
-            ],
+            'ETA.*.date' => ['required_with:ETA','date'],
+            'ETA.*.quantity' =>  ['required_with:ETA','numeric', 'min:1'],
 
             'loading' => ['numeric','nullable'],
             'loading_prefix' => ['string','nullable'],
@@ -75,7 +67,10 @@ class UpdateRequest extends FormRequest
     public function messages()
     {
         return [
-            'ETA' => 'Estimated time accomplishments field is required.',
+            'ETA.*.date.required_with' => 'The date field is required.',
+            'ETA.*.quantity.required_with' => 'The quantity field is required.',
+            'ETA.*.quantity.numeric' => 'The quantity field must be a number.',
+
             'payment_id' => 'Payment field is required.',
         ];
     }

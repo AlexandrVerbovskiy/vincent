@@ -6,8 +6,6 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import useModelValue from "@/Components/composables/modelValue.js";
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 
-const emits = defineEmits(['update:modelValue']);
-
 const props = defineProps({
     modelValue: {
         type: [Object, null],
@@ -27,6 +25,20 @@ const form = ref({
     quantity: null,
     unit_price: null,
 })
+
+const autoSelectProduct = (productID,form,index) => {
+    if (productID){
+        let product = props.models.products.find(item => item.id === productID);
+
+        form[index].type_of_commodity_id = product.type_commodity_id;
+        form[index].unit_price = product.price;
+        form[index].quantity = null;
+    }else {
+        form[index].type_of_commodity_id = null;
+        form[index].unit_price = null;
+        form[index].quantity = null;
+    }
+}
 </script>
 
 <template>
@@ -35,7 +47,7 @@ const form = ref({
         v-model="modelValue"
         :form="form"
         :errors="errors"
-        error-key="sale_order_products"
+        error-key="products"
     >
         <template #default="{ index, form }">
             <!-- Product -->
@@ -44,7 +56,8 @@ const form = ref({
                 :items="models.products"
                 :item-value="'id'"
                 v-model="form[index].product_id"
-                :error="errors[`sale_order_products.${index}.product_id`]"
+                @update:model-value="(productID) => autoSelectProduct(productID,form,index)"
+                :error="errors[`products.${index}.product_id`]"
             >
                 Product
             </UAutocomplete>
@@ -55,28 +68,28 @@ const form = ref({
                 label="Type Of Commodity"
                 v-model="form[index].type_of_commodity_id"
                 :items="models.type_of_commodities"
-                :error="errors[`sale_order_products.${index}.type_of_commodity_id`]"
+                :error="errors[`products.${index}.type_of_commodity_id`]"
                 return-id
             />
-
-            <!-- Quantity -->
-            <UInput
-                class="col-sm-3"
-                type="number"
-                v-model="form[index].quantity"
-                :error="errors[`sale_order_products.${index}.quantity`]"
-            >
-                Quantity
-            </UInput>
 
             <!-- Unit Price -->
             <UInput
                 class="col-sm-3"
                 type="number"
                 v-model="form[index].unit_price"
-                :error="errors[`sale_order_products.${index}.unit_price`]"
+                :error="errors[`products.${index}.unit_price`]"
             >
                 Unit Price
+            </UInput>
+
+            <!-- Quantity -->
+            <UInput
+                class="col-sm-3"
+                type="number"
+                v-model="form[index].quantity"
+                :error="errors[`products.${index}.quantity`]"
+            >
+                Quantity
             </UInput>
         </template>
     </UAddableInput>

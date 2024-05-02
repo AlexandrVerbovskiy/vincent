@@ -18,11 +18,13 @@ import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
+import useObjects from "@/Components/composables/object.js";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
 const {models, getModels} = useModels();
+const {pluckValues} = useObjects()
 
 const props = defineProps({
     item: {
@@ -189,20 +191,14 @@ const prepareForm = () => {
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank_id = props.item.seller_bank_id;
 
-        form.other_terms = props.item.other_terms;
-
         form.products = props.item.products;
 
-        if (props.item.type_of_commodity) {
-            form.type_of_commodity = props.item.type_of_commodity.name;
-        }
-
-        if (props.item.contract_terms) {
-            form.contract_terms = props.item.contract_terms;
-        }
+        form.contract_terms = pluckValues(props.item.contract_terms);
+        form.other_terms = pluckValues(props.item.other_terms);
+        form.documents = pluckValues(props.item.documents);
 
         if (props.item.payment_terms) {
-            form.payment_terms = props.item.payment_terms.map(term => term.name);
+            form.payment_terms = pluckValues(props.item.payment_terms,'name');
         }
 
         if (props.item.additional_conditions) {
@@ -230,12 +226,6 @@ const prepareForm = () => {
                 consignee: props.item.bl_instructions.consignee,
                 notify_party: props.item.bl_instructions.notify_party,
             };
-
-            form.contract_terms = props.item.bl_instructions.contract_terms;
-        }
-
-        if (props.item.documents) {
-            form.documents = props.item.documents;
         }
 
         if (props.item.note) {

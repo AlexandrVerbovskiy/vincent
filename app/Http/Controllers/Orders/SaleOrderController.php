@@ -70,6 +70,10 @@ class SaleOrderController extends Controller
 
             $saleOrder->createSaleOrderProduct($request->validated('sale_order_products'));
 
+            $saleOrder->contractTerms()->attach($request->validated('contract_terms'));
+            $saleOrder->otherTerms()->attach($request->validated('other_terms'));
+            $saleOrder->documents()->attach($request->validated('documents'));
+
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
@@ -79,24 +83,6 @@ class SaleOrderController extends Controller
             if ($request->filled('payment_terms')) {
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
-                }
-            }
-
-            if ($request->validated('contract_terms')) {
-                foreach ($request->validated('contract_terms') as $contractTerms) {
-                    $saleOrder->contractTerms()->attach($contractTerms['id']);
-                }
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $saleOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
-
-            if ($request->validated('documents')) {
-                foreach ($request->validated('documents') as $document) {
-                    $saleOrder->documents()->attach($document['id']);
                 }
             }
 
@@ -131,49 +117,17 @@ class SaleOrderController extends Controller
      */
     public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
+
         DB::transaction(function () use ($request, $saleOrder, $attachment) {
-            $loadingPrefix = $request->validated('loading_prefix');
-            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+            $saleOrder->updateFromRequest($request);
 
-            $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
+            $saleOrder->contractTerms()->sync($request->validated('contract_terms'));
+            $saleOrder->otherTerms()->sync($request->validated('other_terms'));
+            $saleOrder->documents()->sync($request->validated('documents'));
 
-            $note = $saleOrder->createOrUpdateNote($request);
-
-            $saleOrder->update([
-                'title' => $request->validated('title'),
-                'contract_number' => $request->validated('contract_number'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_quantity' => $request->validated('containers_quantity'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => $request->validated('payment_id'),
-                'shipment_schedule' => $request->validated('shipment_schedule'),
-                'shipment_schedule_prefix' =>
-                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
-                        'title' => $shipmentSchedulePrefix])->title : null,
-                'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
-                    'title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => $request->validated('seller_bank_id'),
-                'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
-                'note_id' => $note?->id,
-                'additional_conditions' => $request->validated('additional_conditions'),
-            ]);
 
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
-            $saleOrder->contractTerms()->detach();
-            $saleOrder->otherTerms()->detach();
-            $saleOrder->documents()->detach();
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
@@ -184,24 +138,6 @@ class SaleOrderController extends Controller
             if ($request->filled('payment_terms')) {
                 foreach ($request->validated('payment_terms') as $paymentTerm) {
                     $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
-                }
-            }
-
-            if ($request->validated('contract_terms')) {
-                foreach ($request->validated('contract_terms') as $contractTerms) {
-                    $saleOrder->contractTerms()->attach($contractTerms['id']);
-                }
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $saleOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
-
-            if ($request->validated('documents')) {
-                foreach ($request->validated('documents') as $document) {
-                    $saleOrder->documents()->attach($document['id']);
                 }
             }
 
@@ -218,15 +154,17 @@ class SaleOrderController extends Controller
      */
     public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
-        $saleOrder->etas()->detach();
-        $saleOrder->paymentTerms()->detach();
-        $saleOrder->contractTerms()->detach();
-        $saleOrder->otherTerms()->detach();
-        $saleOrder->documents()->detach();
+        DB::transaction(function () use ($request, $saleOrder) {
+            $saleOrder->etas()->detach();
+            $saleOrder->paymentTerms()->detach();
+            $saleOrder->contractTerms()->detach();
+            $saleOrder->otherTerms()->detach();
+            $saleOrder->documents()->detach();
 
-        Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
+            Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
 
-        $saleOrder->delete();
+            $saleOrder->delete();
+        });
 
         return redirect()->back()->with('message', __('saleOrder.deleted'));
     }

@@ -15,14 +15,14 @@ import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherT
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
-import {el} from "vuetify/locale";
+import useObjects from "@/Components/composables/object.js";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
 const {models, getModels} = useModels();
+const {pluckValues} = useObjects();
 
 const props = defineProps({
     item: {
@@ -175,13 +175,11 @@ const prepareForm = () => {
 
         form.port_loading = props.item.port_loading
 
-        form.other_terms = props.item.other_terms;
         form.commodity_id = props.item.commodity_id;
         form.payment_id = props.item.payment_id;
 
-        if (props.item.contract_terms) {
-            form.contract_terms = props.item.contract_terms;
-        }
+        form.contract_terms = pluckValues(props.item.contract_terms);
+        form.other_terms = pluckValues(props.item.other_terms);
 
         if (props.item.payment_terms) {
             form.payment_terms = props.item.payment_terms.map(term => term.name);
@@ -260,7 +258,7 @@ watch([
     }
 })
 
-// update depostis
+// update deposits
 watch([
     () => form.contract_value,
     () => form.payment,

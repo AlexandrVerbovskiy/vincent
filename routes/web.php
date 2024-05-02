@@ -328,9 +328,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/test', function () {
-    $so = \App\Models\SaleOrder::find(101);
 
-    dd($so->products->toArray());
 });
 
 // google auth

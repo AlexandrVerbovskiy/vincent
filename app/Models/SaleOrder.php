@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Http\Requests\SaleOrder\StoreRequest;
+use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\Orders\SaleOrder\SaleOrderProduct;
 use App\Models\Parties\Party;
 use App\Models\Preffixes\LoadingPrefix;
@@ -141,6 +142,44 @@ class SaleOrder extends BaseModel
             'seller_bank_id' => $request->validated('seller_bank_id'),
             'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
             'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
+            'additional_conditions' => $request->validated('additional_conditions'),
+        ]);
+    }
+
+    public function updateFromRequest(UpdateRequest $request): void
+    {
+        $loadingPrefix = $request->validated('loading_prefix');
+        $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+        $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
+        $note = $this->createOrUpdateNote($request);
+
+        $this->update([
+            'title' => $request->validated('title'),
+            'contract_number' => $request->validated('contract_number'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
+            'containers_quantity' => $request->validated('containers_quantity'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_destination_id' => $request->validated('port_destination.id') ?: null,
+            'port_loading_id' => $request->validated('port_loading.id') ?: null,
+            'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
+            'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
+            'payment_id' => $request->validated('payment_id'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'shipment_schedule_prefix' =>
+                $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                    'title' => $shipmentSchedulePrefix])->title : null,
+            'loading_requirement' => $request->validated('loading_requirement'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
+                'title' => $loadingPrefix])->title : null,
+            'seller_bank_id' => $request->validated('seller_bank_id'),
+            'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
+            'note_id' => $note?->id,
             'additional_conditions' => $request->validated('additional_conditions'),
         ]);
     }

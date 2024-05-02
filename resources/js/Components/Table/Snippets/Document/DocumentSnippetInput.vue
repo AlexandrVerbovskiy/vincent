@@ -3,6 +3,7 @@ import {ref, watch} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import EditDocument from "@/Components/Table/Snippets/Document/EditDocument.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
+import useModelValue from "@/Components/composables/modelValue.js";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -21,15 +22,7 @@ const props = defineProps({
     }
 })
 
-const modalValue = ref(props.modelValue);
-
-watch(modalValue, (newValue) => {
-    emits('update:modelValue', newValue);
-}, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
+const modalValue = useModelValue(props);
 
 const createButton = ref({
     title: 'Add new document',
@@ -49,6 +42,7 @@ const updateButton = ref({
         :error="error"
         label="Documents"
         multiple
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

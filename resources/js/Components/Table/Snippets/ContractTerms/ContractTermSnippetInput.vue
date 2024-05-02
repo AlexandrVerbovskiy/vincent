@@ -1,12 +1,9 @@
 <script setup>
-import {ref, watch} from "vue";
+import {ref} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditContractTerm from "@/Components/Table/Snippets/ContractTerms/EditContractTerm.vue";
-
-const emits = defineEmits([
-    'update:modelValue'
-]);
+import useModelValue from "@/Components/composables/modelValue.js";
 
 const props = defineProps({
     modelValue: {
@@ -21,15 +18,7 @@ const props = defineProps({
     }
 })
 
-const modalValue = ref(props.modelValue);
-
-watch(modalValue, (newValue) => {
-    emits('update:modelValue', newValue);
-}, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
+const modalValue = useModelValue(props)
 
 const createButton = ref({
     title: 'Add new term',
@@ -49,6 +38,7 @@ const updateButton = ref({
         :error="error"
         label="Contract Terms"
         multiple
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

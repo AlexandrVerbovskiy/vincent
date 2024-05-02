@@ -45,6 +45,7 @@ const updateButton = ref({
         :error="error"
         label="Other Term"
         multiple
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

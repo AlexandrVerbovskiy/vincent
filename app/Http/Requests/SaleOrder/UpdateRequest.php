@@ -31,11 +31,11 @@ class UpdateRequest extends FormRequest
             'buyer' => ['required', 'array'],
             'seller' => ['required', 'array'],
 
-            'sale_order_products' => ['array'],
-            'sale_order_products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
-            'sale_order_products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
-            'sale_order_products.*.quantity' => ['required','numeric', 'min:1'],
-            'sale_order_products.*.unit_price' => ['required','numeric', 'min:1'],
+            'products' => ['array'],
+            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
+            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.unit_price' => ['required','numeric', 'min:1'],
 
             'quantity' => ['numeric', 'nullable'],
             'quantity_tolerance' => ['numeric', 'nullable'],
@@ -55,16 +55,8 @@ class UpdateRequest extends FormRequest
             'other_terms' => ['array', 'nullable'],
 
             'ETA' => ['array', 'nullable'],
-            'ETA.*.date' => [
-                Rule::requiredIf(function () {
-                    return request()->has('ETA') && !empty(request()->input('ETA'));
-                }),
-            ],
-            'ETA.*.quantity' => [
-                Rule::requiredIf(function () {
-                    return request()->has('ETA') && !empty(request()->input('ETA'));
-                }),
-            ],
+            'ETA.*.date' => ['required_with:ETA','date'],
+            'ETA.*.quantity' =>  ['required_with:ETA','numeric', 'min:1'],
 
             'shipment_schedule' => ['string', 'nullable'],
             'shipment_schedule_prefix' => ['string','nullable'],
@@ -89,12 +81,16 @@ class UpdateRequest extends FormRequest
     public function messages()
     {
         return [
-            'sale_order_products.*.product_id' => 'The product field is required.',
-            'sale_order_products.*.type_of_commodity_id' => 'The type of commodity field is required.',
-            'sale_order_products.*.quantity.numeric' => 'The quantity field must be a number.',
-            'sale_order_products.*.quantity.required' => 'The quantity field is required.',
-            'sale_order_products.*.unit_price.required' => 'The unit price field is required.',
-            'sale_order_products.*.unit_price.numeric' => 'The quantity field must be a number.',
+            'ETA.*.date.required_with' => 'The date field is required.',
+            'ETA.*.quantity.required_with' => 'The quantity field is required.',
+            'ETA.*.quantity.numeric' => 'The quantity field must be a number.',
+
+            'products.*.product_id' => 'The product field is required.',
+            'products.*.type_of_commodity_id' => 'The type of commodity field is required.',
+            'products.*.quantity.numeric' => 'The quantity field must be a number.',
+            'products.*.quantity.required' => 'The quantity field is required.',
+            'products.*.unit_price.required' => 'The unit price field is required.',
+            'products.*.unit_price.numeric' => 'The quantity field must be a number.',
         ];
     }
 }
