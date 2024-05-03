@@ -68,6 +68,7 @@ class SaleOrderController extends Controller
         DB::transaction(function () use ($request, $attachment) {
             $saleOrder = SaleOrder::createFromRequest($request);
 
+            $saleOrder->attachProducts($request);
             $saleOrder->createSaleOrderProduct($request->validated('sale_order_products'));
 
             $saleOrder->contractTerms()->attach($request->validated('contract_terms'));

@@ -62,4 +62,11 @@ class BaseModel extends Model
 
         return $query;
     }
+
+    protected static function removeNotInIdsFromArray(array $array)
+    {
+        $ids = collect($array)->pluck('id');
+
+        static::whereNotIn('id', $ids)->delete();
+    }
 }

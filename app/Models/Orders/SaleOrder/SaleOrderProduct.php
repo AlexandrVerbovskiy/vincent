@@ -2,10 +2,11 @@
 
 namespace App\Models\Orders\SaleOrder;
 
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class SaleOrderProduct extends Model
+class SaleOrderProduct extends BaseModel
 {
     use HasFactory;
 

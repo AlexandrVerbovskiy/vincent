@@ -20,20 +20,21 @@ const props = defineProps({
 const modelValue = useModelValue(props);
 
 const form = ref({
+    id: null,
     product_id: null,
     type_of_commodity_id: null,
     quantity: null,
     unit_price: null,
 })
 
-const autoSelectProduct = (productID,form,index) => {
-    if (productID){
+const autoSelectProduct = (productID, form, index) => {
+    if (productID) {
         let product = props.models.products.find(item => item.id === productID);
 
         form[index].type_of_commodity_id = product.type_commodity_id;
         form[index].unit_price = product.price;
         form[index].quantity = null;
-    }else {
+    } else {
         form[index].type_of_commodity_id = null;
         form[index].unit_price = null;
         form[index].quantity = null;

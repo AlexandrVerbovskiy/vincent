@@ -257,8 +257,8 @@ const updatePaymentDeposits = () => {
         depositsValue.forEach((depositValue, index) => {
             let depositTerm = null;
 
-            if (models.value.payment_terms && form.payment_terms[index]){
-                depositTerm = searchById(form.payment_terms[index],models.value.payment_terms).name;
+            if (models.value.payment_terms && form.payment_terms[index]) {
+                depositTerm = searchById(form.payment_terms[index], models.value.payment_terms).name;
             }
 
             deposits.value[index] = {

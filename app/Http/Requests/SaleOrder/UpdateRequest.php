@@ -32,6 +32,7 @@ class UpdateRequest extends FormRequest
             'seller' => ['required', 'array'],
 
             'products' => ['array'],
+            'products.*.id' => ['numeric','nullable'],
             'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
             'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
             'products.*.quantity' => ['required','numeric', 'min:1'],

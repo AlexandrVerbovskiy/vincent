@@ -182,6 +182,18 @@ class SaleOrder extends BaseModel
             'note_id' => $note?->id,
             'additional_conditions' => $request->validated('additional_conditions'),
         ]);
+        $this->attachProducts($request);
+    }
+
+    public function attachProducts(UpdateRequest|StoreRequest $request): void
+    {
+        $requestProducts = $request->validated('products');
+
+        SaleOrderProduct::removeNotInIdsFromArray($requestProducts);
+
+        foreach ($requestProducts as $productRequest) {
+            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
+        }
     }
 
     public function saleOrder()
