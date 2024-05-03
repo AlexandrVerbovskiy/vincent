@@ -9,7 +9,7 @@ import useModels from "@/Components/composables/models.js";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 
-const {models, getModels} = useModels();
+const {getModels} = useModels();
 
 const emits = defineEmits([
     'on:response',

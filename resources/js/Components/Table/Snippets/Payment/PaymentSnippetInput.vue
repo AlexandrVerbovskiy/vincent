@@ -47,7 +47,7 @@ const updateButton = ref({
         :items="items"
         :item-title="'name'"
         :error="error"
-        :label="label"
+        label="Payment"
         :return-id="returnId"
     >
         <template v-slot:create="{ onCreate }">

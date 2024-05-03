@@ -13,10 +13,6 @@ const props = defineProps({
     error: String,
     items: Array,
     label: String,
-    returnId: {
-        type: Boolean,
-        default: false,
-    }
 })
 
 const modalValue = useModelValue(props)
@@ -32,7 +28,7 @@ const {updateButton} = useUpdateButton('type of commodity', 'update');
         :item-title="'name'"
         :error="error"
         :label="label"
-        :return-id="returnId"
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

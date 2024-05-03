@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\Commodity\DeleteRequest;
-use App\Http\Requests\API\Commodity\StoreRequest;
-use App\Http\Requests\API\Commodity\UpdateRequest;
+use App\Http\Requests\API\v1\Commodity\DeleteRequest;
+use App\Http\Requests\API\v1\Commodity\StoreRequest;
+use App\Http\Requests\API\v1\Commodity\UpdateRequest;
 use App\Models\Commodity;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CommodityController extends Controller
@@ -45,9 +44,9 @@ class CommodityController extends Controller
     {
         DB::transaction(function () use ($request) {
             foreach ($request->validated('items_id') as $id) {
-                $contractTerm = Commodity::find($id);
-                if ($contractTerm){
-                    $contractTerm->delete();
+                $commodity = Commodity::find($id);
+                if ($commodity){
+                    $commodity->delete();
                 }
             }
 

@@ -7,7 +7,12 @@ export default function useObjects() {
         return array.map(obj => obj[key]);
     }
 
+    function trimNulls(array){
+        return  array.filter(element => element !== null);
+    }
+
     return {
-        pluckValues
+        pluckValues,
+        trimNulls
     }
 }

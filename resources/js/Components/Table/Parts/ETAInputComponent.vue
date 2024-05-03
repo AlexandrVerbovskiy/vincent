@@ -23,6 +23,10 @@ const items = ref({
     },
 });
 
+if (props.items){
+    items.value = {...props.items};
+}
+
 const addItem = () => {
     const newIndex = Object.keys(items.value).length + 1;
     items.value[newIndex] = {
@@ -47,13 +51,6 @@ const removeItem = (index) => {
 watch(items, (newItem) => {
     emits('updateItem', items);
 }, {deep: true});
-
-
-onMounted(() => {
-    if (props.items && Object.keys(props.items).length > 0) {
-        items.value = {...props.items};
-    }
-})
 </script>
 
 <template>

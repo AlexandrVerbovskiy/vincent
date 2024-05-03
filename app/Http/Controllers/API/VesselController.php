@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\Vessel\DeleteRequest;
-use App\Http\Requests\Api\v1\Vessel\StoreRequest;
-use App\Http\Requests\Api\v1\Vessel\UpdateRequest;
+use App\Http\Requests\API\v1\Vessel\DeleteRequest;
+use App\Http\Requests\API\v1\Vessel\StoreRequest;
+use App\Http\Requests\API\v1\Vessel\UpdateRequest;
 use App\Models\VesselCodeLiner;
 use Illuminate\Support\Facades\DB;
 

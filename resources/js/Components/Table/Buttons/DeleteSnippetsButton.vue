@@ -39,7 +39,7 @@ const destroy = () => {
 //watch for update selected id
 watch(() => props.selectedItems, (newValue) => {
     if (newValue && newValue.length) {
-        form.items_id = newValue.map(item => item.id);
+        form.items_id = newValue;
     } else if (newValue) {
         if (typeof newValue === "object"){
             form.items_id = [newValue.id];
@@ -48,8 +48,8 @@ watch(() => props.selectedItems, (newValue) => {
         }
     } else {
         form.items_id = [];
-
     }
+
 }, {immediate: true})
 </script>
 

@@ -73,16 +73,11 @@ class SaleOrderController extends Controller
             $saleOrder->contractTerms()->attach($request->validated('contract_terms'));
             $saleOrder->otherTerms()->attach($request->validated('other_terms'));
             $saleOrder->documents()->attach($request->validated('documents'));
+            $saleOrder->paymentTerms()->attach($request->validated('payment_terms'));
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
-                }
-            }
-
-            if ($request->filled('payment_terms')) {
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
                 }
             }
 
@@ -117,27 +112,19 @@ class SaleOrderController extends Controller
      */
     public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
-
         DB::transaction(function () use ($request, $saleOrder, $attachment) {
             $saleOrder->updateFromRequest($request);
 
             $saleOrder->contractTerms()->sync($request->validated('contract_terms'));
             $saleOrder->otherTerms()->sync($request->validated('other_terms'));
             $saleOrder->documents()->sync($request->validated('documents'));
-
+            $saleOrder->paymentTerms()->sync($request->validated('payment_terms'));
 
             $saleOrder->etas()->detach();
-            $saleOrder->paymentTerms()->detach();
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
-                    $saleOrder->etas()->sync(EstimatedTimeAccomplishment::create($eta)->id);
-                }
-            }
-
-            if ($request->filled('payment_terms')) {
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
+                    $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                 }
             }
 

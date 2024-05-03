@@ -6,7 +6,11 @@ use App\Http\Controllers\API\BankController;
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentController;
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationTitleController;
 use App\Http\Controllers\API\CommodityController;
+use App\Http\Controllers\API\ContainerController;
+use App\Http\Controllers\API\IncotermController;
+use App\Http\Controllers\API\PackingController;
 use App\Http\Controllers\API\PaymentController;
+use App\Http\Controllers\API\PaymentTermController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\FileController;
@@ -253,11 +257,39 @@ Route::middleware('auth')->group(function () {
             Route::delete('/vessels/delete', 'delete')->name('v1.vessel.delete');
         });
 
+        //IncotermController
+        Route::controller(IncotermController::class)->group(function () {
+            Route::post('/incoterms', 'store')->name('v1.incoterm.store');
+            Route::put('/incoterms/update/{incoterm}', 'update')->name('v1.incoterm.update');
+            Route::delete('/incoterms/delete', 'delete')->name('v1.incoterm.delete');
+        });
+
+        //ContainerController
+        Route::controller(ContainerController::class)->group(function () {
+            Route::post('/containers', 'store')->name('v1.container.store');
+            Route::put('/containers/update/{container}', 'update')->name('v1.container.update');
+            Route::delete('/containers/delete', 'delete')->name('v1.container.delete');
+        });
+
+        //PackingController
+        Route::controller(PackingController::class)->group(function () {
+            Route::post('/packings', 'store')->name('v1.packing.store');
+            Route::put('/packings/update/{packing}', 'update')->name('v1.packing.update');
+            Route::delete('/packings/delete', 'delete')->name('v1.packing.delete');
+        });
+
         //OtherTermController
         Route::controller(OtherTermController::class)->group(function () {
             Route::post('/other-terms', 'store')->name('v1.other.term.store');
             Route::put('/other-terms/update/{otherTerm}', 'update')->name('v1.other.term.update');
             Route::delete('/other-terms/delete', 'delete')->name('v1.other.term.delete');
+        });
+
+        //PaymentTermController
+        Route::controller(PaymentTermController::class)->group(function () {
+            Route::post('/payment-terms', 'store')->name('v1.payment.term.store');
+            Route::put('/payment-terms/update/{paymentTerm}', 'update')->name('v1.payment.term.update');
+            Route::delete('/payment-terms/delete', 'delete')->name('v1.payment.term.delete');
         });
 
         //PortController

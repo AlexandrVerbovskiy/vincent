@@ -10,7 +10,13 @@ export default function useSearch() {
     function searchById(key, object) {
         let data = convertToArray(object);
 
-        return data.find(item => item.id === key);
+        let founded = data.find(item => item.id === key);
+
+        if (founded) {
+            return founded;
+        }
+
+        return null;
     }
 
     return {

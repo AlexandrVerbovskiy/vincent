@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API\Certificates\NoRadiation;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\Certificates\NoRadiationContent\DeleteRequest;
-use App\Http\Requests\Api\v1\Certificates\NoRadiationContent\StoreRequest;
-use App\Http\Requests\Api\v1\Certificates\NoRadiationContent\UpdateRequest;
+use App\Http\Requests\API\v1\Certificates\NoRadiationContent\DeleteRequest;
+use App\Http\Requests\API\v1\Certificates\NoRadiationContent\StoreRequest;
+use App\Http\Requests\API\v1\Certificates\NoRadiationContent\UpdateRequest;
 use App\Models\Certificates\NoRadiation\NoRadiationContent;
 use Illuminate\Support\Facades\DB;
 

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\ContractTerm\DeleteRequest;
-use App\Http\Requests\Api\v1\ContractTerm\StoreRequest;
-use App\Http\Requests\Api\v1\ContractTerm\UpdateRequest;
+use App\Http\Requests\API\v1\ContractTerm\DeleteRequest;
+use App\Http\Requests\API\v1\ContractTerm\StoreRequest;
+use App\Http\Requests\API\v1\ContractTerm\UpdateRequest;
 use App\Models\ContractTerm;
 use Illuminate\Support\Facades\DB;
 
@@ -40,8 +40,10 @@ class ContractTermController extends Controller
 
             foreach ($request->validated('items_id') as $id) {
                 $contractTerm = ContractTerm::find($id);
-                $contractTerm->delete();
-                $deletedCount++;
+                if ($contractTerm){
+                    $contractTerm->delete();
+                    $deletedCount++;
+                }
             }
 
             return redirect()->back()->with('message', __('contractTerm.deleted', ['count' => $deletedCount]));

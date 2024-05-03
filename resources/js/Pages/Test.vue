@@ -10,10 +10,6 @@ const form = ref({
 })
 
 const model = ref();
-
-watch(model, () => {
-    console.log(model.value)
-},{deep:true})
 </script>
 
 <template>

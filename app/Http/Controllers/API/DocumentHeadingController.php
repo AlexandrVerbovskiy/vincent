@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\DocumentHeading\DeleteRequest;
-use App\Http\Requests\Api\v1\DocumentHeading\StoreRequest;
-use App\Http\Requests\Api\v1\DocumentHeading\UpdateRequest;
+use App\Http\Requests\API\v1\DocumentHeading\DeleteRequest;
+use App\Http\Requests\API\v1\DocumentHeading\StoreRequest;
+use App\Http\Requests\API\v1\DocumentHeading\UpdateRequest;
 use App\Models\DocumentTitle;
 use Illuminate\Support\Facades\DB;
 
@@ -40,8 +40,10 @@ class DocumentHeadingController extends Controller
 
             foreach ($request->validated('items_id') as $id) {
                 $document = DocumentTitle::find($id);
-                $document->delete();
-                $deletedCount++;
+                if ($document){
+                    $document->delete();
+                    $deletedCount++;
+                }
             }
 
             return redirect()->back()->with('message', __('heading.deleted', ['count' => $deletedCount]));

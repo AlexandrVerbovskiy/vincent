@@ -127,10 +127,7 @@ class ShippingLineQuoteController extends Controller
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity_type_id' => $request->validated('commodity_type_id'),
-                'container_id' =>
-                    $request->validated('container') ?
-                        Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
-
+                'container_id' => $request->validated('container_id'),
                 'currency_id' => $request->validated('currency.id'),
 
                 'sea_id' => Sea::createOrUpdateAndGetId($request),
@@ -197,12 +194,8 @@ class ShippingLineQuoteController extends Controller
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
                 'commodity_type_id' => $request->validated('commodity_type_id'),
-                'container_id' =>
-                    $request->validated('container') ?
-                        Container::firstOrCreate(['name' => $request->validated('container')])->id : null,
-
+                'container_id' => $request->validated('container_id'),
                 'currency_id' => $request->validated('currency.id'),
-
                 'sea_id' => Sea::createOrUpdateAndGetId($request),
                 'bunker_id' => Bunker::createOrUpdateAndGetId($request),
                 'othc_id' => Othc::createOrUpdateAndGetId($request),

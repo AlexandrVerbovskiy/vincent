@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\Bank\DeleteRequest;
-use App\Http\Requests\API\Bank\StoreRequest;
-use App\Http\Requests\API\Bank\UpdateRequest;
+use App\Http\Requests\API\v1\Bank\DeleteRequest;
+use App\Http\Requests\API\v1\Bank\StoreRequest;
+use App\Http\Requests\API\v1\Bank\UpdateRequest;
 use App\Models\Bank;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class BankController extends Controller

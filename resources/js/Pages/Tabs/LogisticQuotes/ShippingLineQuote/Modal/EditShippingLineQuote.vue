@@ -11,10 +11,10 @@ import URecalculateInput from "@/Components/UComponent/Form/URecalculateInput.vu
 import SelectRates from "@/Components/Table/Parts/ShippingLineQuotes/Rates/SelectRates.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
+import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
+import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -80,7 +80,7 @@ const form = useForm({
     destination_country: null,
     free_time_port_of_loading: '',
     commodity_type_id: null,
-    container: '',
+    container_id: null,
     currency: null,
     shipping_company: {
         name: '',
@@ -181,9 +181,7 @@ const prepareForm = () => {
         form.transshipment_port = props.item.transshipment_port;
         form.destination_port = props.item.destination_port;
 
-        if (props.item.container) {
-            form.container = props.item.container.name;
-        }
+        form.container_id = props.item.container_id;
 
         if (props.item.overall_freight_selected_rate) {
             form.overall_freight_selected_rate = JSON.parse(props.item.overall_freight_selected_rate);
@@ -497,27 +495,21 @@ const recalculateRates = () => {
                         </UInput>
 
                         <!-- Type Of Commodity -->
-                        <UAutocomplete
+                        <TypeOfCommoditySnippetInput
                             class="col-sm-6"
+                            label="Commodity Type"
                             v-model="form.commodity_type_id"
                             :items="models.type_of_commodities"
-                            :item-value="'id'"
                             :error="form.errors.commodity_type_id"
-                        >
-                            Commodity Type
-                        </UAutocomplete>
+                        />
 
                         <!-- Container -->
-                        <UCombobox
+                        <ContainerSnippetInput
                             class="col-sm-6"
-                            v-model="form.container"
+                            v-model="form.container_id"
                             :items="models.containers"
-                            :item-title="'name'"
-                            :item-value="'name'"
-                            :error="form.errors.container"
-                        >
-                            Container
-                        </UCombobox>
+                            :error="form.errors.container_id"
+                        />
 
                         <!-- Currency -->
                         <UAutocomplete

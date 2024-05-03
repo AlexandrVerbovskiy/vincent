@@ -43,7 +43,7 @@ class UpdateRequest extends FormRequest
             'destination_country' => ['string','nullable','max:255'],
             'free_time_port_of_loading' => ['string','nullable','max:255'],
             'commodity_type_id' => ['required','numeric'],
-            'container' => ['string','nullable','max:255'],
+            'container_id' => ['nullable','numeric','exists:containers,id'],
             'rate_types' => ['string','nullable','max:255'],
             'currency' => ['array','required'],
             //  rates

@@ -19,12 +19,17 @@ import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import useObjects from "@/Components/composables/object.js";
+import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
+import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
+import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
+import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
+import useSearch from "@/Components/composables/search.js";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
-
+const {searchById} = useSearch();
 const {models, getModels} = useModels();
-const {pluckValues} = useObjects()
+const {pluckValues, trimNulls} = useObjects()
 
 const props = defineProps({
     item: {
@@ -73,7 +78,7 @@ let form = useForm({
     seller: null,
     products: null,
     quantity_tolerance: null,
-    container: null,
+    container_id: null,
     containers_quantity: null,
     currency: null,
     unit_measure: null,
@@ -81,8 +86,8 @@ let form = useForm({
     port_discharge: null,
     port_destination: null,
     port_loading: null,
-    incoterm: null,
-    packing: null,
+    incoterm_id: null,
+    packing_id: null,
     payment: null,
     payment_id: null,
     payment_terms: null,
@@ -174,13 +179,13 @@ const prepareForm = () => {
         form.seller = props.item.seller;
         form.quantity = props.item.quantity;
         form.quantity_tolerance = props.item.quantity_tolerance;
-        form.container = props.item.container.name;
+        form.container_id = props.item.container_id;
         form.unit_price = props.item.unit_price;
         form.currency = props.item.currency;
         form.unit_measure = props.item.unit_measure;
         form.contract_value = props.item.contract_value;
 
-        form.packing = props.item.packing.name;
+        form.packing_id = props.item.packing_id;
         form.payment = props.item.payment;
         form.payment_id = props.item.payment_id;
 
@@ -190,23 +195,17 @@ const prepareForm = () => {
         form.loading_requirement = props.item.loading_requirement;
         form.loading_prefix = props.item.loading_prefix;
         form.seller_bank_id = props.item.seller_bank_id;
+        form.incoterm_id = props.item.incoterm_id;
 
         form.products = props.item.products;
 
         form.contract_terms = pluckValues(props.item.contract_terms);
         form.other_terms = pluckValues(props.item.other_terms);
         form.documents = pluckValues(props.item.documents);
-
-        if (props.item.payment_terms) {
-            form.payment_terms = pluckValues(props.item.payment_terms,'name');
-        }
+        form.payment_terms = pluckValues(props.item.payment_terms);
 
         if (props.item.additional_conditions) {
             form.additional_conditions = true;
-        }
-
-        if (props.item.incoterm) {
-            form.incoterm = props.item.incoterm.title;
         }
 
         form.port_discharge = props.item.port_discharge;
@@ -222,9 +221,9 @@ const prepareForm = () => {
                 id: props.item.bl_instructions.id,
                 hs_code: props.item.bl_instructions.hs_code,
                 description: props.item.bl_instructions.description,
-                shipper: props.item.bl_instructions.shipper,
-                consignee: props.item.bl_instructions.consignee,
-                notify_party: props.item.bl_instructions.notify_party,
+                shipper_id: props.item.bl_instructions.shipper_id,
+                consignee_id: props.item.bl_instructions.consignee_id,
+                notify_party_id: props.item.bl_instructions.notify_party_id,
             };
         }
 
@@ -244,19 +243,29 @@ const depositRounded = (value) => {
 
 const updatePaymentDeposits = () => {
     if (form.payment) {
-        form.payment_id = form.payment.id;
-        let inputString = [form.payment.name];
+        let depositsValue = trimNulls([
+            form.payment.deposit,
+            form.payment.next_payment_1,
+            form.payment.next_payment_2,
+            form.payment.next_payment_3,
+            form.payment.next_payment_4,
+            form.payment.next_payment_5,
+            form.payment.balance,
+        ]);
 
-        let regex = /(\d+)/g;
+        deposits.value = [];
+        depositsValue.forEach((depositValue, index) => {
+            let depositTerm = null;
 
-        inputString.map(inputString => {
-            const resultArray = [];
-            let match;
-            while ((match = regex.exec(inputString)) !== null) {
-                resultArray.push(parseInt(match[1], 10));
+            if (models.value.payment_terms && form.payment_terms[index]){
+                depositTerm = searchById(form.payment_terms[index],models.value.payment_terms).name;
             }
-            deposits.value = resultArray;
-        });
+
+            deposits.value[index] = {
+                depositValue: depositValue,
+                depositTerm: depositTerm,
+            };
+        })
     } else {
         form.payment_id = null;
     }
@@ -264,33 +273,9 @@ const updatePaymentDeposits = () => {
 
 const deposits = ref([]);
 
-watch(() => form.bl_instructions.shipper, (value) => {
-    if (value) {
-        form.bl_instructions.shipper_id = value.id
-    }
-})
-watch(() => form.bl_instructions.consignee, (value) => {
-    if (value) {
-        form.bl_instructions.consignee_id = value.id
-    }
-})
-watch(() => form.bl_instructions.notify_party, (value) => {
-    if (value) {
-        form.bl_instructions.notify_party_id = value.id
-    }
-})
+// update deposits
 watch([
-    () => form.quantity,
-    () => form.unit_price
-], (values) => {
-    let hasNotNullValue = values.some((value) => value !== null);
-
-    if (hasNotNullValue) {
-        form.contract_value = form.quantity * form.unit_price;
-    }
-})
-
-watch([
+    () => models.value.payment_terms,
     () => form.contract_value,
     () => form.payment,
     () => form.payment_terms,
@@ -422,26 +407,20 @@ watch([
                         </UInput>
 
                         <!-- Container -->
-                        <UCombobox
+                        <ContainerSnippetInput
                             class="col-sm-4"
                             :items="models.containers"
-                            v-model="form.container"
-                            :error="form.errors.container"
-
-                        >
-                            Container
-                        </UCombobox>
+                            v-model="form.container_id"
+                            :error="form.errors.container_id"
+                        />
 
                         <!-- Incoterm -->
-                        <UCombobox
+                        <IncotermSnippetInput
                             class="col-sm-4"
                             :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                        >
-                            Incoterm
-                        </UCombobox>
+                            v-model="form.incoterm_id"
+                            :error="form.errors.incoterm_id"
+                        />
 
                         <!-- Currency -->
                         <UAutocomplete
@@ -484,16 +463,13 @@ watch([
                         />
 
                         <!-- Packing -->
-                        <UCombobox
+                        <PackingSnippetInput
                             class="col-sm-12"
                             :items="models.packings"
-                            v-model="form.packing"
-                            :error="form.errors.packing"
-                        >
-                            Packing
-                        </UCombobox>
+                            v-model="form.packing_id"
+                            :error="form.errors.packing_id"
+                        />
 
-                        <!-- Shipment Schedule Prefix -->
                         <UCombobox
                             class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                             :items="models.shipment_schedule_prefixes"
@@ -535,25 +511,29 @@ watch([
                         <!-- Payment -->
                         <PaymentSnippetInput
                             class="col-sm-6"
-                            label="Payment"
                             v-model="form.payment"
                             :items="models.payments"
                             :error="form.errors.payment_id"
                         />
 
                         <!-- Payment Terms -->
-                        <UCombobox
+                        <PaymentTermSnippetInput
                             class="col-sm-6"
                             :items="models.payment_terms"
                             v-model="form.payment_terms"
-                            :error="form.errors.payment_terms"
-                            multiple
-                            trim-selected-title
-                        >
-                            Payment Terms {{
-                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null
-                            }}
-                        </UCombobox>
+                        />
+                        <!--                        <UCombobox-->
+                        <!--                            class="col-sm-6"-->
+                        <!--                            :items="models.payment_terms"-->
+                        <!--                            v-model="form.payment_terms"-->
+                        <!--                            :error="form.errors.payment_terms"-->
+                        <!--                            multiple-->
+                        <!--                            trim-selected-title-->
+                        <!--                        >-->
+                        <!--                            Payment Terms {{-->
+                        <!--                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null-->
+                        <!--                            }}-->
+                        <!--                        </UCombobox>-->
 
                         <!-- Deposits -->
                         <div
@@ -561,22 +541,20 @@ watch([
                             class="col-sm-8"
                             style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
                         >
-                            <div v-for="(deposit, index)  in deposits" class="d-flex">
+                            <div v-for="(item, index)  in deposits" class="d-flex">
                                 <div v-if="index === 0">
                                     <div>deposit</div>
                                 </div>
-                                <div v-else-if="deposit > 0 && index < deposits.length - 1">
+                                <div v-else-if="item > 0 && index < deposits.length - 1">
                                     <div>other</div>
                                 </div>
                                 <div v-else>
                                     <div>balance</div>
                                 </div>
                                 <div style="margin-left: 5px">
-                                    {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                    {{ depositRounded((deposit / 100) * form.contract_value) }}
-                                    {{
-                                        form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
-                                    }}
+                                    {{ item.depositValue }}% {{ form.currency ? form.currency.code : 'USD' }}
+                                    {{ depositRounded((item.depositValue / 100) * form.contract_value) }}
+                                    {{ item.depositTerm }}
                                 </div>
                             </div>
                         </div>
@@ -601,12 +579,10 @@ watch([
                         <!-- Seller Bank -->
                         <BankSnippetInput
                             class="col-sm-6"
-                            label="Bank"
+                            label="Seller Bank"
                             v-model="form.seller_bank_id"
                             :items="models.banks"
                             :error="form.errors.seller_bank_id"
-                            :multiple="false"
-                            return-id
                         />
 
                         <hr>
@@ -617,8 +593,7 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.bl_instructions.shipper"
-                            return-object
+                            v-model="form.bl_instructions.shipper_id"
                         >
                             Shipper
                         </UAutocomplete>
@@ -627,8 +602,7 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.bl_instructions.consignee"
-                            return-object
+                            v-model="form.bl_instructions.consignee_id"
                         >
                             Consignee
                         </UAutocomplete>
@@ -637,8 +611,7 @@ watch([
                         <UAutocomplete
                             class="col-sm-4"
                             :items="models.parties"
-                            v-model="form.bl_instructions.notify_party"
-                            return-object
+                            v-model="form.bl_instructions.notify_party_id"
                         >
                             Notify Party
                         </UAutocomplete>
@@ -666,7 +639,6 @@ watch([
                         <ContractTermSnippetInput
                             :items="models.contract_terms"
                             v-model="form.contract_terms"
-                            :error="form.errors.contract_terms"
                         />
 
                         <!-- Other Terms -->

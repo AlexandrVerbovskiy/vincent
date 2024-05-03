@@ -29,7 +29,7 @@ class UpdateRequest extends FormRequest
             'supplier_id' => ['nullable','int','exists:partners,id'],
             'hs_code' => ['string','nullable','max:255'],
             'unit_measure_id' => ['nullable','int','exists:unit_measures,id'],
-            'weight_uom' => ['integer','nullable'],
+            'weight_uom' => ['numeric','nullable'],
             'packing_uom' => ['string','nullable','max:255'],
             'product_description' => ['string','nullable','max:10000'],
             'vendor_product_description' => ['string','nullable','max:10000'],

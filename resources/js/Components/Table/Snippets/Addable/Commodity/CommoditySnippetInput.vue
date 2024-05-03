@@ -69,7 +69,6 @@ const autoSelectProduct = (productID,form,index) => {
                 v-model="form[index].type_of_commodity_id"
                 :items="models.type_of_commodities"
                 :error="errors[`products.${index}.type_of_commodity_id`]"
-                return-id
             />
 
             <!-- Unit Price -->

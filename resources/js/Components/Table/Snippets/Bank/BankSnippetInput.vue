@@ -15,10 +15,6 @@ const props = defineProps({
     error: String,
     items: Array,
     label: String,
-    returnId: {
-        type: Boolean,
-        default: false,
-    }
 })
 
 const modalValue = ref(props.modelValue);
@@ -48,7 +44,7 @@ const updateButton = ref({
         :item-title="'title'"
         :error="error"
         :label="label"
-        :return-id="returnId"
+        return-id
     >
         <template v-slot:create="{ onCreate }">
             <EditBank

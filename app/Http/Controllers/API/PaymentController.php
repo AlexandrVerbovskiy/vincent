@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\Payment\CreateRequest;
-use App\Http\Requests\API\Payment\DeleteRequest;
-use App\Http\Requests\API\Payment\UpdateRequest;
+use App\Http\Requests\API\v1\Payment\CreateRequest;
+use App\Http\Requests\API\v1\Payment\DeleteRequest;
+use App\Http\Requests\API\v1\Payment\UpdateRequest;
 use App\Models\Payment;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller

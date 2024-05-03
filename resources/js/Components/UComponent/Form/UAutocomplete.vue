@@ -1,8 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
 import InputError from "@/Components/other/InputError.vue";
-import {isNull} from "lodash";
-import {el} from "vuetify/locale";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -21,7 +19,7 @@ const props = defineProps({
     },
     itemValue: {
         type: String,
-        default: 'name'
+        default: 'id'
     },
     error: {
         type: [String, undefined],

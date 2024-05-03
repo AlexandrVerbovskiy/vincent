@@ -1,10 +1,11 @@
 <script setup>
-import {onMounted, ref, watch} from "vue";
+import {ref, watch} from "vue";
 import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
-import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditBank from "@/Components/Table/Snippets/Bank/EditBank.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
+import useSearch from "@/Components/composables/search.js";
+
+const {searchById} = useSearch()
 
 const emits = defineEmits([
     'update:modelValue',
@@ -99,24 +100,18 @@ const onDelete = (deletedItems) => {
 const onUpdate = () => {
     // set updated selected
     if (modalValue.value && modalValue.value.length === 1) {
-        // if multiple
-        updatedItem.value = modalValue.value[0];
+        // // if multiple
+        updatedItem.value = searchById(modalValue.value[0],items.value);
     } else if (modalValue.value && typeof modalValue.value === "object") {
         //if single
         updatedItem.value = modalValue.value;
     }
+
 }
 
 watch(modalValue, (newValue) => {
     onUpdate();
     emits('update:modelValue', newValue);
-
-    // if (newValue && typeof newValue === "object" && props.returnId) {
-    //     emits('update:modelValue', newValue.id); // return id
-    // } else {
-    //     console.log('object')
-    //     emits('update:modelValue', newValue); // return object
-    // }
 }, {immediate: true, deep: true})
 
 // update items in list

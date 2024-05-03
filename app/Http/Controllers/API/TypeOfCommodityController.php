@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\TypeOfCommodity\DeleteRequest;
-use App\Http\Requests\API\TypeOfCommodity\StoreRequest;
-use App\Http\Requests\API\TypeOfCommodity\UpdateRequest;
+use App\Http\Requests\API\v1\TypeOfCommodity\DeleteRequest;
+use App\Http\Requests\API\v1\TypeOfCommodity\StoreRequest;
+use App\Http\Requests\API\v1\TypeOfCommodity\UpdateRequest;
 use App\Models\TypeOfCommodity;
 use Illuminate\Support\Facades\DB;
 
@@ -44,9 +44,9 @@ class TypeOfCommodityController extends Controller
     {
         DB::transaction(function () use ($request) {
             foreach ($request->validated('items_id') as $id) {
-                $contractTerm = TypeOfCommodity::find($id);
-                if ($contractTerm){
-                    $contractTerm->delete();
+                $typeOfCommodity = TypeOfCommodity::find($id);
+                if ($typeOfCommodity){
+                    $typeOfCommodity->delete();
                 }
             }
 

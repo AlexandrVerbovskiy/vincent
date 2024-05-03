@@ -8,6 +8,7 @@ import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocomple
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
+import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
@@ -188,15 +189,13 @@ const prepareForm = () => {
                         </UInput>
 
                         <!-- Type Commodity -->
-                        <UAutocomplete
+                        <TypeOfCommoditySnippetInput
                             class="col-sm-4"
-                            :items="models.type_of_commodities"
-                            :item-value="'id'"
+                            label="Type Commodity"
                             v-model="form.type_commodity_id"
+                            :items="models.type_of_commodities"
                             :error="form.errors.type_commodity_id"
-                        >
-                            Type Commodity
-                        </UAutocomplete>
+                        />
 
                         <!-- Product Code -->
                         <UInput
