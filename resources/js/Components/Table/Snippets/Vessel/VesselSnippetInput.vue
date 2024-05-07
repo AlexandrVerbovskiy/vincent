@@ -18,11 +18,7 @@ const props = defineProps({
     },
     error: String,
     items: Array,
-    label: String,
-    returnId: {
-        type: Boolean,
-        default: false,
-    }
+    label: String
 })
 
 const modalValue = ref(props.modelValue);
@@ -53,7 +49,7 @@ const updateButton = ref({
         :filter-keys="['raw.name','raw.imo','raw.code']"
         :error="error"
         label="Vessel"
-        :return-id="returnId"
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

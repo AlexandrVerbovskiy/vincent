@@ -18,6 +18,7 @@ import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
+import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -66,17 +67,14 @@ let form = useForm({
     containers_number: null,
     booking_status: null,
     commodity_id: null,
-    type_of_commodity: null,
+    type_of_commodity_id: null,
     origin_place: null,
     port_loading: null,
     first_discharge_port: null,
     port_destination: null,
     empty_depot: null,
     terminal: null,
-    vessel: {
-        name: null,
-        imo: null,
-    },
+    vessel_id: null,
     voyage_number: null,
 
     // dates ---
@@ -150,6 +148,7 @@ const close = () => {
 
 const prepareForm = () => {
     if (props.item) {
+        console.log(props.item);
         form.booking_number = props.item.booking_number;
         form.containers_number = props.item.containers_number;
         form.booking_status = props.item.booking_status;
@@ -160,7 +159,7 @@ const prepareForm = () => {
         form.port_destination = props.item.port_destination;
 
         form.terminal = props.item.terminal;
-        form.vessel = props.item.vessel;
+        form.vessel_id = props.item.vessel_id;
         form.voyage_number = props.item.voyage_number;
 
         // dates ---
@@ -181,10 +180,7 @@ const prepareForm = () => {
 
         form.note = props.item.note;
         form.commodity_id = props.item.commodity_id;
-
-        if (props.item.type_of_commodity) {
-            form.type_of_commodity = props.item.type_of_commodity.name;
-        }
+        form.type_of_commodity_id = props.item.type_of_commodity_id;
 
         if (props.item.empty_depot) {
             form.empty_depot = props.item.empty_depot.name;
@@ -320,14 +316,13 @@ watch([
                         </UAutocomplete>
 
                         <!-- Type Of Commodity -->
-                        <UCombobox
+                        <TypeOfCommoditySnippetInput
                             class="col-sm-4"
+                            label="Type Of Commodity"
+                            v-model="form.type_of_commodity_id"
+                            :error="form.errors.type_of_commodity_id"
                             :items="models.type_of_commodities"
-                            v-model="form.type_of_commodity"
-                            :error="form.errors.type_of_commodity"
-                        >
-                            Type Of Commodity
-                        </UCombobox>
+                        />
 
                         <!-- origin_place -->
                         <UAutocomplete
@@ -422,7 +417,7 @@ watch([
                         <!-- Vessel -->
                         <VesselSnippetInput
                             class="col-sm-4"
-                            v-model="form.vessel"
+                            v-model="form.vessel_id"
                             :items="models.vessel_code_liners"
                             :error="form.errors.vessel"
                         />
