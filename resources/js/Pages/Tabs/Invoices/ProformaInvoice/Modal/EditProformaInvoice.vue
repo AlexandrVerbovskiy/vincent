@@ -89,7 +89,7 @@ const form = useForm({
     shipping_mark: null,
     packages: null,
     unit_measure_id: null,
-    commodity_id: null,
+    products: null,
     payment_id: null,
     deposit_term_id: null,
     unit_price: null,

@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Models\Orders\SaleOrder;
+namespace App\Models\Orders;
 
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class SaleOrderProduct extends BaseModel
+class OrderProduct extends BaseModel
 {
     use HasFactory;
 
-    protected $table = 'sale_order_products';
+    protected $table = 'order_products';
 
     protected $fillable = [
         'sale_order_id',

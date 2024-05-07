@@ -4,8 +4,7 @@ namespace App\Models;
 
 use App\Http\Requests\PurchaseOrder\StoreRequest;
 use App\Http\Requests\PurchaseOrder\UpdateRequest;
-use App\Models\Orders\PurchaseOrder\PurchaseOrderProduct;
-use App\Models\Orders\SaleOrder\SaleOrderProduct;
+use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
 use App\Models\Preffixes\LoadingPrefix;
 use App\Models\Suffixes\LoadingSuffix;
@@ -289,14 +288,14 @@ class PurchaseOrder extends Model
 
     public function products()
     {
-        return $this->hasMany(PurchaseOrderProduct::class, 'purchase_order_id', 'id');
+        return $this->hasMany(OrderProduct::class, 'purchase_order_id', 'id');
     }
 
     public function attachProducts(UpdateRequest|StoreRequest $request): void
     {
         $requestProducts = $request->validated('products');
 
-        PurchaseOrderProduct::removeNotInIdsFromArray($requestProducts);
+        OrderProduct::removeNotInIdsFromArray($requestProducts);
 
         foreach ($requestProducts as $productRequest) {
             $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);

@@ -76,6 +76,7 @@ const autoSelectProduct = (productID, form, index) => {
             <UInput
                 class="col-sm-3"
                 type="number"
+                step="0.01"
                 v-model="form[index].unit_price"
                 :error="errors[`products.${index}.unit_price`]"
             >

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Http\Requests\SaleOrder\StoreRequest;
 use App\Http\Requests\SaleOrder\UpdateRequest;
-use App\Models\Orders\SaleOrder\SaleOrderProduct;
+use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
 use App\Models\Preffixes\LoadingPrefix;
 use App\Models\Preffixes\ShipmentSchedulePrefix;
@@ -193,7 +193,7 @@ class SaleOrder extends BaseModel
     {
         $requestProducts = $request->validated('products');
 
-        SaleOrderProduct::removeNotInIdsFromArray($requestProducts);
+        OrderProduct::removeNotInIdsFromArray($requestProducts);
 
         foreach ($requestProducts as $productRequest) {
             $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
@@ -311,6 +311,6 @@ class SaleOrder extends BaseModel
 
     public function products()
     {
-        return $this->hasMany(SaleOrderProduct::class, 'sale_order_id', 'id');
+        return $this->hasMany(OrderProduct::class, 'sale_order_id', 'id');
     }
 }
