@@ -64,56 +64,16 @@ class PurchaseOrderController extends Controller
      */
     public function store(StoreRequest $request, Attachment $attachment)
     {
-        $noteId = null;
+        DB::transaction(function () use ($request, $attachment) {
+            $purchaseOrder = PurchaseOrder::createFromRequest($request);
 
-        if ($request->validated('note.other_note')) {
-            $noteId = Note::create(['other_note' => $request->validated('note.other_note')])->id;
-        }
-
-        DB::transaction(function () use ($request, $noteId, $attachment) {
-            $loadingPrefix = $request->validated('loading_prefix');
-            $loadingSuffix = $request->validated('loading_suffix');
-
-            $purchaseOrder = PurchaseOrder::create([
-                'po_number' => $request->validated('po_number'),
-                'title' => $request->validated('title'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'unit_price' => $request->validated('unit_price'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_loading_id' => $request->validated('port_loading.id'),
-                'loading' => $request->validated('loading'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
-                'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
-                'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => $request->validated('payment_id'),
-                'latest_date_shipment' => $request->validated('latest_date_shipment'),
-                'note_id' => $noteId,
-                'additional_conditions' => $request->validated('additional_conditions'),
-                'document_heading_id' => $request->validated('heading.id') ?: null,
-            ]);
-
-           if ($request->validated('ETA')){
-               foreach ($request->validated('ETA') as $eta) {
-                   $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
-               }
-           }
-
-            if ($request->filled('payment_terms')){
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $purchaseOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
+            if ($request->validated('ETA')) {
+                foreach ($request->validated('ETA') as $eta) {
+                    $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                 }
             }
 
+            $purchaseOrder->paymentTerms()->attach($request->validated('payment_terms'));
             $purchaseOrder->contractTerms()->attach($request->validated('contract_terms'));
             $purchaseOrder->otherTerms()->attach($request->validated('other_terms'));
 
@@ -145,58 +105,19 @@ class PurchaseOrderController extends Controller
     public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $purchaseOrder, $attachment) {
-            $note = $purchaseOrder->createOrUpdateNote($request);
-            $loadingPrefix = $request->validated('loading_prefix');
-            $loadingSuffix = $request->validated('loading_suffix');
+            $purchaseOrder->updateFromRequest($request);
 
-            $purchaseOrder->update([
-                'po_number' => $request->validated('po_number'),
-                'title' => $request->validated('title'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'unit_price' => $request->validated('unit_price'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_loading_id' => $request->validated('port_loading.id'),
-                'loading' => $request->validated('loading'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
-                'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
-                'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => $request->validated('payment_id'),
-                'latest_date_shipment' => $request->validated('latest_date_shipment'),
-                'note_id' => $note?->id,
-                'additional_conditions' => $request->validated('additional_conditions'),
-                'document_heading_id' => $request->validated('heading.id') ?: null,
-            ]);
+            $purchaseOrder->contractTerms()->sync($request->validated('contract_terms'));
+            $purchaseOrder->otherTerms()->sync($request->validated('other_terms'));
+            $purchaseOrder->paymentTerms()->sync($request->validated('payment_terms'));
 
             $purchaseOrder->etas()->detach();
-            $purchaseOrder->paymentTerms()->detach();
-            $purchaseOrder->contractTerms()->detach();
-            $purchaseOrder->otherTerms()->detach();
-            $purchaseOrder->contractTerms()->detach();
 
-            if ($request->validated('ETA')){
+            if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $purchaseOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
                 }
             }
-
-            if ($request->has('payment_terms')){
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $purchaseOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
-                }
-            }
-
-            $purchaseOrder->contractTerms()->sync($request->validated('contract_terms'));
-            $purchaseOrder->otherTerms()->sync($request->validated('other_terms'));
 
             $attachment->store($request->file('attachments'), 'purchase_order', $purchaseOrder->id);
         });
@@ -209,15 +130,15 @@ class PurchaseOrderController extends Controller
      */
     public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
-       DB::transaction(function () use ($request, $purchaseOrder) {
-           $purchaseOrder->etas()->detach();
-           $purchaseOrder->paymentTerms()->detach();
-           $purchaseOrder->contractTerms()->detach();
-           $purchaseOrder->otherTerms()->detach();
-           $purchaseOrder->contractTerms()->detach();
+        DB::transaction(function () use ($request, $purchaseOrder) {
+            $purchaseOrder->etas()->detach();
+            $purchaseOrder->paymentTerms()->detach();
+            $purchaseOrder->contractTerms()->detach();
+            $purchaseOrder->otherTerms()->detach();
+            $purchaseOrder->contractTerms()->detach();
 
-           $purchaseOrder->delete();
-       });
+            $purchaseOrder->delete();
+        });
 
         return redirect()->back()->with('message', __('purchaseOrder.deleted'));
     }
@@ -240,7 +161,7 @@ class PurchaseOrderController extends Controller
 
         $deposits = [];
 
-        if ($purchaseOrder->payment){
+        if ($purchaseOrder->payment) {
             $regex = '/(\d+)/';
 
             if (preg_match_all($regex, $purchaseOrder->payment->name, $matches)) {
@@ -259,15 +180,15 @@ class PurchaseOrderController extends Controller
             'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
             'typeOfCommodity' => $purchaseOrder->typeOfCommodity ? $purchaseOrder->typeOfCommodity->name : "",
             'origin' => $purchaseOrder->originCountry ? $purchaseOrder->originCountry->name : "",
-            'unitMeasure' => $purchaseOrder->unitMeasure ? $purchaseOrder->unitMeasure->name: "",
+            'unitMeasure' => $purchaseOrder->unitMeasure ? $purchaseOrder->unitMeasure->name : "",
             'quantity' => $purchaseOrder->quantity ?: "",
             'currency' => $purchaseOrder->currency ? $purchaseOrder->currency->code : "USD",
             'unitPrice' => $purchaseOrder->unit_price ?: "",
-            'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name: "",
-            'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name: "",
+            'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name : "",
+            'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name : "",
             'portLoadingCountry' => $purchaseOrder->portLoading ? strtoupper($purchaseOrder->portLoading->country->name) : "",
-            'payment' => $purchaseOrder->payment ?  $purchaseOrder->payment->name : "",
-            'incoterm' => $purchaseOrder->incoterm ?  $purchaseOrder->incoterm->code : "",
+            'payment' => $purchaseOrder->payment ? $purchaseOrder->payment->name : "",
+            'incoterm' => $purchaseOrder->incoterm ? $purchaseOrder->incoterm->code : "",
             'loading' => $purchaseOrder->loading ?: "",
             'loadingPrefix' => $purchaseOrder->loading_prefix,
             'loadingSuffix' => $purchaseOrder->loading_suffix,

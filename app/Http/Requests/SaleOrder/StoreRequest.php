@@ -38,7 +38,6 @@ class StoreRequest extends FormRequest
             'products.*.quantity' => ['required','numeric', 'min:1'],
             'products.*.unit_price' => ['required','numeric', 'min:1'],
 
-            'quantity' => ['numeric', 'nullable'],
             'quantity_tolerance' => ['numeric', 'nullable'],
             'container_id' => ['required', 'numeric', 'exists:containers,id'],
             'containers_quantity' => ['numeric', 'nullable'],

@@ -17,12 +17,17 @@ import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHea
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import useObjects from "@/Components/composables/object.js";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
+import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
+import useSearch from "@/Components/composables/search.js";
+import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
+import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
 
 const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
-
 const {models, getModels} = useModels();
-const {pluckValues} = useObjects();
+const {pluckValues, trimNulls} = useObjects()
+const {searchById} = useSearch();
 
 const props = defineProps({
     item: {
@@ -68,17 +73,14 @@ let form = useForm({
     contract_date: null,
     buyer: null,
     seller: null,
-    commodity_id: null,
-    type_of_commodity: null,
-    quantity: null,
+    products: null,
     quantity_tolerance: null,
     currency: null,
     unit_measure: null,
-    unit_price: null,
     port_loading: null,
     latest_date_shipment: null,
-    incoterm: null,
-    packing: null,
+    incoterm_id: null,
+    packing_id: null,
     payment: null,
     payment_id: null,
     origin_country: null,
@@ -149,7 +151,7 @@ const open = () => {
 }
 
 const close = () => {
-    form.errors = '';
+    form.errors = {};
     form.reset();
     dialog.value = false
 }
@@ -161,49 +163,28 @@ const prepareForm = () => {
         form.contract_date = props.item.contract_date;
         form.buyer = props.item.buyer;
         form.seller = props.item.seller;
-        form.quantity = props.item.quantity;
         form.quantity_tolerance = props.item.quantity_tolerance;
         form.currency = props.item.currency;
         form.unit_measure = props.item.unit_measure;
-        form.unit_price = props.item.unit_price;
         form.latest_date_shipment = props.item.latest_date_shipment;
         form.origin_country = props.item.origin_country;
         form.ETA = props.item.etas;
         form.loading = props.item.loading;
         form.loading_prefix = props.item.loading_prefix;
         form.loading_suffix = props.item.loading_suffix;
-
         form.port_loading = props.item.port_loading
-
-        form.commodity_id = props.item.commodity_id;
+        form.payment = props.item.payment;
         form.payment_id = props.item.payment_id;
+        form.packing_id = props.item.packing_id;
+        form.incoterm_id = props.item.incoterm_id;
 
+        form.products = props.item.products;
         form.contract_terms = pluckValues(props.item.contract_terms);
         form.other_terms = pluckValues(props.item.other_terms);
-
-        if (props.item.payment_terms) {
-            form.payment_terms = props.item.payment_terms.map(term => term.name);
-        }
-
-        if (props.item.payment){
-            form.payment = props.item.payment;
-        }
+        form.payment_terms = pluckValues(props.item.payment_terms);
 
         if (props.item.additional_conditions) {
             form.additional_conditions = true;
-        }
-
-        if (props.item.incoterm) {
-            form.incoterm = props.item.incoterm.title;
-        }
-
-        if (props.item.packing) {
-            form.packing = props.item.packing.name;
-
-        }
-
-        if(props.item.type_of_commodity){
-            form.type_of_commodity = props.item.type_of_commodity.name;
         }
 
         if (props.item.note) {
@@ -226,40 +207,41 @@ const depositRounded = (value) => {
 
 const updatePaymentDeposits = () => {
     if (form.payment) {
-        form.payment_id = form.payment.id;
-        let inputString = [form.payment.name];
+        let depositsValue = trimNulls([
+            form.payment.deposit,
+            form.payment.next_payment_1,
+            form.payment.next_payment_2,
+            form.payment.next_payment_3,
+            form.payment.next_payment_4,
+            form.payment.next_payment_5,
+            form.payment.balance,
+        ]);
 
-        let regex = /(\d+)/g;
+        deposits.value = [];
+        depositsValue.forEach((depositValue, index) => {
+            let depositTerm = null;
 
-        let resultArrays = inputString.map(inputString => {
-            const resultArray = [];
-            let match;
-            while ((match = regex.exec(inputString)) !== null) {
-                resultArray.push(parseInt(match[1], 10));
+            if (models.value.payment_terms && form.payment_terms && form.payment_terms[index]) {
+                depositTerm = searchById(form.payment_terms[index], models.value.payment_terms).name;
             }
-            deposits.value = resultArray;
-        });
-    }else{
+
+            deposits.value[index] = {
+                depositValue: depositValue,
+                depositTerm: depositTerm,
+            };
+        })
+
+        form.payment_id = form.payment.id;
+    } else {
         form.payment_id = null;
     }
 }
 
 const deposits = ref([]);
 
-// update contract value
-watch([
-    () => form.quantity,
-    () => form.unit_price
-], (values) => {
-    let hasNotNullValue = values.some((value) => value !== null);
-
-    if (hasNotNullValue) {
-        form.contract_value = form.quantity * form.unit_price;
-    }
-})
-
 // update deposits
 watch([
+    () => models.value.payment_terms,
     () => form.contract_value,
     () => form.payment,
     () => form.payment_terms,
@@ -361,26 +343,11 @@ watch([
                         </UAutocomplete>
 
                         <!-- Commodity -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.commodity_id"
-                            :items="models.products"
-                            :item-title="'name'"
-                            :item-value="'id'"
-                            :error="form.errors.commodity_id"
-                        >
-                            Commodity
-                        </UAutocomplete>
-
-                        <!-- Type Of Commodity -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.type_of_commodities"
-                            v-model="form.type_of_commodity"
-                            :error="form.errors.type_of_commodity"
-                        >
-                            Type Of Commodity
-                        </UCombobox>
+                        <CommoditySnippetInput
+                            v-model="form.products"
+                            :models="models"
+                            :errors="form.errors"
+                        />
 
                         <!-- Quantity Tolerance -->
                         <UInput
@@ -393,16 +360,6 @@ watch([
                             Quantity Tolerance (%)
                         </UInput>
 
-                        <!-- Quantity -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity"
-                            :error="form.errors.quantity"
-
-                        >
-                            Quantity
-                        </UInput>
 
                         <!-- Unit Measure -->
                         <UAutocomplete
@@ -427,14 +384,14 @@ watch([
                             Currency
                         </UAutocomplete>
 
-                        <!-- Unit Price -->
+                        <!-- Contract Value -->
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
+                            v-model="form.contract_value"
+                            :error="form.errors.contract_value"
                         >
-                            Unit Price
+                            Contract Value
                         </UInput>
 
                         <!-- Origin Country -->
@@ -461,15 +418,12 @@ watch([
                         />
 
                         <!-- Incoterm -->
-                        <UCombobox
+                        <IncotermSnippetInput
                             class="col-sm-4"
                             :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                        >
-                            Incoterm
-                        </UCombobox>
+                            v-model="form.incoterm_id"
+                            :error="form.errors.incoterm_id"
+                        />
 
                         <!-- Latest Date Shipment -->
                         <UDatePicker
@@ -480,39 +434,6 @@ watch([
                             Latest Date Shipment
                         </UDatePicker>
 
-                        <!-- Packing -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.packings"
-                            v-model="form.packing"
-                            :error="form.errors.packing"
-                        >
-                            Packing
-                        </UCombobox>
-
-                        <!-- Payment -->
-                        <PaymentSnippetInput
-                            class="col-sm-4"
-                            label="Payment"
-                            v-model="form.payment"
-                            :items="models.payments"
-                            :error="form.errors.payment_id"
-                        />
-
-                        <!-- Payment Terms -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.payment_terms"
-                            v-model="form.payment_terms"
-                            :error="form.errors.payment_terms"
-                            multiple
-                            trim-selected-title
-                        >
-                            Payment Terms {{
-                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null
-                            }}
-                        </UCombobox>
-
                         <!-- Shipment Schedule -->
                         <UDatePicker
                             class="col-sm-4"
@@ -522,34 +443,17 @@ watch([
                             Shipment Schedule
                         </UDatePicker>
 
-                        <!-- Deposits -->
-                        <div
-                            class="col-sm-8"
-                            style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
-                        >
-                            <div v-for="(deposit, index)  in deposits" class="d-flex">
-                                <div v-if="index === 0">
-                                    <div>deposit</div>
-                                </div>
-                                <div v-else-if="deposit > 0 && index < deposits.length - 1">
-                                    <div>other</div>
-                                </div>
-                                <div v-else>
-                                    <div>balance</div>
-                                </div>
-                                <div style="margin-left: 5px">
-                                    {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                    {{ depositRounded((form.contract_value * deposit) / 100) }}
-                                    {{
-                                        form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
-                                    }}
-                                </div>
-                            </div>
-                        </div>
+                        <!-- Packing -->
+                        <PackingSnippetInput
+                            class="col-sm-12"
+                            :items="models.packings"
+                            v-model="form.packing_id"
+                            :error="form.errors.packing_id"
+                        />
 
                         <!-- Loading Prefix -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-sm-3"
                             :items="models.loading_prefixes"
                             :item-title="'title'"
                             v-model="form.loading_prefix"
@@ -559,7 +463,7 @@ watch([
 
                         <!-- Loading Requirement -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-6"
                             type="number"
                             v-model="form.loading"
                             :error="form.errors.loading"
@@ -569,13 +473,53 @@ watch([
 
                         <!-- Loading Suffix -->
                         <UCombobox
-                            class="col-sm-2"
+                            class="col-sm-3"
                             :items="models.loading_suffixes"
                             v-model="form.loading_suffix"
                             :error="form.errors.loading_suffix"
                         >
                             Loading Suffix
                         </UCombobox>
+
+                        <!-- Payment -->
+                        <PaymentSnippetInput
+                            class="col-sm-6"
+                            label="Payment"
+                            v-model="form.payment"
+                            :items="models.payments"
+                            :error="form.errors.payment_id"
+                        />
+
+                        <!-- Payment Terms -->
+                        <PaymentTermSnippetInput
+                            class="col-sm-6"
+                            :items="models.payment_terms"
+                            v-model="form.payment_terms"
+                        />
+
+                        <!-- Deposits -->
+                        <div
+                            v-if="form.payment"
+                            class="col-sm-8"
+                            style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
+                        >
+                            <div v-for="(item, index)  in deposits" class="d-flex">
+                                <div v-if="index === 0">
+                                    <div>deposit</div>
+                                </div>
+                                <div v-else-if="item > 0 && index < deposits.length - 1">
+                                    <div>other</div>
+                                </div>
+                                <div v-else>
+                                    <div>balance</div>
+                                </div>
+                                <div style="margin-left: 5px">
+                                    {{ item.depositValue }}% {{ form.currency ? form.currency.code : 'USD' }}
+                                    {{ depositRounded((item.depositValue / 100) * form.contract_value) }}
+                                    {{ item.depositTerm }}
+                                </div>
+                            </div>
+                        </div>
 
                         <hr>
                         <!-- ETA -->

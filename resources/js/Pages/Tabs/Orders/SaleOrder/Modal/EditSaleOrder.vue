@@ -257,7 +257,7 @@ const updatePaymentDeposits = () => {
         depositsValue.forEach((depositValue, index) => {
             let depositTerm = null;
 
-            if (models.value.payment_terms && form.payment_terms[index]) {
+            if (models.value.payment_terms && form.payment_terms && form.payment_terms[index]) {
                 depositTerm = searchById(form.payment_terms[index], models.value.payment_terms).name;
             }
 
@@ -266,6 +266,8 @@ const updatePaymentDeposits = () => {
                 depositTerm: depositTerm,
             };
         })
+
+        form.payment_id = form.payment.id;
     } else {
         form.payment_id = null;
     }
@@ -522,18 +524,6 @@ watch([
                             :items="models.payment_terms"
                             v-model="form.payment_terms"
                         />
-                        <!--                        <UCombobox-->
-                        <!--                            class="col-sm-6"-->
-                        <!--                            :items="models.payment_terms"-->
-                        <!--                            v-model="form.payment_terms"-->
-                        <!--                            :error="form.errors.payment_terms"-->
-                        <!--                            multiple-->
-                        <!--                            trim-selected-title-->
-                        <!--                        >-->
-                        <!--                            Payment Terms {{-->
-                        <!--                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null-->
-                        <!--                            }}-->
-                        <!--                        </UCombobox>-->
 
                         <!-- Deposits -->
                         <div
@@ -578,7 +568,7 @@ watch([
 
                         <!-- Seller Bank -->
                         <BankSnippetInput
-                            class="col-sm-6"
+                            class="col-sm-12"
                             label="Seller Bank"
                             v-model="form.seller_bank_id"
                             :items="models.banks"

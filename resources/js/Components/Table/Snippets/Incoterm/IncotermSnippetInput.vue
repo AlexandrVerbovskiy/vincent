@@ -1,7 +1,6 @@
 <script setup>
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
-import EditVessel from "@/Components/Table/Snippets/Vessel/EditVessel.vue";
 import useCreateButton from "@/Components/composables/buttons/create.js";
 import useUpdateButton from "@/Components/composables/buttons/update.js";
 import useModelValue from "@/Components/composables/modelValue.js";
@@ -14,10 +13,6 @@ const props = defineProps({
     error: String,
     items: Array,
     label: String,
-    returnId: {
-        type: Boolean,
-        default: false,
-    }
 })
 
 const modalValue = useModelValue(props);
@@ -34,7 +29,7 @@ const {updateButton} = useUpdateButton('Incoterm');
         :filter-keys="['raw.title','raw.code']"
         :error="error"
         label="Incoterm"
-        :return-id="returnId"
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">

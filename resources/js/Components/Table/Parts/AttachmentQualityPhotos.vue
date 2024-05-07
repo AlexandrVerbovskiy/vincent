@@ -69,7 +69,7 @@ const deleteAttachment = (index) => {
     <div>
         <label class="form-input-label"> Quality (Photos) </label>
         <v-file-input
-            class="nifty-autocomplete col-sm-4 mb-3"
+            class="nifty-autocomplete col-sm-12 mb-3"
             v-model="attachments"
             :rules="rules"
             accept=".zip,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*"

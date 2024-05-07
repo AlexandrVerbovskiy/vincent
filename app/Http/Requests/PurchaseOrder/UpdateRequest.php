@@ -28,21 +28,25 @@ class UpdateRequest extends FormRequest
             'contract_date' => ['string','nullable'],
             'buyer' => ['required','array'],
             'seller' => ['required','array'],
-            'commodity_id' => ['required','numeric','exists:products,id'],
-            'type_of_commodity' => ['required', 'string'],
-            'quantity' => ['numeric','nullable'],
+
+            'products' => ['array'],
+            'products.*.id' => ['numeric','nullable'],
+            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
+            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.unit_price' => ['required','numeric', 'min:1'],
+
             'quantity_tolerance' => ['numeric','nullable'],
-            'unit_price' => ['numeric','nullable'],
             'currency' => ['required','array'],
             'unit_measure' => ['required','array'],
 
             'port_loading' => ['required','array'],
             'port_loading.id' => ['numeric'],
 
-            'incoterm' => ['required','string'],
-            'packing' => ['required','string'],
+            'incoterm_id' => ['required', 'numeric', 'exists:incoterms,id'],
+            'packing_id' => ['required', 'numeric', 'exists:packings,id'],
             'payment_id' => ['required','numeric','exists:payments,id'],
-            'payment_terms' => ['array','nullable'],
+            'payment_terms' => ['array', 'nullable'],
             'other_terms' => ['array','nullable'],
 
             'ETA' => ['array', 'nullable'],
@@ -71,7 +75,12 @@ class UpdateRequest extends FormRequest
             'ETA.*.quantity.required_with' => 'The quantity field is required.',
             'ETA.*.quantity.numeric' => 'The quantity field must be a number.',
 
-            'payment_id' => 'Payment field is required.',
+            'products.*.product_id' => 'The product field is required.',
+            'products.*.type_of_commodity_id' => 'The type of commodity field is required.',
+            'products.*.quantity.numeric' => 'The quantity field must be a number.',
+            'products.*.quantity.required' => 'The quantity field is required.',
+            'products.*.unit_price.required' => 'The unit price field is required.',
+            'products.*.unit_price.numeric' => 'The quantity field must be a number.',
         ];
     }
 }

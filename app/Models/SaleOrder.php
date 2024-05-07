@@ -116,7 +116,7 @@ class SaleOrder extends BaseModel
         $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
         $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
 
-        return SaleOrder::create([
+        $saleOrder = SaleOrder::create([
             'title' => $request->validated('title'),
             'contract_number' => $request->validated('contract_number'),
             'contract_date' => $request->validated('contract_date'),
@@ -144,6 +144,10 @@ class SaleOrder extends BaseModel
             'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
             'additional_conditions' => $request->validated('additional_conditions'),
         ]);
+
+        $saleOrder->attachProducts($request);
+
+        return $saleOrder;
     }
 
     public function updateFromRequest(UpdateRequest $request): void
@@ -308,14 +312,5 @@ class SaleOrder extends BaseModel
     public function products()
     {
         return $this->hasMany(SaleOrderProduct::class, 'sale_order_id', 'id');
-    }
-
-    public function createSaleOrderProduct(array $saleOrderProducts = []): void
-    {
-        foreach ($saleOrderProducts as $saleOrderProduct) {
-            $saleOrderProduct['sale_order_id'] = $this->id;
-
-            SaleOrderProduct::create($saleOrderProduct);
-        }
     }
 }
