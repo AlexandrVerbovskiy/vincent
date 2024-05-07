@@ -318,9 +318,4 @@ class SaleOrder extends BaseModel
             SaleOrderProduct::create($saleOrderProduct);
         }
     }
-
-    public function updateSaleOrderProduct(array $saleOrderProducts = []): void
-    {
-        ///
-    }
 }

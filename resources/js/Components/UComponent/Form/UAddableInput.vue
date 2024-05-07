@@ -32,9 +32,9 @@ const items = useModelValue(props);
 const countItems = ref(1);
 
 // will change
-if (items.value){
+if (items.value) {
     countItems.value = items._rawValue.length;
-}else {
+} else {
     items.value = {
         0: {...props.form},
     }
@@ -45,6 +45,13 @@ const addItemToForm = () => {
     countItems.value++;
     items.value[countItems.value - 1] = {...props.form};
     hasError.value[countItems.value] = false;
+};
+
+const removeItem = (id) => {
+    if (confirm('Are you sure you want to Delete')){
+        items.value.splice(id, 1);
+        countItems.value--;
+    }
 };
 
 const hasError = ref({
@@ -118,6 +125,10 @@ watch(() => props.errors, (newValue) => {
                     <div class="accordion-body px-0">
                         <div class="d-inline-flex row w-full">
                             <slot v-if="items" :index="index - 1" :form="items"></slot>
+
+                            <div class="d-flex justify-end">
+                                <button @click.prevent="removeItem(index - 1)" class="btn btn-danger">Remove</button>
+                            </div>
                         </div>
                     </div>
                 </div>
