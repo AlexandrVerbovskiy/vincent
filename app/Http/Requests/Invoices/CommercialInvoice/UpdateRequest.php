@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Invoices\CommercialInvoice;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -25,7 +26,7 @@ class UpdateRequest extends FormRequest
             'export_beneficiary_id' => ['nullable', 'integer', 'exists:parties,id'],
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
-            'export_declaration_number' => ['required', 'string', 'max:255','unique:proforma_invoices'],
+            'export_declaration_number' => ['required', 'string', 'max:255',Rule::unique('commercial_invoices')->ignore($this->commercialInvoice->id)],
 
             'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
             'invoice_number' => ['nullable', 'string', 'max:255'],
@@ -51,12 +52,17 @@ class UpdateRequest extends FormRequest
             'shipping_mark' => ['nullable', 'string', 'max:255'],
             'packages' => ['nullable', 'string', 'max:255'],
             'unit_measure_id' => ['nullable', 'integer', 'exists:unit_measures,id'],
-            'commodity_id' => ['nullable', 'integer', 'exists:products,id'],
+
+            'products' => ['array'],
+            'products.*.id' => ['numeric','nullable'],
+            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
+            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.unit_price' => ['required','numeric', 'min:1'],
 
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],
             'deposit_term_id' => ['required_with:payment_id','nullable', 'integer', 'exists:payment_terms,id'],
 
-            'unit_price' => ['nullable', 'numeric'],
             'total_weight' => ['nullable', 'numeric'],
             'gst' => ['nullable', 'numeric'],
             'bank_id' => ['nullable', 'integer', 'exists:banks,id']
@@ -67,6 +73,13 @@ class UpdateRequest extends FormRequest
     {
         return [
             'deposit_term_id.required_with' => 'The deposit term field is required when payment is present.',
+
+            'products.*.product_id' => 'The product field is required.',
+            'products.*.type_of_commodity_id' => 'The type of commodity field is required.',
+            'products.*.quantity.numeric' => 'The quantity field must be a number.',
+            'products.*.quantity.required' => 'The quantity field is required.',
+            'products.*.unit_price.required' => 'The unit price field is required.',
+            'products.*.unit_price.numeric' => 'The quantity field must be a number.',
         ];
     }
 }

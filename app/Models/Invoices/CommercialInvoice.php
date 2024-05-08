@@ -2,15 +2,15 @@
 
 namespace App\Models\Invoices;
 
+use App\Http\Requests\Invoices\CommercialInvoice\StoreRequest;
+use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\BaseModel;
-use App\Models\Commodity;
 use App\Models\Country;
 use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\Bank;
-use App\Models\Product;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -22,11 +22,6 @@ class CommercialInvoice extends BaseModel
     use HasFactory;
 
     protected $table = 'commercial_invoices';
-
-    protected $hidden = [
-        'created_at',
-        'updated_at',
-    ];
 
     protected $fillable = [
         // row 1
@@ -69,10 +64,8 @@ class CommercialInvoice extends BaseModel
 
         // row 6
         'unit_measure_id',
-        'commodity_id',
         'payment_id',
         'deposit_term_id',
-        'unit_price',
         'total_weight',
 
         // row 7
@@ -97,7 +90,8 @@ class CommercialInvoice extends BaseModel
             ->leftJoin('vessel_code_liners as vessel', 'vessel.id', '=', 'commercial_invoices.vessel_id')
             ->leftJoin('countries as origin_country', 'origin_country.id', '=', 'commercial_invoices.origin_country_id')
             ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'commercial_invoices.destination_country_id')
-            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'commercial_invoices.commodity_id')
+            ->leftJoin('invoice_products', 'invoice_products.commercial_invoice_id', '=', 'commercial_invoices.id')
+            ->leftJoin('products', 'products.id', '=', 'invoice_products.product_id')
             ->leftJoin('payments as payment', 'payment.id', '=', 'commercial_invoices.payment_id')
             ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'commercial_invoices.deposit_term_id')
             ->leftJoin('banks as bank', 'bank.id', '=', 'commercial_invoices.bank_id');
@@ -121,7 +115,7 @@ class CommercialInvoice extends BaseModel
                 'destinationCountry',
                 'finalDestination',
                 'unitMeasure',
-                'commodity',
+                'products',
                 'payment',
                 'depositTerm',
                 'bank',
@@ -192,9 +186,20 @@ class CommercialInvoice extends BaseModel
         return $this->belongsTo(UnitMeasure::class, 'unit_measure_id');
     }
 
-    public function commodity()
+    public function products()
     {
-        return $this->belongsTo(Product::class,'commodity_id');
+        return $this->hasMany(InvoiceProduct::class, 'commercial_invoice_id', 'id');
+    }
+
+    public function attachProducts(UpdateRequest|StoreRequest $request): void
+    {
+        $requestProducts = $request->validated('products');
+
+        InvoiceProduct::removeNotInIdsFromArray($requestProducts);
+
+        foreach ($requestProducts as $productRequest) {
+            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
+        }
     }
 
     public function payment()

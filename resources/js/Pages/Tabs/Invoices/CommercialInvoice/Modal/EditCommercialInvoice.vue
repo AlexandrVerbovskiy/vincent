@@ -83,10 +83,9 @@ const form = useForm({
     shipping_mark: null,
     packages: null,
     unit_measure_id: null,
-    commodity_id: null,
+    products: null,
     payment_id: null,
     deposit_term_id: null,
-    unit_price: null,
     total_weight: null,
     gst: GST.value,
     bank_id: null,
@@ -105,6 +104,7 @@ const open = () => {
         'UnitMeasure',
         'SellerBank',
         'Product',
+        'TypeOfCommodity',
         'Payment',
         'SaleOrder',
     ]);
@@ -138,10 +138,10 @@ const prepareForm = (item) => {
     form.contract_number = renderItem.contract_number;
     form.agent_reference = renderItem.agent_reference;
     form.ss_co_bkg = renderItem.ss_co_bkg;
-    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions.consignee_id;
+    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions ? renderItem.bl_instructions.consignee_id : null;
+    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions ? renderItem.bl_instructions.notify_party_id : null;
     form.buyer_id = renderItem.buyer_id;
     form.shipping_company_id = renderItem.shipping_company_id;
-    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions.notify_party_id;
     form.vessel_id = renderItem.vessel_id;
     form.port_loading_id = renderItem.port_loading_id;
     form.port_discharge_id = renderItem.port_discharge_id;
@@ -154,13 +154,12 @@ const prepareForm = (item) => {
     form.shipping_mark = renderItem.shipping_mark;
     form.packages = renderItem.packages;
     form.unit_measure_id = renderItem.unit_measure_id;
-    form.commodity_id = renderItem.commodity_id;
     form.payment_id = renderItem.payment_id;
     form.deposit_term_id = renderItem.deposit_term_id;
-    form.unit_price = renderItem.unit_price;
     form.total_weight = renderItem.total_weight || renderItem.quantity;
     form.gst = renderItem.gst || GST.value;
     form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
+    form.products = renderItem.products;
 }
 
 const salesOrder = ref();
@@ -474,12 +473,9 @@ watch(salesOrder, () => {
 
                         <!-- Product -->
                         <CommoditySnippetInput
-                            class="col-sm-4"
-                            label="Product"
-                            v-model="form.commodity_id"
-                            :items="models.products"
-                            :error="form.errors.commodity_id"
-                            return-id
+                            v-model="form.products"
+                            :models="models"
+                            :errors="form.errors"
                         />
 
                         <!-- Payment -->

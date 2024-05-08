@@ -47,10 +47,10 @@ const headers = [
 
     // Row 6
     {text: 'Unit Measure', value: 'unit_measure.name', sortable: true, width: 150},
-    {text: 'Commodity', value: 'commodity.name', sortable: true, width: 150},
+    {text: "Commodity", value: "products", sortable: true, sortBy: 'products.name',width: 150},
     {text: 'Payment', value: 'payment.name', sortable: true, width: 150},
     {text: 'Deposit Term', value: 'deposit_term.name', sortable: true, width: 150},
-    {text: 'Unit Price', value: 'unit_price', sortable: true, width: 150},
+    {text: "Unit Price", value: "unit-price",sortBy: 'invoice_products.unit_price', sortable: true,width: 150},
     {text: 'Total Weight', value: 'total_weight', sortable: true, width: 150},
 
     // Row 7
@@ -87,10 +87,10 @@ const searchItems = [
     {'name': 'Shipping Mark', 'value': 'shipping_mark'},
     {'name': 'Packages', 'value': 'packages'},
     {'name': 'Unit Measure', 'value': 'unitMeasure.name'},
-    {'name': 'Commodity', 'value': 'commodity.name'},
+    {'name': 'Commodity', 'value': 'products.commodity.name'},
     {'name': 'Payment', 'value': 'payment.name'},
     {'name': 'Deposit Term', 'value': 'depositTerm.name'},
-    {'name': 'Unit Price', 'value': 'unit_price'},
+    {'name': 'Unit Price', 'value': 'products.unit_price'},
     {'name': 'Total Weight', 'value': 'total_weight'},
     {'name': 'GST', 'value': 'gst'},
     {'name': 'Bank', 'value': 'bank.title'}
@@ -98,6 +98,8 @@ const searchItems = [
 
 const customTableSlots = [
     'item-operation',
+    'item-products',
+    'item-unit-price',
 ];
 
 provide('routes',{
@@ -121,6 +123,18 @@ provide('routes',{
     >
         <template #header-table>
             <CreateCommercialInvoiceModal/>
+        </template>
+
+        <template #item-products="props">
+            <div v-for="product in props.item.products">
+                {{ product.commodity ? product.commodity.name : null }}
+            </div>
+        </template>
+
+        <template #item-unit-price="props">
+            <div v-for="product in props.item.products">
+                {{ product.unit_price }}
+            </div>
         </template>
 
         <template #item-operation="props">

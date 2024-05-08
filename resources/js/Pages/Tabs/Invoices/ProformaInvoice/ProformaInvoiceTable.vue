@@ -126,7 +126,7 @@ provide('routes', {
 
         <template #item-products="props">
             <div v-for="product in props.item.products">
-                {{ product.commodity.name }}
+                {{ product.commodity ? product.commodity.name : null }}
             </div>
         </template>
 
