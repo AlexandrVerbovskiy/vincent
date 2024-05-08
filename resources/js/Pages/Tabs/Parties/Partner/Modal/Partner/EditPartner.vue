@@ -1,9 +1,8 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
-import useTypes from "@/Components/composables/types.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
@@ -12,12 +11,9 @@ import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import StreetInputComponent from "@/Components/Table/Parts/StreetInputComponent.vue";
 import InternalNotesComponent from "@/Components/Table/Parts/Notes/InternalNotesComponent.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
-
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
 
 const {models, getModels} = useModels();
-
 const {cities, getCitiesByCountry} = useCities();
 
 const props = defineProps({
@@ -54,8 +50,6 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 const selectedTypesID = ref([]);
 
 const form = useForm({
@@ -75,33 +69,7 @@ const form = useForm({
     attachment: [],
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels(['Country','PartyType']);
@@ -110,12 +78,6 @@ const open = () => {
         getCitiesByCountry(props.item.country_id);
         prepareForm();
     }
-}
-
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {
@@ -182,7 +144,6 @@ watch(selectedTypesID, (newValue) => {
         persistent
         width="80%"
     >
-
         <template v-slot:activator="{ props }">
             <OperationButton
                 @click="open"

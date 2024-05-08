@@ -1,10 +1,8 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import useCities from "@/Components/composables/cities.js";
-import useTypes from "@/Components/composables/types.js";
 import InternalNotesComponent from "@/Components/Table/Parts/Notes/InternalNotesComponent.vue";
 import UEditDialog from "@/Components/UComponent/UEditDialog.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
@@ -13,9 +11,8 @@ import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocomple
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import StreetInputComponent from "@/Components/Table/Parts/StreetInputComponent.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
-
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 
 const {models, getModels} = useModels();
 const {cities, getCitiesByCountry} = useCities();
@@ -48,8 +45,6 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 const selectedTypesID = ref([]);
 
 const form = useForm({
@@ -69,33 +64,7 @@ const form = useForm({
     attachment: [],
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const prepareForm = () => {
     if (props.item) {
@@ -124,6 +93,11 @@ const prepareForm = () => {
     }
 }
 
+const open = () => {
+    getModels(['Country','PartyType']);
+    prepareForm();
+}
+
 const updateNote = (note) => {
     form.internal_note = note;
 }
@@ -146,32 +120,36 @@ watch(selectedTypesID, (newValue) => {
     form.party_types_id = newValue;
 })
 
+// update city list after change country
 watch(() => form.country, (newValue) => {
     if (newValue){
         form.country = newValue;
+        form.city = null;
         getCitiesByCountry(form.country.id);
     }else {
         form.city = null;
     }
 })
-
-watch(dialog, (open) => {
-    if (open) {
-        getModels(['Country','PartyType']);
-        prepareForm();
-    } else {
-        // close dialog
-        form.errors = '';
-        form.reset();
-    }
-})
 </script>
 
 <template>
-    <UEditDialog
-        v-model:dialog="dialog"
-        :button="button"
+    <v-dialog
+        v-model="dialog"
+        persistent
+        width="80%"
     >
+        <template v-slot:activator="{ props }">
+            <OperationButton
+                @click="open"
+                v-bind="props"
+                :icon="button.icon"
+                :style="button.styles"
+                :class="button.class"
+            >
+                {{ button.title }}
+            </OperationButton>
+        </template>
+
         <form @submit.prevent="submit">
             <v-card min-height="500px">
                 <div class="modal-create-user">
@@ -180,7 +158,7 @@ watch(dialog, (open) => {
                         style="font-size: 35px"
                         class="mdi mdi-close"
                         variant="text"
-                        @click="dialog = false"
+                        @click="close"
                     ></v-btn>
                 </div>
 
@@ -334,7 +312,7 @@ watch(dialog, (open) => {
                 </v-card-actions>
             </v-card>
         </form>
-    </UEditDialog>
+    </v-dialog>
 </template>
 
 <style scoped>

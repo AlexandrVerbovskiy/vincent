@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -15,9 +15,8 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
 import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
+import useForms from "@/Components/composables/form.js";
 
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
 const {models, getModels} = useModels();
 
 const props = defineProps({
@@ -59,10 +58,6 @@ const props = defineProps({
         default: true,
     }
 });
-
-const dialog = ref(false);
-
-const shippingCompany = ref(null);
 
 const form = useForm({
     recalculate: null,
@@ -113,35 +108,7 @@ const form = useForm({
     ],
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            shippingCompany.value = null;
-            dialog.value = false;
-            form.reset();
-
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -155,12 +122,6 @@ const open = () => {
         'TypeOfCommodity'
     ]);
     prepareForm();
-}
-
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {

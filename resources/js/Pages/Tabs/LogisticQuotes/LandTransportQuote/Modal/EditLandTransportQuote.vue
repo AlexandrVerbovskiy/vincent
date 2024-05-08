@@ -1,5 +1,5 @@
 <script setup>
-import {computed, inject, ref, watch, watchEffect} from 'vue';
+import {computed, inject, watch, watchEffect} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -10,10 +10,9 @@ import useModels from "@/Components/composables/models.js";
 import ExpansionPanel from "@/Components/UComponent/ExpansionPanels/ExpansionPanel.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
+import useForms from "@/Components/composables/form.js";
 
-const loadFromServer = inject("loadFromServer");
 const settings = inject('settings');
-const routes = inject('routes');
 
 const {models, getModels} = useModels();
 
@@ -48,8 +47,6 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 const totalRateBeforeAuGst = computed(() => form.total_rate_before_au_gst);
 const totalRateCoefficient = Number(settings.TOTAL_RATE_COEFFICIENT);
 
@@ -77,43 +74,11 @@ const form = useForm({
     attachments: [],
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels(['TransportCompany']);
     prepareForm();
-}
-
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {

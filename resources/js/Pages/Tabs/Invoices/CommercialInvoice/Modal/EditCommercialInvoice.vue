@@ -14,9 +14,7 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
-
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
 
 const {models, getModels} = useModels();
 
@@ -54,8 +52,6 @@ const props = defineProps({
         default: true,
     },
 });
-
-const dialog = ref(false);
 
 const GST = ref(10); // default value
 
@@ -96,31 +92,7 @@ const form = useForm({
     bank_id: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 const open = () => {
     getModels([
         'Party',
@@ -139,11 +111,7 @@ const open = () => {
 
     prepareForm();
 }
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
-}
+
 const prepareForm = (item) => {
     let renderItem;
 

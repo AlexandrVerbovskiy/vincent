@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -8,17 +8,13 @@ import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
 import debounce from 'lodash.debounce'
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
-import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
+import useForms from "@/Components/composables/form.js";
 
 const {models, getModels} = useModels();
 
@@ -53,9 +49,7 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
-const model = ref(models);
+// const model = ref(models);
 
 const rates = ref([]);
 
@@ -95,33 +89,7 @@ let form = useForm({
     note: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -140,15 +108,8 @@ const open = () => {
     prepareForm();
 }
 
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
-}
-
 const prepareForm = () => {
     if (props.item) {
-        console.log(props.item);
         form.booking_number = props.item.booking_number;
         form.containers_number = props.item.containers_number;
         form.booking_status = props.item.booking_status;

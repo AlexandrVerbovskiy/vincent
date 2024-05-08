@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -24,9 +24,8 @@ import ContainerSnippetInput from "@/Components/Table/Snippets/Container/Contain
 import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
 import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
 import useSearch from "@/Components/composables/search.js";
+import useForms from "@/Components/composables/form.js";
 
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
 const {searchById} = useSearch();
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
@@ -65,8 +64,6 @@ const props = defineProps({
         default: true,
     }
 });
-
-const dialog = ref(false);
 
 let form = useForm({
     clone_id: null,
@@ -109,31 +106,7 @@ let form = useForm({
     attachments: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -157,12 +130,6 @@ const open = () => {
         'ShipmentSchedulePrefix'
     ]);
     prepareForm();
-}
-
-const close = () => {
-    form.errors = {};
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {

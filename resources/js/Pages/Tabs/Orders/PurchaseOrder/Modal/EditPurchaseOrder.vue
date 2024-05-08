@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -22,9 +22,8 @@ import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnip
 import useSearch from "@/Components/composables/search.js";
 import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
 import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
+import useForms from "@/Components/composables/form.js";
 
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
 const {searchById} = useSearch();
@@ -65,8 +64,6 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 let form = useForm({
     po_number: null,
     title: null,
@@ -100,33 +97,7 @@ let form = useForm({
     other_terms: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -148,12 +119,6 @@ const open = () => {
         'DocumentTitle',
     ]);
     prepareForm();
-}
-
-const close = () => {
-    form.errors = {};
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {
