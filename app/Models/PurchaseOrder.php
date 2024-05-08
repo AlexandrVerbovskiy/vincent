@@ -131,7 +131,7 @@ class PurchaseOrder extends BaseModel
             ->leftJoin('parties as seller', 'seller.id', '=', 'purchase_orders.seller_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'purchase_orders.port_loading_id')
             ->leftJoin('countries', 'countries.id', '=', 'purchase_orders.origin_country_id')
-            ->leftJoin('order_products', 'order_products.sale_order_id', '=', 'purchase_orders.id')
+            ->leftJoin('order_products', 'order_products.purchase_order_id', '=', 'purchase_orders.id')
             ->leftJoin('products', 'products.id', '=', 'order_products.product_id')
             ->leftJoin('type_of_commodities as typeOfCommodity', 'typeOfCommodity.id', '=', 'order_products.type_of_commodity_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'purchase_orders.currency_id')

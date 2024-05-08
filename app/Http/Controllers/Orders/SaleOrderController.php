@@ -140,6 +140,7 @@ class SaleOrderController extends Controller
     public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
         DB::transaction(function () use ($request, $saleOrder) {
+            $saleOrder->products()->delete();
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
             $saleOrder->contractTerms()->detach();

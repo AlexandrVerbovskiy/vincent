@@ -131,6 +131,7 @@ class PurchaseOrderController extends Controller
     public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
         DB::transaction(function () use ($request, $purchaseOrder) {
+            $purchaseOrder->products()->delete();
             $purchaseOrder->etas()->detach();
             $purchaseOrder->paymentTerms()->detach();
             $purchaseOrder->contractTerms()->detach();

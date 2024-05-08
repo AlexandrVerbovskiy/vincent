@@ -1,5 +1,5 @@
 <script setup>
-import {inject, onMounted, ref, watch, watchEffect} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -14,10 +14,7 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
-import {el} from "vuetify/locale";
-
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
 
 const {models, getModels} = useModels();
 
@@ -55,8 +52,6 @@ const props = defineProps({
         default: true,
     },
 });
-
-const dialog = ref(false);
 
 const GST = ref(10); // default value
 
@@ -98,54 +93,6 @@ const form = useForm({
     bank_id: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const open = () => {
-    getModels([
-        'Party',
-        'ShippingCompany',
-        'Country',
-        'Incoterm',
-        'PaymentTerm',
-        'VesselCodeLiner',
-        'Port',
-        'UnitMeasure',
-        'SellerBank',
-        'Product',
-        'Payment',
-        'SaleOrder',
-    ]);
-
-    prepareForm();
-}
-const close = () => {
-    form.errors = {};
-    form.reset();
-    dialog.value = false
-}
 const prepareForm = (item) => {
     let renderItem;
 
@@ -173,10 +120,10 @@ const prepareForm = (item) => {
     form.contract_number = renderItem.contract_number;
     form.agent_reference = renderItem.agent_reference;
     form.ss_co_bkg = renderItem.ss_co_bkg;
-    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions.consignee_id;
+    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions ? renderItem.bl_instructions.consignee_id : null;
+    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions ? renderItem.bl_instructions.notify_party_id : null;
     form.buyer_id = renderItem.buyer_id;
     form.shipping_company_id = renderItem.shipping_company_id;
-    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions.notify_party_id;
     form.vessel_id = renderItem.vessel_id;
     form.port_loading_id = renderItem.port_loading_id;
     form.port_discharge_id = renderItem.port_discharge_id;
@@ -189,7 +136,6 @@ const prepareForm = (item) => {
     form.shipping_mark = renderItem.shipping_mark;
     form.packages = renderItem.packages;
     form.unit_measure_id = renderItem.unit_measure_id;
-    // form.commodity_id = renderItem.commodity_id;
     form.products = renderItem.products;
     form.payment_id = renderItem.payment_id;
     form.deposit_term_id = renderItem.deposit_term_id;
@@ -198,6 +144,28 @@ const prepareForm = (item) => {
     form.gst = renderItem.gst || GST.value;
     form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
 }
+
+const open = () => {
+    getModels([
+        'Party',
+        'ShippingCompany',
+        'Country',
+        'Incoterm',
+        'PaymentTerm',
+        'VesselCodeLiner',
+        'Port',
+        'UnitMeasure',
+        'SellerBank',
+        'Product',
+        'TypeOfCommodity',
+        'Payment',
+        'SaleOrder',
+    ]);
+
+    prepareForm();
+}
+
+const {dialog, close,submit} = useForms(props,form);
 
 const salesOrder = ref();
 

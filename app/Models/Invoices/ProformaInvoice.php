@@ -2,6 +2,8 @@
 
 namespace App\Models\Invoices;
 
+use App\Http\Requests\Invoices\ProformaInvoice\StoreRequest;
+use App\Http\Requests\Invoices\ProformaInvoice\UpdateRequest;
 use App\Models\Bank;
 use App\Models\BaseModel;
 use App\Models\Commodity;
@@ -65,10 +67,8 @@ class ProformaInvoice extends BaseModel
 
         // row 6
         'unit_measure_id',
-        'commodity_id',
         'payment_id',
         'deposit_term_id',
-        'unit_price',
         'total_weight',
 
         // row 7
@@ -93,7 +93,8 @@ class ProformaInvoice extends BaseModel
             ->leftJoin('vessel_code_liners as vessel', 'vessel.id', '=', 'proforma_invoices.vessel_id')
             ->leftJoin('countries as origin_country', 'origin_country.id', '=', 'proforma_invoices.origin_country_id')
             ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'proforma_invoices.destination_country_id')
-            ->leftJoin('commodities as commodity', 'commodity.id', '=', 'proforma_invoices.commodity_id')
+            ->leftJoin('invoice_products', 'invoice_products.proforma_invoice_id', '=', 'proforma_invoices.id')
+            ->leftJoin('products', 'products.id', '=', 'invoice_products.product_id')
             ->leftJoin('payments as payment', 'payment.id', '=', 'proforma_invoices.payment_id')
             ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'proforma_invoices.deposit_term_id')
             ->leftJoin('banks as bank', 'bank.id', '=', 'proforma_invoices.bank_id');
@@ -116,7 +117,7 @@ class ProformaInvoice extends BaseModel
                 'destinationCountry',
                 'finalDestination',
                 'unitMeasure',
-                'commodity',
+                'products',
                 'payment',
                 'depositTerm',
                 'bank',
@@ -187,9 +188,20 @@ class ProformaInvoice extends BaseModel
         return $this->belongsTo(UnitMeasure::class, 'unit_measure_id');
     }
 
-    public function commodity()
+    public function products()
     {
-        return $this->belongsTo(Product::class,'commodity_id');
+        return $this->hasMany(InvoiceProduct::class, 'proforma_invoice_id', 'id');
+    }
+
+    public function attachProducts(UpdateRequest|StoreRequest $request): void
+    {
+        $requestProducts = $request->validated('products');
+
+        InvoiceProduct::removeNotInIdsFromArray($requestProducts);
+
+        foreach ($requestProducts as $productRequest) {
+            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
+        }
     }
 
     public function payment()

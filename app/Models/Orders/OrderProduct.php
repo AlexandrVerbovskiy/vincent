@@ -20,6 +20,7 @@ class OrderProduct extends BaseModel
 
     protected $fillable = [
         'sale_order_id',
+        'purchase_order_id',
         'product_id',
         'type_of_commodity_id',
         'quantity',
