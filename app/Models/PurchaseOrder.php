@@ -10,10 +10,10 @@ use App\Models\Preffixes\LoadingPrefix;
 use App\Models\Suffixes\LoadingSuffix;
 use App\Traits\NoteTrait;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class PurchaseOrder extends Model
+class PurchaseOrder extends BaseModel
 {
     use HasFactory, NoteTrait;
 
@@ -124,18 +124,26 @@ class PurchaseOrder extends Model
         return $this;
     }
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'purchase_orders.buyer_id')
+        return self::query()
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'purchase_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'purchase_orders.seller_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'purchase_orders.port_loading_id')
             ->leftJoin('countries', 'countries.id', '=', 'purchase_orders.origin_country_id')
-            ->leftJoin('commodities', 'commodities.id', '=', 'purchase_orders.commodity_id')
+            ->leftJoin('order_products', 'order_products.sale_order_id', '=', 'purchase_orders.id')
+            ->leftJoin('products', 'products.id', '=', 'order_products.product_id')
+            ->leftJoin('type_of_commodities as typeOfCommodity', 'typeOfCommodity.id', '=', 'order_products.type_of_commodity_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'purchase_orders.currency_id')
             ->leftJoin('incoterms', 'incoterms.id', '=', 'purchase_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'purchase_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'purchase_orders.payment_id')
-            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'purchase_orders.unit_measure_id')
+            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'purchase_orders.unit_measure_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select('purchase_orders.*')
             ->groupBy('purchase_orders.id')
             ->with(
@@ -158,50 +166,7 @@ class PurchaseOrder extends Model
                 'products',
             );
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }

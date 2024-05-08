@@ -3,6 +3,8 @@
 namespace App\Models\Orders;
 
 use App\Models\BaseModel;
+use App\Models\Product;
+use App\Models\TypeOfCommodity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class OrderProduct extends BaseModel
@@ -11,6 +13,11 @@ class OrderProduct extends BaseModel
 
     protected $table = 'order_products';
 
+    protected $with = [
+        'commodity',
+        'typeOfCommodity',
+    ];
+
     protected $fillable = [
         'sale_order_id',
         'product_id',
@@ -18,4 +25,14 @@ class OrderProduct extends BaseModel
         'quantity',
         'unit_price',
     ];
+
+    public function commodity()
+    {
+        return $this->belongsTo(Product::class, 'product_id', 'id');
+    }
+
+    public function typeOfCommodity()
+    {
+        return $this->belongsTo(TypeOfCommodity::class, 'type_of_commodity_id', 'id');
+    }
 }

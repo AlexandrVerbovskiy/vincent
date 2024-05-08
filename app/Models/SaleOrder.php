@@ -21,8 +21,6 @@ class SaleOrder extends BaseModel
     protected $with = [
         'buyer',
         'seller',
-        'commodity',
-        'typeOfCommodity',
         'container',
         'currency',
         'unitMeasure',
@@ -89,8 +87,9 @@ class SaleOrder extends BaseModel
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
-            ->leftJoin('commodities', 'commodities.id', '=', 'sale_orders.commodity_id')
-            ->leftJoin('type_of_commodities', 'type_of_commodities.id', '=', 'sale_orders.type_of_commodity_id')
+            ->leftJoin('order_products', 'order_products.sale_order_id', '=', 'sale_orders.id')
+            ->leftJoin('products', 'products.id', '=', 'order_products.product_id')
+            ->leftJoin('type_of_commodities as typeOfCommodity', 'typeOfCommodity.id', '=', 'order_products.type_of_commodity_id')
             ->leftJoin('containers', 'containers.id', '=', 'sale_orders.container_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'sale_orders.currency_id')
             ->leftJoin('incoterms', 'incoterms.id', '=', 'sale_orders.incoterm_id')

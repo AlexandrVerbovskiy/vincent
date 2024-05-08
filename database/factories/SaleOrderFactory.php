@@ -34,12 +34,8 @@ class SaleOrderFactory extends Factory
             'contract_number' => $this->faker->unique()->randomNumber(6),
             'buyer_id' => Party::inRandomOrder()->first()->id,
             'seller_id' => Party::inRandomOrder()->first()->id,
-            'commodity_id' => Product::inRandomOrder()->first()->id,
-            'type_of_commodity_id' => TypeOfCommodity::inRandomOrder()->first()->id,
-            'quantity' => $this->faker->randomFloat(2, 100, 1000),
             'quantity_tolerance' => $this->faker->randomFloat(2, 1, 10),
             'container_id' => Container::inRandomOrder()->first()->id,
-            'unit_price' => $this->faker->randomFloat(2, 10, 100),
             'currency_id' => Currency::inRandomOrder()->first()->id,
             'unit_measure_id' => UnitMeasure::inRandomOrder()->first()->id,
             'contract_value' => $this->faker->randomFloat(2, 10000, 50000),
@@ -53,6 +49,7 @@ class SaleOrderFactory extends Factory
             // payment terms
             // ETA
             // documents
+            // products
 
             'shipment_schedule' => '2023-12-12',
             'loading_requirement' => 15,

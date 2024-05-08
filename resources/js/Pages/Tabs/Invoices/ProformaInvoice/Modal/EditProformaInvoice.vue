@@ -134,7 +134,7 @@ const open = () => {
         'Port',
         'UnitMeasure',
         'SellerBank',
-        'Commodity',
+        'Product',
         'Payment',
         'SaleOrder',
     ]);
@@ -142,7 +142,7 @@ const open = () => {
     prepareForm();
 }
 const close = () => {
-    form.errors = '';
+    form.errors = {};
     form.reset();
     dialog.value = false
 }
@@ -189,7 +189,8 @@ const prepareForm = (item) => {
     form.shipping_mark = renderItem.shipping_mark;
     form.packages = renderItem.packages;
     form.unit_measure_id = renderItem.unit_measure_id;
-    form.commodity_id = renderItem.commodity_id;
+    // form.commodity_id = renderItem.commodity_id;
+    form.products = renderItem.products;
     form.payment_id = renderItem.payment_id;
     form.deposit_term_id = renderItem.deposit_term_id;
     form.unit_price = renderItem.unit_price;
@@ -518,12 +519,9 @@ watch(salesOrder, () => {
 
                         <!-- Product -->
                         <CommoditySnippetInput
-                            class="col-sm-4"
-                            label="Product"
-                            v-model="form.commodity_id"
-                            :items="models.commodities"
-                            :error="form.errors.commodity_id"
-                            return-id
+                            v-model="form.products"
+                            :models="models"
+                            :errors="form.errors"
                         />
 
                         <!-- Payment -->
@@ -594,7 +592,7 @@ watch(salesOrder, () => {
 
                         <!-- Bank -->
                         <BankSnippetInput
-                            class="col-sm-6"
+                            class="col-sm-12"
                             label="Bank"
                             v-model="form.bank_id"
                             :items="models.banks"
