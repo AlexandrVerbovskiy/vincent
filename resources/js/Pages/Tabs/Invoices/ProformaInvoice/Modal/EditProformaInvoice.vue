@@ -120,8 +120,8 @@ const prepareForm = (item) => {
     form.contract_number = renderItem.contract_number;
     form.agent_reference = renderItem.agent_reference;
     form.ss_co_bkg = renderItem.ss_co_bkg;
-    form.consignee_id = renderItem.consignee_id || renderItem.bl_instructions ? renderItem.bl_instructions.consignee_id : null;
-    form.notify_party_id = renderItem.notify_party_id || renderItem.bl_instructions ? renderItem.bl_instructions.notify_party_id : null;
+    form.consignee_id = renderItem.consignee_id || (renderItem.bl_instructions && renderItem.bl_instructions.consignee_id) || null;
+    form.notify_party_id = renderItem.notify_party_id || (renderItem.bl_instructions && renderItem.bl_instructions.notify_party_id) || null;
     form.buyer_id = renderItem.buyer_id;
     form.shipping_company_id = renderItem.shipping_company_id;
     form.vessel_id = renderItem.vessel_id;

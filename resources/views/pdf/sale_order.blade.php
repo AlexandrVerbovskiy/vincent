@@ -86,20 +86,48 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        We, <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell {{ $typeOfCommodity }} to
+        We, <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell
+        @foreach($products as $key => $product)
+            {{$product->typeOfCommodity->name}}@if ($key !== count($products) - 1),@endif
+        @endforeach
+        to
         <b>{{ $buyer->name }}</b> under the following terms and conditions:
     </div>
 
     <div style="margin-top: 15px">
-        <div><b>• Commodity 商品名称 :</b> {{ $commodity }}</div>
-        <div><b>• Quantity 数量 :</b> {{ $quantity }} {{ $unitMeasure }} +/- {{ $quantityTorelance }}%;
-            @if ($numberOfContainers)
-                {{ $numberOfContainers }} x {{ $container }}
-            @endif
-        </div>
-        <div><b>• Unit price 单价 :</b> {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
-            - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
-        <div><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Commodity 商品名称 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $product->commodity->name }}</td>
+                @endforeach
+            </tr>
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Quantity 数量 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $product->quantity }} {{ $unitMeasure }} +/- {{ $quantityTolerance }}%</td>
+                @endforeach
+            </tr>
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Unit price 单价 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $currency }} {{ $product->unit_price }}/{{ $unitMeasure }}; {{ $incoterm }} - {{ $portDestination }}, {{ $portDestinationCountry }}</td>
+                @endforeach
+            </tr>
+        </table>
+
+
+        {{--        <div><b>• Commodity 商品名称 :</b> {{ $commodity }}</div>--}}
+        {{--        <div><b>• Quantity 数量 :</b> {{ $quantity }} {{ $unitMeasure }} +/- {{ $quantityTorelance }}%;--}}
+        {{--            @if ($numberOfContainers)--}}
+        {{--                {{ $numberOfContainers }} x {{ $container }}--}}
+        {{--            @endif--}}
+        {{--        </div>--}}
+        {{--        <div><b>• Unit price 单价 :</b> {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}--}}
+        {{--            - {{ $portDestination }} , {{ $portDestinationCountry }}</div>--}}
+
+
+        <div style="margin-top: 15px"><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}
         </div>
         <div><b>• Port of Destination 目的港:</b> {{ $portDestination }}, {{ $portDestinationCountry }}</div>
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>

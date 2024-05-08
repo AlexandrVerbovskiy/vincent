@@ -178,13 +178,10 @@ class PurchaseOrderController extends Controller
             'seller' => $purchaseOrder->seller ?: null,
             'buyer' => $purchaseOrder->buyer ?: null,
             'poNumber' => $purchaseOrder->po_number ?: "",
-            'commodity' => $purchaseOrder->commodity ? $purchaseOrder->commodity->name : "",
-            'typeOfCommodity' => $purchaseOrder->typeOfCommodity ? $purchaseOrder->typeOfCommodity->name : "",
+            'products' => $purchaseOrder->products,
             'origin' => $purchaseOrder->originCountry ? $purchaseOrder->originCountry->name : "",
             'unitMeasure' => $purchaseOrder->unitMeasure ? $purchaseOrder->unitMeasure->name : "",
-            'quantity' => $purchaseOrder->quantity ?: "",
             'currency' => $purchaseOrder->currency ? $purchaseOrder->currency->code : "USD",
-            'unitPrice' => $purchaseOrder->unit_price ?: "",
             'packing' => $purchaseOrder->packing ? $purchaseOrder->packing->name : "",
             'portLoading' => $purchaseOrder->portLoading ? $purchaseOrder->portLoading->name : "",
             'portLoadingCountry' => $purchaseOrder->portLoading ? strtoupper($purchaseOrder->portLoading->country->name) : "",
@@ -204,6 +201,7 @@ class PurchaseOrderController extends Controller
             'additionalConditions' => $purchaseOrder->additional_conditions,
             'etas' => count($purchaseOrder->etas) ? $purchaseOrder->etas : null,
             'otherTerms' => $purchaseOrder->otherTerms,
+            'quantityTolerance' => $purchaseOrder->quantity_tolerance ?: "",
         ];
 
         $pdf = PDF::loadView('pdf.purchase_order', $data);
