@@ -173,12 +173,12 @@
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="4">
             <div><b>INSURED VALUE</b></div>
-            <p>{{ $invoice->insured_value }}</p>
+            <p>USD {{ number_format($invoice->insured_value,2) }}</p>
         </td>
     </tr>
     <!-- Row 10 -->
     <tr>
-        <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px" >
+        <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px">
             <div><b>MARKS</b></div>
             <p>{{ $invoice->shipping_mark }}</p>
         </td>
@@ -186,14 +186,10 @@
             <div><b>PKGS</b></div>
             <p>{{ $invoice->packages }}</p>
         </td>
-        <td colspan="5" style="vertical-align: top;text-align: left;border: 1px solid black" >
+        <td colspan="5" style="vertical-align: top;text-align: left;border: 1px solid black">
             <div><b>DESCRIPTION OF GOODS</b></div>
             @if($invoice->products)
-                <p>
-                    @foreach($invoice->products as $product)
-                        {{ $product->commodity->name }},
-                    @endforeach
-                </p>
+                <p>{{getUniqueStringByModelFields($invoice->products,'commodity.name',',')}}</p>
             @endif
         </td>
     </tr>
@@ -207,7 +203,7 @@
                 @endforeach
             @endif
         </td>
-        <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px"  >
+        <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px">
             <div><b>(ITEM) Description of Goods</b></div>
             @if($invoice->products)
                 @foreach($invoice->products as $product)
@@ -216,7 +212,9 @@
             @endif
 
             @if($invoice->payment)
-                <p>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm){{ $invoice->depositTerm->name }} @endif</p>
+                <p>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm)
+                        {{ $invoice->depositTerm->name }}
+                    @endif</p>
             @endif
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
@@ -230,9 +228,11 @@
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>TOTAL</b></div>
             @if($invoice->payment)
+                @php $totalDepositValue =  0 @endphp
                 @foreach($invoice->products as $product)
-                    @php $totalDepositValue =  ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity)@endphp
-                    <p>USD {{ number_format($totalDepositValue, 2) }}</p>
+                    @php $totalDepositItemValue = ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity) @endphp
+                    <p>USD {{ number_format($totalDepositItemValue, 2) }}</p>
+                    @php $totalDepositValue += $totalDepositItemValue@endphp
                 @endforeach
             @endif
         </td>

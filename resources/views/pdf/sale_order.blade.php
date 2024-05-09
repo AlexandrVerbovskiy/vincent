@@ -87,9 +87,7 @@
 <div style="margin-top: 45px">
     <div>
         We, <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell
-        @foreach($products as $key => $product)
-            {{$product->typeOfCommodity->name}}@if ($key !== count($products) - 1),@endif
-        @endforeach
+        {{ getUniqueStringByModelFields($products,'typeOfCommodity.name',',') }}
         to
         <b>{{ $buyer->name }}</b> under the following terms and conditions:
     </div>
