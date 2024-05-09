@@ -67,7 +67,8 @@ class UpdateRequest extends FormRequest
 
             'total_weight' => ['nullable', 'numeric'],
             'gst' => ['nullable', 'numeric'],
-            'bank_id' => ['nullable', 'integer', 'exists:banks,id']
+            'bank_id' => ['nullable', 'integer', 'exists:banks,id'],
+            'eta' => ['nullable', 'date'],
         ];
     }
 

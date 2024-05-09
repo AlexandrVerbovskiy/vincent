@@ -91,6 +91,7 @@ const form = useForm({
     total_weight: null,
     gst: 10,
     bank_id: null,
+    eta:null,
 });
 
 const {dialog, close,submit} = useForms(props,form);
@@ -115,6 +116,7 @@ const open = () => {
 }
 
 const prepareForm = (item) => {
+    // can be SO/PROFORMA INVOICE/SHIPMENT & manual
     let renderItem;
 
     if (!props.item && !item){
@@ -133,7 +135,7 @@ const prepareForm = (item) => {
     form.phone = renderItem.phone || null;
     form.fax = renderItem.fax || null;
     form.export_declaration_number = renderItem.export_declaration_number || null;
-    form.prefix_invoice_number = renderItem.prefix_invoice_number || null;
+    form.prefix_invoice_number = renderItem.prefix_invoice_number || 'AUS';
     form.invoice_number = renderItem.invoice_number || null;
     form.import_permit_number = renderItem.import_permit_number || null;
     form.invoice_issue_date = renderItem.invoice_issue_date || null;
@@ -152,7 +154,7 @@ const prepareForm = (item) => {
     form.bl_mawb_number = renderItem.bl_mawb_number || null;
     form.terms_delivery_payment = renderItem.terms_delivery_payment || null;
     form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id || null;
-    form.insured_percents = renderItem.insured_percents || null;
+    form.insured_percents = renderItem.insured_percents || 10;
     form.insured_value = renderItem.insured_value || null;
     form.invoice_value = renderItem.invoice_value || null;
     form.shipping_mark = renderItem.shipping_mark || null;
@@ -161,9 +163,12 @@ const prepareForm = (item) => {
     form.payment_id = renderItem.payment_id || null;
     form.deposit_term_id = renderItem.deposit_term_id || null;
     form.total_weight = renderItem.total_weight || renderItem.quantity || null;
-    form.gst = renderItem.gst || null;
+    form.gst = renderItem.gst || 10;
     form.bank_id = renderItem.bank_id || renderItem.seller_bank_id || null;
     form.products = renderItem.products || null;
+
+    //get from shipment
+    form.eta = renderItem.etas.length ? renderItem.etas[0].date : null;
 }
 
 const salesOrder = ref();

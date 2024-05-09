@@ -74,7 +74,8 @@ class CommercialInvoice extends BaseModel
         'gst',
 
         // row 8
-        'bank_id'
+        'bank_id',
+        'eta',
     ];
 
     private static function leftJoinRelations(): Builder

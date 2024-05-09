@@ -229,6 +229,7 @@
             <div><b>TOTAL</b></div>
             @if($invoice->payment)
                 @php $totalDepositValue =  0 @endphp
+
                 @foreach($invoice->products as $product)
                     @php $totalDepositItemValue = ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity) @endphp
                     <p>USD {{ number_format($totalDepositItemValue, 2) }}</p>
@@ -264,7 +265,9 @@
     <tr>
         <td style="border: 1px solid black;" colspan="7"></td>
         <td style="text-align: center;background-color: #0b69c6;border: 1px solid black;">ETA</td>
-        <td style="border: 1px solid black;"></td>
+        <td style="border: 1px solid black;text-align: center">
+            <b> @php if($invoice->eta){ echo \Illuminate\Support\Carbon::create($invoice->eta)->format('j-M-Y');} @endphp</b>
+        </td>
     </tr>
     <!-- Row 15 -->
     <tr>
