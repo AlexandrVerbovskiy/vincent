@@ -35,11 +35,17 @@ const countItems = ref(1);
 if (items.value) {
     countItems.value = items._rawValue.length;
 } else {
-    items.value = {
-        0: {...props.form},
-    }
+    items.value = [{...props.form}];
 }
 //
+
+watch(items, () => {
+    if (items.value && items.value.length) {
+        countItems.value = items._rawValue.length;
+    } else {
+        items.value = [{...props.form}];
+    }
+})
 
 const addItemToForm = () => {
     countItems.value++;
@@ -48,7 +54,7 @@ const addItemToForm = () => {
 };
 
 const removeItem = (id) => {
-    if (confirm('Are you sure you want to Delete')){
+    if (confirm('Are you sure you want to Delete')) {
         items.value.splice(id, 1);
         countItems.value--;
     }

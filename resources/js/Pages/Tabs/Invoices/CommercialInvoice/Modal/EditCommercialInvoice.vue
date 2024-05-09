@@ -55,8 +55,6 @@ const props = defineProps({
     },
 });
 
-const GST = ref(10); // default value
-
 const form = useForm({
     export_beneficiary_id: null,
     phone: null,
@@ -81,6 +79,7 @@ const form = useForm({
     bl_mawb_number: null,
     terms_delivery_payment: null,
     final_destination_id: null,
+    insured_percents: 10,
     insured_value: null,
     invoice_value: null,
     shipping_mark: null,
@@ -90,7 +89,7 @@ const form = useForm({
     payment_id: null,
     deposit_term_id: null,
     total_weight: null,
-    gst: GST.value,
+    gst: 10,
     bank_id: null,
 });
 
@@ -130,40 +129,41 @@ const prepareForm = (item) => {
         renderItem = item
     }
 
-    form.export_beneficiary_id = renderItem.export_beneficiary_id || renderItem.seller_id;
-    form.phone = renderItem.phone;
-    form.fax = renderItem.fax;
-    form.export_declaration_number = renderItem.export_declaration_number;
-    form.prefix_invoice_number = renderItem.prefix_invoice_number;
-    form.invoice_number = renderItem.invoice_number;
-    form.import_permit_number = renderItem.import_permit_number;
-    form.invoice_issue_date = renderItem.invoice_issue_date;
-    form.contract_number = renderItem.contract_number;
-    form.agent_reference = renderItem.agent_reference;
-    form.ss_co_bkg = renderItem.ss_co_bkg;
+    form.export_beneficiary_id = renderItem.export_beneficiary_id || renderItem.seller_id || null;
+    form.phone = renderItem.phone || null;
+    form.fax = renderItem.fax || null;
+    form.export_declaration_number = renderItem.export_declaration_number || null;
+    form.prefix_invoice_number = renderItem.prefix_invoice_number || null;
+    form.invoice_number = renderItem.invoice_number || null;
+    form.import_permit_number = renderItem.import_permit_number || null;
+    form.invoice_issue_date = renderItem.invoice_issue_date || null;
+    form.contract_number = renderItem.contract_number || null;
+    form.agent_reference = renderItem.agent_reference || null;
+    form.ss_co_bkg = renderItem.ss_co_bkg || null;
     form.consignee_id = renderItem.consignee_id || (renderItem.bl_instructions && renderItem.bl_instructions.consignee_id) || null;
     form.notify_party_id = renderItem.notify_party_id || (renderItem.bl_instructions && renderItem.bl_instructions.notify_party_id) || null;
-    form.buyer_id = renderItem.buyer_id;
-    form.shipping_company_id = renderItem.shipping_company_id;
-    form.vessel_id = renderItem.vessel_id;
-    form.port_loading_id = renderItem.port_loading_id;
-    form.port_discharge_id = renderItem.port_discharge_id;
-    form.origin_country_id = renderItem.origin_country_id;
-    form.destination_country_id = renderItem.destination_country_id;
-    form.bl_mawb_number = renderItem.bl_mawb_number;
-    form.terms_delivery_payment = renderItem.terms_delivery_payment;
-    form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id;
-    form.insured_value = renderItem.insured_value;
-    form.invoice_value = renderItem.invoice_value;
-    form.shipping_mark = renderItem.shipping_mark;
-    form.packages = renderItem.packages;
-    form.unit_measure_id = renderItem.unit_measure_id;
-    form.payment_id = renderItem.payment_id;
-    form.deposit_term_id = renderItem.deposit_term_id;
-    form.total_weight = renderItem.total_weight || renderItem.quantity;
-    form.gst = renderItem.gst || GST.value;
-    form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
-    form.products = renderItem.products;
+    form.buyer_id = renderItem.buyer_id || null;
+    form.shipping_company_id = renderItem.shipping_company_id || null;
+    form.vessel_id = renderItem.vessel_id || null;
+    form.port_loading_id = renderItem.port_loading_id || null;
+    form.port_discharge_id = renderItem.port_discharge_id || null;
+    form.origin_country_id = renderItem.origin_country_id || null;
+    form.destination_country_id = renderItem.destination_country_id || null;
+    form.bl_mawb_number = renderItem.bl_mawb_number || null;
+    form.terms_delivery_payment = renderItem.terms_delivery_payment || null;
+    form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id || null;
+    form.insured_percents = renderItem.insured_percents || null;
+    form.insured_value = renderItem.insured_value || null;
+    form.invoice_value = renderItem.invoice_value || null;
+    form.shipping_mark = renderItem.shipping_mark || null;
+    form.packages = renderItem.packages || null;
+    form.unit_measure_id = renderItem.unit_measure_id || null;
+    form.payment_id = renderItem.payment_id || null;
+    form.deposit_term_id = renderItem.deposit_term_id || null;
+    form.total_weight = renderItem.total_weight || renderItem.quantity || null;
+    form.gst = renderItem.gst || null;
+    form.bank_id = renderItem.bank_id || renderItem.seller_bank_id || null;
+    form.products = renderItem.products || null;
 }
 
 const salesOrder = ref();
@@ -442,15 +442,34 @@ invoiceValueWatcher(form);
                             return-id
                         />
 
+                        <!-- Shipping Mark -->
+                        <UInput
+                            class="col-sm-4"
+                            v-model="form.shipping_mark"
+                            :error="form.errors.shipping_mark"
+                        >
+                            Shipping Mark
+                        </UInput>
+
                         <!-- Invoice Value -->
                         <UInput
-                            class="col-sm-2"
+                            class="col-sm-4"
                             type="number"
                             step="0.1"
                             v-model="form.invoice_value"
                             :error="form.errors.invoice_value"
                         >
                             Invoice Value
+                        </UInput>
+
+                        <!-- Insured Percents -->
+                        <UInput
+                            class="col-sm-2"
+                            type="number"
+                            v-model="form.insured_percents"
+                            :error="form.errors.insured_percents"
+                        >
+                            Insured Percents (%)
                         </UInput>
 
                         <!-- Insured Value -->
@@ -464,15 +483,6 @@ invoiceValueWatcher(form);
                             Insured Value
                         </UInput>
 
-                        <!-- Shipping Mark -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.shipping_mark"
-                            :error="form.errors.shipping_mark"
-                        >
-                            Shipping Mark
-                        </UInput>
-
                         <!-- Packages -->
                         <UInput
                             class="col-sm-4"
@@ -480,6 +490,45 @@ invoiceValueWatcher(form);
                             :error="form.errors.packages"
                         >
                             Packages
+                        </UInput>
+
+                        <!-- Product -->
+                        <CommoditySnippetInput
+                            v-model="form.products"
+                            :models="models"
+                            :errors="form.errors"
+                        />
+
+                        <!-- Payment -->
+                        <PaymentSnippetInput
+                            class="col-sm-6"
+                            label="Payment"
+                            v-model="form.payment_id"
+                            :items="models.payments"
+                            :error="form.errors.payment_id"
+                            return-id
+                        />
+
+                        <!-- Deposit Term -->
+                        <UAutocomplete
+                            class="col-sm-6"
+                            :items="models.payment_terms"
+                            :item-value="'id'"
+                            v-model="form.deposit_term_id"
+                            :error="form.errors.deposit_term_id"
+                        >
+                            Deposit Term
+                        </UAutocomplete>
+
+                        <!-- Total Weight -->
+                        <UInput
+                            class="col-sm-4"
+                            type="number"
+                            step="0.1"
+                            v-model="form.total_weight"
+                            :error="form.errors.total_weight"
+                        >
+                            Total Weight
                         </UInput>
 
                         <!-- Unit Measure -->
@@ -493,48 +542,9 @@ invoiceValueWatcher(form);
                             Unit Measure
                         </UAutocomplete>
 
-                        <!-- Product -->
-                        <CommoditySnippetInput
-                            v-model="form.products"
-                            :models="models"
-                            :errors="form.errors"
-                        />
-
-                        <!-- Payment -->
-                        <PaymentSnippetInput
-                            class="col-sm-4"
-                            label="Payment"
-                            v-model="form.payment_id"
-                            :items="models.payments"
-                            :error="form.errors.payment_id"
-                            return-id
-                        />
-
-                        <!-- Deposit Term -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.payment_terms"
-                            :item-value="'id'"
-                            v-model="form.deposit_term_id"
-                            :error="form.errors.deposit_term_id"
-                        >
-                            Deposit Term
-                        </UAutocomplete>
-
-                        <!-- Total Weight -->
-                        <UInput
-                            class="col-sm-2"
-                            type="number"
-                            step="0.1"
-                            v-model="form.total_weight"
-                            :error="form.errors.total_weight"
-                        >
-                            Total Weight
-                        </UInput>
-
                         <!-- GST -->
                         <UInput
-                            class="col-sm-2"
+                            class="col-sm-4"
                             type="number"
                             v-model="form.gst"
                             :error="form.errors.gst"

@@ -25,57 +25,49 @@
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-bottom: none;width: 370px;"
             rowspan="2" colspan="5">
             <div><b>EXPORT/BENEFICIARY</b></div>
-            <br><br>
             @if($invoice->exportBeneficiary)
-                <div>{{$invoice->exportBeneficiary->name}}</div><br>
-                <div>{{ implode(', ', $invoice->exportBeneficiary->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</div>
+                <p>{{$invoice->exportBeneficiary->name}}</p>
+                <p>{{ implode(', ', $invoice->exportBeneficiary->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
                 {{--                    <div>ABN: 18 102 521 460</div><br>--}}
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 170px;" colspan="2">
             <div><b>EXPORT DECLARATION NUMBER</b></div>
-            <br><br>
-            <div>{{$invoice->export_declaration_number}}</div>
+            <p>{{$invoice->export_declaration_number}}</p>
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 170px" colspan="2">
             <div><b>INVOICE Number</b></div>
-            <br><br>
-            <div>{{ $invoice->prefix_invoice_number }}{{$invoice->invoice_number}}{{$invoice->suffix_invoice_number}}</div>
+            <p>{{ $invoice->prefix_invoice_number }}{{$invoice->invoice_number}}{{$invoice->suffix_invoice_number}}</p>
         </td>
     </tr>
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="2">
             <div><b>IMPORT Permit Number</b></div>
-            <br><br>
-            <div>{{ $invoice->import_permit_number }}</div>
+            <p>{{ $invoice->import_permit_number }}</p>
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">
             <div><b>INVOICE Issue Date</b></div>
-            <br><br>
-            <div>@php echo \Carbon\Carbon::create($invoice->invoice_issue_date)->format('d-M-Y'); @endphp</div>
+            <p>@php echo \Carbon\Carbon::create($invoice->invoice_issue_date)->format('d-M-Y'); @endphp</p>
         </td>
     </tr>
     <tr>
         <td style="border: 1px solid black;border-top: none;vertical-align: bottom;text-align: center;" colspan="5">
             @if($invoice->exportBeneficiary)
-                <div><b>TEL / FAX:</b>{{$invoice->exportBeneficiary->phone}}
-                    FAX: {{$invoice->exportBeneficiary->fax}}</div>
+                <p><b>TEL / FAX:</b>{{$invoice->exportBeneficiary->phone}}
+                    FAX: {{$invoice->exportBeneficiary->fax}}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="2">
             <div><b>CONTRACT Number</b></div>
-            <br><br>
-            <div>{{ $invoice->contract_number }}</div>
+            <p>{{ $invoice->contract_number }}</p>
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black">
             <div><b>F/AGENT'S Ref</b></div>
-            <br><br>
-            <div>{{ $invoice->agent_reference }}</div>
+            <p>{{ $invoice->agent_reference }}</p>
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px">
             <div><b>SS CO BKG</b></div>
-            <br><br>
-            <div>{{ $invoice->ss_co_bkg }}</div>
+            <p>{{ $invoice->ss_co_bkg }}</p>
         </td>
     </tr>
     <!-- Row 2 -->
@@ -83,28 +75,24 @@
         <td style="vertical-align: top;text-align: left;border: 1px solid black;height: 110px" rowspan="2"
             colspan="5">
             <div><b>CONSIGNEE</b></div>
-            <br><br>
             @if($invoice->consignee)
-                <div>{{$invoice->consignee->name}}</div><br>
-                <div>{{ implode(', ', $invoice->consignee->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</div>
-                <br>
-                <div>E MAIL : {{$invoice->consignee->email}}</div>
+                <p>{{$invoice->consignee->name}}</p>
+                <p>{{ implode(', ', $invoice->consignee->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
+                <p>E MAIL : {{$invoice->consignee->email}}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="4">
             <div><b>BUYER</b></div>
-            <br><br>
             @if($invoice->buyer)
-                <div>{{$invoice->buyer->name}}</div>
+                <p>{{$invoice->buyer->name}}</p>
             @endif
         </td>
     </tr>
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="4">
             <div><b>NAME OF SHIPPING LINE</b></div>
-            <br><br>
             @if($invoice->shippingCompany)
-                <div>{{ $invoice->shippingCompany->name }}</div>
+                <p>{{ $invoice->shippingCompany->name }}</p>
             @endif
         </td>
     </tr>
@@ -112,26 +100,22 @@
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" rowspan="3" colspan="5">
             <div><b>NOTIFY PARTY</b></div>
-            <br><br>
             @if($invoice->notifyParty)
-                <div>{{$invoice->notifyParty->name}}</div><br>
-                <div>{{ implode(', ', $invoice->notifyParty->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</div>
-                <br>
-                <div>E MAIL : {{$invoice->notifyParty->email}}</div>
+                <p>{{$invoice->notifyParty->name}}</p>
+                <p>{{ implode(', ', $invoice->notifyParty->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
+                <p>E MAIL : {{$invoice->notifyParty->email}}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">
             <div><b>Country of ORIGIN</b></div>
-            <br><br>
             @if($invoice->originCountry)
-                <div>@php echo strtoupper($invoice->originCountry->name) @endphp</div>
+                <p>@php echo strtoupper($invoice->originCountry->name) @endphp</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">
             <div><b>Country of DESTINATION</b></div>
-            <br><br>
             @if($invoice->destinationCountry)
-                <div>@php echo strtoupper($invoice->destinationCountry->name) @endphp</div>
+                <p>@php echo strtoupper($invoice->destinationCountry->name) @endphp</p>
             @endif
         </td>
     </tr>
@@ -139,23 +123,21 @@
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="4">
             <div><b>BILL of LADING/ MAWB</b></div>
-            <br><br>
-            <div>{{ $invoice->bl_mawb_number }}</div>
+            <p>{{ $invoice->bl_mawb_number }}</p>
         </td>
     </tr>
     <!-- Row 5 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-bottom: none;" colspan="4">
-            <div><b>TERMS OF DELIVERY / PAYMENT</b></div><br>
+            <p><b>TERMS OF DELIVERY / PAYMENT</b></p>
         </td>
     </tr>
     <!-- Row 6 -->
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>VESSEL</b></div>
-            <br><br>
             @if($invoice->vessel)
-                <div>{{ $invoice->vessel->name }}</div>
+                <p>{{ $invoice->vessel->name }}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-top: none" rowspan="3"
@@ -167,9 +149,8 @@
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>PORT OF LOADING</b></div>
-            <br><br>
             @if($invoice->portLoading)
-                <div>{{ $invoice->portLoading->port_country_name }}</div>
+                <p>{{ $invoice->portLoading->port_country_name }}</p>
             @endif
         </td>
     </tr>
@@ -177,9 +158,8 @@
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" colspan="5">
             <div><b>PORT OF DISCHARGE</b></div>
-            <br><br>
             @if($invoice->portDischarge)
-                <div>{{ $invoice->portDischarge->port_country_name }}</div>
+                <p>{{ $invoice->portDischarge->port_country_name }}</p>
             @endif
         </td>
     </tr>
@@ -187,34 +167,33 @@
     <tr>
         <td style='vertical-align: top;text-align: left;border: 1px solid black;' colspan="5">
             <div><b>FINAL DESTINATION</b></div>
-            <br><br>
             @if($invoice->finalDestination)
-                <div>{{ $invoice->finalDestination->port_country_name }}</div>
+                <p>{{ $invoice->finalDestination->port_country_name }}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="4">
             <div><b>INSURED VALUE</b></div>
-            <br><br>
-            <div>{{ $invoice->insured_value }}</div>
+            <p>{{ $invoice->insured_value }}</p>
         </td>
     </tr>
     <!-- Row 10 -->
     <tr>
         <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px" >
             <div><b>MARKS</b></div>
-            <br><br>
-            <div>{{ $invoice->shipping_mark }}</div>
+            <p>{{ $invoice->shipping_mark }}</p>
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black">
             <div><b>PKGS</b></div>
-            <br><br>
-            <div>{{ $invoice->packages }}</div>
+            <p>{{ $invoice->packages }}</p>
         </td>
         <td colspan="5" style="vertical-align: top;text-align: left;border: 1px solid black" >
             <div><b>DESCRIPTION OF GOODS</b></div>
-            <br><br>
-            @if($invoice->commodity)
-                <div>{{ $invoice->commodity->name }}</div>
+            @if($invoice->products)
+                <p>
+                    @foreach($invoice->products as $product)
+                        {{ $product->commodity->name }},
+                    @endforeach
+                </p>
             @endif
         </td>
     </tr>
@@ -222,31 +201,39 @@
     <tr>
         <td colspan="3" style="vertical-align: top;text-align: right;border: 1px solid black;border-bottom: none;">
             <div><b>NETT/ GROSS CARGO WT</b></div>
-            <br><br>
-            <div>{{ number_format($invoice->total_weight, 2) }}</div>
+            @if($invoice->products)
+                @foreach($invoice->products as $product)
+                    <p>{{ number_format($product->quantity, 2) }}</p>
+                @endforeach
+            @endif
         </td>
         <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px"  >
             <div><b>(ITEM) Description of Goods</b></div>
-            <br><br>
-            @if($invoice->commodity)
-                <div>{{ $invoice->commodity->name }}</div><br>
+            @if($invoice->products)
+                @foreach($invoice->products as $product)
+                    <p>{{ $product->commodity->name }}</p>
+                @endforeach
             @endif
 
             @if($invoice->payment)
-                <div>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm){{ $invoice->depositTerm->name }} @endif</div><br>
+                <p>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm){{ $invoice->depositTerm->name }} @endif</p>
             @endif
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>UNIT PRICE</b></div>
-            <br><br>
-            <div>USD {{ number_format($invoice->unit_price, 2) }}</div>
+            @if($invoice->products)
+                @foreach($invoice->products as $product)
+                    <p>USD {{ number_format($product->unit_price,2) }}</p>
+                @endforeach
+            @endif
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>TOTAL</b></div>
-            <br><br>
             @if($invoice->payment)
-                @php $totalDepositValue =  ($invoice->payment->deposit / 100 ) * ($invoice->unit_price * $invoice->total_weight)@endphp
-                <div>USD {{ number_format($totalDepositValue, 2) }}</div>
+                @foreach($invoice->products as $product)
+                    @php $totalDepositValue =  ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity)@endphp
+                    <p>USD {{ number_format($totalDepositValue, 2) }}</p>
+                @endforeach
             @endif
         </td>
     </tr>
@@ -254,24 +241,22 @@
     <tr>
         <td colspan="3"
             style="vertical-align: bottom;text-align: right;border: 1px solid black;border-right: none;border-top: none">
-            <div>TOTAL WEIGHT/MT {{ number_format($invoice->total_weight, 2) }}</div><br>
+            <div>TOTAL WEIGHT/MT {{ number_format($invoice->total_weight, 2) }}</div>
             @if($invoice->unit_measure)
-                <div>{{ $invoice->unit_measure->name }}</div>
+                <p>{{ $invoice->unit_measure->name }}</p>
             @endif
         </td>
     </tr>
     <!-- Row 13 -->
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
-            <div><b>+ GST {{$invoice->gst}}%</b></div>
-            <br><br>
-            <div><b>INVOICE VALUE</b></div>
+            <p><b>+ GST {{$invoice->gst}}%</b></p>
+            <p><b>INVOICE VALUE</b></p>
         </td>
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
-            <div><b>N/A</b></div>
-            <br><br>
+            <p><b>N/A</b></p>
             @if($invoice->payment)
-                <div><b>USD {{ number_format($totalDepositValue, 2) }}</b></div>
+                <p><b>USD {{ number_format($totalDepositValue, 2) }}</b></p>
             @endif
         </td>
     </tr>
@@ -285,25 +270,17 @@
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="9">
             <div><b>ADDITIONAL INFORMATION</b></div>
-            <br><br>
             @if($invoice->bank)
-                <div> Bank details for payments</div>
-                <br>
-                <div>{{ $invoice->bank->bank_name }}</div>
-                <br>
-                <div>ADDRESS: {{ $invoice->bank->address }}</div>
-                <br>
-                <div>AC NAME: {{ $invoice->bank->title }}</div>
-                <br>
-                <div>USD A/C NO.: {{ $invoice->bank->account_number }}</div>
-                <br>
-                <div>SWIFT CODE: {{ $invoice->bank->swift_code }}</div>
-                <br>
+                <p> Bank details for payments</p>
+                <p>{{ $invoice->bank->bank_name }}</p>
+                <p>ADDRESS: {{ $invoice->bank->address }}</p>
+                <p>AC NAME: {{ $invoice->bank->title }}</p>
+                <p>USD A/C NO.: {{ $invoice->bank->account_number }}</p>
+                <p>SWIFT CODE: {{ $invoice->bank->swift_code }}</p>
             @endif
 
-            <div>Please ensure the Exporter Invoice Number is included in Reference field</div>
-            <br>
-            <div>Payment advice emails should be sent to Accounts@Auswaste.com.au</div>
+            <p>Please ensure the Exporter Invoice Number is included in Reference field</p>
+            <p>Payment advice emails should be sent to Accounts@Auswaste.com.au</p>
         </td>
     </tr>
     </tbody>

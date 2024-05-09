@@ -2,7 +2,6 @@ import {getCurrentInstance, ref, watch} from 'vue';
 
 export default function useModelValue(props) {
     const modalValue = ref(props.modelValue);
-
     const instance = getCurrentInstance();
 
     const emits = (event, ...args) => {

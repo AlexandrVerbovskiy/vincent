@@ -50,6 +50,7 @@ class UpdateRequest extends FormRequest
             'bl_mawb_number' => ['nullable', 'string', 'max:255'],
             'terms_delivery_payment' => ['nullable', 'string', 'max:255'],
             'final_destination_id' => ['nullable', 'integer', 'exists:ports,id'],
+            'insured_percents' => ['nullable', 'numeric'],
             'insured_value' => ['nullable', 'numeric'],
             'invoice_value' => ['nullable', 'numeric'],
             'shipping_mark' => ['nullable', 'string', 'max:255'],

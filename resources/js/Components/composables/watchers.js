@@ -5,10 +5,10 @@ export default function useWatchers() {
     const insuredInvoiceValueWatcher = (form) => {
         watch([
             () => form.invoice_value,
-            () => form.gst,
+            () => form.insured_percents,
         ], () => {
-            form.insured_value = Math.ceil(form.invoice_value  + ((form.invoice_value * form.gst) / 100));
-        });
+            form.insured_value = Math.ceil(Number(Number(form.invoice_value)  + ((form.invoice_value * form.insured_percents) / 100)));
+        },{immediate:false});
     };
 
     const totalWeightValueWatcher = (form) => {
@@ -35,7 +35,7 @@ export default function useWatchers() {
                 let array = Object.values(form.products);
 
                 array.forEach((elem) => {
-                    total += elem.unit_price * elem.quantity;
+                    total += Number(elem.unit_price * elem.quantity);
                 })
             }
 
@@ -49,9 +49,8 @@ export default function useWatchers() {
 
             if (form.products) {
                 let array = Object.values(form.products);
-
                 array.forEach((elem) => {
-                    total += elem.unit_price * elem.quantity;
+                    total += Number(elem.unit_price * elem.quantity);
                 })
             }
 
