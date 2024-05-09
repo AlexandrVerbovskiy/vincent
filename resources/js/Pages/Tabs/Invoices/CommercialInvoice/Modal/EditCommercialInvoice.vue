@@ -1,5 +1,5 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -16,9 +16,11 @@ import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnip
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
+import useObjects from "@/Components/composables/object.js";
+import useSearch from "@/Components/composables/search.js";
 
 const {models, getModels} = useModels();
-const {totalWeightValueWatcher,insuredInvoiceValueWatcher,invoiceValueWatcher} = useWatchers();
+const {totalWeightValueWatcher, insuredInvoiceValueWatcher, invoiceValueWatcher,invoicePortsWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -76,9 +78,9 @@ const form = useForm({
     port_discharge_id: null,
     origin_country_id: null,
     destination_country_id: null,
+    final_destination_id: null,
     bl_mawb_number: null,
     terms_delivery_payment: null,
-    final_destination_id: null,
     insured_percents: 10,
     insured_value: null,
     invoice_value: null,
@@ -91,12 +93,12 @@ const form = useForm({
     total_weight: null,
     gst: 10,
     bank_id: null,
-    eta:null,
+    eta: null,
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit} = useForms(props, form);
 const open = () => {
-    getModels([
+     getModels([
         'Party',
         'ShippingCompany',
         'Country',
@@ -119,7 +121,7 @@ const prepareForm = (item) => {
     // can be SO/PROFORMA INVOICE/SHIPMENT & manual
     let renderItem;
 
-    if (!props.item && !item){
+    if (!props.item && !item) {
         return false;
     }
 
@@ -127,7 +129,7 @@ const prepareForm = (item) => {
         renderItem = props.item
     }
 
-    if (item){
+    if (item) {
         renderItem = item
     }
 
@@ -168,19 +170,22 @@ const prepareForm = (item) => {
     form.products = renderItem.products || null;
 
     //get from shipment
-    form.eta = renderItem.etas.length ? renderItem.etas[0].date : null;
+    form.eta = (renderItem.etas && renderItem.etas.length) ? renderItem.etas[0].date : null;
 }
 
 const salesOrder = ref();
 
+// sale order watcher
 watch(salesOrder, () => {
-    if (salesOrder.value){
+    if (salesOrder.value) {
         prepareForm(salesOrder.value);
-    }else {
+    } else {
         form.reset();
     }
 })
 
+//port(country) loading & destination watcher
+invoicePortsWatcher(form,models);
 //total weight watcher
 totalWeightValueWatcher(form);
 //insured value watcher
@@ -386,16 +391,6 @@ invoiceValueWatcher(form);
                             :error="form.errors.vessel_id"
                         />
 
-                        <!-- Port Loading -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            label="Port Loading"
-                            v-model="form.port_loading_id"
-                            :items="models.ports"
-                            :error="form.errors.port_loading_id"
-                            return-id
-                        />
-
                         <!-- Port Discharge -->
                         <PortSnippetInput
                             class="col-sm-4"
@@ -406,9 +401,19 @@ invoiceValueWatcher(form);
                             return-id
                         />
 
+                        <!-- Port Loading -->
+                        <PortSnippetInput
+                            class="col-sm-3"
+                            label="Port Loading"
+                            v-model="form.port_loading_id"
+                            :items="models.ports"
+                            :error="form.errors.port_loading_id"
+                            return-id
+                        />
+
                         <!-- Origin Country -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-3"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.origin_country_id"
@@ -417,9 +422,19 @@ invoiceValueWatcher(form);
                             Origin Country
                         </UAutocomplete>
 
+                        <!-- Final Destination -->
+                        <PortSnippetInput
+                            class="col-sm-3"
+                            label="Final Destination"
+                            v-model="form.final_destination_id"
+                            :items="models.ports"
+                            :error="form.errors.final_destination_id"
+                            return-id
+                        />
+
                         <!-- Destination Country -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-3"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.destination_country_id"
@@ -436,16 +451,6 @@ invoiceValueWatcher(form);
                         >
                             BILL of LADING / MAWB
                         </UInput>
-
-                        <!-- Final Destination -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            label="Final Destination"
-                            v-model="form.final_destination_id"
-                            :items="models.ports"
-                            :error="form.errors.final_destination_id"
-                            return-id
-                        />
 
                         <!-- Shipping Mark -->
                         <UInput

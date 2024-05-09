@@ -1,4 +1,6 @@
 import {watch} from "vue";
+import useSearch from "@/Components/composables/search.js";
+const {searchById} = useSearch();
 
 export default function useWatchers() {
 
@@ -58,10 +60,26 @@ export default function useWatchers() {
         }, {deep: true});
     }
 
+    const invoicePortsWatcher = (form,models) =>{
+        watch([
+            () => form.port_loading_id,
+            () => form.final_destination_id,
+        ], () => {
+            if (models.value.ports){
+                let loadPort = searchById(form.port_loading_id, models.value.ports);
+                let destinationPort = searchById(form.final_destination_id, models.value.ports);
+
+                form.origin_country_id = loadPort ? loadPort.country_id : null;
+                form.destination_country_id = destinationPort ? destinationPort.country_id : null;
+            }
+        }, {immediate: false})
+    }
+
     return {
         contractValueWatcher,
         totalWeightValueWatcher,
         insuredInvoiceValueWatcher,
         invoiceValueWatcher,
+        invoicePortsWatcher,
     }
 }

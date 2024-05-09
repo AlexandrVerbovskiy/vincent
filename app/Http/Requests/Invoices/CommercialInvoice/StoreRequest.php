@@ -25,10 +25,10 @@ class StoreRequest extends FormRequest
             'export_beneficiary_id' => ['nullable', 'integer', 'exists:parties,id'],
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
-            'export_declaration_number' => ['required', 'string', 'max:255','unique:commercial_invoices'],
+            'export_declaration_number' => ['nullable', 'string', 'max:255', 'unique:commercial_invoices'],
 
-            'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
-            'invoice_number' => ['nullable', 'string', 'max:255'],
+            'prefix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
+            'invoice_number' => ['required', 'string', 'max:255', 'unique:commercial_invoices'],
 
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],
@@ -55,14 +55,14 @@ class StoreRequest extends FormRequest
             'unit_measure_id' => ['nullable', 'integer', 'exists:unit_measures,id'],
 
             'products' => ['array'],
-            'products.*.id' => ['numeric','nullable'],
+            'products.*.id' => ['numeric', 'nullable'],
             'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
             'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
-            'products.*.quantity' => ['required','numeric', 'min:1'],
-            'products.*.unit_price' => ['required','numeric', 'min:1'],
+            'products.*.quantity' => ['required', 'numeric', 'min:1'],
+            'products.*.unit_price' => ['required', 'numeric', 'min:1'],
 
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],
-            'deposit_term_id' => ['required_with:payment_id','nullable', 'integer', 'exists:payment_terms,id'],
+            'deposit_term_id' => ['required_with:payment_id', 'nullable', 'integer', 'exists:payment_terms,id'],
 
             'total_weight' => ['nullable', 'numeric'],
             'gst' => ['nullable', 'numeric'],

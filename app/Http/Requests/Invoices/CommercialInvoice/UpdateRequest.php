@@ -26,10 +26,10 @@ class UpdateRequest extends FormRequest
             'export_beneficiary_id' => ['nullable', 'integer', 'exists:parties,id'],
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
-            'export_declaration_number' => ['required', 'string', 'max:255',Rule::unique('commercial_invoices')->ignore($this->commercialInvoice->id)],
+            'export_declaration_number' => ['nullable', 'string', 'max:255',Rule::unique('commercial_invoices')->ignore($this->commercialInvoice->id)],
 
-            'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
-            'invoice_number' => ['nullable', 'string', 'max:255'],
+            'prefix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
+            'invoice_number' => ['required', 'string', 'max:255', Rule::unique('commercial_invoices')->ignore($this->commercialInvoice->id)],
 
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],

@@ -8,6 +8,10 @@ export default function useSearch() {
     }
 
     function searchById(key, object) {
+        if (!object){
+            return null;
+        }
+
         let data = convertToArray(object);
 
         let founded = data.find(item => item.id === key);

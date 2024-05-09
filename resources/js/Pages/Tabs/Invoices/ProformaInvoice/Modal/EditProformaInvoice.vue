@@ -18,7 +18,7 @@ import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
 
 const {models, getModels} = useModels();
-const {totalWeightValueWatcher,insuredInvoiceValueWatcher,invoiceValueWatcher} = useWatchers();
+const {totalWeightValueWatcher,insuredInvoiceValueWatcher,invoiceValueWatcher,invoicePortsWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -181,6 +181,8 @@ watch(salesOrder, () => {
     }
 })
 
+//port(country) loading & destination watcher
+invoicePortsWatcher(form,models);
 //total weight watcher
 totalWeightValueWatcher(form);
 //insured value watcher
@@ -395,16 +397,6 @@ invoiceValueWatcher(form);
                             :error="form.errors.vessel_id"
                         />
 
-                        <!-- Port Loading -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            label="Port Loading"
-                            v-model="form.port_loading_id"
-                            :items="models.ports"
-                            :error="form.errors.port_loading_id"
-                            return-id
-                        />
-
                         <!-- Port Discharge -->
                         <PortSnippetInput
                             class="col-sm-4"
@@ -415,9 +407,19 @@ invoiceValueWatcher(form);
                             return-id
                         />
 
+                        <!-- Port Loading -->
+                        <PortSnippetInput
+                            class="col-sm-3"
+                            label="Port Loading"
+                            v-model="form.port_loading_id"
+                            :items="models.ports"
+                            :error="form.errors.port_loading_id"
+                            return-id
+                        />
+
                         <!-- Origin Country -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-3"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.origin_country_id"
@@ -426,9 +428,19 @@ invoiceValueWatcher(form);
                             Origin Country
                         </UAutocomplete>
 
+                        <!-- Final Destination -->
+                        <PortSnippetInput
+                            class="col-sm-3"
+                            label="Final Destination"
+                            v-model="form.final_destination_id"
+                            :items="models.ports"
+                            :error="form.errors.final_destination_id"
+                            return-id
+                        />
+
                         <!-- Destination Country -->
                         <UAutocomplete
-                            class="col-sm-4"
+                            class="col-sm-3"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.destination_country_id"
@@ -445,16 +457,6 @@ invoiceValueWatcher(form);
                         >
                             BILL of LADING / MAWB
                         </UInput>
-
-                        <!-- Final Destination -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            label="Final Destination"
-                            v-model="form.final_destination_id"
-                            :items="models.ports"
-                            :error="form.errors.final_destination_id"
-                            return-id
-                        />
 
                         <!-- Shipping Mark -->
                         <UInput
