@@ -25,10 +25,12 @@ import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnip
 import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
 import useSearch from "@/Components/composables/search.js";
 import useForms from "@/Components/composables/form.js";
+import useWatchers from "@/Components/composables/watchers.js";
 
 const {searchById} = useSearch();
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
+const {contractValueWatcher} = useWatchers()
 
 const props = defineProps({
     item: {
@@ -106,7 +108,7 @@ let form = useForm({
     attachments: null,
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit} = useForms(props, form);
 
 const open = () => {
     getModels([
@@ -253,9 +255,8 @@ watch([
 })
 
 // update contract value
-// watch(() => form.products, () => {
-//     console.log(form.products);
-// })
+contractValueWatcher(form);
+
 </script>
 
 <template>

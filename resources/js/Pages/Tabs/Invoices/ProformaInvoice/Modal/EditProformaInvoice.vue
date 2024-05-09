@@ -15,8 +15,10 @@ import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
+import useWatchers from "@/Components/composables/watchers.js";
 
 const {models, getModels} = useModels();
+const {totalWeightValueWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -96,7 +98,7 @@ const form = useForm({
 const prepareForm = (item) => {
     let renderItem;
 
-    if (!props.item && !item){
+    if (!props.item && !item) {
         return false;
     }
 
@@ -104,7 +106,7 @@ const prepareForm = (item) => {
         renderItem = props.item
     }
 
-    if (item){
+    if (item) {
         renderItem = item
     }
 
@@ -140,7 +142,7 @@ const prepareForm = (item) => {
     form.payment_id = renderItem.payment_id;
     form.deposit_term_id = renderItem.deposit_term_id;
     form.unit_price = renderItem.unit_price;
-    form.total_weight = renderItem.total_weight || renderItem.quantity;
+    form.total_weight = renderItem.total_weight;
     form.gst = renderItem.gst || GST.value;
     form.bank_id = renderItem.bank_id || renderItem.seller_bank_id;
 }
@@ -165,17 +167,20 @@ const open = () => {
     prepareForm();
 }
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit} = useForms(props, form);
 
 const salesOrder = ref();
 
 watch(salesOrder, () => {
-    if (salesOrder.value){
+    if (salesOrder.value) {
         prepareForm(salesOrder.value);
-    }else {
+    } else {
         form.reset();
     }
 })
+
+//total weight watcher
+totalWeightValueWatcher(form);
 </script>
 
 <template>
@@ -513,20 +518,9 @@ watch(salesOrder, () => {
                             Deposit Term
                         </UAutocomplete>
 
-                        <!-- Unit Price -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
-                        >
-                            Unit Price
-                        </UInput>
-
                         <!-- Total Weight -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             step="0.1"
                             v-model="form.total_weight"
@@ -537,7 +531,7 @@ watch(salesOrder, () => {
 
                         <!-- GST -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             v-model="form.gst"
                             :error="form.errors.gst"

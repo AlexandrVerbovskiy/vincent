@@ -23,10 +23,12 @@ import useSearch from "@/Components/composables/search.js";
 import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
 import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
+import useWatchers from "@/Components/composables/watchers.js";
 
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
 const {searchById} = useSearch();
+const {contractValueWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -213,6 +215,9 @@ watch([
 ], () => {
     updatePaymentDeposits();
 })
+
+// update contract value
+contractValueWatcher(form);
 </script>
 
 <template>

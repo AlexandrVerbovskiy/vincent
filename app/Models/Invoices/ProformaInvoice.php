@@ -102,6 +102,7 @@ class ProformaInvoice extends BaseModel
     {
         $query = self::leftJoinRelations()
             ->select('proforma_invoices.*')
+            ->groupBy('proforma_invoices.id')
             ->with([
                 'exportBeneficiary',
                 'consignee',
