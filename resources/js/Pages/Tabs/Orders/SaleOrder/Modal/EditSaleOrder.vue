@@ -251,6 +251,11 @@ watch([
 ], () => {
     updatePaymentDeposits();
 })
+
+// update contract value
+// watch(() => form.products, () => {
+//     console.log(form.products);
+// })
 </script>
 
 <template>
