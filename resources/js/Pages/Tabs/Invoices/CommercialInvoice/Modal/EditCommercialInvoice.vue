@@ -15,8 +15,10 @@ import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity
 import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
+import useWatchers from "@/Components/composables/watchers.js";
 
 const {models, getModels} = useModels();
+const {totalWeightValueWatcher,insuredInvoiceValueWatcher,invoiceValueWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -80,6 +82,7 @@ const form = useForm({
     terms_delivery_payment: null,
     final_destination_id: null,
     insured_value: null,
+    invoice_value: null,
     shipping_mark: null,
     packages: null,
     unit_measure_id: null,
@@ -151,6 +154,7 @@ const prepareForm = (item) => {
     form.terms_delivery_payment = renderItem.terms_delivery_payment;
     form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id;
     form.insured_value = renderItem.insured_value;
+    form.invoice_value = renderItem.invoice_value;
     form.shipping_mark = renderItem.shipping_mark;
     form.packages = renderItem.packages;
     form.unit_measure_id = renderItem.unit_measure_id;
@@ -171,6 +175,13 @@ watch(salesOrder, () => {
         form.reset();
     }
 })
+
+//total weight watcher
+totalWeightValueWatcher(form);
+//insured value watcher
+insuredInvoiceValueWatcher(form);
+//invoice value watcher
+invoiceValueWatcher(form);
 </script>
 
 <template>
@@ -431,9 +442,20 @@ watch(salesOrder, () => {
                             return-id
                         />
 
+                        <!-- Invoice Value -->
+                        <UInput
+                            class="col-sm-2"
+                            type="number"
+                            step="0.1"
+                            v-model="form.invoice_value"
+                            :error="form.errors.invoice_value"
+                        >
+                            Invoice Value
+                        </UInput>
+
                         <!-- Insured Value -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             step="0.1"
                             v-model="form.insured_value"
@@ -499,20 +521,9 @@ watch(salesOrder, () => {
                             Deposit Term
                         </UAutocomplete>
 
-                        <!-- Unit Price -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
-                        >
-                            Unit Price
-                        </UInput>
-
                         <!-- Total Weight -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             step="0.1"
                             v-model="form.total_weight"
@@ -523,7 +534,7 @@ watch(salesOrder, () => {
 
                         <!-- GST -->
                         <UInput
-                            class="col-sm-4"
+                            class="col-sm-2"
                             type="number"
                             v-model="form.gst"
                             :error="form.errors.gst"

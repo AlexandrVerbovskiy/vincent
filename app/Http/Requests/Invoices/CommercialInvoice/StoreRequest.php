@@ -48,6 +48,7 @@ class StoreRequest extends FormRequest
             'terms_delivery_payment' => ['nullable', 'string', 'max:255'],
             'final_destination_id' => ['nullable', 'integer', 'exists:ports,id'],
             'insured_value' => ['nullable', 'numeric'],
+            'invoice_value' => ['nullable', 'numeric'],
             'shipping_mark' => ['nullable', 'string', 'max:255'],
             'packages' => ['nullable', 'string', 'max:255'],
             'unit_measure_id' => ['nullable', 'integer', 'exists:unit_measures,id'],

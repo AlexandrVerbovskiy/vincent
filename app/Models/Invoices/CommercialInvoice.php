@@ -57,6 +57,7 @@ class CommercialInvoice extends BaseModel
         // row 4
         'final_destination_id',
         'insured_value',
+        'invoice_value',
 
         // row 5
         'shipping_mark',

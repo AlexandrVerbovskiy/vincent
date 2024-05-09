@@ -39,6 +39,7 @@ const headers = [
     // Row 4
     {text: 'Final Destination', value: 'final_destination.name', sortable: true, width: 150},
     {text: 'Insured Value', value: 'insured_value', sortable: true, width: 150},
+    {text: 'Invoice Value', value: 'invoice_value', sortable: true, width: 150},
 
     // Row 5
     {text: 'Shipping Mark', value: 'shipping_mark', sortable: true, width: 150},
@@ -83,6 +84,7 @@ const searchItems = [
     {'name': 'Terms of Delivery & Payment', 'value': 'terms_delivery_payment'},
     {'name': 'Final Destination', 'value': 'finalDestination.name'},
     {'name': 'Insured Value', 'value': 'insured_value'},
+    {'name': 'Invoice Value', 'value': 'invoice_value'},
     {'name': 'Shipping Mark', 'value': 'shipping_mark'},
     {'name': 'Packages', 'value': 'packages'},
     {'name': 'Unit Measure', 'value': 'unitMeasure.name'},
