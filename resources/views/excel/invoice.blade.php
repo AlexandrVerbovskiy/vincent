@@ -1,4 +1,28 @@
-<!DOCTYPE html>
+<?php
+$proformaInvoice = null;
+$commercialInvoice = null;
+
+$invoiceTable = $invoice->getTable();
+
+if ($invoiceTable === 'proforma_invoices') {
+    $proformaInvoice = true;
+} else {
+    $commercialInvoice = true;
+}
+
+$balanceDue = 0;
+$lessDeposit = 0;
+$totalInvoiceValue = 0;
+
+if ($invoice->payment) {
+    $totalInvoiceValue = $invoice->invoice_value;
+    $lessDeposit = ($invoice->payment->deposit / 100) * $totalInvoiceValue;
+    $balanceDue = $totalInvoiceValue - $lessDeposit;
+}
+?>
+
+
+        <!DOCTYPE html>
 <html lang="ru">
 <head>
     <style>
@@ -25,6 +49,7 @@
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-bottom: none;width: 370px;"
             rowspan="2" colspan="5">
             <div><b>EXPORT/BENEFICIARY</b></div>
+
             @if($invoice->exportBeneficiary)
                 <p>{{$invoice->exportBeneficiary->name}}</p>
                 <p>{{ implode(', ', $invoice->exportBeneficiary->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
@@ -178,7 +203,7 @@
     </tr>
     <!-- Row 10 -->
     <tr>
-        <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black;width: 100px">
+        <td colspan="3" style="vertical-align: top;text-align: left;border: 1px solid black">
             <div><b>MARKS</b></div>
             <p>{{ $invoice->shipping_mark }}</p>
         </td>
@@ -203,7 +228,7 @@
                 @endforeach
             @endif
         </td>
-        <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black;height: 120px">
+        <td rowspan="2" colspan="4" style="vertical-align: top;text-align: left;border: 1px solid black">
             <div><b>(ITEM) Description of Goods</b></div>
             @if($invoice->products)
                 @foreach($invoice->products as $product)
@@ -211,16 +236,19 @@
                 @endforeach
             @endif
 
-            @if($invoice->payment)
-                <p>{{ $invoice->payment->deposit }}% @if($invoice->depositTerm)
+            @if($invoice->payment && $proformaInvoice)
+                <p>{{ $invoice->payment->deposit }}%
+                    @if($invoice->depositTerm)
                         {{ $invoice->depositTerm->name }}
-                    @endif</p>
+                    @endif
+                </p>
             @endif
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>UNIT PRICE</b></div>
             @if($invoice->products)
                 @foreach($invoice->products as $product)
+                    {{-- price per 1 item --}}
                     <p>USD {{ number_format($product->unit_price,2) }}</p>
                 @endforeach
             @endif
@@ -228,12 +256,15 @@
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>TOTAL</b></div>
             @if($invoice->payment)
-                @php $totalDepositValue =  0 @endphp
-
                 @foreach($invoice->products as $product)
-                    @php $totalDepositItemValue = ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity) @endphp
-                    <p>USD {{ number_format($totalDepositItemValue, 2) }}</p>
-                    @php $totalDepositValue += $totalDepositItemValue@endphp
+                    @php
+                        if($proformaInvoice){
+                            $invoiceItemValue = ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity);
+                        }else{
+                            $invoiceItemValue = $product->unit_price * $product->quantity;
+                        }
+                    @endphp
+                    <p>USD {{ number_format($invoiceItemValue, 2) }}</p>
                 @endforeach
             @endif
         </td>
@@ -252,19 +283,35 @@
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <p><b>+ GST {{$invoice->gst}}%</b></p>
-            <p><b>INVOICE VALUE</b></p>
+            @if($commercialInvoice)
+                <p><b>INVOICE VALUE</b></p>
+                <p><b>LESS: DEPOSIT</b></p>
+                <p><b>BALANCE DUE</b></p>
+            @else
+                <p><b>INVOICE VALUE</b></p>
+            @endif
         </td>
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
             <p>
-                @if($invoice->buyer->country->name !== 'Australia')
-                    <b>N/A</b>
+                @if($invoice->buyer->country->name === 'Australia')
+                    <b>USD {{ number_format($lessDeposit,2)  }}</b>
                 @else
-                    <b>---</b>
+                    <b>N/A</b>
                 @endif
             </p>
 
             @if($invoice->payment)
-                <p><b>USD {{ number_format($totalDepositValue, 2) }}</b></p>
+                @if($commercialInvoice)
+                    {{-- invoice value --}}
+                    <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
+                    {{-- less deposit --}}
+                    <p><b>USD {{ number_format($lessDeposit,2) }}</b></p>
+                    {{-- balance due --}}
+                    <p><b>USD {{ number_format($balanceDue, 2) }}</b></p>
+                @else
+                    {{-- invoice value --}}
+                    <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
+                @endif
             @endif
         </td>
     </tr>

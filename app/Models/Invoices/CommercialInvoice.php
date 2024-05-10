@@ -198,11 +198,12 @@ class CommercialInvoice extends BaseModel
     {
         $requestProducts = $request->validated('products');
 
-        InvoiceProduct::removeNotInIdsFromArray($requestProducts);
-
         foreach ($requestProducts as $productRequest) {
             $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
         }
+
+        // remove products
+        InvoiceProduct::removeHasMany($this->products(), $requestProducts);
     }
 
     public function payment()

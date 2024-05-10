@@ -192,11 +192,12 @@ class SaleOrder extends BaseModel
     {
         $requestProducts = $request->validated('products');
 
-        OrderProduct::removeNotInIdsFromArray($requestProducts);
-
         foreach ($requestProducts as $productRequest) {
             $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
         }
+
+        // remove products
+        OrderProduct::removeHasMany($this->products(), $requestProducts);
     }
 
     public function saleOrder()

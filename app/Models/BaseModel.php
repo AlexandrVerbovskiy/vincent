@@ -4,8 +4,10 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BaseModel extends Model
 {
@@ -63,10 +65,15 @@ class BaseModel extends Model
         return $query;
     }
 
-    protected static function removeNotInIdsFromArray(array $array)
+    protected static function removeNotInIdsFromArray(Collection $collection,array $items)
     {
-        $ids = collect($array)->pluck('id');
+        $requestProductIds = array_column($items, 'id');
+        $collection->whereNotIn('id', $requestProductIds)->delete();
+    }
 
-        static::whereNotIn('id', $ids)->delete();
+    protected static function removeHasMany(HasMany $collection,array $items)
+    {
+        $requestProductIds = array_column($items, 'id');
+        $collection->whereNotIn('id', $requestProductIds)->delete();
     }
 }

@@ -260,10 +260,10 @@ class PurchaseOrder extends BaseModel
     {
         $requestProducts = $request->validated('products');
 
-        OrderProduct::removeNotInIdsFromArray($requestProducts);
-
         foreach ($requestProducts as $productRequest) {
             $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
         }
+
+        OrderProduct::removeHasMany($this->products(), $requestProducts);
     }
 }

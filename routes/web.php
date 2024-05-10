@@ -360,9 +360,14 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/test', function () {
-    $t = \App\Models\Invoices\ProformaInvoice::find(50);
-
-    dd(getUniqueStringByModelFields($t->products,'commodity.name'));
+//    $invoice = \App\Models\Invoices\ProformaInvoice::find(50);
+//
+//    $data = [
+//        'invoiceTitle' => 'Commercial Invoice',
+//        'invoice' => $invoice,
+//    ];
+//
+//    return view('excel.invoice', $data);
 });
 
 // google auth
