@@ -182,20 +182,21 @@ watch([form, nextPayments], () => {
                 Preview
             </UInput>
 
-            <!-- Add next payment-->
-            <div
-                v-if="nextPayments.length < 5"
-                style="display:
-                flex;justify-content: end;"
-            >
-                <button
-                    @click.prevent="addPayment"
-                    class="btn btn-outline-primary"
-                    type="button"
-                >
-                    Add next payment
-                </button>
-            </div>
+<!--            for adding next payments -->
+<!--            &lt;!&ndash; Add next payment&ndash;&gt;-->
+<!--            <div-->
+<!--                v-if="nextPayments.length < 5"-->
+<!--                style="display:-->
+<!--                flex;justify-content: end;"-->
+<!--            >-->
+<!--                <button-->
+<!--                    @click.prevent="addPayment"-->
+<!--                    class="btn btn-outline-primary"-->
+<!--                    type="button"-->
+<!--                >-->
+<!--                    Add next payment-->
+<!--                </button>-->
+<!--            </div>-->
 
             <!-- Deposit -->
             <UInput

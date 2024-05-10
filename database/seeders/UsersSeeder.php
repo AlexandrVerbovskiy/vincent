@@ -14,16 +14,32 @@ class UsersSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'first_name' => 'Admin',
-            'last_name' => 'Admin',
-            'email' => 'admin@gmail.com',
-            'remember_token' => '5m7W4ljYcJ',
-            'role_id' => 1,
-            'password' => Hash::make('123123123'),
-            'approved' => true,
-            'email_verified_at' => '2023-12-12',
-        ]);
+        $admins = [
+            [
+                'first_name' => 'Admin',
+                'last_name' => 'Admin',
+                'role_id' => 1,
+                'email' => config('user.test_user_email'),
+                'password' => Hash::make(config('user.test_user_password')),
+                'email_verified_at' => '2023-12-12',
+                'approved' => true,
+            ],
+            [
+                'first_name' => 'Admin',
+                'last_name' => 'YDK',
+                'role_id' => 1,
+                'email' => config('user.user_email'),
+                'password' => Hash::make(config('user.user_password')),
+                'email_verified_at' => '2023-12-12',
+                'approved' => true,
+            ]
+        ];
+
+        foreach ($admins as $admin) {
+            User::firstOrCreate([
+                'email' => $admin['email'],
+            ], $admin);
+        }
 
         User::factory()->count(50)->create();
     }

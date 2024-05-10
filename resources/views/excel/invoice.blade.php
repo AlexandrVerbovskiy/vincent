@@ -255,7 +255,14 @@
             <p><b>INVOICE VALUE</b></p>
         </td>
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
-            <p><b>N/A</b></p>
+            <p>
+                @if($invoice->buyer->country->name !== 'Australia')
+                    <b>N/A</b>
+                @else
+                    <b>---</b>
+                @endif
+            </p>
+
             @if($invoice->payment)
                 <p><b>USD {{ number_format($totalDepositValue, 2) }}</b></p>
             @endif
