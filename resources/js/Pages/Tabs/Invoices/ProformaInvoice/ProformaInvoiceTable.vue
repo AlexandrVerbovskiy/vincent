@@ -10,13 +10,14 @@ const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
 
     // Row 1
+    {text: 'Invoice Number', value: 'invoice_number', sortable: true, width: 150},
+    {text: 'Invoice Issue Date', value: 'invoice_issue_date', sortable: true, width: 150},
+
     {text: 'Export Beneficiary', value: 'export_beneficiary.name', sortable: true, width: 150},
     {text: 'Phone', value: 'phone', sortable: true, width: 150},
     {text: 'Fax', value: 'fax', sortable: true, width: 150},
     {text: 'Export Declaration Number', value: 'export_declaration_number', sortable: true, width: 150},
-    {text: 'Invoice Number', value: 'invoice_number', sortable: true, width: 150},
     {text: 'Import Permit Number', value: 'import_permit_number', sortable: true, width: 150},
-    {text: 'Invoice Issue Date', value: 'invoice_issue_date', sortable: true, width: 150},
     {text: 'Contract Number', value: 'contract_number', sortable: true, width: 150},
     {text: 'Agent Reference', value: 'agent_reference', sortable: true, width: 150},
     {text: 'SS CO BKG', value: 'ss_co_bkg', sortable: true, width: 150},
@@ -61,13 +62,14 @@ const headers = [
 ];
 
 const searchItems = [
+    {'name': 'Invoice Number', 'value': 'invoice_number'},
+    {'name': 'Invoice Issue Date', 'value': 'invoice_issue_date'},
+
     {'name': 'Export Beneficiary', 'value': 'exportBeneficiary.name'},
     {'name': 'Phone', 'value': 'phone'},
     {'name': 'Fax', 'value': 'fax'},
     {'name': 'Export Declaration Number', 'value': 'export_declaration_number'},
-    {'name': 'Invoice Number', 'value': 'invoice_number'},
     {'name': 'Import Permit Number', 'value': 'import_permit_number'},
-    {'name': 'Invoice Issue Date', 'value': 'invoice_issue_date'},
     {'name': 'Contract Number', 'value': 'contract_number'},
     {'name': 'Agent Reference', 'value': 'agent_reference'},
     {'name': 'SS CO BKG', 'value': 'ss_co_bkg'},
