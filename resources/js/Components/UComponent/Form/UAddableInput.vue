@@ -64,6 +64,8 @@ const hasError = ref({
     0: false,
 });
 
+const itemAccordionTitle = ref([]);
+
 watch(() => props.errors, (newValue) => {
     let keys = Object.keys(props.errors);
 
@@ -130,7 +132,11 @@ watch(() => props.errors, (newValue) => {
                 >
                     <div class="accordion-body px-0">
                         <div class="d-inline-flex row w-full">
-                            <slot v-if="items" :index="index - 1" :form="items"></slot>
+                            <slot
+                                v-if="items"
+                                :index="index - 1"
+                                :form="items"
+                            ></slot>
 
                             <div class="d-flex justify-end">
                                 <button @click.prevent="removeItem(index - 1)" class="btn btn-danger">Remove</button>

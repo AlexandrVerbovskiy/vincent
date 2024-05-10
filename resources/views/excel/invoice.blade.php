@@ -14,7 +14,7 @@
     {{--     header --}}
     <tr>
         <td colspan="5"
-            style="text-align: center;font-size: 16px;background-color: #0b69c6;color: white;border: 1px solid black">
+            style="text-align: center;font-size: 16px;background-color: #07243c;color: white;border: 1px solid black">
             AUSWASTE RECYCLING
         </td>
         <td colspan="4"
@@ -264,7 +264,7 @@
     <!-- Row 14 -->
     <tr>
         <td style="border: 1px solid black;" colspan="7"></td>
-        <td style="text-align: center;background-color: #0b69c6;border: 1px solid black;">ETA</td>
+        <td style="text-align: center;background-color: #07243c;color: white;border: 1px solid black;">ETA</td>
         <td style="border: 1px solid black;text-align: center">
             <b> @php if($invoice->eta){ echo \Illuminate\Support\Carbon::create($invoice->eta)->format('j-M-Y');} @endphp</b>
         </td>
