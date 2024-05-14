@@ -27,7 +27,7 @@
     @include('pdf.certificates.no_radiation.parts.dates', ['certificate' => $certificate])
     @include('pdf.certificates.no_radiation.parts.title', ['certificate' => $certificate])
     @include('pdf.certificates.no_radiation.parts.body', ['certificate' => $certificate])
-    @include('pdf.certificates.no_radiation.parts.footer')
+    @include('pdf.certificates.no_radiation.parts.footer',['certificate' => $certificate])
 </body>
 
 </html>

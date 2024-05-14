@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Certificates\NoRadiationCertificate;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -23,10 +24,11 @@ class UpdateRequest extends FormRequest
     {
         return [
             'document_title_id' => ['required', 'exists:document_titles,id'],
-            'date' => ['required', 'date'],
             'type' => ['required', 'string'],
-            'title_id' => ['numeric','nullable'],
-            'content_id' => ['numeric','nullable'],
+            'template_name' => ['required','max:255',Rule::unique('certificates')->ignore($this->noRadiationCertificate->id)],
+            'title' => ['string','nullable','max:255'],
+            'content' => ['string','nullable','max:10000'],
+            'footer' => ['string','nullable','max:10000'],
         ];
     }
 }

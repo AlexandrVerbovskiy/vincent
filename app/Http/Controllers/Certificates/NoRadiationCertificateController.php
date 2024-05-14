@@ -8,15 +8,13 @@ use App\Http\Requests\Certificates\NoRadiationCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\NoRadiationCertificate\StoreRequest;
 use App\Http\Requests\Certificates\NoRadiationCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
-use App\Models\Certificates\NoRadiation\NoRadiationCertificate;
-use App\Models\Invoices\CommercialInvoice;
+use App\Models\Certificates\BaseCertificate;
+use App\Models\Certificates\NoRadiationCertificate;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\PhpWord;
 
 class NoRadiationCertificateController extends Controller
 {
@@ -52,9 +50,9 @@ class NoRadiationCertificateController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        NoRadiationCertificate::create($request->validated());
+        BaseCertificate::createFromRequest($request);
 
-        return redirect()->back()->with('message', __('certificates/noRadiation.created'));
+        return redirect()->back()->with('message', __('certificate.created',['item' => 'No Radiation Certificate']));
     }
 
     /**
@@ -80,7 +78,7 @@ class NoRadiationCertificateController extends Controller
     {
         $noRadiationCertificate->update($request->validated());
 
-        return redirect()->back()->with('message', __('certificates/noRadiation.updated'));
+        return redirect()->back()->with('message', __('certificate.updated',['item' => 'No Radiation Certificate']));
     }
 
     /**
@@ -90,7 +88,19 @@ class NoRadiationCertificateController extends Controller
     {
         $noRadiationCertificate->delete();
 
-        return redirect()->back()->with('message', __('certificates/noRadiation.deleted'));
+        return redirect()->back()->with('message', __('certificate.deleted',['item' => 'No Radiation Certificate']));
+    }
+
+    public function preview(Request $request,NoRadiationCertificate $noRadiationCertificate)
+    {
+        $data = [
+            'htmlTitle' => 'preview_no_radiation_certificate',
+            'certificate' => $noRadiationCertificate,
+        ];
+
+        $view = view('pdf.certificates.no_radiation.template', $data)->render();
+
+        return response()->json(['view' => $view]);
     }
 
     public function exportToPdf(Request $request, NoRadiationCertificate $noRadiationCertificate)

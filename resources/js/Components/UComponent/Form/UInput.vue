@@ -56,15 +56,24 @@ const value = useModelValue(props)
             class="nifty-input"
             :error-messages="error"
             :disabled="readonly"
+            counter
         />
 
-        <textarea
+        <v-textarea
             v-else
-            class="form-control"
-            style="min-height: 80%"
+            clearable
+            variant="outlined"
             v-model="value"
-        >
-        </textarea>
+            :error-messages="error"
+            counter
+        />
+<!--        <textarea-->
+<!--            v-else-->
+<!--            class="form-control"-->
+<!--            style="min-height: 80%"-->
+<!--            v-model="value"-->
+<!--        >-->
+<!--        </textarea>-->
     </div>
 </template>
 

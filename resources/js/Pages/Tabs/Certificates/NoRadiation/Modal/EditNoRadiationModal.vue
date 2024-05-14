@@ -1,19 +1,13 @@
 <script setup>
-import {inject, ref} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import useModels from "@/Components/composables/models.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
-import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import NoRadiationTemplateSnippetInput
-    from "@/Components/Table/Snippets/Certificates/NoRadiation/Template/NoRadiationTemplateSnippetInput.vue";
-import NoRadiationTitleSnippetInput
-    from "@/Components/Table/Snippets/Certificates/NoRadiation/Title/NoRadiationTitleSnippetInput.vue";
-const loadFromServer = inject("loadFromServer");
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -52,61 +46,33 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 const form = useForm({
+    certificate_type:'no radiation certificate',
     document_title_id: null,
-    title_id: null,
-    content_id: null,
-    date: null,
+    template_name: null,
+    title: null,
+    content: null,
+    footer: null,
     type: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close, submit} = useForms(props,form);
+
 const open = () => {
     getModels([
         'DocumentTitle',
-        'NoRadiationContent',
-        'NoRadiationTitle',
     ]);
 
     prepareForm();
 }
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
-}
+
 const prepareForm = () => {
     if (props.item) {
         form.document_title_id = props.item.document_title_id;
-        form.title_id = props.item.title_id;
-        form.content_id = props.item.content_id;
-        form.date = props.item.date;
+        form.template_name = props.item.template_name;
+        form.title = props.item.title;
+        form.content = props.item.content;
+        form.footer = props.item.footer;
         form.type = props.item.type;
     }
 }
@@ -144,23 +110,23 @@ const prepareForm = () => {
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
+                        <!-- Template Name -->
+                        <UInput
+                            class="col-sm-12"
+                            :error="form.errors.template_name"
+                            v-model="form.template_name"
+                        >
+                            Template Name
+                        </UInput>
+
                         <!-- Heading -->
                         <DocumentHeadingSnippetInput
-                            class="col-sm-12"
+                            class="col-sm-6"
                             :error="form.errors.document_title_id"
                             :items="models.document_titles"
                             v-model="form.document_title_id"
                             return-id
                         />
-
-                        <!-- Date -->
-                        <UDatePicker
-                            class="col-sm-6"
-                            v-model="form.date"
-                            :error="form.errors.date"
-                        >
-                            Date
-                        </UDatePicker>
 
                         <!-- Type -->
                         <UAutocomplete
@@ -178,21 +144,33 @@ const prepareForm = () => {
                         </UAutocomplete>
 
                         <!-- No Radiation Title -->
-                        <NoRadiationTitleSnippetInput
+                        <UInput
                             class="col-sm-12"
-                            :error="form.errors.title_id"
-                            :items="models.no_radiation_certificate_titles"
-                            v-model="form.title_id"
-                        />
+                            :error="form.errors.title"
+                            v-model="form.title"
+                        >
+                            Title
+                        </UInput>
 
                         <!-- No Radiation Content -->
-                        <NoRadiationTemplateSnippetInput
+                        <UInput
                             class="col-sm-12"
-                            :error="form.errors.content_id"
-                            :items="models.no_radiation_certificate_contents"
-                            v-model="form.content_id"
-                        />
+                            type="textarea"
+                            :error="form.errors.content"
+                            v-model="form.content"
+                        >
+                            Content
+                        </UInput>
 
+                        <!-- Footer -->
+                        <UInput
+                            class="col-sm-12"
+                            type="textarea"
+                            :error="form.errors.footer"
+                            v-model="form.footer"
+                        >
+                            Footer
+                        </UInput>
                     </div>
                 </v-card-text>
 

@@ -3,5 +3,5 @@
 return [
     'deleted' => 'Commodity has been deleted.',
     'created' => 'Commodity has been created',
-    'updated' => 'Commodity been updated',
+    'updated' => 'Commodity has been updated',
 ];

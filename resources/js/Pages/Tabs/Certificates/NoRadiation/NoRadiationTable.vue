@@ -8,13 +8,17 @@ import OperationNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Mod
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
 
+    {text: 'Template Name', value: 'template_name', sortable: true},
+    {text: 'Title', value: 'title', sortable: true},
+    {text: 'Content', value: 'content',width:550, sortable: true},
     {text: 'Type', value: 'type', sortable: true},
-    {text: 'Date', value: 'date', sortable: true}
 ];
 
 const searchItems = [
+    {name: 'Template Name', value: 'template_name'},
+    {name: 'Title', value: 'title'},
+    {name: 'Content', value: 'content'},
     {name: 'Type', value: 'type'},
-    {name: 'Date', value: 'date'},
 ];
 
 const customTableSlots = [
@@ -26,6 +30,7 @@ provide('routes', {
     store: 'no.radiation.certificate.store',
     delete: 'no.radiation.certificate.delete',
     update: 'no.radiation.certificate.update',
+    preview: '/no-radiation-certificates/preview',
 });
 </script>
 

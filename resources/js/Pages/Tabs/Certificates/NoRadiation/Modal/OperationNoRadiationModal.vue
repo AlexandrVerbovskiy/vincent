@@ -6,6 +6,7 @@ import UpdateNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/
 import CloneNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/CloneNoRadiationModal.vue";
 import ExportPdfButton from "@/Components/Table/Buttons/ExportPdfButton.vue";
 import ExportDocxButton from "@/Components/Table/Buttons/ExportDocxButton.vue";
+import UPreviewDialog from "@/Components/UComponent/Dialogs/UPreviewDialog.vue";
 
 const props = defineProps({
     item: {
@@ -16,6 +17,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem title="preview">
+            <UPreviewDialog :item-id="item.id"/>
+        </OperationItem>
+
         <OperationItem title="Export Docx">
             <ExportDocxButton :path="'no-radiation-certificates/export/docx'" :item-id="item.id"/>
         </OperationItem>

@@ -1,17 +1,21 @@
 <?php
 
-use App\Helpers\HtmlToDocxConverter;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentController;
 use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationTitleController;
-use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\API\ContainerController;
+use App\Http\Controllers\API\ContractTermController;
+use App\Http\Controllers\API\DocumentController;
+use App\Http\Controllers\API\DocumentHeadingController;
 use App\Http\Controllers\API\IncotermController;
+use App\Http\Controllers\API\OtherTermController;
 use App\Http\Controllers\API\PackingController;
 use App\Http\Controllers\API\PaymentController;
 use App\Http\Controllers\API\PaymentTermController;
+use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
+use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
@@ -27,26 +31,13 @@ use App\Http\Controllers\Parties\PartyController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
-use App\Http\Controllers\API\ContractTermController;
-use App\Http\Controllers\API\DocumentController;
-use App\Http\Controllers\API\DocumentHeadingController;
-use App\Http\Controllers\API\OtherTermController;
-use App\Http\Controllers\API\PortController;
-use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use App\Models\Certificates\NoRadiation\NoRadiationCertificate;
 use App\Models\Certificates\NoRadiation\NoRadiationTitle;
-use Carbon\Carbon;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-use Maatwebsite\Excel\Facades\Excel;
-use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\PhpWord;
-use PhpOffice\PhpWord\Shared\Html;
 
 /*
 |--------------------------------------------------------------------------
@@ -215,6 +206,7 @@ Route::middleware('auth')->group(function () {
 
     //No Radiation Certificate
     Route::controller(NoRadiationCertificateController::class)->group(function () {
+        Route::get('/no-radiation-certificates/preview/{noRadiationCertificate}', 'preview')->name('no.radiation.certificate.preview');
         Route::get('/no-radiation-certificates', 'index')->name('no.radiation.certificate.index');
         Route::post('/no-radiation-certificates/get', 'get')->name('no.radiation.certificate.get');
         Route::post('/no-radiation-certificates', 'store')->name('no.radiation.certificate.store');
@@ -314,13 +306,6 @@ Route::middleware('auth')->group(function () {
         });
 
         //CommodityController
-//        Route::controller(CommodityController::class)->group(function () {
-//            Route::post('/commodities', 'store')->name('v1.commodity.store');
-//            Route::put('/commodities/update/{commodity}', 'update')->name('v1.commodity.update');
-//            Route::delete('/commodities/delete', 'delete')->name('v1.commodity.delete');
-//        });
-
-        //CommodityController
         Route::controller(TypeOfCommodityController::class)->group(function () {
             Route::post('/type-of-commodities', 'store')->name('v1.type.of.commodity.store');
             Route::put('/type-of-commodities/update/{typeOfCommodity}', 'update')->name('v1.type.of.commodity.update');
@@ -340,34 +325,12 @@ Route::middleware('auth')->group(function () {
             Route::put('/banks/update/{bank}', 'update')->name('v1.bank.update');
             Route::delete('/banks/delete', 'delete')->name('v1.bank.delete');
         });
-
-        //NoRadiationTemplate
-        Route::controller(NoRadiationContentController::class)->group(function () {
-            Route::post('/no-radiation-contents', 'store')->name('v1.no.radiation.content.store');
-            Route::put('/no-radiation-contents/update/{noRadiationContent}', 'update')->name('v1.no.radiation.content.update');
-            Route::delete('/no-radiation-contents/delete', 'delete')->name('v1.no.radiation.content.delete');
-        });
-
-        //NoRadiationTitle
-        Route::controller(NoRadiationTitleController::class)->group(function () {
-            Route::post('/no-radiation-titles', 'store')->name('v1.no.radiation.title.store');
-            Route::put('/no-radiation-titles/update/{noRadiationTitle}', 'update')->name('v1.no.radiation.title.update');
-            Route::delete('/no-radiation-titles/delete', 'delete')->name('v1.no.radiation.title.delete');
-        });
-
         ##   ##
     });
 });
 
 Route::get('/test', function () {
-//    $invoice = \App\Models\Invoices\ProformaInvoice::find(50);
-//
-//    $data = [
-//        'invoiceTitle' => 'Commercial Invoice',
-//        'invoice' => $invoice,
-//    ];
-//
-//    return view('excel.invoice', $data);
+
 });
 
 // google auth
