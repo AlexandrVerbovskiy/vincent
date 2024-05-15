@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::table('no_radiation_certificates', function (Blueprint $table) {
             $table->dropForeign('no_radiation_certificates_title_id_foreign');
             $table->dropForeign('no_radiation_certificates_content_id_foreign');
-            $table->dropColumn('title_id', 'title');
-            $table->dropColumn('content_id', 'content');
+            $table->dropColumn('title_id');
+            $table->dropColumn('content_id');
         });
     }
 

@@ -10,6 +10,7 @@ use App\Http\Requests\Certificates\NoRadiationCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\NoRadiationCertificate;
+use App\Models\Invoices\CommercialInvoice;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -113,6 +114,7 @@ class NoRadiationCertificateController extends Controller
         $data = [
             'htmlTitle' => $fileNameHtml,
             'certificate' => $noRadiationCertificate,
+            'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
         $pdf = PDF::loadView('pdf.certificates.no_radiation.template', $data);

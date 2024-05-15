@@ -681,3 +681,10 @@ span.header.direction-left {
     font-weight: bold;
     font-size: 14px;
 }
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+    box-shadow: 0 0 0 1000px white inset !important;
+    -webkit-text-fill-color: #000 !important;
+    caret-color: auto !important;
+}
