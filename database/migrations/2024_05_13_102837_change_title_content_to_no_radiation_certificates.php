@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('no_radiation_certificates', function (Blueprint $table) {
-            $table->dropForeign('no_radiation_certificates_title_id_foreign');
-            $table->dropForeign('no_radiation_certificates_content_id_foreign');
+//            $table->dropForeign('no_radiation_certificates_title_id_foreign');
+//            $table->dropForeign('no_radiation_certificates_content_id_foreign');
             $table->dropColumn('title_id');
             $table->dropColumn('content_id');
         });
