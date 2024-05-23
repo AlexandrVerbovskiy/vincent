@@ -220,6 +220,8 @@ return [
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,
         'SaleOrder' => \App\Models\SaleOrder::class,
+
+        'CertificateType' => \App\Models\Certificates\CertificateType::class,
     ])->toArray(),
 
 ];

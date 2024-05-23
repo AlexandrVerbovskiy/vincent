@@ -23,11 +23,11 @@
 </head>
 
 <body>
-    @include('pdf.certificates.no_radiation.parts.header', ['certificate' => $certificate])
-    @include('pdf.certificates.no_radiation.parts.dates', ['certificate' => $certificate])
-    @include('pdf.certificates.no_radiation.parts.title', ['certificate' => $certificate])
-    @include('pdf.certificates.no_radiation.parts.body', ['certificate' => $certificate])
-    @include('pdf.certificates.no_radiation.parts.footer',['certificate' => $certificate])
+@include('pdf.certificates.no_radiation_certificate.parts.header', ['certificate' => $certificate])
+@include('pdf.certificates.no_radiation_certificate.parts.dates', ['certificate' => $certificate])
+@include('pdf.certificates.no_radiation_certificate.parts.title', ['certificate' => $certificate])
+@include('pdf.certificates.no_radiation_certificate.parts.body', ['certificate' => $certificate])
+@include('pdf.certificates.no_radiation_certificate.parts.footer',['certificate' => $certificate])
 </body>
 
 </html>

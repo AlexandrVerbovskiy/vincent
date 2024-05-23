@@ -202,6 +202,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/commercial-invoices/export/list/excel', 'exportToListExcel')->name('commercial.invoice.list.excel');
         Route::get('/commercial-invoices/export/pdf/{commercialInvoice}', 'exportToPdf')->name('commercial.invoice.export.pdf');
         Route::get('/commercial-invoices/export/excel/{commercialInvoice}', 'exportToExcel')->name('commercial.invoice.export.excel');
+
+        Route::post('/commercial-invoices/certificates/generate/{commercialInvoice}', 'generateCertificates')->name('commercial.invoice.certificate.generate');
+        Route::delete('/commercial-invoices/certificates/delete', 'deleteCertificate')->name('commercial.invoice.certificate.delete');
+
     });
 
     //No Radiation Certificate
@@ -212,8 +216,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/no-radiation-certificates', 'store')->name('no.radiation.certificate.store');
         Route::delete('/no-radiation-certificates/{noRadiationCertificate}', 'delete')->name('no.radiation.certificate.delete');
         Route::post('/no-radiation-certificates/update/{noRadiationCertificate}', 'update')->name('no.radiation.certificate.update');
-        Route::get('/no-radiation-certificates/export/pdf/{noRadiationCertificate}', 'exportToPdf')->name('no.radiation.certificate.export.pdf');
-        Route::get('/no-radiation-certificates/export/docx/{noRadiationCertificate}', 'exportToDocx')->name('no.radiation.certificate.export.docx');
+
+//        Route::get('/no-radiation-certificates/export/pdf/{noRadiationCertificate}', 'exportToPdf')->name('no.radiation.certificate.export.pdf');
+//        Route::get('/no-radiation-certificates/export/docx/{noRadiationCertificate}', 'exportToDocx')->name('no.radiation.certificate.export.docx');
     });
 
     // Import

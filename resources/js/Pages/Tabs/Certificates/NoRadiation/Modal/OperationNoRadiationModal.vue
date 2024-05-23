@@ -25,9 +25,9 @@ const props = defineProps({
 <!--            <ExportDocxButton :path="'no-radiation-certificates/export/docx'" :item-id="item.id"/>-->
 <!--        </OperationItem>-->
 
-        <OperationItem title="Export Pdf">
-            <ExportPdfButton :path="'no-radiation-certificates/export/pdf'" :item-id="item.id"/>
-        </OperationItem>
+<!--        <OperationItem title="Export Pdf">-->
+<!--            <ExportPdfButton :path="'no-radiation-certificates/export/pdf'" :item-id="item.id"/>-->
+<!--        </OperationItem>-->
 
         <OperationItem title="Clone">
             <CloneNoRadiationModal :item="item"/>

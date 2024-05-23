@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\Shared\Html;
@@ -43,10 +44,16 @@ class HtmlToDocxConverter
         Html::addHtml($this->footer, view($view, $this->data)->render());
     }
 
-    public function saveFile(string $fileName): void
+    public function saveFile(string $filePath): void
     {
-        $objWriter = IOFactory::createWriter($this->phpWord);
-        $objWriter->save("$fileName.docx");
+        $tempFilePath = tempnam(sys_get_temp_dir(), 'phpword');
+        $objWriter = IOFactory::createWriter($this->phpWord, 'Word2007');
+        $objWriter->save($tempFilePath);
+
+        $fileContents = file_get_contents($tempFilePath);
+        Storage::put("$filePath", $fileContents);
+
+        unlink($tempFilePath);
     }
 
     public function setDefaultParagraphStyle(array $confings): void

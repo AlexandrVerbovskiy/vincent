@@ -5,14 +5,18 @@ namespace App\Http\Controllers\Invoices;
 use App\Exports\Excel\InvoiceExport;
 use App\Exports\Excel\CommercialInvoiceExport;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CommercialInvoice\DeleteCertificateRequest;
+use App\Http\Requests\CommercialInvoice\GenereteCertificateRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\DeleteRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\SortRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\StoreRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
+use App\Models\Certificates\BaseCertificate;
 use App\Models\Invoices\CommercialInvoice;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
@@ -125,9 +129,29 @@ class CommercialInvoiceController extends Controller
 
     public function exportToExcel(Request $request, CommercialInvoice $commercialInvoice)
     {
-        $fileName= "commercial_invoice_$commercialInvoice->export_declaration_number" . '_' . Carbon::now()->format('Y-m-d_H-i-s');
+        $fileName = "commercial_invoice_$commercialInvoice->export_declaration_number" . '_' . Carbon::now()->format('Y-m-d_H-i-s');
 
-        return Excel::download(new InvoiceExport($commercialInvoice,'Commercial Invoice'), "$fileName.xlsx");
+        return Excel::download(new InvoiceExport($commercialInvoice, 'Commercial Invoice'), "$fileName.xlsx");
+    }
+
+    public function generateCertificates(GenereteCertificateRequest $request, CommercialInvoice $commercialInvoice)
+    {
+        foreach ($request->validated('certificate_ids') as $baseCertificateId) {
+            $certificate = BaseCertificate::find($baseCertificateId);
+
+            BaseCertificate::makeCertificateFromModel($commercialInvoice, $certificate);
+        }
+
+        return redirect()->back()->with('data', $commercialInvoice->certificates);
+    }
+
+    public function deleteCertificate(DeleteCertificateRequest $request)
+    {
+        DB::table('commercial_invoice_certificate')
+            ->where('id', $request->validated('certificate_id'))
+            ->delete();
+
+        return redirect()->back()->with('message', __('commercialInvoiceCertificate.deleted'));
     }
 
 }

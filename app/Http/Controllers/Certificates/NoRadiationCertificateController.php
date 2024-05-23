@@ -97,6 +97,7 @@ class NoRadiationCertificateController extends Controller
         $data = [
             'htmlTitle' => 'preview_no_radiation_certificate',
             'certificate' => $noRadiationCertificate,
+            'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
         $view = view('pdf.certificates.no_radiation.template', $data)->render();
@@ -104,27 +105,25 @@ class NoRadiationCertificateController extends Controller
         return response()->json(['view' => $view]);
     }
 
-    public function exportToPdf(Request $request, NoRadiationCertificate $noRadiationCertificate)
-    {
-        $now = Carbon::now();
-
-        $fileNameHtml = "no_radiation_certificate_$noRadiationCertificate->id" . '_' . $now->format('Y-m-d_H-i-s');
-        $filePath = "temp/pdf/certificates/$fileNameHtml.pdf";
-
-        $data = [
-            'htmlTitle' => $fileNameHtml,
-            'certificate' => $noRadiationCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $pdf = PDF::loadView('pdf.certificates.no_radiation.template', $data);
-
-        $link = Storage::url($filePath);
-
-        Storage::put($filePath, $pdf->output());
-
-        return response()->json(['link' => $link]);
-    }
+//    public function exportToPdf(Request $request, NoRadiationCertificate $noRadiationCertificate)
+//    {
+//        $fileNameHtml = "no_radiation_certificate_" . Carbon::now()->format('Y-m-d_H-i-s');
+//        $filePath = "commercialInvoice/pdf/certificates/$fileNameHtml.pdf";
+//
+//        $data = [
+//            'htmlTitle' => $fileNameHtml,
+//            'certificate' => $noRadiationCertificate,
+//            'model' => CommercialInvoice::inRandomOrder()->first(),
+//        ];
+//
+//        $pdf = PDF::loadView('pdf.certificates.no_radiation.template', $data);
+//
+//        $link = Storage::url($filePath);
+//
+//        Storage::put($filePath, $pdf->output());
+//
+//        return response()->json(['link' => $link]);
+//    }
 
     public function exportToDocx(Request $request, NoRadiationCertificate $noRadiationCertificate)
     {

@@ -59,6 +59,10 @@ const props = defineProps({
     withoutLabel: {
         type: Boolean,
         default: false,
+    },
+    disabled:{
+        type:Boolean,
+        default: false,
     }
 });
 
@@ -119,6 +123,7 @@ const getItemText = (item) => {
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
+            :disabled="disabled"
             clearable
         />
         <InputError
@@ -147,6 +152,7 @@ const getItemText = (item) => {
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
+            :disabled="disabled"
         >
             <template v-slot:selection="{ item }">
                 {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}

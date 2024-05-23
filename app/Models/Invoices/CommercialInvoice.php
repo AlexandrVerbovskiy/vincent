@@ -5,6 +5,7 @@ namespace App\Models\Invoices;
 use App\Http\Requests\Invoices\CommercialInvoice\StoreRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\BaseModel;
+use App\Models\Certificates\BaseCertificate;
 use App\Models\Country;
 use App\Models\Parties\Party;
 use App\Models\Payment;
@@ -122,6 +123,7 @@ class CommercialInvoice extends BaseModel
                 'payment',
                 'depositTerm',
                 'bank',
+                'certificates',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -219,5 +221,15 @@ class CommercialInvoice extends BaseModel
     public function bank()
     {
         return $this->belongsTo(Bank::class, 'bank_id');
+    }
+
+    public function certificates()
+    {
+        return $this->belongsToMany(
+            BaseCertificate::class,
+            'commercial_invoice_certificate',
+            'commercial_invoice_id',
+            'certificate_id'
+        )->withPivot('id','pdf_url', 'docx_url','created_at');
     }
 }

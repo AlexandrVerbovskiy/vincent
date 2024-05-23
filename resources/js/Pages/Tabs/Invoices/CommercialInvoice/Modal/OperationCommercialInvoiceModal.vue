@@ -7,6 +7,7 @@ import UpdateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/UpdateCommercialInvoiceModal.vue";
 import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue";
 import CloneCommercialInvoiceModal from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CloneCommercialInvoiceModal.vue";
+import CertificatesModal from "@/Components/UComponent/Certificates/CertificatesModal.vue";
 
 const props = defineProps({
     item: {
@@ -17,6 +18,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem title="Certificates">
+            <CertificatesModal :item="item" :delete-route="'commercial.invoice.certificate.delete'"/>
+        </OperationItem>
+
         <OperationItem title="Export Excel">
             <ExportExcelButton :path="'commercial-invoices/export/excel'" :item-id="item.id"/>
         </OperationItem>

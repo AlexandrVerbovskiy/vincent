@@ -110,7 +110,6 @@ class SaleOrderController extends Controller
      */
     public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
-//        dd($request->validated());
         DB::transaction(function () use ($request, $saleOrder, $attachment) {
             $saleOrder->updateFromRequest($request);
 

@@ -688,3 +688,8 @@ input:-webkit-autofill {
     -webkit-text-fill-color: #000 !important;
     caret-color: auto !important;
 }
+
+.certificate-select:hover{
+    background-color: #e6ecf3;
+    cursor: pointer;
+}
