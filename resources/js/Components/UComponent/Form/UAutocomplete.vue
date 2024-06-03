@@ -139,6 +139,7 @@ const getItemText = (item) => {
         >
             <slot></slot>
         </label>
+
         <v-autocomplete
             class="nifty-autocomplete"
             v-model="value"
@@ -154,8 +155,8 @@ const getItemText = (item) => {
             :multiple="multiple"
             :disabled="disabled"
         >
-            <template v-slot:selection="{ item }">
-                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
+            <template v-if="multiple" v-slot:selection="{ item, index }">
+                <span v-if="index <= 0">{{ value.length }} item(s) selected</span>
             </template>
         </v-autocomplete>
     </div>

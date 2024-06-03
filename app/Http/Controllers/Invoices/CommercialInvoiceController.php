@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Invoices;
 use App\Exports\Excel\InvoiceExport;
 use App\Exports\Excel\CommercialInvoiceExport;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\CommercialInvoice\DeleteCertificateRequest;
-use App\Http\Requests\CommercialInvoice\GenereteCertificateRequest;
+use App\Http\Requests\Invoices\CommercialInvoice\DeleteCertificateRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\DeleteRequest;
+use App\Http\Requests\Invoices\CommercialInvoice\GenereteCertificateRequest;
+use App\Http\Requests\Invoices\CommercialInvoice\GetCertificatesRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\SortRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\StoreRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\Certificates\BaseCertificate;
+use App\Models\Certificates\CommercialInvoiceCertificate;
 use App\Models\Invoices\CommercialInvoice;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -136,7 +138,7 @@ class CommercialInvoiceController extends Controller
 
     public function generateCertificates(GenereteCertificateRequest $request, CommercialInvoice $commercialInvoice)
     {
-        foreach ($request->validated('certificate_ids') as $baseCertificateId) {
+        foreach (array_merge(...$request->validated('certificate_ids')) as $baseCertificateId) {
             $certificate = BaseCertificate::find($baseCertificateId);
 
             BaseCertificate::makeCertificateFromModel($commercialInvoice, $certificate);
@@ -145,13 +147,21 @@ class CommercialInvoiceController extends Controller
         return redirect()->back()->with('data', $commercialInvoice->certificates);
     }
 
-    public function deleteCertificate(DeleteCertificateRequest $request)
+    public function deleteCertificate(DeleteCertificateRequest $request, CommercialInvoiceCertificate $commercialInvoiceCertificate)
     {
-        DB::table('commercial_invoice_certificate')
-            ->where('id', $request->validated('certificate_id'))
-            ->delete();
+        $pdfPath = 'commercial_invoices/pdf/certificates/' . basename($commercialInvoiceCertificate->pdf_url);
+        $docxPath = 'commercial_invoices/docx/certificates/' . basename($commercialInvoiceCertificate->docx_url);
+
+        Storage::disk('public')->delete($pdfPath);
+        Storage::disk('public')->delete($docxPath);
+
+        $commercialInvoiceCertificate->delete();
 
         return redirect()->back()->with('message', __('commercialInvoiceCertificate.deleted'));
     }
 
+    public function getCertificates(GetCertificatesRequest $request, CommercialInvoice $commercialInvoice)
+    {
+        return response()->json($commercialInvoice->certificates);
+    }
 }

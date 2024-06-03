@@ -6,8 +6,10 @@ import {useForm} from "@inertiajs/vue3";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import {ref} from "vue";
+import useFormatters from "@/Components/composables/formatter.js";
 
 const {models, getModels} = useModels();
+const {getDateTimeFromISO} = useFormatters();
 
 const props = defineProps({
     item: {
@@ -18,15 +20,19 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    getCertificatesRoute: {
+        type: String,
+        required: true,
+    }
 })
 
 const form = useForm({
     certificate_ids: [],
 });
 
-const deleteCertificateForm = useForm({
-    certificate_id: null,
-});
+const certificates = ref();
+
+const deleteCertificateForm = useForm({});
 
 const checkBoxItems = ref({});
 
@@ -34,6 +40,10 @@ const open = () => {
     getModels([
         'CertificateType',
     ]);
+
+    axios.get(props.getCertificatesRoute).then(response => {
+        certificates.value = response.data;
+    })
 };
 
 const {dialog, close} = useForms(props, form);
@@ -49,8 +59,6 @@ const changeTab = () => {
 
 const loading = ref(false);
 
-const certificates = ref(props.item.certificates);
-
 const submit = () => {
     loading.value = true
 
@@ -65,19 +73,15 @@ const submit = () => {
 }
 
 const removeCertificate = (certificateId) => {
-    if (confirm('Are you sure you want to delete this document?')){
-        deleteCertificateForm.certificate_id = certificateId;
-
-        deleteCertificateForm.delete(route(props.deleteRoute), {
+    if (confirm('Are you sure you want to delete this document?')) {
+        deleteCertificateForm.delete(route(props.deleteRoute, {id: certificateId}), {
             onSuccess: () => {
                 deleteCertificateForm.reset();
-                // Remove the certificate from the object
                 certificates.value = certificates.value.filter(certificate => certificate.pivot.id !== certificateId);
             }
         });
     }
 }
-
 </script>
 
 <template>
@@ -85,7 +89,7 @@ const removeCertificate = (certificateId) => {
         v-model="dialog"
         persistent
         width="50%"
-        height="50%"
+        height="60%"
     >
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -146,6 +150,7 @@ const removeCertificate = (certificateId) => {
                     <div
                         id="_dm-tabsHome"
                         class="tab-pane fade"
+                        style="min-height: 40vh"
                         :class="{'active':certificatesTabIsActive,'show':certificatesTabIsActive,}"
                         role="tabpanel"
                         aria-labelledby="certificate-tab"
@@ -162,7 +167,7 @@ const removeCertificate = (certificateId) => {
                                 <tbody>
                                 <tr v-for="certificate in certificates">
                                     <td class="text-center">{{ certificate.template_name }}</td>
-                                    <td>{{ certificate.pivot.created_at }}</td>
+                                    <td>{{ getDateTimeFromISO(certificate.pivot.created_at) }}</td>
                                     <td class="text-center">
                                         <a target="_blank" :href="certificate.pivot.pdf_url"
                                            class="btn btn-icon btn-primary mr-3">
@@ -172,7 +177,8 @@ const removeCertificate = (certificateId) => {
                                            class="btn btn-icon btn-primary mr-3">
                                             <span style="font-size: 21px" class="mdi mdi-file-word-box"></span>
                                         </a>
-                                        <button @click.prevent="removeCertificate(certificate.pivot.id)" class="btn btn-icon btn-danger">
+                                        <button @click.prevent="removeCertificate(certificate.pivot.id)"
+                                                class="btn btn-icon btn-danger">
                                             <span style="font-size: 21px" class="mdi mdi-file-document-remove"></span>
                                         </button>
                                     </td>
@@ -185,6 +191,7 @@ const removeCertificate = (certificateId) => {
                     <div
                         id="_dm-tabsProfile"
                         class="tab-pane fade"
+                        style="min-height: 40vh;"
                         :class="{'active': generateTabIsActive,'show': generateTabIsActive,}"
                         role="tabpanel"
                         aria-labelledby="generate-tab"
@@ -193,7 +200,7 @@ const removeCertificate = (certificateId) => {
                             v-for="(certificateType,index) in models.certificate_types"
                             class="d-inline-flex row g-3 mb-4 w-100"
                         >
-                            <template v-if="certificateType.certificates.length">
+                            <template v-if="certificateType.certificates.length >= 1">
                                 <v-checkbox-btn
                                     class="col-sm-6"
                                     style="margin-top: 0"
@@ -211,24 +218,26 @@ const removeCertificate = (certificateId) => {
                                     item-value="id"
                                     item-title="template_name"
                                     hide-details
+                                    multiple
+                                    :hide-selected="false"
                                 />
                             </template>
                         </div>
+                    </div>
 
-                        <div class="d-flex">
-                            <v-btn
-                                :loading="loading"
-                                style="height: 40px;border-radius: 7px;"
-                                class="btn btn-primary btn-lg ml-auto mr-3"
-                                height="48"
-                                variant="tonal"
-                                @click.prevent="submit"
-                                :class="{ 'opacity-25': form.processing }"
-                                :disabled="form.processing || !form.certificate_ids.length"
-                            >
-                                Generate
-                            </v-btn>
-                        </div>
+                    <div class="d-flex" v-if="generateTabIsActive">
+                        <v-btn
+                            :loading="loading"
+                            style="height: 40px;border-radius: 7px;"
+                            class="btn btn-primary btn-lg ml-auto mr-3"
+                            height="48"
+                            variant="tonal"
+                            @click.prevent="submit"
+                            :class="{ 'opacity-25': form.processing }"
+                            :disabled="form.processing || !form.certificate_ids.length"
+                        >
+                            Generate
+                        </v-btn>
                     </div>
                 </div>
             </div>

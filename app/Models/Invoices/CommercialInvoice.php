@@ -123,7 +123,6 @@ class CommercialInvoice extends BaseModel
                 'payment',
                 'depositTerm',
                 'bank',
-                'certificates',
             ]);
 
         $query = self::searchByFilterValues($options, $query);

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\CommercialInvoice;
+namespace App\Http\Requests\Invoices\CommercialInvoice;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class DeleteCertificateRequest extends FormRequest
+class GenereteCertificateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,7 @@ class DeleteCertificateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'certificate_id' => ['required', 'numeric', 'exists:commercial_invoice_certificate,id'],
+            'certificate_ids' => ['required', 'array'],
         ];
     }
 }

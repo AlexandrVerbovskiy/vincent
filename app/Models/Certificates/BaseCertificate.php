@@ -63,7 +63,7 @@ class BaseCertificate extends BaseModel
         $slug = $certificate->certificateType->slug;
         $tableName = $model->getTable();
 
-        $fileNameHtml = $slug . "_" . Carbon::now()->format('Y-m-d_H-i-s');
+        $fileNameHtml =  $certificate->id . '_' . $slug . "_" . Carbon::now()->format('Y-m-d_H-i-s');
         $filePath = "$tableName/pdf/certificates/$fileNameHtml.pdf";
 
         $data = [
@@ -87,7 +87,7 @@ class BaseCertificate extends BaseModel
         $slug = $certificate->certificateType->slug;
         $tableName = $model->getTable();
 
-        $fileNameHtml = $slug . '_' . $now->format('Y-m-d_H-i-s');
+        $fileNameHtml = $certificate->id . '_' . $slug . '_' . $now->format('Y-m-d_H-i-s');
         $filePath = "$tableName/docx/certificates/$fileNameHtml.docx";
 
         $data = [

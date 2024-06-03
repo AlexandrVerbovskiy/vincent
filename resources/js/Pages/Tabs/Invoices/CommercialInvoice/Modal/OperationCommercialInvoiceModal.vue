@@ -19,7 +19,11 @@ const props = defineProps({
 <template>
     <OperationModal>
         <OperationItem title="Certificates">
-            <CertificatesModal :item="item" :delete-route="'commercial.invoice.certificate.delete'"/>
+            <CertificatesModal
+                :item="item"
+                :delete-route="'commercial.invoice.certificate.delete'"
+                :get-certificates-route="`/commercial-invoices/certificates/get/${item.id}`"
+            />
         </OperationItem>
 
         <OperationItem title="Export Excel">

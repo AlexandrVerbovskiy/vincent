@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\CommercialInvoice;
+namespace App\Http\Requests\Invoices\CommercialInvoice;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class GenereteCertificateRequest extends FormRequest
+class GetCertificatesRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,7 @@ class GenereteCertificateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'certificate_ids' => ['required', 'array'],
+            //
         ];
     }
 }

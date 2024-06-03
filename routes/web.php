@@ -204,7 +204,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/commercial-invoices/export/excel/{commercialInvoice}', 'exportToExcel')->name('commercial.invoice.export.excel');
 
         Route::post('/commercial-invoices/certificates/generate/{commercialInvoice}', 'generateCertificates')->name('commercial.invoice.certificate.generate');
-        Route::delete('/commercial-invoices/certificates/delete', 'deleteCertificate')->name('commercial.invoice.certificate.delete');
+        Route::delete('/commercial-invoices/certificates/delete/{commercialInvoiceCertificate}', 'deleteCertificate')->name('commercial.invoice.certificate.delete');
+        Route::get('/commercial-invoices/certificates/get/{commercialInvoice}', 'getCertificates')->name('commercial.invoice.certificate.get');
 
     });
 
