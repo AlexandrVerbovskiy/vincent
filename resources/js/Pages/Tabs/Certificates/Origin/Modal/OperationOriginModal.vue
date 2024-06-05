@@ -3,8 +3,8 @@ import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import UPreviewDialog from "@/Components/UComponent/Dialogs/UPreviewDialog.vue";
-import UpdateBeneficiaryModal from "@/Pages/Tabs/Certificates/Beneficiary/Modal/UpdateBeneficiaryModal.vue";
 import CloneOriginModal from "@/Pages/Tabs/Certificates/Origin/Modal/CloneOriginModal.vue";
+import UpdateOriginModal from "@/Pages/Tabs/Certificates/Origin/Modal/UpdateOriginModal.vue";
 
 const props = defineProps({
     item: {
@@ -24,7 +24,7 @@ const props = defineProps({
         </OperationItem>
 
         <OperationItem title="Update">
-            <UpdateBeneficiaryModal :item="item"/>
+            <UpdateOriginModal :item="item"/>
         </OperationItem>
 
         <OperationItem title="Delete">

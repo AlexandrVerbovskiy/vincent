@@ -19,6 +19,7 @@ use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\Certificates\OriginCertificateController;
+use App\Http\Controllers\Certificates\SanitationCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\Invoices\CommercialInvoiceController;
@@ -242,6 +243,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/origin-certificates', 'store')->name('origin.certificate.store');
         Route::delete('/origin-certificates/{originCertificate}', 'delete')->name('origin.certificate.delete');
         Route::post('/origin-certificates/update/{originCertificate}', 'update')->name('origin.certificate.update');
+    });
+
+    //Sanitation Certificate
+    Route::controller(SanitationCertificateController::class)->group(function () {
+        Route::get('/sanitation-certificates/preview/{sanitationCertificate}', 'preview')->name('sanitation.certificate.preview');
+        Route::get('/sanitation-certificates', 'index')->name('sanitation.certificate.index');
+        Route::post('/sanitation-certificates/get', 'get')->name('sanitation.certificate.get');
+        Route::post('/sanitation-certificates', 'store')->name('sanitation.certificate.store');
+        Route::delete('/sanitation-certificates/{sanitationCertificate}', 'delete')->name('sanitation.certificate.delete');
+        Route::post('/sanitation-certificates/update/{sanitationCertificate}', 'update')->name('sanitation.certificate.update');
     });
 
     // Import
