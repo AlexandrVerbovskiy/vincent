@@ -9,7 +9,6 @@ class NoRadiationCertificate extends BaseCertificate
     private static function leftJoinRelations(): Builder
     {
         return parent::query();
-//            ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'commercial_invoices.port_discharge_id');
     }
 
     public static function getAllWithFilter(array $options)

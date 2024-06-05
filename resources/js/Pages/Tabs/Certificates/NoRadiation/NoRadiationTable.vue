@@ -23,6 +23,8 @@ const searchItems = [
 
 const customTableSlots = [
     'item-operation',
+
+    'item-content',
 ];
 
 provide('routes', {
@@ -46,6 +48,10 @@ provide('routes', {
     >
         <template #header-table>
             <CreateNoRadiationModal/>
+        </template>
+
+        <template #item-content="props">
+            <div v-html="props.item.content"></div>
         </template>
 
         <template #item-operation="props">

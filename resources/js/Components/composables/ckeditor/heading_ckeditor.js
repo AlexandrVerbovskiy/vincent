@@ -18,7 +18,6 @@ export default class ClassicEditor extends HeadingEditorBase {
 
 ClassicEditor.builtinPlugins = [
     Essentials,
-    // Heading,
     Autoformat,
     Bold,
     Italic,
@@ -26,7 +25,6 @@ ClassicEditor.builtinPlugins = [
     FontFamily,
     FontSize,
     FontColor,
-    // FontBackgroundColor,
     Alignment,
     PasteFromOffice,
     MSWordNormalizer,
@@ -99,14 +97,12 @@ const colorConfigs = {
 
 ClassicEditor.defaultConfig = {
     fontColor: colorConfigs,
-    fontBackgroundColor: colorConfigs,
     fontSize: fontSizeOptions,
     toolbar: {
         items: [
             'undo', 'redo',
-            '|', 'heading',
             '|', 'bold', 'italic', 'underline',
-            '|', 'fontsize', 'fontColor', 'fontBackgroundColor',
+            '|', 'fontsize', 'fontColor',
             '|', 'alignment:left', 'alignment:center', 'alignment:right',
             '|', 'removeFormat',
         ]

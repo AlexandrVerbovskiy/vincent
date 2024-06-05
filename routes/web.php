@@ -16,6 +16,7 @@ use App\Http\Controllers\API\PaymentTermController;
 use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
+use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
@@ -220,6 +221,16 @@ Route::middleware('auth')->group(function () {
 
 //        Route::get('/no-radiation-certificates/export/pdf/{noRadiationCertificate}', 'exportToPdf')->name('no.radiation.certificate.export.pdf');
 //        Route::get('/no-radiation-certificates/export/docx/{noRadiationCertificate}', 'exportToDocx')->name('no.radiation.certificate.export.docx');
+    });
+
+    //Beneficiary Certificate
+    Route::controller(BeneficiaryCertificateController::class)->group(function () {
+        Route::get('/beneficiary-certificates/preview/{beneficiaryCertificate}', 'preview')->name('beneficiary.certificate.preview');
+        Route::get('/beneficiary-certificates', 'index')->name('beneficiary.certificate.index');
+        Route::post('/beneficiary-certificates/get', 'get')->name('beneficiary.certificate.get');
+        Route::post('/beneficiary-certificates', 'store')->name('beneficiary.certificate.store');
+        Route::delete('/beneficiary-certificates/{beneficiaryCertificate}', 'delete')->name('beneficiary.certificate.delete');
+        Route::post('/beneficiary-certificates/update/{beneficiaryCertificate}', 'update')->name('beneficiary.certificate.update');
     });
 
     // Import

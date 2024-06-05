@@ -7,7 +7,6 @@ use App\Models\BaseModel;
 use App\Models\DocumentTitle;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -48,7 +47,7 @@ class BaseCertificate extends BaseModel
     {
         $data = $request->validated();
 
-        $data['certificate_type_id'] = BaseCertificate::createFromRequest($request)->id;
+        $data['certificate_type_id'] = CertificateType::createFromRequest($request)->id;
 
         return BaseCertificate::create($data);
     }
@@ -100,7 +99,7 @@ class BaseCertificate extends BaseModel
         $docx->addBlock("pdf.certificates.$slug.parts.dates",1,1);
         $docx->addBlock("pdf.certificates.$slug.parts.title",1);
         $docx->addBlock("pdf.certificates.$slug.parts.body",1);
-        $docx->addFooter("pdf.certificates.$slug.parts.footer");
+        $docx->addBlock("pdf.certificates.$slug.parts.footer",1);
         $docx->saveFile($filePath);
 
         $link = Storage::url($filePath);

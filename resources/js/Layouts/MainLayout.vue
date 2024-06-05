@@ -147,11 +147,11 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-radioactive-off`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`CERTIFICATE FOR BENEFICIARY`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-account-file-text`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`CERTIFICATE FOR BENEFICIARY`"
+                            :link="'/beneficiary-certificates'"
+                            :img="`mdi mdi-account-file-text`"
+                        />
 
 <!--                        <MainNavigationTab-->
 <!--                            :title="`CERTIFICATE OF ORIGIN`"-->

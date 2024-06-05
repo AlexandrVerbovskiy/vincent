@@ -11,10 +11,8 @@ use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\NoRadiationCertificate;
 use App\Models\Invoices\CommercialInvoice;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class NoRadiationCertificateController extends Controller
@@ -100,50 +98,8 @@ class NoRadiationCertificateController extends Controller
             'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
-        $view = view('pdf.certificates.no_radiation.template', $data)->render();
+        $view = view('pdf.certificates.no_radiation_certificate.template', $data)->render();
 
         return response()->json(['view' => $view]);
-    }
-
-//    public function exportToPdf(Request $request, NoRadiationCertificate $noRadiationCertificate)
-//    {
-//        $fileNameHtml = "no_radiation_certificate_" . Carbon::now()->format('Y-m-d_H-i-s');
-//        $filePath = "commercialInvoice/pdf/certificates/$fileNameHtml.pdf";
-//
-//        $data = [
-//            'htmlTitle' => $fileNameHtml,
-//            'certificate' => $noRadiationCertificate,
-//            'model' => CommercialInvoice::inRandomOrder()->first(),
-//        ];
-//
-//        $pdf = PDF::loadView('pdf.certificates.no_radiation.template', $data);
-//
-//        $link = Storage::url($filePath);
-//
-//        Storage::put($filePath, $pdf->output());
-//
-//        return response()->json(['link' => $link]);
-//    }
-
-    public function exportToDocx(Request $request, NoRadiationCertificate $noRadiationCertificate)
-    {
-        $now = Carbon::now();
-
-        $fileNameHtml = "no_radiation_certificate_$noRadiationCertificate->id" . '_' . $now->format('Y-m-d_H-i-s');
-
-        $data = [
-            'htmlTitle' => $fileNameHtml,
-            'certificate' => $noRadiationCertificate,
-        ];
-
-        $docx = new HtmlToDocxConverter($data);
-        $docx->addHeader('pdf.certificates.no_radiation.parts.header');
-        $docx->addBlock('pdf.certificates.no_radiation.parts.dates',1,1);
-        $docx->addBlock('pdf.certificates.no_radiation.parts.title',1);
-        $docx->addBlock('pdf.certificates.no_radiation.parts.body',1);
-        $docx->addFooter('pdf.certificates.no_radiation.parts.footer');
-        $docx->saveFile($fileNameHtml);
-
-        return response()->download("$fileNameHtml.docx")->deleteFileAfterSend(true);
     }
 }

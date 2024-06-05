@@ -8,6 +8,7 @@ import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHea
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import useForms from "@/Components/composables/form.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UEditorInput from "@/Components/UComponent/Form/UEditorInput.vue";
 
 const {models, getModels} = useModels();
 
@@ -153,24 +154,22 @@ const prepareForm = () => {
                         </UInput>
 
                         <!-- No Radiation Content -->
-                        <UInput
+                        <UEditorInput
                             class="col-sm-12"
-                            type="textarea"
                             :error="form.errors.content"
                             v-model="form.content"
                         >
                             Content
-                        </UInput>
+                        </UEditorInput>
 
                         <!-- Footer -->
-                        <UInput
+                        <UEditorInput
                             class="col-sm-12"
-                            type="textarea"
                             :error="form.errors.footer"
                             v-model="form.footer"
                         >
                             Footer
-                        </UInput>
+                        </UEditorInput>
                     </div>
                 </v-card-text>
 
