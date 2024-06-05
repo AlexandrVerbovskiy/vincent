@@ -18,6 +18,7 @@ use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
+use App\Http\Controllers\Certificates\OriginCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\Invoices\CommercialInvoiceController;
@@ -231,6 +232,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/beneficiary-certificates', 'store')->name('beneficiary.certificate.store');
         Route::delete('/beneficiary-certificates/{beneficiaryCertificate}', 'delete')->name('beneficiary.certificate.delete');
         Route::post('/beneficiary-certificates/update/{beneficiaryCertificate}', 'update')->name('beneficiary.certificate.update');
+    });
+
+    //Origin Certificate
+    Route::controller(OriginCertificateController::class)->group(function () {
+        Route::get('/origin-certificates/preview/{originCertificate}', 'preview')->name('origin.certificate.preview');
+        Route::get('/origin-certificates', 'index')->name('origin.certificate.index');
+        Route::post('/origin-certificates/get', 'get')->name('origin.certificate.get');
+        Route::post('/origin-certificates', 'store')->name('origin.certificate.store');
+        Route::delete('/origin-certificates/{originCertificate}', 'delete')->name('origin.certificate.delete');
+        Route::post('/origin-certificates/update/{originCertificate}', 'update')->name('origin.certificate.update');
     });
 
     // Import

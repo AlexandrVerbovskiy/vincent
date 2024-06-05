@@ -51,8 +51,8 @@ const form = useForm({
     document_title_id: null,
     template_name: null,
     title: null,
-    content: null,
-    footer: null,
+    content: '',
+    footer: '',
 });
 
 const {dialog, close, submit} = useForms(props,form);

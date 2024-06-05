@@ -153,11 +153,11 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-account-file-text`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`CERTIFICATE OF ORIGIN`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-certificate-outline`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF ORIGIN`"
+                            :link="'/origin-certificates'"
+                            :img="`mdi mdi-certificate-outline`"
+                        />
 
 <!--                        <MainNavigationTab-->
 <!--                            :title="`SANITATION CERTIFICATE`"-->

@@ -30,18 +30,10 @@ class NoRadiationCertificateController extends Controller
      */
     public function get(SortRequest $request)
     {
-        $NoRadiationCertificates = NoRadiationCertificate::getAllWithFilter($request->validated())
+        $noRadiationCertificates = NoRadiationCertificate::getAllWithFilter($request->validated())
             ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
-        return response()->json($NoRadiationCertificates);
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return response()->json($noRadiationCertificates);
     }
 
     /**
@@ -52,22 +44,6 @@ class NoRadiationCertificateController extends Controller
         BaseCertificate::createFromRequest($request);
 
         return redirect()->back()->with('message', __('certificate.created',['item' => 'No Radiation Certificate']));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(NoRadiationCertificate $noRadiationCertificate)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(NoRadiationCertificate $noRadiationCertificate)
-    {
-        //
     }
 
     /**

@@ -92,6 +92,7 @@ class BaseCertificate extends BaseModel
         $data = [
             'htmlTitle' => $fileNameHtml,
             'certificate' => $certificate,
+            'model' => $model,
         ];
 
         $docx = new HtmlToDocxConverter($data);

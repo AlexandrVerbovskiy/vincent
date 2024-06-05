@@ -3,7 +3,7 @@ import ClassicEditor from '../../composables/ckeditor/heading_ckeditor.js';
 import useModelValue from "@/Components/composables/modelValue.js";
 
 const props = defineProps({
-    modelValue: String,
+    modelValue: [String, null,undefined],
     error: String,
 });
 
