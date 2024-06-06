@@ -171,11 +171,11 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-leaf-off`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`CERTIFICATE OF MOISTURE`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-water-plus`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF MOISTURE`"
+                            :link="'/moisture-certificates'"
+                            :img="`mdi mdi-water-plus`"
+                        />
 
 <!--                        <MainNavigationTab-->
 <!--                            :title="`SHIPPING LINE CERTIFICATE`"-->

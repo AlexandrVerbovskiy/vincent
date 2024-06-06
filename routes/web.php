@@ -17,6 +17,7 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
+use App\Http\Controllers\Certificates\MoistureCertificateController;
 use App\Http\Controllers\Certificates\NonWoodCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\Certificates\OriginCertificateController;
@@ -264,6 +265,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/non-wood-certificates', 'store')->name('non.wood.certificate.store');
         Route::delete('/non-wood-certificates/{nonWoodCertificate}', 'delete')->name('non.wood.certificate.delete');
         Route::post('/non-wood-certificates/update/{nonWoodCertificate}', 'update')->name('non.wood.certificate.update');
+    });
+
+    //Moisture Certificate
+    Route::controller(MoistureCertificateController::class)->group(function () {
+        Route::get('/moisture-certificates/preview/{moistureCertificate}', 'preview')->name('moisture.certificate.preview');
+        Route::get('/moisture-certificates', 'index')->name('moisture.certificate.index');
+        Route::post('/moisture-certificates/get', 'get')->name('moisture.certificate.get');
+        Route::post('/moisture-certificates', 'store')->name('moisture.certificate.store');
+        Route::delete('/moisture-certificates/{moistureCertificate}', 'delete')->name('moisture.certificate.delete');
+        Route::post('/moisture-certificates/update/{moistureCertificate}', 'update')->name('moisture.certificate.update');
     });
 
     // Import
