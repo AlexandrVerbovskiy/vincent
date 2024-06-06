@@ -51,7 +51,7 @@ class SanitationCertificateController extends Controller
     {
         $sanitationCertificate->update($request->validated());
 
-        return redirect()->back()->with('message', __('certificate.created',['item' => 'Sanitation Certificate']));
+        return redirect()->back()->with('message', __('certificate.updated',['item' => 'Sanitation Certificate']));
     }
 
     /**
@@ -61,7 +61,7 @@ class SanitationCertificateController extends Controller
     {
         $sanitationCertificate->delete();
 
-        return redirect()->back()->with('message', __('certificate.created',['item' => 'Sanitation Certificate']));
+        return redirect()->back()->with('message', __('certificate.deleted',['item' => 'Sanitation Certificate']));
     }
 
     public function preview(Request $request,SanitationCertificate $sanitationCertificate)

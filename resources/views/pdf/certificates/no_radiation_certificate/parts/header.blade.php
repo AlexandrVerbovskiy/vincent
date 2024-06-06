@@ -1,4 +1,2 @@
 {{-- header --}}
-<div>
-    {!! $certificate->documentTitle->template !!}
-</div>
+<div>{!! $certificate->documentTitle->template !!}</div>

@@ -30,8 +30,8 @@ class CertificateTypesSeeder extends Seeder
                 'slug' => 'sanitation_certificate',
             ],
             [
-                'name' => 'NO WOOD CERTIFICATE',
-                'slug' => 'no_wood_certificate',
+                'name' => 'NON WOOD CERTIFICATE',
+                'slug' => 'non_wood_certificate',
             ],
             [
                 'name' => 'CERTIFICATE OF MOISTURE',

@@ -17,6 +17,7 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
+use App\Http\Controllers\Certificates\NonWoodCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\Certificates\OriginCertificateController;
 use App\Http\Controllers\Certificates\SanitationCertificateController;
@@ -253,6 +254,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/sanitation-certificates', 'store')->name('sanitation.certificate.store');
         Route::delete('/sanitation-certificates/{sanitationCertificate}', 'delete')->name('sanitation.certificate.delete');
         Route::post('/sanitation-certificates/update/{sanitationCertificate}', 'update')->name('sanitation.certificate.update');
+    });
+
+    //Non Wood Certificate
+    Route::controller(NonWoodCertificateController::class)->group(function () {
+        Route::get('/non-wood-certificates/preview/{nonWoodCertificate}', 'preview')->name('non.wood.certificate.preview');
+        Route::get('/non-wood-certificates', 'index')->name('non.wood.certificate.index');
+        Route::post('/non-wood-certificates/get', 'get')->name('non.wood.certificate.get');
+        Route::post('/non-wood-certificates', 'store')->name('non.wood.certificate.store');
+        Route::delete('/non-wood-certificates/{nonWoodCertificate}', 'delete')->name('non.wood.certificate.delete');
+        Route::post('/non-wood-certificates/update/{nonWoodCertificate}', 'update')->name('non.wood.certificate.update');
     });
 
     // Import

@@ -54,22 +54,6 @@ class BeneficiaryCertificateController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(BeneficiaryCertificate $beneficiaryCertificate)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(BeneficiaryCertificate $beneficiaryCertificate)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateRequest $request, BeneficiaryCertificate $beneficiaryCertificate)

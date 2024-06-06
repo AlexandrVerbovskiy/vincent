@@ -165,11 +165,11 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-lotion-plus-outline`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`NO WOOD CERTIFICATE`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-leaf-off`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`NO WOOD CERTIFICATE`"
+                            :link="'/non-wood-certificates'"
+                            :img="`mdi mdi-leaf-off`"
+                        />
 
 <!--                        <MainNavigationTab-->
 <!--                            :title="`CERTIFICATE OF MOISTURE`"-->
