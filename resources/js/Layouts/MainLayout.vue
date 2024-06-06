@@ -177,17 +177,17 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                             :img="`mdi mdi-water-plus`"
                         />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`SHIPPING LINE CERTIFICATE`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-sail-boat`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`SHIPPING LINE CERTIFICATE`"
+                            :link="'/shipping-line-certificates'"
+                            :img="`mdi mdi-sail-boat`"
+                        />
 
-<!--                        <MainNavigationTab-->
-<!--                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"-->
-<!--                            :link="'/'"-->
-<!--                            :img="`mdi mdi-counter`"-->
-<!--                        />-->
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"
+                            :link="'/quantity-and-quality-certificates'"
+                            :img="`mdi mdi-counter`"
+                        />
                     </NavigationMenu>
 
 <!--                    <NavigationMenu :title="`ALLOCATIONS`">-->

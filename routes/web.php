@@ -21,7 +21,9 @@ use App\Http\Controllers\Certificates\MoistureCertificateController;
 use App\Http\Controllers\Certificates\NonWoodCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
 use App\Http\Controllers\Certificates\OriginCertificateController;
+use App\Http\Controllers\Certificates\QuantityAndQualityCertificateController;
 use App\Http\Controllers\Certificates\SanitationCertificateController;
+use App\Http\Controllers\Certificates\ShippingLineCertificateController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\Invoices\CommercialInvoiceController;
@@ -275,6 +277,26 @@ Route::middleware('auth')->group(function () {
         Route::post('/moisture-certificates', 'store')->name('moisture.certificate.store');
         Route::delete('/moisture-certificates/{moistureCertificate}', 'delete')->name('moisture.certificate.delete');
         Route::post('/moisture-certificates/update/{moistureCertificate}', 'update')->name('moisture.certificate.update');
+    });
+
+    //Shipping Line Certificate
+    Route::controller(ShippingLineCertificateController::class)->group(function () {
+        Route::get('/shipping-line-certificates/preview/{shippingLineCertificate}', 'preview')->name('shipping.line.certificate.preview');
+        Route::get('/shipping-line-certificates', 'index')->name('shipping.line.certificate.index');
+        Route::post('/shipping-line-certificates/get', 'get')->name('shipping.line.certificate.get');
+        Route::post('/shipping-line-certificates', 'store')->name('shipping.line.certificate.store');
+        Route::delete('/shipping-line-certificates/{shippingLineCertificate}', 'delete')->name('shipping.line.certificate.delete');
+        Route::post('/shipping-line-certificates/update/{shippingLineCertificate}', 'update')->name('shipping.line.certificate.update');
+    });
+
+    //Quantity And Quality Certificate
+    Route::controller(QuantityAndQualityCertificateController::class)->group(function () {
+        Route::get('/quantity-and-quality-certificates/preview/{quantityAndQualityCertificate}', 'preview')->name('quantity.and.quality.certificate.preview');
+        Route::get('/quantity-and-quality-certificates', 'index')->name('quantity.and.quality.certificate.index');
+        Route::post('/quantity-and-quality-certificates/get', 'get')->name('quantity.and.quality.certificate.get');
+        Route::post('/quantity-and-quality-certificates', 'store')->name('quantity.and.quality.certificate.store');
+        Route::delete('/quantity-and-quality-certificates/{quantityAndQualityCertificate}', 'delete')->name('quantity.and.quality.certificate.delete');
+        Route::post('/quantity-and-quality-certificates/update/{quantityAndQualityCertificate}', 'update')->name('quantity.and.quality.certificate.update');
     });
 
     // Import
