@@ -31,6 +31,8 @@ class UpdateRequest extends FormRequest
             'prefix_invoice_number' => ['required_with:invoice_number', 'nullable', 'string', 'max:255'],
             'invoice_number' => ['required', 'string', 'max:255', Rule::unique('commercial_invoices')->ignore($this->commercialInvoice->id)],
 
+            'packing_id' => ['required', 'numeric', 'exists:packings,id'],
+            'incoterm_id' => ['required', 'numeric', 'exists:incoterms,id'],
             'import_permit_number' => ['nullable', 'string', 'max:255'],
             'invoice_issue_date' => ['nullable', 'date'],
             'contract_number' => ['nullable', 'string', 'max:255'],

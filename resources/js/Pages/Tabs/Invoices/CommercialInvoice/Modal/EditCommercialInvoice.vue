@@ -18,9 +18,11 @@ import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
 import useObjects from "@/Components/composables/object.js";
 import useSearch from "@/Components/composables/search.js";
+import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
+import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
 
 const {models, getModels} = useModels();
-const {totalWeightValueWatcher, insuredInvoiceValueWatcher, invoiceValueWatcher,invoicePortsWatcher} = useWatchers();
+const {totalWeightValueWatcher, insuredInvoiceValueWatcher, invoiceValueWatcher, invoicePortsWatcher} = useWatchers();
 
 const props = defineProps({
     item: {
@@ -86,6 +88,8 @@ const form = useForm({
     invoice_value: null,
     shipping_mark: null,
     packages: null,
+    incoterm_id: null,
+    packing_id: null,
     unit_measure_id: null,
     products: null,
     payment_id: null,
@@ -98,7 +102,7 @@ const form = useForm({
 
 const {dialog, close, submit} = useForms(props, form);
 const open = () => {
-     getModels([
+    getModels([
         'Party',
         'ShippingCompany',
         'Country',
@@ -112,6 +116,7 @@ const open = () => {
         'TypeOfCommodity',
         'Payment',
         'SaleOrder',
+        'Packing',
     ]);
 
     prepareForm();
@@ -161,6 +166,8 @@ const prepareForm = (item) => {
     form.invoice_value = renderItem.invoice_value || null;
     form.shipping_mark = renderItem.shipping_mark || null;
     form.packages = renderItem.packages || null;
+    form.incoterm_id = renderItem.incoterm_id || null;
+    form.packing_id = renderItem.packing_id || null;
     form.unit_measure_id = renderItem.unit_measure_id || null;
     form.payment_id = renderItem.payment_id || null;
     form.deposit_term_id = renderItem.deposit_term_id || null;
@@ -185,7 +192,7 @@ watch(salesOrder, () => {
 })
 
 //port(country) loading & destination watcher
-invoicePortsWatcher(form,models);
+invoicePortsWatcher(form, models);
 //total weight watcher
 totalWeightValueWatcher(form);
 //insured value watcher
@@ -502,6 +509,14 @@ invoiceValueWatcher(form);
                             Packages
                         </UInput>
 
+                        <!-- Incoterm -->
+                        <IncotermSnippetInput
+                            class="col-sm-4"
+                            :items="models.incoterms"
+                            v-model="form.incoterm_id"
+                            :error="form.errors.incoterm_id"
+                        />
+
                         <!-- Product -->
                         <CommoditySnippetInput
                             v-model="form.products"
@@ -561,6 +576,14 @@ invoiceValueWatcher(form);
                         >
                             GST (%)
                         </UInput>
+
+                        <!-- Packing -->
+                        <PackingSnippetInput
+                            class="col-sm-12"
+                            :items="models.packings"
+                            v-model="form.packing_id"
+                            :error="form.errors.packing_id"
+                        />
 
                         <!-- Terms Delivery & Payment -->
                         <UInput

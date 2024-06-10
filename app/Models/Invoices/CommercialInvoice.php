@@ -7,6 +7,8 @@ use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\BaseModel;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Country;
+use App\Models\Incoterm;
+use App\Models\Packing;
 use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
@@ -25,6 +27,7 @@ class CommercialInvoice extends BaseModel
     protected $table = 'commercial_invoices';
 
     protected $fillable = [
+        'packing_id',
         // row 1
         'export_beneficiary_id',
         'phone',
@@ -34,6 +37,7 @@ class CommercialInvoice extends BaseModel
         'prefix_invoice_number',
         'invoice_number',
 
+        'incoterm_id',
         'import_permit_number',
         'invoice_issue_date',
         'contract_number',
@@ -96,6 +100,7 @@ class CommercialInvoice extends BaseModel
             ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'commercial_invoices.destination_country_id')
             ->leftJoin('invoice_products', 'invoice_products.commercial_invoice_id', '=', 'commercial_invoices.id')
             ->leftJoin('products', 'products.id', '=', 'invoice_products.product_id')
+            ->leftJoin('incoterms', 'incoterms.id', '=', 'commercial_invoices.incoterm_id')
             ->leftJoin('payments as payment', 'payment.id', '=', 'commercial_invoices.payment_id')
             ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'commercial_invoices.deposit_term_id')
             ->leftJoin('banks as bank', 'bank.id', '=', 'commercial_invoices.bank_id');
@@ -123,6 +128,8 @@ class CommercialInvoice extends BaseModel
                 'payment',
                 'depositTerm',
                 'bank',
+                'incoterm',
+                'packing',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -230,5 +237,15 @@ class CommercialInvoice extends BaseModel
             'commercial_invoice_id',
             'certificate_id'
         )->withPivot('id','pdf_url', 'docx_url','created_at');
+    }
+
+    public function incoterm()
+    {
+        return $this->belongsTo(Incoterm::class);
+    }
+
+    public function packing()
+    {
+        return $this->belongsTo(Packing::class);
     }
 }

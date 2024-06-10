@@ -45,6 +45,7 @@ const headers = [
     // Row 5
     {text: 'Shipping Mark', value: 'shipping_mark', sortable: true, width: 150},
     {text: 'Packages', value: 'packages', sortable: true, width: 150},
+    {text: 'Incoterm', value: 'incoterm.code',sortBy: 'incoterms.code', sortable: true, width: 150},
 
     // Row 6
     {text: 'Unit Measure', value: 'unit_measure.name', sortable: true, width: 150},
@@ -89,6 +90,7 @@ const searchItems = [
     {'name': 'Invoice Value', 'value': 'invoice_value'},
     {'name': 'Shipping Mark', 'value': 'shipping_mark'},
     {'name': 'Packages', 'value': 'packages'},
+    {'name': 'Incoterm', 'value': 'incoterm.code'},
     {'name': 'Unit Measure', 'value': 'unitMeasure.name'},
     {'name': 'Commodity', 'value': 'products.commodity.name'},
     {'name': 'Payment', 'value': 'payment.name'},

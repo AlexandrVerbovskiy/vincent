@@ -16,6 +16,8 @@ import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnip
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
+import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
+import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
 
 const {models, getModels} = useModels();
 const {totalWeightValueWatcher,insuredInvoiceValueWatcher,invoiceValueWatcher,invoicePortsWatcher} = useWatchers();
@@ -85,6 +87,8 @@ const form = useForm({
     invoice_value: null,
     shipping_mark: null,
     packages: null,
+    incoterm_id: null,
+    packing_id: null,
     unit_measure_id: null,
     products: null,
     payment_id: null,
@@ -139,6 +143,8 @@ const prepareForm = (item) => {
     form.invoice_value = renderItem.invoice_value || renderItem.contract_value || null;
     form.shipping_mark = renderItem.shipping_mark || null;
     form.packages = renderItem.packages || null;
+    form.incoterm_id = renderItem.incoterm_id || null;
+    form.packing_id = renderItem.packing_id || null;
     form.unit_measure_id = renderItem.unit_measure_id || null;
     form.products = renderItem.products || null;
     form.payment_id = renderItem.payment_id || null;
@@ -164,6 +170,7 @@ const open = () => {
         'TypeOfCommodity',
         'Payment',
         'SaleOrder',
+        'Packing',
     ]);
 
     prepareForm();
@@ -508,6 +515,14 @@ invoiceValueWatcher(form);
                             Packages
                         </UInput>
 
+                        <!-- Incoterm -->
+                        <IncotermSnippetInput
+                            class="col-sm-4"
+                            :items="models.incoterms"
+                            v-model="form.incoterm_id"
+                            :error="form.errors.incoterm_id"
+                        />
+
                         <!-- Product -->
                         <CommoditySnippetInput
                             v-model="form.products"
@@ -567,6 +582,14 @@ invoiceValueWatcher(form);
                         >
                             GST (%)
                         </UInput>
+
+                        <!-- Packing -->
+                        <PackingSnippetInput
+                            class="col-sm-12"
+                            :items="models.packings"
+                            v-model="form.packing_id"
+                            :error="form.errors.packing_id"
+                        />
 
                         <!-- Terms Delivery & Payment -->
                         <UInput

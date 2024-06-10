@@ -7,6 +7,8 @@ use App\Http\Requests\Invoices\ProformaInvoice\UpdateRequest;
 use App\Models\Bank;
 use App\Models\BaseModel;
 use App\Models\Country;
+use App\Models\Incoterm;
+use App\Models\Packing;
 use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
@@ -64,6 +66,8 @@ class ProformaInvoice extends BaseModel
         // row 5
         'shipping_mark',
         'packages',
+        'incoterm_id',
+        'packing_id',
 
         // row 6
         'unit_measure_id',
@@ -95,6 +99,7 @@ class ProformaInvoice extends BaseModel
             ->leftJoin('countries as destination_country', 'destination_country.id', '=', 'proforma_invoices.destination_country_id')
             ->leftJoin('invoice_products', 'invoice_products.proforma_invoice_id', '=', 'proforma_invoices.id')
             ->leftJoin('products', 'products.id', '=', 'invoice_products.product_id')
+            ->leftJoin('incoterms', 'incoterms.id', '=', 'proforma_invoices.incoterm_id')
             ->leftJoin('payments as payment', 'payment.id', '=', 'proforma_invoices.payment_id')
             ->leftJoin('payment_terms as deposit_term', 'deposit_term.id', '=', 'proforma_invoices.deposit_term_id')
             ->leftJoin('banks as bank', 'bank.id', '=', 'proforma_invoices.bank_id');
@@ -122,6 +127,8 @@ class ProformaInvoice extends BaseModel
                 'payment',
                 'depositTerm',
                 'bank',
+                'incoterm',
+                'packing',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -221,4 +228,13 @@ class ProformaInvoice extends BaseModel
         return $this->belongsTo(Bank::class, 'bank_id');
     }
 
+    public function incoterm()
+    {
+        return $this->belongsTo(Incoterm::class);
+    }
+
+    public function packing()
+    {
+        return $this->belongsTo(Packing::class);
+    }
 }

@@ -31,8 +31,8 @@ class InvoiceProduct extends BaseModel
         return $this->belongsTo(Product::class, 'product_id', 'id');
     }
 
-//    public function typeOfCommodity()
-//    {
-//        return $this->belongsTo(TypeOfCommodity::class, 'type_of_commodity_id', 'id');
-//    }
+    public function typeOfCommodity()
+    {
+        return $this->belongsTo(TypeOfCommodity::class, 'type_of_commodity_id', 'id');
+    }
 }
