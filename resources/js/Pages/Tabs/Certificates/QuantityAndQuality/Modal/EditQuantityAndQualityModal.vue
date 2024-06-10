@@ -54,7 +54,6 @@ const form = useForm({
     title: null,
     content: '',
     footer: '',
-    type: null,
 });
 
 const {dialog, close, submit} = useForms(props,form);
@@ -122,27 +121,12 @@ const prepareForm = () => {
 
                         <!-- Heading -->
                         <DocumentHeadingSnippetInput
-                            class="col-sm-6"
+                            class="col-sm-12"
                             :error="form.errors.document_title_id"
                             :items="models.document_titles"
                             v-model="form.document_title_id"
                             return-id
                         />
-
-                        <!-- Type -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.type"
-                            :error="form.errors.type"
-                            :items="[
-                                'ORIGINAL',
-                                'COPY',
-                                'DUPLICATE',
-                                'EMPTY',
-                            ]"
-                        >
-                            Type
-                        </UAutocomplete>
 
                         <!-- No Radiation Title -->
                         <UInput

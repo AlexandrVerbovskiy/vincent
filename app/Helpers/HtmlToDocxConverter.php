@@ -35,7 +35,7 @@ class HtmlToDocxConverter
     public function addBlock(string $view, int $textBreakAfter = 0, int $textBreakBefore = 0): void
     {
         $this->section->addTextBreak($textBreakBefore);
-        Html::addHtml($this->section, view($view, $this->data)->render());
+        Html::addHtml($this->section, view($view, $this->data)->render(),false,false);
         $this->section->addTextBreak($textBreakAfter);
     }
 

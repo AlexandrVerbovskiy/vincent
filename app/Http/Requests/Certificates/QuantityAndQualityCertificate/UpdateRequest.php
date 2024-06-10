@@ -24,7 +24,6 @@ class UpdateRequest extends FormRequest
     {
         return [
             'document_title_id' => ['required', 'exists:document_titles,id'],
-            'type' => ['required', 'string'],
             'template_name' => ['required','max:255',Rule::unique('certificates')->ignore($this->quantityAndQualityCertificate->id)],
             'title' => ['string','nullable','max:255'],
             'content' => ['string','nullable','max:10000'],

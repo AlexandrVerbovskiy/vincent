@@ -1,7 +1,21 @@
 {{-- content --}}
-{{--<div style="margin-top: 55px;margin-bottom: 35px;font-weight: bold">{!! $certificate->content !!}</div>--}}
+<div style="font-weight: bold">{!! $certificate->content !!}</div>
 
 <div>
-    <div style="margin-top: 55px;margin-bottom: 35px;font-weight: bold"> TEST quantity and quality</div>
+    <br/>
+    <p><b>TOTAL QUANTITY FOR THIS SHIPMENT:</b> xxx.xxx MT (xxx BALES) OLD CORRUGATED CONTAINER (WASTE PAPER) - OCC  HS CODE 47071000 </p>
+    <p><b>COMMODITY:</b> OLD CORRUGATED CONTAINER (WASTE PAPER) - OCC  HS CODE 47071000</p>
+    <p><b>SPECIFICATIONS:</b> NO WAX, NO WET AS PER CEPI, GRADE PURE OCC 95/5 EX AUSTRALIA AS SAMPLES APPROVAL</p>
+    <p><b>MOISTURE:</b> 12PCT MAX</p>
+    <p><b>PROHIBITIVE MATERIALS:</b>  1PCT MAX</p>
+    <p><b>HS CODE:</b> 47071000</p>
+    <p><b>COUNTRY OF ORIGIN:</b> AUSTRALIA</p>
+    <p><b>PACKING:</b> STANDARD EXPORT PACKING, IN BALES BEING TIGHTLY WIRED TO BE UNBREAKABLE DURING UN/LOADING AND TRANSPORTATION AND SHIPPED BY 40FT CONTAINERS</p>
+    <p><b>UNIT PRICE:</b> USDxxx.00 PER MT</p>
+    <p>CNF HAI PHONG PORT, VIETNAM, INCLUDED DTHC AND CIC,LSS</p>
+    <p><b>TRADE TERM:</b> INCOTERM 2020</p>
+    <p><b>OTHER TERMS AND CONDITIONS AS PER CONTRACT NO:</b> xxx  DATED xxx</p>
+    <p><b>L/C NUMBER:</b> XXX DATE: xxx</p>
+    <br/>
 </div>
 

@@ -17,7 +17,11 @@
 
         body {
             font-family: 'NotoSerifHK-ExtraLight', sans-serif;
-            font-size: 14px;
+            font-size: 11px;
+        }
+
+        p {
+            margin: 0;
         }
     </style>
 </head>
