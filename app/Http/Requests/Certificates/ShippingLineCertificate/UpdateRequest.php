@@ -23,7 +23,6 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'document_title_id' => ['required', 'exists:document_titles,id'],
             'type' => ['required', 'string'],
             'template_name' => ['required','max:255',Rule::unique('certificates')->ignore($this->shippingLineCertificate->id)],
             'title' => ['string','nullable','max:255'],

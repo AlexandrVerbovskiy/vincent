@@ -49,12 +49,10 @@ const props = defineProps({
 
 const form = useForm({
     certificate_type:'shipping line certificate',
-    document_title_id: null,
     template_name: null,
     title: null,
     content: '',
     footer: '',
-    type: null,
 });
 
 const {dialog, close, submit} = useForms(props,form);
@@ -69,12 +67,10 @@ const open = () => {
 
 const prepareForm = () => {
     if (props.item) {
-        form.document_title_id = props.item.document_title_id;
         form.template_name = props.item.template_name;
         form.title = props.item.title;
         form.content = props.item.content;
         form.footer = props.item.footer;
-        form.type = props.item.type;
     }
 }
 </script>
@@ -120,31 +116,8 @@ const prepareForm = () => {
                             Template Name
                         </UInput>
 
-                        <!-- Heading -->
-                        <DocumentHeadingSnippetInput
-                            class="col-sm-6"
-                            :error="form.errors.document_title_id"
-                            :items="models.document_titles"
-                            v-model="form.document_title_id"
-                            return-id
-                        />
 
-                        <!-- Type -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.type"
-                            :error="form.errors.type"
-                            :items="[
-                                'ORIGINAL',
-                                'COPY',
-                                'DUPLICATE',
-                                'EMPTY',
-                            ]"
-                        >
-                            Type
-                        </UAutocomplete>
-
-                        <!-- No Radiation Title -->
+                        <!-- Title -->
                         <UInput
                             class="col-sm-12"
                             :error="form.errors.title"
@@ -153,7 +126,7 @@ const prepareForm = () => {
                             Title
                         </UInput>
 
-                        <!-- No Radiation Content -->
+                        <!-- Content -->
                         <UEditorInput
                             class="col-sm-12"
                             :error="form.errors.content"

@@ -18,6 +18,9 @@
         body {
             font-family: 'NotoSerifHK-ExtraLight', sans-serif;
             font-size: 11px;
+
+            margin-left: 2mm;
+            margin-right: 2mm;
         }
 
         p {
@@ -27,11 +30,13 @@
 </head>
 
 <body>
-@include('pdf.certificates.non_wood_certificate.parts.header', ['certificate' => $certificate])
-@include('pdf.certificates.non_wood_certificate.parts.dates', ['certificate' => $certificate])
-@include('pdf.certificates.non_wood_certificate.parts.title', ['certificate' => $certificate])
-@include('pdf.certificates.non_wood_certificate.parts.body', ['certificate' => $certificate])
-@include('pdf.certificates.non_wood_certificate.parts.footer',['certificate' => $certificate])
+@php $slug = $certificate->certificateType->slug @endphp
+
+@include("pdf.certificates.$slug.header", ['certificate' => $certificate])
+@include("pdf.certificates.$slug.dates", ['certificate' => $certificate])
+@include("pdf.certificates.$slug.title", ['certificate' => $certificate])
+@include("pdf.certificates.$slug.body", ['certificate' => $certificate])
+@include("pdf.certificates.$slug.footer",['certificate' => $certificate])
 </body>
 
 </html>

@@ -71,7 +71,7 @@ class BaseCertificate extends BaseModel
             'model' => $model,
         ];
 
-        $pdf = PDF::loadView("pdf.certificates.$slug.template", $data);
+        $pdf = PDF::loadView("pdf.certificates.template", $data);
 
         Storage::put($filePath, $pdf->output());
 
@@ -96,11 +96,11 @@ class BaseCertificate extends BaseModel
         ];
 
         $docx = new HtmlToDocxConverter($data);
-        $docx->addHeader("pdf.certificates.$slug.parts.header");
-        $docx->addBlock("pdf.certificates.$slug.parts.dates",1,1);
-        $docx->addBlock("pdf.certificates.$slug.parts.title",1);
-        $docx->addBlock("pdf.certificates.$slug.parts.body",1);
-        $docx->addBlock("pdf.certificates.$slug.parts.footer",1);
+        $docx->addBlock("pdf.certificates.$slug.header",1);
+        $docx->addBlock("pdf.certificates.$slug.dates",1,1);
+        $docx->addBlock("pdf.certificates.$slug.title",1);
+        $docx->addBlock("pdf.certificates.$slug.body",1);
+        $docx->addBlock("pdf.certificates.$slug.footer",1);
         $docx->saveFile($filePath);
 
         $link = Storage::url($filePath);

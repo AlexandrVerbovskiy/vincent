@@ -11,14 +11,12 @@ const headers = [
     {text: 'Template Name', value: 'template_name', sortable: true},
     {text: 'Title', value: 'title', sortable: true},
     {text: 'Content', value: 'content',width:550, sortable: true},
-    {text: 'Type', value: 'type', sortable: true},
 ];
 
 const searchItems = [
     {name: 'Template Name', value: 'template_name'},
     {name: 'Title', value: 'title'},
     {name: 'Content', value: 'content'},
-    {name: 'Type', value: 'type'},
 ];
 
 const customTableSlots = [

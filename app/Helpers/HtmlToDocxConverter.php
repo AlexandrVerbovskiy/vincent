@@ -20,7 +20,7 @@ class HtmlToDocxConverter
         $this->phpWord = new PhpWord();
         $this->setDefaultParagraphStyle(['lineHeight' => 1.5]);
 
-        $this->section = $this->phpWord->addSection();
+        $this->section = $this->phpWord->addSection(["paperSize" => "Letter", 'marginLeft' => 600, 'marginRight' => 600, 'marginTop' => 1000, 'marginBottom' => 1000]);
         $this->header = $this->section->addHeader();
         $this->footer = $this->section->addFooter();
 
@@ -34,9 +34,7 @@ class HtmlToDocxConverter
 
     public function addBlock(string $view, int $textBreakAfter = 0, int $textBreakBefore = 0): void
     {
-        $this->section->addTextBreak($textBreakBefore);
         Html::addHtml($this->section, view($view, $this->data)->render(),false,false);
-        $this->section->addTextBreak($textBreakAfter);
     }
 
     public function addFooter(string $view): void
