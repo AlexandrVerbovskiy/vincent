@@ -1,5 +1,5 @@
 {{-- content --}}
-<div style="margin-top: 55px;margin-bottom: 35px;font-weight: bold">{!! $certificate->content !!}</div>
+<div style="font-weight: bold"><br/>{!! $certificate->content !!}<br/></div>
 
 <div>
     <div style="margin-top: 55px;margin-bottom: 5px;font-weight: bold">LC NUMBER.:S</div>
