@@ -2,8 +2,6 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\API\BankController;
-use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationContentController;
-use App\Http\Controllers\API\Certificates\NoRadiation\NoRadiationTitleController;
 use App\Http\Controllers\API\ContainerController;
 use App\Http\Controllers\API\ContractTermController;
 use App\Http\Controllers\API\DocumentController;
@@ -40,10 +38,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use App\Models\Certificates\NoRadiation\NoRadiationTitle;
 use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 /*
@@ -414,6 +412,15 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
 
+//    $url = Storage::url('commercial_invoices/lc/LETTER OF CREDIT - ANZ (1).pdf');
+//    $url = Storage::url('commercial_invoices/lc/certificate_of_quantity_and_quality_2024-06-11_13-30-15_31.pdf');
+//    $url = Storage::url('commercial_invoices/lc/Export letter of credit - ELC402303115 - 015ITSY120993.pdf');
+//    $url = Storage::url('commercial_invoices/lc/AD5124022000_BOC_LC.pdf');
+
+//    $service = new \App\Services\FileConvertService();
+//    dd($service->sendFileToConvert($url));
+
+//    dd($service->getJobStatus('a941096b-3d87-4c38-be0f-74c1745fe95a'));
 });
 
 // google auth
