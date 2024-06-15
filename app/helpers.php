@@ -1,7 +1,4 @@
 <?php
-
-use App\Models\Payment;
-
 function formatModelFieldList(object $items, string $fieldName, string $relation = null): string|null
 {
     $result = '';
@@ -43,4 +40,36 @@ function getValueFromNestedField($model, $fieldName) {
     }
 
     return $currentModel;
+}
+
+// Function to remove elements with two consecutive "\n"
+function removeSubstringAfterDoubleNewline(&$array) {
+    foreach ($array as $key => &$subArray) {
+        foreach ($subArray as $subKey => $value) {
+            // Find the position of the second consecutive "\n" character
+            $pos = strpos($value, "\n\n");
+            if ($pos !== false) {
+                // Trim the string up to the second consecutive "\n" character
+                $array[$key][$subKey] = substr($value, 0, $pos + 2);
+            }
+        }
+    }
+}
+
+function getFullFileName(\Illuminate\Http\UploadedFile $file): string
+{
+    $fileName = $file->getClientOriginalName();
+
+    $extension = $file->getClientOriginalExtension();
+
+    $originalNameWithoutExtension = pathinfo($fileName, PATHINFO_FILENAME);
+
+    return $originalNameWithoutExtension . '_' . time() . '.' . $extension;
+}
+
+function addTimeStampToFileName(string $fileName): string
+{
+   return preg_replace_callback('/(AD5124022000_BOC_LC)(\.\w+)/', function($matches) {
+        return $matches[1] . '_' . time() . $matches[2];
+    }, $fileName );
 }

@@ -72,7 +72,7 @@ class SanitationCertificateController extends Controller
             'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
-        $view = view('pdf.certificates.sanitation_certificate.template', $data)->render();
+        $view = view('pdf.certificates.template', $data)->render();
 
         return response()->json(['view' => $view]);
     }

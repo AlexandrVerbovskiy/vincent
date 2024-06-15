@@ -74,7 +74,7 @@ class NoRadiationCertificateController extends Controller
             'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
-        $view = view('pdf.certificates.no_radiation_certificate.template', $data)->render();
+        $view = view('pdf.certificates.template', $data)->render();
 
         return response()->json(['view' => $view]);
     }

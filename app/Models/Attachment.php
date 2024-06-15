@@ -25,16 +25,6 @@ class Attachment extends Model
         'purchase_order_id',
     ];
 
-    private function getFileName(UploadedFile $file): string
-    {
-        $fileName = $file->getClientOriginalName();
-
-        $extension = $file->getClientOriginalExtension();
-
-        $originalNameWithoutExtension = pathinfo($fileName, PATHINFO_FILENAME);
-
-        return $originalNameWithoutExtension . '_' . time() . '.' . $extension;
-    }
 
     public function cloneQualityPhotos(object $model, int $cloneId)
     {
@@ -83,7 +73,7 @@ class Attachment extends Model
             }
 
             foreach ($photos as $file) {
-                $originalName = $this->getFileName($file);
+                $originalName = getFullFileName($file);
 
                 $folderName = Str::singular($model->getTable());
 
@@ -109,7 +99,7 @@ class Attachment extends Model
     {
         if (!empty($attachments) && $attachments) {
             foreach ($attachments as $file) {
-                $originalName = str_replace(' ', '_', $this->getFileName($file));
+                $originalName = str_replace(' ', '_', getFullFileName($file));
 
                 $projectFolder = "attachments/$modelName/$id";
 

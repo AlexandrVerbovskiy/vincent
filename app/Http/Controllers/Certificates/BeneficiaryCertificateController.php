@@ -81,7 +81,7 @@ class BeneficiaryCertificateController extends Controller
             'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
-        $view = view('pdf.certificates.certificate_for_beneficiary.template', $data)->render();
+        $view = view('pdf.certificates.template', $data)->render();
 
         return response()->json(['view' => $view]);
     }

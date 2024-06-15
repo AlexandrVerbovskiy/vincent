@@ -1,2 +1,2 @@
 {{-- footer --}}
-<div><br/><br/>{!! $certificate->footer !!}</div>
+<div><br/>{!! $certificate->footer !!}</div>

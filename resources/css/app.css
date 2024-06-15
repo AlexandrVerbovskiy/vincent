@@ -693,3 +693,9 @@ input:-webkit-autofill {
     background-color: #e6ecf3;
     cursor: pointer;
 }
+
+.certificate-tab{
+    overflow: scroll;
+    height: 500px;
+    padding: 15px;
+}

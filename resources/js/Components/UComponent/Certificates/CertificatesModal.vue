@@ -30,9 +30,18 @@ const form = useForm({
     certificate_ids: [],
 });
 
-const certificates = ref();
-
 const deleteCertificateForm = useForm({});
+
+const deleteLetterCreditForm = useForm({});
+
+const letterCreditForm = useForm({
+    lc: [],
+    commercial_invoice_id: props.item.id
+});
+
+const certificates = ref([]);
+
+const letterCredits = ref(props.item.letter_credits);
 
 const checkBoxItems = ref({});
 
@@ -49,14 +58,6 @@ const open = () => {
 const {dialog, close} = useForms(props, form);
 const {certificateButton} = useCertificatesButton();
 
-const certificatesTabIsActive = ref(true);
-const generateTabIsActive = ref(false);
-
-const changeTab = () => {
-    generateTabIsActive.value = !generateTabIsActive.value;
-    certificatesTabIsActive.value = !certificatesTabIsActive.value;
-}
-
 const loading = ref(false);
 
 const submit = () => {
@@ -67,9 +68,21 @@ const submit = () => {
             form.reset();
             loading.value = false;
             certificates.value = response.props.data;
-            changeTab();
+            checkBoxItems.value = {};
+            tab.value = 'certificates';
         }
     });
+}
+
+const submitLC = () => {
+    loading.value = true
+
+    letterCreditForm.post(route('lc.store'), {
+        onSuccess: (response) => {
+            letterCredits.value = [response.props.data];
+            loading.value = false
+        }
+    })
 }
 
 const removeCertificate = (certificateId) => {
@@ -82,6 +95,19 @@ const removeCertificate = (certificateId) => {
         });
     }
 }
+
+const removeLetterCredit = (id) => {
+    if (confirm('Are you sure you want to delete this document?')) {
+        deleteLetterCreditForm.delete(route('lc.delete', {id: id}), {
+            onSuccess: () => {
+                deleteLetterCreditForm.reset();
+                letterCredits.value = [];
+            }
+        });
+    }
+}
+
+const tab = ref(null);
 </script>
 
 <template>
@@ -89,7 +115,7 @@ const removeCertificate = (certificateId) => {
         v-model="dialog"
         persistent
         width="50%"
-        height="60%"
+        height="70%"
     >
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -114,132 +140,184 @@ const removeCertificate = (certificateId) => {
                 ></v-btn>
             </div>
 
-            <div class="tab-base">
-                <!-- Nav tabs -->
-                <ul class="nav nav-tabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            :class="{'active':certificatesTabIsActive}"
-                            :aria-selected="certificatesTabIsActive"
-                            @click="changeTab"
-                            type="button"
-                            role="tab"
-                            aria-controls="certificate"
-                        >
-                            Certificates
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button
-                            class="nav-link"
-                            :class="{'active':generateTabIsActive,}"
-                            :aria-selected="generateTabIsActive"
-                            @click="changeTab"
-                            type="button"
-                            role="tab"
-                            aria-controls="generate"
-                        >
-                            Generate Certificates
-                        </button>
-                    </li>
-                </ul>
+            <div>
+                <v-tabs
+                    v-model="tab"
+                    bg-color="primary"
+                    style="background-color: #123147ed !important;"
+                >
+                    <v-tab value="certificates">Certificates</v-tab>
+                    <v-tab value="lc">Letter of Credit</v-tab>
+                    <v-tab value="generate-certificates">Generate Certificates</v-tab>
+                </v-tabs>
 
-                <!-- Tabs content -->
-                <div class="tab-content">
-                    <div
-                        id="_dm-tabsHome"
-                        class="tab-pane fade"
-                        style="min-height: 40vh"
-                        :class="{'active':certificatesTabIsActive,'show':certificatesTabIsActive,}"
-                        role="tabpanel"
-                        aria-labelledby="certificate-tab"
-                    >
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead>
-                                <tr>
-                                    <th class="text-center">Name</th>
-                                    <th>Created At</th>
-                                    <th class="text-center">Operation</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="certificate in certificates">
-                                    <td class="text-center">{{ certificate.template_name }}</td>
-                                    <td>{{ getDateTimeFromISO(certificate.pivot.created_at) }}</td>
-                                    <td class="text-center">
-                                        <a target="_blank" :href="certificate.pivot.pdf_url"
-                                           class="btn btn-icon btn-primary mr-3">
-                                            <span style="font-size: 21px" class="mdi mdi-file-pdf-box"></span>
-                                        </a>
-                                        <a target="_blank" :href="certificate.pivot.docx_url"
-                                           class="btn btn-icon btn-primary mr-3">
-                                            <span style="font-size: 21px" class="mdi mdi-file-word-box"></span>
-                                        </a>
-                                        <button @click.prevent="removeCertificate(certificate.pivot.id)"
-                                                class="btn btn-icon btn-danger">
-                                            <span style="font-size: 21px" class="mdi mdi-file-document-remove"></span>
-                                        </button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                <v-window v-model="tab">
+                    <!-- Certificates -->
+                    <v-window-item value="certificates">
+                        <div class="certificate-tab">
+                            <div v-if="certificates.length" class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th class="text-center">Name</th>
+                                        <th>Created At</th>
+                                        <th class="text-center">Operation</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="certificate in certificates">
+                                        <td class="text-center">{{ certificate.template_name }}</td>
+                                        <td>{{ getDateTimeFromISO(certificate.pivot.created_at) }}</td>
+                                        <td class="text-center">
+                                            <a target="_blank" :href="certificate.pivot.pdf_url"
+                                               class="btn btn-icon btn-primary mr-3">
+                                                <span style="font-size: 21px" class="mdi mdi-file-pdf-box"></span>
+                                            </a>
+                                            <a target="_blank" :href="certificate.pivot.docx_url"
+                                               class="btn btn-icon btn-primary mr-3">
+                                                <span style="font-size: 21px" class="mdi mdi-file-word-box"></span>
+                                            </a>
+                                            <button @click.prevent="removeCertificate(certificate.pivot.id)"
+                                                    class="btn btn-icon btn-danger">
+                                                <span style="font-size: 21px"
+                                                      class="mdi mdi-file-document-remove"></span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div v-else class="d-flex justify-center align-center h-full fs-2">
+                                <span>Certificates are not yet available. Please generate them.</span>
+                            </div>
                         </div>
-                    </div>
+                    </v-window-item>
 
-                    <div
-                        id="_dm-tabsProfile"
-                        class="tab-pane fade"
-                        style="min-height: 40vh;"
-                        :class="{'active': generateTabIsActive,'show': generateTabIsActive,}"
-                        role="tabpanel"
-                        aria-labelledby="generate-tab"
-                    >
-                        <div
-                            v-for="(certificateType,index) in models.certificate_types"
-                            class="d-inline-flex row g-3 mb-4 w-100"
-                        >
-                            <template v-if="certificateType.certificates.length >= 1">
-                                <v-checkbox-btn
-                                    class="col-sm-6"
-                                    style="margin-top: 0"
-                                    v-model="checkBoxItems[certificateType.id]"
-                                    :label="certificateType.name"
-                                />
+                    <!-- L\C -->
+                    <v-window-item value="lc">
+                        <div class="certificate-tab">
+                            <div v-if="!letterCredits.length" style="height: 100%">
+                                <div style="min-height: 90%" class="d-flex align-center w-full">
+                                    <v-file-input
+                                        v-model="letterCreditForm.lc"
+                                        clearable
+                                        show-size
+                                        accept="application/pdf"
+                                        label="Letter Of Credit"
+                                        variant="solo-filled"
+                                        prepend-icon="mdi-file-pdf-box"
+                                        :error-messages="letterCreditForm.errors['lc.0']"
+                                    />
+                                </div>
 
-                                <UAutocomplete
-                                    class="col-sm-6"
-                                    without-label
+                                <div style="height: 10%" class="d-flex">
+                                    <v-btn
+                                        :loading="loading"
+                                        style="height: 40px;border-radius: 7px;"
+                                        class="btn btn-primary btn-lg ml-auto mr-3"
+                                        height="48"
+                                        variant="tonal"
+                                        @click.prevent="submitLC"
+                                        :class="{ 'opacity-25': form.processing }"
+                                        :disabled="form.processing || !letterCreditForm.lc.length"
+                                    >
+                                        Save
+                                    </v-btn>
+                                </div>
+                            </div>
 
-                                    :disabled="!checkBoxItems[certificateType.id]"
-                                    v-model="form.certificate_ids[index]"
-                                    :items="certificateType.certificates"
-                                    item-value="id"
-                                    item-title="template_name"
-                                    hide-details
-                                    multiple
-                                    :hide-selected="false"
-                                />
-                            </template>
+                            <div v-else>
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                        <tr>
+                                            <th class="text-center">L/C Name</th>
+                                            <th>Created At</th>
+                                            <th class="text-center">Operation</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr v-for="letterCredit in letterCredits">
+                                            <td class="text-center">{{ letterCredit.original_name }}</td>
+                                            <td>{{ getDateTimeFromISO(letterCredit.created_at) }}</td>
+                                            <td class="text-center">
+                                                <a
+                                                    target="_blank"
+                                                    :href="letterCredit.original_url"
+                                                    class="btn btn-icon btn-primary mr-3"
+                                                >
+                                                    <span
+                                                        style="font-size: 21px"
+                                                        class="mdi mdi-file-pdf-box"
+                                                    />
+                                                </a>
+                                                <button
+                                                    @click.prevent="removeLetterCredit(letterCredit.id)"
+                                                    class="btn btn-icon btn-danger"
+                                                >
+                                                <span
+                                                    style="font-size: 21px"
+                                                    class="mdi mdi-file-document-remove"
+                                                />
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </v-window-item>
 
-                    <div class="d-flex" v-if="generateTabIsActive">
-                        <v-btn
-                            :loading="loading"
-                            style="height: 40px;border-radius: 7px;"
-                            class="btn btn-primary btn-lg ml-auto mr-3"
-                            height="48"
-                            variant="tonal"
-                            @click.prevent="submit"
-                            :class="{ 'opacity-25': form.processing }"
-                            :disabled="form.processing || !form.certificate_ids.length"
-                        >
-                            Generate
-                        </v-btn>
-                    </div>
-                </div>
+                    <!-- Generate Certificates -->
+                    <v-window-item value="generate-certificates">
+                        <div class="certificate-tab">
+                            <div
+                                v-for="(certificateType,index) in models.certificate_types"
+                                class="d-inline-flex row g-3 mb-4 w-100"
+                            >
+                                <template v-if="certificateType.certificates.length >= 1">
+                                    <v-checkbox-btn
+                                        class="col-sm-6"
+                                        style="margin-top: 0"
+                                        v-model="checkBoxItems[certificateType.id]"
+                                        :label="certificateType.name"
+                                    />
+
+                                    <UAutocomplete
+                                        class="col-sm-6"
+                                        without-label
+
+                                        :disabled="!checkBoxItems[certificateType.id]"
+                                        v-model="form.certificate_ids[index]"
+                                        :items="certificateType.certificates"
+                                        item-value="id"
+                                        item-title="template_name"
+                                        hide-details
+                                        multiple
+                                        :hide-selected="false"
+                                    />
+                                </template>
+                            </div>
+
+                            <div class="d-flex">
+                                <v-btn
+                                    :loading="loading"
+                                    style="height: 40px;border-radius: 7px;"
+                                    class="btn btn-primary btn-lg ml-auto mr-3"
+                                    height="48"
+                                    variant="tonal"
+                                    @click.prevent="submit"
+                                    :class="{ 'opacity-25': letterCreditForm.processing }"
+                                    :disabled="letterCreditForm.processing"
+                                >
+                                    Generate
+                                </v-btn>
+                            </div>
+                        </div>
+                    </v-window-item>
+                </v-window>
             </div>
         </v-card>
     </v-dialog>

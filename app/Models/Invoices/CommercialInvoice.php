@@ -6,6 +6,7 @@ use App\Http\Requests\Invoices\CommercialInvoice\StoreRequest;
 use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\BaseModel;
 use App\Models\Certificates\BaseCertificate;
+use App\Models\Certificates\LetterCredit;
 use App\Models\Country;
 use App\Models\Incoterm;
 use App\Models\Packing;
@@ -130,6 +131,7 @@ class CommercialInvoice extends BaseModel
                 'bank',
                 'incoterm',
                 'packing',
+                'letterCredits'
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -247,5 +249,10 @@ class CommercialInvoice extends BaseModel
     public function packing()
     {
         return $this->belongsTo(Packing::class);
+    }
+
+    public function letterCredits()
+    {
+        return $this->hasMany(LetterCredit::class);
     }
 }

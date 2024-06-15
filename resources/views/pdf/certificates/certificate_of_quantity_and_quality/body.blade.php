@@ -4,9 +4,6 @@
 <div>
     <br/>
     <p><b>TOTAL QUANTITY FOR THIS SHIPMENT:</b> {{ $model->total_weight }} {{ $model->unitMeasure->name }} </p>
-{{--    <p><b>SPECIFICATIONS:</b> NO WAX, NO WET AS PER CEPI, GRADE PURE OCC 95/5 EX AUSTRALIA AS SAMPLES APPROVAL</p>--}}
-{{--    <p><b>MOISTURE:</b> 12PCT MAX</p>--}}
-{{--    <p><b>PROHIBITIVE MATERIALS:</b>  1PCT MAX</p>--}}
     <br/>
     <table style="margin: 0;">
         <tr>
@@ -33,14 +30,25 @@
         </tr>
     </table>
     <br/>
+    @if(count($letterCredit))
+        <p><b>SPECIFICATIONS:</b></p>
+        @foreach($letterCredit['QUALITY'] as $key => $value)
+            @if($value)
+                <p><b>{{ $key }} </b>{{$value}}</p>
+            @else
+                <p><b>{{$key}} </b></p>
+            @endif
+        @endforeach
+    @endif
+    <br/>
     <p><b>COUNTRY OF ORIGIN:</b> {{ strtoupper($model->originCountry->name) }}</p>
     <p><b>PACKING:</b> {{ strtoupper($model->packing->name) }}</p>
     <br/>
     <p><b>{{$model->incoterm->code}} {{ $model->portDischarge->port_country_name }}, INCLUDED DTHC AND CIC,LSS</b></p>
     <br/>
-    <p><b>TRADE TERM:</b> INCOTERM 2020</p>
-    <p><b>OTHER TERMS AND CONDITIONS AS PER CONTRACT NO:</b> xxx  DATED xxx</p>
-    <p><b>L/C NUMBER:</b> XXX DATE: xxx</p>
+    <p><b>TRADE TERM:</b> {{ $letterCredit['INCOTERMS'] }}</p>
+{{--    <p><b>OTHER TERMS AND CONDITIONS AS PER CONTRACT NO:</b> xxx  DATED xxx</p>--}}
+    <p><b>L/C NUMBER:</b> {{ $letterCredit['LC_NO'] }} DATE:  {{ $letterCredit['DATE'] }}</p>
     <br/>
 </div>
 

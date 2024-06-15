@@ -71,9 +71,12 @@ const items = ref(props.items);
 const updatedItem = ref({});
 
 const create = (item) => {
-    // if multiple snippet
     if (props.multiple) {
+        // if multiple snippet
         modalValue.value.push(item);
+    } else if (props.returnId) {
+        // if multiple snippet
+        modalValue.value = item.id;
     } else {
         modalValue.value = item;
     }
@@ -101,7 +104,7 @@ const onUpdate = () => {
     // set updated selected
     if (modalValue.value && modalValue.value.length === 1) {
         // // if multiple
-        updatedItem.value = searchById(modalValue.value[0],items.value);
+        updatedItem.value = searchById(modalValue.value[0], items.value);
     } else if (modalValue.value && typeof modalValue.value === "object") {
         //if single
         updatedItem.value = modalValue.value;

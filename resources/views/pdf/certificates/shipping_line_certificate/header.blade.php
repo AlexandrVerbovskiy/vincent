@@ -9,27 +9,27 @@
     <tr>
         <td colspan="2" style="width: 50%; border-bottom: 1px solid #000;">
             <p>TO:</p>
-            <p>TEST To</p>
+            <p>-</p>
         </td>
         <td colspan="2" style="width: 50%; border-bottom: 1px solid #000;">
             <p>FROM:</p>
-            <p>test from</p>
+            <p>-</p>
         </td>
     </tr>
     <tr>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>COMPANY:</p>
-            <p>TEST cpm</p>
+            <p>-</p>
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>DATE:</p>
-            <p>test date</p>
+            <p>-</p>
         </td>
     </tr>
     <tr>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>FAX NUMBER:</p>
-            <p>TEST fax</p>
+            <p>-</p>
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>TOTAL NO. OF PAGES INCLUDING COVER SHEET:</p>
@@ -39,7 +39,7 @@
     <tr>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>PHONE NUMBER:</p>
-            <p>TEST phone</p>
+            <p>-</p>
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>OUR REFERENCE NUMBER:</p>
@@ -49,7 +49,7 @@
     <tr>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>RE:</p>
-            <p>TEST phone</p>
+            <p>-</p>
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>YOUR REFERENCE NUMBER:</p>

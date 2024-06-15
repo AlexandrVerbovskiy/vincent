@@ -71,7 +71,7 @@ class MoistureCertificateController extends Controller
             'model' => CommercialInvoice::inRandomOrder()->first(),
         ];
 
-        $view = view('pdf.certificates.certificate_of_moisture.template', $data)->render();
+        $view = view('pdf.certificates.template', $data)->render();
 
         return response()->json(['view' => $view]);
     }

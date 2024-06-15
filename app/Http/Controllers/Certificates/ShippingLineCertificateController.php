@@ -8,6 +8,7 @@ use App\Http\Requests\Certificates\ShippingLineCertificate\StoreRequest;
 use App\Http\Requests\Certificates\ShippingLineCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
+use App\Models\Certificates\LetterCredit;
 use App\Models\Certificates\ShippingLineCertificate;
 use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
@@ -70,9 +71,10 @@ class ShippingLineCertificateController extends Controller
             'htmlTitle' => 'preview_shipping_line_certificate',
             'certificate' => $shippingLineCertificate,
             'model' => CommercialInvoice::inRandomOrder()->first(),
+            'letterCredit' => LetterCredit::getRandomScrappedLC(),
         ];
 
-        $view = view('pdf.certificates.shipping_line_certificate.template', $data)->render();
+        $view = view('pdf.certificates.template', $data)->render();
 
         return response()->json(['view' => $view]);
     }

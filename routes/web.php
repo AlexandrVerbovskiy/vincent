@@ -15,6 +15,7 @@ use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
 use App\Http\Controllers\Certificates\BeneficiaryCertificateController;
+use App\Http\Controllers\Certificates\LetterCreditController;
 use App\Http\Controllers\Certificates\MoistureCertificateController;
 use App\Http\Controllers\Certificates\NonWoodCertificateController;
 use App\Http\Controllers\Certificates\NoRadiationCertificateController;
@@ -308,6 +309,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('/delete/file/{attachment}', 'delete')->name('file.delete');
     });
 
+    // Letter Credit
+    Route::controller(LetterCreditController::class)->group(function () {
+        Route::post('/lc/store', 'store')->name('lc.store');
+        Route::delete('/lc/delete/{letterCredit}', 'delete')->name('lc.delete');
+    });
+
     //API v1
     Route::prefix('v1')->group(function () {
         ## Snippets ##
@@ -410,17 +417,9 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::get('/test', function () {
-
-//    $url = Storage::url('commercial_invoices/lc/LETTER OF CREDIT - ANZ (1).pdf');
-//    $url = Storage::url('commercial_invoices/lc/certificate_of_quantity_and_quality_2024-06-11_13-30-15_31.pdf');
-//    $url = Storage::url('commercial_invoices/lc/Export letter of credit - ELC402303115 - 015ITSY120993.pdf');
-//    $url = Storage::url('commercial_invoices/lc/AD5124022000_BOC_LC.pdf');
-
-//    $service = new \App\Services\FileConvertService();
-//    dd($service->sendFileToConvert($url));
-
-//    dd($service->getJobStatus('a941096b-3d87-4c38-be0f-74c1745fe95a'));
+Route::get('/test', function (\Illuminate\Http\Request $request) {
+//    $scraper = new \App\Services\ScrapeAnzLCService("LETTER OF CREDIT - ANZ (1).txt");
+//    dd($scraper->getResults());
 });
 
 // google auth

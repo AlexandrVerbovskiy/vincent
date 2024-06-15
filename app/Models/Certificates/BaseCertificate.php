@@ -5,6 +5,7 @@ namespace App\Models\Certificates;
 use App\Helpers\HtmlToDocxConverter;
 use App\Models\BaseModel;
 use App\Models\DocumentTitle;
+use App\Services\ScrapeAnzLCService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -57,7 +58,7 @@ class BaseCertificate extends BaseModel
         return $this->belongsTo(DocumentTitle::class, 'document_title_id');
     }
 
-    public static function makePdfCertificate(Model $model, BaseCertificate $certificate): string
+    public static function makePdfCertificate(Model $model, BaseCertificate $certificate, array $letterCredit): string
     {
         $slug = $certificate->certificateType->slug;
         $tableName = $model->getTable();
@@ -69,6 +70,7 @@ class BaseCertificate extends BaseModel
             'htmlTitle' => $fileNameHtml,
             'certificate' => $certificate,
             'model' => $model,
+            'letterCredit' => $letterCredit,
         ];
 
         $pdf = PDF::loadView("pdf.certificates.template", $data);
@@ -80,7 +82,7 @@ class BaseCertificate extends BaseModel
         return $link;
     }
 
-    public static function makeDocxCertificate(Model $model, BaseCertificate $certificate): string
+    public static function makeDocxCertificate(Model $model, BaseCertificate $certificate, array $letterCredit): string
     {
         $now = Carbon::now();
         $slug = $certificate->certificateType->slug;
@@ -93,14 +95,15 @@ class BaseCertificate extends BaseModel
             'htmlTitle' => $fileNameHtml,
             'certificate' => $certificate,
             'model' => $model,
+            'letterCredit' => $letterCredit,
         ];
 
         $docx = new HtmlToDocxConverter($data);
-        $docx->addBlock("pdf.certificates.$slug.header",1);
-        $docx->addBlock("pdf.certificates.$slug.dates",1,1);
-        $docx->addBlock("pdf.certificates.$slug.title",1);
-        $docx->addBlock("pdf.certificates.$slug.body",1);
-        $docx->addBlock("pdf.certificates.$slug.footer",1);
+        $docx->addBlock("pdf.certificates.$slug.header", 1);
+        $docx->addBlock("pdf.certificates.$slug.dates", 1, 1);
+        $docx->addBlock("pdf.certificates.$slug.title", 1);
+        $docx->addBlock("pdf.certificates.$slug.body", 1);
+        $docx->addBlock("pdf.certificates.$slug.footer", 1);
         $docx->saveFile($filePath);
 
         $link = Storage::url($filePath);
@@ -111,8 +114,11 @@ class BaseCertificate extends BaseModel
 
     public static function makeCertificateFromModel(Model $model, BaseCertificate $certificate)
     {
-        $pdfUrl = self::makePdfCertificate($model, $certificate);
-        $docxUrl = self::makeDocxCertificate($model, $certificate);
+        $letterCreditName = $model->letterCredits[0]->converted_name;
+        $letterCredit = (new ScrapeAnzLCService($letterCreditName))->getResults();
+
+        $pdfUrl = self::makePdfCertificate($model, $certificate, $letterCredit);
+        $docxUrl = self::makeDocxCertificate($model, $certificate, $letterCredit);
 
         $model->certificates()->attach([$certificate->id => [
             'pdf_url' => $pdfUrl,
