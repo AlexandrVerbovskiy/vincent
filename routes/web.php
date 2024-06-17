@@ -39,11 +39,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
-use App\Services\ScrapeLetterOfCreditService;
+use App\Models\Certificates\CommercialInvoiceCertificate;
 use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 /*
@@ -63,6 +62,11 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 })->name('home')->middleware(['approved', 'hasRole']);
+
+
+Route::get('/download/certificate/docx/{commercialInvoiceCertificate}', function (CommercialInvoiceCertificate $commercialInvoiceCertificate){
+    return Inertia::render('Download/CertificateDownload',['url'=> $commercialInvoiceCertificate->docx_url]);
+});
 
 Route::middleware('auth')->group(function () {
     // profile
@@ -418,7 +422,9 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+
 Route::get('/test', function (\Illuminate\Http\Request $request) {
+
 
 //    $letterCredit = \App\Models\Certificates\LetterCredit::find(14);
 //    $letterCredit = \App\Models\Certificates\LetterCredit::find(15);
@@ -426,6 +432,14 @@ Route::get('/test', function (\Illuminate\Http\Request $request) {
 
 //    $scraper = new \App\Services\ScrapeLetterOfCreditService($letterCredit);
 //    dd($scraper->getResults());
+
+    $certificates = \App\Models\Certificates\CommercialInvoiceCertificate::all();
+
+    $user = \App\Models\User::inRandomOrder()->first();
+//    dd($certificates->toArray());
+//    return view('emails.certificate.sharing', compact(['certificates', 'user']));
+
+    Mail::to('educationphp7@gmail.com')->send(new \App\Mail\CertificateSharingMail($user,$certificates->toArray()));
 });
 
 // google auth

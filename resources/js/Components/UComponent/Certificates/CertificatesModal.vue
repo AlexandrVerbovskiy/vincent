@@ -130,6 +130,7 @@ const tab = ref(null);
         </template>
 
         <v-card>
+            <!-- header -->
             <div class="modal-create-user">
                 <h1> {{ certificateButton.headerModal }}</h1>
                 <v-btn
@@ -140,6 +141,7 @@ const tab = ref(null);
                 ></v-btn>
             </div>
 
+            <!-- tabs -->
             <div>
                 <v-tabs
                     v-model="tab"
@@ -272,6 +274,9 @@ const tab = ref(null);
 
                     <!-- Generate Certificates -->
                     <v-window-item value="generate-certificates">
+                        <div v-if="!letterCredits.length" class="alert alert-warning d-flex justify-center" >
+                            <span>You haven't uploaded any L/C yet. Please <b @click.prevent="tab = 'lc'" class="alert-link btn-link" style="cursor: pointer">switch to the L/C </b> tab and upload it, or 'Skip' to proceed without L/C information</span>
+                        </div>
                         <div class="certificate-tab">
                             <div
                                 v-for="(certificateType,index) in models.certificate_types"

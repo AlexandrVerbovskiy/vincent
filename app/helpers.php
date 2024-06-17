@@ -73,3 +73,12 @@ function addTimeStampToFileName(string $fileName): string
         return $matches[1] . '_' . time() . $matches[2];
     }, $fileName );
 }
+
+function getFileNameFromLink(string $fileName): string
+{
+    if (preg_match('~([^/]+)\.pdf$~', $fileName, $matches)) {
+        return $matches[1];
+    }else{
+        return $fileName;
+    }
+}
