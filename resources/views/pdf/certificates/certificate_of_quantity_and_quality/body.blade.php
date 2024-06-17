@@ -30,7 +30,7 @@
         </tr>
     </table>
     <br/>
-    @if(count($letterCredit))
+    @if(count($letterCredit) && array_key_exists('QUALITY',$letterCredit))
         <p><b>SPECIFICATIONS:</b></p>
         @foreach($letterCredit['QUALITY'] as $key => $value)
             @if($value)
@@ -42,13 +42,13 @@
     @endif
     <br/>
     <p><b>COUNTRY OF ORIGIN:</b> {{ strtoupper($model->originCountry->name) }}</p>
-    <p><b>PACKING:</b> {{ strtoupper($model->packing->name) }}</p>
+    <p><b>PACKING:</b> {{ $model->packing ? strtoupper($model->packing->name) : null}}</p>
     <br/>
-    <p><b>{{$model->incoterm->code}} {{ $model->portDischarge->port_country_name }}, INCLUDED DTHC AND CIC,LSS</b></p>
+    <p><b>{{$model->incoterm ? $model->incoterm->code : null  }} {{ $model->portDischarge ? $model->portDischarge->port_country_name : null }}, INCLUDED DTHC AND CIC,LSS</b></p>
     <br/>
     <p><b>TRADE TERM:</b> {{ $letterCredit['INCOTERMS'] }}</p>
-{{--    <p><b>OTHER TERMS AND CONDITIONS AS PER CONTRACT NO:</b> xxx  DATED xxx</p>--}}
-    <p><b>L/C NUMBER:</b> {{ $letterCredit['LC_NO'] }} DATE:  {{ $letterCredit['DATE'] }}</p>
+    {{--    <p><b>OTHER TERMS AND CONDITIONS AS PER CONTRACT NO:</b> xxx  DATED xxx</p>--}}
+    <p><b>L/C NUMBER:</b> {{ $letterCredit['LC_NO'] }} DATE: {{ $letterCredit['DATE'] }}</p>
     <br/>
 </div>
 

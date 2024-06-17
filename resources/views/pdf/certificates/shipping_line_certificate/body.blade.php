@@ -2,13 +2,13 @@
 <div style="font-weight: bold"><br/>TO WHOM IT MAY CONCERN<br/></div>
 
 <div>
-    <p>BL DATE :</p><br/>
+    <p>BL DATE : {{ \Carbon\Carbon::create($model->invoice_issue_date)->format('d/m/Y') }}</p>
     <p>B/L NO. :</p>
-    <p>VESSEL :</p><br/>
-    <p><b>L/C NO. {{ $letterCredit['LC_NO'] }} DATE: {{$letterCredit['DATE']}}</b></p>
-    <p><b>TAX ID NUMBER:</b></p>
+    <p>VESSEL : {{ $model->vessel ? $model->vessel->code . ' - ' . $model->vessel->imo : null }} </p><br/>
+    <p><b>L/C NO.: {{ $letterCredit['LC_NO'] }} DATE: {{$letterCredit['DATE']}}</b></p>
+{{--    <p><b>TAX ID NUMBER:</b></p>--}}
     <p><b>CONTRACT ORDER NO.: {{ $letterCredit['CONTRACT_NO'] }}</b></p>
-    <p><b>PO NO.:</b></p><br/>
+    <br/>
     <p>WE CERTIFY THAT</p>
     <p>THE CARRYING VESEEL IS NOT MORE THAN 25 YEARS OLD</p>
 </div>

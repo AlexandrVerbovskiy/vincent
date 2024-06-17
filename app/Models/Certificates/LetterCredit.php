@@ -2,12 +2,11 @@
 
 namespace App\Models\Certificates;
 
-use App\Services\ScrapeAnzLCService;
+use App\Services\ScrapeLetterOfCreditService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class LetterCredit extends Model
 {
@@ -55,6 +54,9 @@ class LetterCredit extends Model
 
     public function converted(array $converted): void
     {
+        $type = ScrapeLetterOfCreditService::getLCType($converted['converted_name']);
+
+        $this->type = $type;
         $this->converted_name = $converted['converted_name'];
         $this->converted_url = $converted['converted_url'];
         $this->save();
@@ -62,7 +64,8 @@ class LetterCredit extends Model
 
     public static function getRandomScrappedLC(): array
     {
-        $letterCreditName = self::inRandomOrder()->first()->converted_name;
-        return (new ScrapeAnzLCService($letterCreditName))->getResults();
+        $letterCredit = self::inRandomOrder()->first();
+
+        return (new ScrapeLetterOfCreditService($letterCredit))->getResults();
     }
 }

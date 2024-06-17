@@ -8,6 +8,6 @@
             <div style="font-weight: bold">{{ $product->quantity }}  {{ $model->unitMeasure->name }}  {{ $product->commodity->name }}</div>
         @endforeach
     @endif
-    <div style="font-weight: bold"><br/><br/><br/>L/C No.</div>
+    <div style="font-weight: bold"><br/><br/><br/>L/C No.: {{$letterCredit['LC_NO']}}</div>
 </div>
 

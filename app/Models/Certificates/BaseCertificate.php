@@ -5,7 +5,7 @@ namespace App\Models\Certificates;
 use App\Helpers\HtmlToDocxConverter;
 use App\Models\BaseModel;
 use App\Models\DocumentTitle;
-use App\Services\ScrapeAnzLCService;
+use App\Services\ScrapeLetterOfCreditService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -114,8 +114,9 @@ class BaseCertificate extends BaseModel
 
     public static function makeCertificateFromModel(Model $model, BaseCertificate $certificate)
     {
-        $letterCreditName = $model->letterCredits[0]->converted_name;
-        $letterCredit = (new ScrapeAnzLCService($letterCreditName))->getResults();
+        $letterCreditModel = count($model->letterCredits) ? $model->letterCredits[0] : null;
+
+        $letterCredit = (new ScrapeLetterOfCreditService($letterCreditModel))->getResults();
 
         $pdfUrl = self::makePdfCertificate($model, $certificate, $letterCredit);
         $docxUrl = self::makeDocxCertificate($model, $certificate, $letterCredit);

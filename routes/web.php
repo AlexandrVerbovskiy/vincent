@@ -39,6 +39,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shipments\ShipmentController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
+use App\Services\ScrapeLetterOfCreditService;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -418,7 +419,12 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/test', function (\Illuminate\Http\Request $request) {
-//    $scraper = new \App\Services\ScrapeAnzLCService("LETTER OF CREDIT - ANZ (1).txt");
+
+//    $letterCredit = \App\Models\Certificates\LetterCredit::find(14);
+//    $letterCredit = \App\Models\Certificates\LetterCredit::find(15);
+//    $letterCredit = \App\Models\Certificates\LetterCredit::find(16);
+
+//    $scraper = new \App\Services\ScrapeLetterOfCreditService($letterCredit);
 //    dd($scraper->getResults());
 });
 
