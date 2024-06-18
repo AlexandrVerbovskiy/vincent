@@ -5,8 +5,9 @@ import useForms from "@/Components/composables/form.js";
 import {useForm} from "@inertiajs/vue3";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import {ref} from "vue";
+import {ref, watch} from "vue";
 import useFormatters from "@/Components/composables/formatter.js";
+import ShareByEmailModal from "@/Components/other/ShareByEmailModal.vue";
 
 const {models, getModels} = useModels();
 const {getDateTimeFromISO} = useFormatters();
@@ -108,6 +109,20 @@ const removeLetterCredit = (id) => {
 }
 
 const tab = ref(null);
+
+const selectedCertificates = ref([]);
+
+const certificateHeaders = ref([
+    {title: 'Name', value: 'template_name'},
+    {title: 'Date', value: 'created_at'},
+    {title: 'Actions', value: 'actions', width: 170},
+])
+
+const lcHeaders = ref([
+    {title: 'Name', value: 'original_name'},
+    {title: 'Date', value: 'created_at'},
+    {title: 'Actions', value: 'actions', width: 170},
+])
 </script>
 
 <template>
@@ -157,38 +172,41 @@ const tab = ref(null);
                     <!-- Certificates -->
                     <v-window-item value="certificates">
                         <div class="certificate-tab">
-                            <div v-if="certificates.length" class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                    <tr>
-                                        <th class="text-center">Name</th>
-                                        <th>Created At</th>
-                                        <th class="text-center">Operation</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr v-for="certificate in certificates">
-                                        <td class="text-center">{{ certificate.template_name }}</td>
-                                        <td>{{ getDateTimeFromISO(certificate.pivot.created_at) }}</td>
-                                        <td class="text-center">
-                                            <a target="_blank" :href="certificate.pivot.pdf_url"
-                                               class="btn btn-icon btn-primary mr-3">
-                                                <span style="font-size: 21px" class="mdi mdi-file-pdf-box"></span>
-                                            </a>
-                                            <a target="_blank" :href="certificate.pivot.docx_url"
-                                               class="btn btn-icon btn-primary mr-3">
-                                                <span style="font-size: 21px" class="mdi mdi-file-word-box"></span>
-                                            </a>
-                                            <button @click.prevent="removeCertificate(certificate.pivot.id)"
-                                                    class="btn btn-icon btn-danger">
+                            <ShareByEmailModal
+                                v-if="certificates.length"
+                                :certificates="selectedCertificates"
+                                @on:share="selectedCertificates = []"
+                            />
+
+                            <v-data-table
+                                v-if="certificates.length"
+                                v-model="selectedCertificates"
+                                :items="certificates"
+                                :headers="certificateHeaders"
+                                return-object
+                                show-select
+                                hide-default-footer
+                            >
+                                <template v-slot:[`item.created_at`]="{ item }">
+                                    {{ getDateTimeFromISO(item.pivot.created_at) }}
+                                </template>
+
+                                <template v-slot:[`item.actions`]="{ item }">
+                                    <a target="_blank" :href="item.pivot.pdf_url"
+                                       class="btn btn-icon btn-primary mr-3">
+                                        <span style="font-size: 21px" class="mdi mdi-file-pdf-box"></span>
+                                    </a>
+                                    <a target="_blank" :href="item.pivot.docx_url"
+                                       class="btn btn-icon btn-primary mr-3">
+                                        <span style="font-size: 21px" class="mdi mdi-file-word-box"></span>
+                                    </a>
+                                    <button @click.prevent="removeCertificate(item.pivot.id)"
+                                            class="btn btn-icon btn-danger">
                                                 <span style="font-size: 21px"
                                                       class="mdi mdi-file-document-remove"></span>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                                    </button>
+                                </template>
+                            </v-data-table>
 
                             <div v-else class="d-flex justify-center align-center h-full fs-2">
                                 <span>Certificates are not yet available. Please generate them.</span>
@@ -230,52 +248,53 @@ const tab = ref(null);
                             </div>
 
                             <div v-else>
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                        <tr>
-                                            <th class="text-center">L/C Name</th>
-                                            <th>Created At</th>
-                                            <th class="text-center">Operation</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr v-for="letterCredit in letterCredits">
-                                            <td class="text-center">{{ letterCredit.original_name }}</td>
-                                            <td>{{ getDateTimeFromISO(letterCredit.created_at) }}</td>
-                                            <td class="text-center">
-                                                <a
-                                                    target="_blank"
-                                                    :href="letterCredit.original_url"
-                                                    class="btn btn-icon btn-primary mr-3"
-                                                >
-                                                    <span
-                                                        style="font-size: 21px"
-                                                        class="mdi mdi-file-pdf-box"
-                                                    />
-                                                </a>
-                                                <button
-                                                    @click.prevent="removeLetterCredit(letterCredit.id)"
-                                                    class="btn btn-icon btn-danger"
-                                                >
+                                <v-data-table
+                                    v-if="letterCredits.length"
+                                    v-model="selectedCertificates"
+                                    :items="letterCredits"
+                                    :headers="lcHeaders"
+                                    item-value="id"
+                                    hide-default-footer
+                                >
+                                    <template v-slot:[`item.created_at`]="{ item }">
+                                        {{ getDateTimeFromISO(item.created_at) }}
+                                    </template>
+
+                                    <template v-slot:[`item.actions`]="{ item }">
+                                        <a
+                                            target="_blank" :href="item.original_url"
+                                            class="btn btn-icon btn-primary mr-3"
+                                        >
+                                            <span style="font-size: 21px" class="mdi mdi-file-pdf-box"/>
+                                        </a>
+                                        <button
+                                            @click.prevent="removeLetterCredit(item.id)"
+                                            class="btn btn-icon btn-danger">
                                                 <span
                                                     style="font-size: 21px"
                                                     class="mdi mdi-file-document-remove"
                                                 />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                                        </button>
+                                    </template>
+                                </v-data-table>
                             </div>
                         </div>
                     </v-window-item>
 
                     <!-- Generate Certificates -->
                     <v-window-item value="generate-certificates">
-                        <div v-if="!letterCredits.length" class="alert alert-warning d-flex justify-center" >
-                            <span>You haven't uploaded any L/C yet. Please <b @click.prevent="tab = 'lc'" class="alert-link btn-link" style="cursor: pointer">switch to the L/C </b> tab and upload it, or 'Skip' to proceed without L/C information</span>
+                        <div v-if="!letterCredits.length" class="alert alert-warning d-flex justify-center">
+                            <span>
+                                You haven't uploaded any L/C yet. Please
+                                <b
+                                    @click.prevent="tab = 'lc'"
+                                    class="alert-link btn-link"
+                                    style="cursor: pointer"
+                                >
+                                    switch to the L/C
+                                </b>
+                                tab and upload it, or 'Skip' to proceed without L/C information
+                            </span>
                         </div>
                         <div class="certificate-tab">
                             <div

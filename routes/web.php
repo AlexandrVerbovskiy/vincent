@@ -104,6 +104,7 @@ Route::middleware('auth')->group(function () {
     // Mail
     Route::controller(MailController::class)->group(function () {
         Route::post('/mails/users/invitation', 'sendInvitationForUsers')->name('mail.users.invitation');
+        Route::post('/mails/certificates', 'shareCertificates')->name('mail.share.certificate');
     });
 
     // Partner
@@ -424,22 +425,6 @@ Route::middleware('auth')->group(function () {
 
 
 Route::get('/test', function (\Illuminate\Http\Request $request) {
-
-
-//    $letterCredit = \App\Models\Certificates\LetterCredit::find(14);
-//    $letterCredit = \App\Models\Certificates\LetterCredit::find(15);
-//    $letterCredit = \App\Models\Certificates\LetterCredit::find(16);
-
-//    $scraper = new \App\Services\ScrapeLetterOfCreditService($letterCredit);
-//    dd($scraper->getResults());
-
-    $certificates = \App\Models\Certificates\CommercialInvoiceCertificate::all();
-
-    $user = \App\Models\User::inRandomOrder()->first();
-//    dd($certificates->toArray());
-//    return view('emails.certificate.sharing', compact(['certificates', 'user']));
-
-    Mail::to('educationphp7@gmail.com')->send(new \App\Mail\CertificateSharingMail($user,$certificates->toArray()));
 });
 
 // google auth

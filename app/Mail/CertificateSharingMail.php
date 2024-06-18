@@ -2,9 +2,8 @@
 
 namespace App\Mail;
 
-use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -14,13 +13,13 @@ class CertificateSharingMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private User $user;
+    private Authenticatable $user;
     private array $certificates;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(User $user, array $certificates)
+    public function __construct(Authenticatable $user, array $certificates)
     {
         $this->user = $user;
         $this->certificates = $certificates;

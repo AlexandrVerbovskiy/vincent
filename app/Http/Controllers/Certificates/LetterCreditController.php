@@ -35,10 +35,10 @@ class LetterCreditController extends Controller
     {
         $letterCredit = LetterCredit::storeFromRequest($request);
 
-//        $converted = $fileConvertService->convert('https://vince.dev.yeducoders.com/storage/letter_of_credits/LETTER OF CREDIT - ANZ (1).pdf');
+        $converted = $fileConvertService->convert('https://vince.dev.yeducoders.com/storage/letter_of_credits/LETTER OF CREDIT - ANZ (1).pdf');
 //        $converted = $fileConvertService->convert('https://vince.dev.yeducoders.com/storage/letter_of_credits/Export letter of credit - ELC402303115 - 015ITSY120993.pdf');
 //        $converted = $fileConvertService->convert('https://vince.dev.yeducoders.com/storage/letter_of_credits/AD5124022000_BOC_LC.pdf');
-        $converted = $fileConvertService->convert($letterCredit->original_url);
+//        $converted = $fileConvertService->convert($letterCredit->original_url);
 
         if ($converted) {
             $letterCredit->converted($converted);
