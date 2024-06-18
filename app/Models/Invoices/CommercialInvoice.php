@@ -15,6 +15,8 @@ use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
 use App\Models\Bank;
+use App\Models\SaleOrder;
+use App\Models\Shipment;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -82,6 +84,10 @@ class CommercialInvoice extends BaseModel
         // row 8
         'bank_id',
         'eta',
+
+        //other
+        'sale_order_id',
+        'shipment_id',
     ];
 
     private static function leftJoinRelations(): Builder
@@ -131,7 +137,7 @@ class CommercialInvoice extends BaseModel
                 'bank',
                 'incoterm',
                 'packing',
-                'letterCredits'
+                'letterCredits',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -254,5 +260,15 @@ class CommercialInvoice extends BaseModel
     public function letterCredits()
     {
         return $this->hasMany(LetterCredit::class);
+    }
+
+    public function saleOrder()
+    {
+        return $this->belongsTo(SaleOrder::class);
+    }
+
+    public function shipment()
+    {
+        return $this->belongsTo(Shipment::class);
     }
 }

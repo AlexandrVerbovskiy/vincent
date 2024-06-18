@@ -15,6 +15,10 @@ class Shipment extends BaseModel
 
     protected $table = 'shipments';
 
+    protected $with = [
+        'shippingLineQuote'
+    ];
+
     protected $fillable = [
         'booking_number',
         'shipping_line_quote_id',

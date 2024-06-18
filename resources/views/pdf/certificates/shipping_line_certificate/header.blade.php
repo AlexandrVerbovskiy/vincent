@@ -9,11 +9,11 @@
     <tr>
         <td colspan="2" style="width: 50%; border-bottom: 1px solid #000;">
             <p>TO:</p>
-            <p>-</p>
+            <p><b>{{ $model->shippingCompany ? $model->shippingCompany->name : null}}</b></p>
         </td>
         <td colspan="2" style="width: 50%; border-bottom: 1px solid #000;">
             <p>FROM:</p>
-            <p>-</p>
+            <p><b>{{ strtoupper(auth()->user()->first_name) }}</b></p>
         </td>
     </tr>
     <tr>
@@ -23,7 +23,7 @@
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>DATE:</p>
-            <p>-</p>
+            <p><b>{{ \Carbon\Carbon::now()->format('F j, Y') }}</b></p>
         </td>
     </tr>
     <tr>
@@ -43,17 +43,25 @@
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>OUR REFERENCE NUMBER:</p>
-            <p>-</p>
+            <p><b>{{ $model->prefix_invoice_number }}{{$model->invoice_number}}</b></p>
         </td>
     </tr>
     <tr>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>RE:</p>
-            <p>-</p>
+            @if($model->shipment)
+                <p><b>{{ $model->shipment->containers_number }} x {{ $model->shipment->container->name }} on {{ $model->vessel->name }}</b></p>
+                @if($model->shipment->portLoading)
+                    <p><b>from: {{ $model->shipment->portLoading->port_country_name }}</b></p>
+                @endif
+                @if($model->shipment->portDestination)
+                    <p><b>to: {{ $model->shipment->portDestination->port_country_name }}</b></p>
+                @endif
+            @endif
         </td>
         <td colspan="2" style="border-bottom: 1px solid #000;">
             <p>YOUR REFERENCE NUMBER:</p>
-            <p>-</p>
+            <p>{{ $model->shipment ? $model->shipment->booking_number : null }}</p>
         </td>
     </tr>
     <tr>

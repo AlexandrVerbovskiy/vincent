@@ -16,8 +16,6 @@ import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnip
 import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
-import useObjects from "@/Components/composables/object.js";
-import useSearch from "@/Components/composables/search.js";
 import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
 import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
 
@@ -98,6 +96,8 @@ const form = useForm({
     gst: 10,
     bank_id: null,
     eta: null,
+    sale_order_id: null,
+    shipment_id: null,
 });
 
 const {dialog, close, submit} = useForms(props, form);
@@ -116,6 +116,7 @@ const open = () => {
         'TypeOfCommodity',
         'Payment',
         'SaleOrder',
+        'Shipment',
         'Packing',
     ]);
 
@@ -178,14 +179,35 @@ const prepareForm = (item) => {
 
     //get from shipment
     form.eta = (renderItem.etas && renderItem.etas.length) ? renderItem.etas[0].date : null;
+
+    form.sale_order_id = renderItem.sale_order_id || null;
+    form.shipment_id = renderItem.shipment_id || null;
 }
 
-const salesOrder = ref();
+const salesOrder = ref(props.item ? props.item.sale_order_id : null);
+const shipment = ref(props.item ? props.item.shipment_id : null);
 
 // sale order watcher
 watch(salesOrder, () => {
     if (salesOrder.value) {
+        salesOrder.value['sale_order_id'] = salesOrder.value['id'];
         prepareForm(salesOrder.value);
+    } else {
+        form.reset();
+    }
+})
+
+// shipment watcher
+watch(shipment, () => {
+    if (shipment.value) {
+        if (form.sale_order_id){
+            form.shipment_id = shipment.value['id'];
+            form.vessel_id = shipment.value['vessel_id'];
+            form.shipping_company_id = shipment.value['shipping_line_quote']['shipping_company_id'];
+        }else {
+            shipment.value['shipment_id'] = shipment.value['id'];
+            prepareForm(shipment.value);
+        }
     } else {
         form.reset();
     }
@@ -235,13 +257,24 @@ invoiceValueWatcher(form);
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- Sale Order -->
                         <UAutocomplete
-                            class="col-sm-12"
+                            class="col-sm-6"
                             :items="models.sale_orders"
                             :custom-title="['title','contract_number']"
                             v-model="salesOrder"
                             return-object
                         >
                             Sale Order
+                        </UAutocomplete>
+
+                        <!-- Shipment -->
+                        <UAutocomplete
+                            class="col-sm-6"
+                            :items="models.shipments"
+                            :item-title="'booking_number'"
+                            v-model="shipment"
+                            return-object
+                        >
+                            Shipment
                         </UAutocomplete>
 
                         <!-- Export Benificiary -->

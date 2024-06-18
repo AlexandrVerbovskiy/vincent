@@ -69,7 +69,9 @@ class StoreRequest extends FormRequest
 
             'total_weight' => ['nullable', 'numeric'],
             'gst' => ['nullable', 'numeric'],
-            'bank_id' => ['nullable', 'integer', 'exists:banks,id']
+            'bank_id' => ['nullable', 'integer', 'exists:banks,id'],
+
+            'sale_order_id' => ['nullable', 'integer', 'exists:sale_orders,id'],
         ];
     }
 

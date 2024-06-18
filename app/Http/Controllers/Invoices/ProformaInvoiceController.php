@@ -58,22 +58,6 @@ class ProformaInvoiceController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(ProformaInvoice $proformaInvoice)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ProformaInvoice $proformaInvoice)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateRequest $request, ProformaInvoice $proformaInvoice)

@@ -29,12 +29,23 @@ class ShipmentFactory extends Factory
     {
         $quote = ShippingLineQuote::inRandomOrder()->first();
 
+        $bookingNumber = strtoupper($this->faker->bothify('???-######'));
+        $voyageNumber = strtoupper($this->faker->bothify('???-###'));
+
+        $bookingStatuses = [
+            'Pending',
+            'Confirmed - Original',
+            'Confirmed - Amended',
+            'Cancelled',
+            'Archieved',
+        ];
+
         return [
-            'booking_number' => $this->faker->text(10),
+            'booking_number' => $bookingNumber,
             'shipping_line_quote_id' => $quote->id,
             'container_id' => $quote->container->id,
-            'containers_number' => $this->faker->randomNumber(),
-            'booking_status' => $this->faker->text(10),
+            'containers_number' => rand(15,95),
+            'booking_status' => $bookingStatuses[array_rand($bookingStatuses)],
             'commodity_id' => Product::inRandomOrder()->first()->id,
             'type_of_commodity_id' => TypeOfCommodity::inRandomOrder()->first()->id,
             'origin_place_id' => Country::inRandomOrder()->first()->id,
@@ -44,7 +55,7 @@ class ShipmentFactory extends Factory
             'empty_depot_id' => null,
             'terminal_id' => Terminal::inRandomOrder()->first()->id,
             'vessel_id' => VesselCodeLiner::inRandomOrder()->first()->id,
-            'voyage_number' => $this->faker->text(10),
+            'voyage_number' => $voyageNumber,
             'si_cutoff' => $this->faker->date,
             'vgm_cutoff' => $this->faker->date,
             'fcl_cutoff' => $this->faker->date,

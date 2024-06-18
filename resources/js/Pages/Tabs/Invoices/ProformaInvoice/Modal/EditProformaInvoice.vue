@@ -97,6 +97,7 @@ const form = useForm({
     total_weight: null,
     gst: 10,
     bank_id: null,
+    sale_order_id:null,
 });
 
 const prepareForm = (item) => {
@@ -153,6 +154,8 @@ const prepareForm = (item) => {
     form.total_weight = renderItem.total_weight || null;
     form.gst = renderItem.gst || null;
     form.bank_id = renderItem.bank_id || renderItem.seller_bank_id || null;
+
+    form.sale_order_id = renderItem.sale_order_id || null;
 }
 
 const open = () => {
@@ -178,10 +181,11 @@ const open = () => {
 
 const {dialog, close, submit} = useForms(props, form);
 
-const salesOrder = ref();
+const salesOrder = ref(props.item ? props.item.sale_order_id : null);
 
 watch(salesOrder, () => {
     if (salesOrder.value) {
+        salesOrder.value['sale_order_id'] = salesOrder.value['id'];
         prepareForm(salesOrder.value);
     } else {
         form.reset();

@@ -13,6 +13,7 @@ use App\Models\Parties\Party;
 use App\Models\Payment;
 use App\Models\PaymentTerm;
 use App\Models\Port;
+use App\Models\SaleOrder;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
@@ -79,7 +80,10 @@ class ProformaInvoice extends BaseModel
         'gst',
 
         // row 8
-        'bank_id'
+        'bank_id',
+
+        //other
+        'sale_order_id',
     ];
 
     private static function leftJoinRelations(): Builder
@@ -236,5 +240,10 @@ class ProformaInvoice extends BaseModel
     public function packing()
     {
         return $this->belongsTo(Packing::class);
+    }
+
+    public function saleOrder()
+    {
+        return $this->belongsTo(SaleOrder::class);
     }
 }

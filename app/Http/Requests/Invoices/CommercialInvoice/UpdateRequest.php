@@ -71,6 +71,9 @@ class UpdateRequest extends FormRequest
             'gst' => ['nullable', 'numeric'],
             'bank_id' => ['nullable', 'integer', 'exists:banks,id'],
             'eta' => ['nullable', 'date'],
+
+            'sale_order_id' => ['nullable', 'integer', 'exists:sale_orders,id'],
+            'shipment_id' => ['nullable', 'integer', 'exists:shipments,id'],
         ];
     }
 
