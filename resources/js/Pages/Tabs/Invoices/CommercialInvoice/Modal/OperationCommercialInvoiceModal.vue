@@ -23,6 +23,7 @@ const props = defineProps({
                 :item="item"
                 :delete-route="'commercial.invoice.certificate.delete'"
                 :get-certificates-route="`/commercial-invoices/certificates/get/${item.id}`"
+                :get-lc-route="`/commercial-invoices/lc/get/${item.id}`"
             />
         </OperationItem>
 

@@ -27,4 +27,11 @@ class StoreRequest extends FormRequest
             'commercial_invoice_id' => ['numeric', 'exists:commercial_invoices,id'],
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'lc.*.mimetypes' => 'File must be a file of type: PDF.',
+        ];
+    }
 }

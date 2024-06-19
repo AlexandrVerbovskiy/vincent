@@ -171,4 +171,9 @@ class CommercialInvoiceController extends Controller
     {
         return response()->json($commercialInvoice->certificates);
     }
+
+    public function getLc(GetCertificatesRequest $request, CommercialInvoice $commercialInvoice)
+    {
+        return response()->json($commercialInvoice->letterCredits);
+    }
 }

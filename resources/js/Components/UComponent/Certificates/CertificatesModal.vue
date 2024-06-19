@@ -5,9 +5,11 @@ import useForms from "@/Components/composables/form.js";
 import {useForm} from "@inertiajs/vue3";
 import useModels from "@/Components/composables/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import {ref, watch} from "vue";
+import {ref} from "vue";
 import useFormatters from "@/Components/composables/formatter.js";
 import ShareByEmailModal from "@/Components/other/ShareByEmailModal.vue";
+import UDropFileInput from "@/Components/UComponent/Form/UDropFileInput.vue";
+import axios from "axios";
 
 const {models, getModels} = useModels();
 const {getDateTimeFromISO} = useFormatters();
@@ -24,10 +26,14 @@ const props = defineProps({
     getCertificatesRoute: {
         type: String,
         required: true,
+    },
+    getLcRoute: {
+        type: String,
+        required: true,
     }
 })
 
-const form = useForm({
+const cetificatesForm = useForm({
     certificate_ids: [],
 });
 
@@ -42,7 +48,7 @@ const letterCreditForm = useForm({
 
 const certificates = ref([]);
 
-const letterCredits = ref(props.item.letter_credits);
+const letterCredits = ref([]);
 
 const checkBoxItems = ref({});
 
@@ -51,12 +57,18 @@ const open = () => {
         'CertificateType',
     ]);
 
-    axios.get(props.getCertificatesRoute).then(response => {
-        certificates.value = response.data;
+    // get certificates
+    axios.get(props.getCertificatesRoute).then((response)=>{
+        certificates.value = response.data
+    })
+
+    // get lc
+    axios.get(props.getLcRoute).then((response)=>{
+        letterCredits.value = response.data
     })
 };
 
-const {dialog, close} = useForms(props, form);
+const {dialog, close} = useForms(props, cetificatesForm);
 const {certificateButton} = useCertificatesButton();
 
 const loading = ref(false);
@@ -64,9 +76,9 @@ const loading = ref(false);
 const submit = () => {
     loading.value = true
 
-    form.post(route('commercial.invoice.certificate.generate', {id: props.item.id}), {
+    cetificatesForm.post(route('commercial.invoice.certificate.generate', {id: props.item.id}), {
         onSuccess: (response) => {
-            form.reset();
+            cetificatesForm.reset();
             loading.value = false;
             certificates.value = response.props.data;
             checkBoxItems.value = {};
@@ -81,6 +93,9 @@ const submitLC = () => {
     letterCreditForm.post(route('lc.store'), {
         onSuccess: (response) => {
             letterCredits.value = [response.props.data];
+            loading.value = false
+        },
+        onError: () => {
             loading.value = false
         }
     })
@@ -219,15 +234,9 @@ const lcHeaders = ref([
                         <div class="certificate-tab">
                             <div v-if="!letterCredits.length" style="height: 100%">
                                 <div style="min-height: 90%" class="d-flex align-center w-full">
-                                    <v-file-input
-                                        v-model="letterCreditForm.lc"
-                                        clearable
-                                        show-size
-                                        accept="application/pdf"
-                                        label="Letter Of Credit"
-                                        variant="solo-filled"
-                                        prepend-icon="mdi-file-pdf-box"
-                                        :error-messages="letterCreditForm.errors['lc.0']"
+                                    <UDropFileInput
+                                        @on:load="(file) => letterCreditForm.lc = [file]"
+                                        :error="letterCreditForm.errors['lc.0']"
                                     />
                                 </div>
 
@@ -239,8 +248,8 @@ const lcHeaders = ref([
                                         height="48"
                                         variant="tonal"
                                         @click.prevent="submitLC"
-                                        :class="{ 'opacity-25': form.processing }"
-                                        :disabled="form.processing || !letterCreditForm.lc.length"
+                                        :class="{ 'opacity-25': letterCreditForm.processing }"
+                                        :disabled="letterCreditForm.processing || !letterCreditForm.lc.length"
                                     >
                                         Save
                                     </v-btn>
@@ -314,7 +323,7 @@ const lcHeaders = ref([
                                         without-label
 
                                         :disabled="!checkBoxItems[certificateType.id]"
-                                        v-model="form.certificate_ids[index]"
+                                        v-model="cetificatesForm.certificate_ids[index]"
                                         :items="certificateType.certificates"
                                         item-value="id"
                                         item-title="template_name"
@@ -333,8 +342,8 @@ const lcHeaders = ref([
                                     height="48"
                                     variant="tonal"
                                     @click.prevent="submit"
-                                    :class="{ 'opacity-25': letterCreditForm.processing }"
-                                    :disabled="letterCreditForm.processing"
+                                    :class="{ 'opacity-25': cetificatesForm.processing }"
+                                    :disabled="cetificatesForm.processing"
                                 >
                                     Generate
                                 </v-btn>
