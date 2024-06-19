@@ -56,6 +56,9 @@ const props = defineProps({
         type: [Object, Boolean],
         default: false,
     },
+    customTitleSeparator:{
+        type: String,
+    },
     withoutLabel: {
         type: Boolean,
         default: false,
@@ -102,7 +105,7 @@ const getItemText = (item) => {
         }
 
         return value;
-    }).join(', ');
+    }).join(props.customTitleSeparator ? props.customTitleSeparator : ', ');
 }
 
 </script>

@@ -14,7 +14,8 @@ const {types, getTypes} = useTypes();
 
 const emits = defineEmits([
     'update:selectedItems',
-    'update:clearSelectedItems'
+    'update:clearSelectedItems',
+    'clickRow',
 ])
 
 const props = defineProps({
@@ -52,8 +53,6 @@ const props = defineProps({
     checkbox: Boolean,
     expectedTypes: Array,
 });
-
-const updated = ref(null);
 
 const headers = ref(props.headers);
 const updatedTableColumns = ref(props.headers);
@@ -103,10 +102,10 @@ const loadFromServer = async () => {
 watch(searchField, debounce((newValue) => {
     searchField.value = newValue;
 
-    if (searchValue.value){
+    if (searchValue.value) {
         loadFromServer();
     }
-},1000))
+}, 1000))
 
 const updateServerOptions = () => {
     let arrayFields = Object.values(searchField.value);
@@ -131,6 +130,10 @@ const updateHeaders = (val) => {
     updatedTableColumns.value = val;
 }
 
+const clickRow = (item) => {
+    emits('clickRow', item)
+};
+
 function searchSortByValue(objects, name) {
     for (let i = 0; i < objects.length; i++) {
         if (objects[i].value === name) {
@@ -145,12 +148,12 @@ function searchSortByValue(objects, name) {
 watch(checkBoxes, debounce((newValue) => {
     checkBoxes.value = newValue;
     loadFromServer();
-},1000));
+}, 1000));
 
 // watcher for search value
 watch(searchValue, debounce(() => {
     loadFromServer();
-},1000))
+}, 1000))
 
 // watcher for filters
 watch(filters.value, (value) => {
@@ -208,11 +211,7 @@ provide('updateHeaders', updateHeaders);
 
 <template>
     <HeaderTab :title="tableTitle">
-        <ExportTableButton
-            v-model:server-options="serverOptions"
-            :table-title="tableTitle"
-        />
-        <slot name="header-table"></slot>
+        <slot name="state"></slot>
     </HeaderTab>
 
     <div class="custom-table">
@@ -234,7 +233,8 @@ provide('updateHeaders', updateHeaders);
                 </v-checkbox>
             </div>
 
-            <div style="padding-right: 0px !important;" class="input-searcher ml-auto p-2">
+            <div style="padding-right: 0px !important;"
+                 class="input-searcher p-2">
                 <v-autocomplete
                     class="nifty-autocomplete"
                     v-model="searchField"
@@ -261,6 +261,14 @@ provide('updateHeaders', updateHeaders);
                     hide-details
                 >
                 </UInput>
+            </div>
+
+            <div class="d-flex ml-auto">
+                <ExportTableButton
+                    v-model:server-options="serverOptions"
+                    :table-title="tableTitle"
+                />
+                <slot name="header-table"></slot>
             </div>
         </div>
 
@@ -295,6 +303,7 @@ provide('updateHeaders', updateHeaders);
             :rows-items="[15,30,50,75,100]"
             buttons-pagination
             show-index
+            @click-row="clickRow"
         >
             <template #header="header" style="display: flex;">
                 {{ header.text }}

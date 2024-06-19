@@ -73,6 +73,7 @@ class StoreRequest extends FormRequest
 
             'sale_order_id' => ['nullable', 'integer', 'exists:sale_orders,id'],
             'shipment_id' => ['nullable', 'integer', 'exists:shipments,id'],
+            'proforma_invoice_id' => ['nullable', 'integer', 'exists:proforma_invoices,id'],
         ];
     }
 

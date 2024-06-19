@@ -1,10 +1,11 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import {provide} from "vue";
+import {provide, ref} from "vue";
 import OperationProformaInvoiceModal
     from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/OperationProformaInvoiceModal.vue";
 import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
+import TimeLineInformComponent from "@/Components/Table/Parts/TimeLineInformComponent.vue";
 
 const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
@@ -107,6 +108,15 @@ const customTableSlots = [
     'item-unit-price',
 ];
 
+const selectedRow = ref(null);
+
+const timeLineParts = [
+    {
+        title: 'Sale Order',
+        value: 'sale_order_id'
+    },
+]
+
 provide('routes', {
     get: 'proforma.invoice.get',
     store: 'proforma.invoice.store',
@@ -125,7 +135,12 @@ provide('routes', {
         :custom-slots="customTableSlots"
         :search-items="searchItems"
         :headers="headers"
+        @click-row="(item) => selectedRow = item"
     >
+        <template #state>
+            <TimeLineInformComponent :time-line-parts="timeLineParts" :item="selectedRow"/>
+        </template>
+
         <template #header-table>
             <CreateProformaInvoiceModal/>
         </template>

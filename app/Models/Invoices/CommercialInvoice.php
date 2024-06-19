@@ -88,6 +88,7 @@ class CommercialInvoice extends BaseModel
         //other
         'sale_order_id',
         'shipment_id',
+        'proforma_invoice_id',
     ];
 
     private static function leftJoinRelations(): Builder
@@ -270,5 +271,10 @@ class CommercialInvoice extends BaseModel
     public function shipment()
     {
         return $this->belongsTo(Shipment::class);
+    }
+
+    public function proformaInvoice()
+    {
+        return $this->belongsTo(ProformaInvoice::class);
     }
 }

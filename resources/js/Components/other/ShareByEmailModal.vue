@@ -32,8 +32,17 @@ const submit = () => {
             emits('on:share');
             loading.value = false;
             dialog.value = false;
+        },
+        onError: () =>{
+            loading.value = false;
         }
     })
+}
+
+const back = () =>{
+    dialog.value = false;
+    form.reset();
+    form.errors = {};
 }
 </script>
 
@@ -87,7 +96,7 @@ const submit = () => {
                 <template v-slot:actions>
                     <v-spacer></v-spacer>
 
-                    <v-btn @click="dialog = false">
+                    <v-btn @click="back()">
                         BACK
                     </v-btn>
 

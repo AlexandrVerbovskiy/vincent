@@ -98,6 +98,7 @@ const form = useForm({
     eta: null,
     sale_order_id: null,
     shipment_id: null,
+    proforma_invoice_id: null,
 });
 
 const {dialog, close, submit} = useForms(props, form);
@@ -118,6 +119,7 @@ const open = () => {
         'SaleOrder',
         'Shipment',
         'Packing',
+        'ProformaInvoice',
     ]);
 
     prepareForm();
@@ -182,10 +184,12 @@ const prepareForm = (item) => {
 
     form.sale_order_id = renderItem.sale_order_id || null;
     form.shipment_id = renderItem.shipment_id || null;
+    form.proforma_invoice_id = renderItem.proforma_invoice_id || null;
 }
 
 const salesOrder = ref(props.item ? props.item.sale_order_id : null);
 const shipment = ref(props.item ? props.item.shipment_id : null);
+const proformaInvoice = ref(props.item ? props.item.proforma_invoice_id : null);
 
 // sale order watcher
 watch(salesOrder, () => {
@@ -210,6 +214,15 @@ watch(shipment, () => {
         }
     } else {
         form.reset();
+    }
+})
+
+// proforma invoice watcher
+watch(proformaInvoice, () => {
+    if (proformaInvoice.value) {
+        form.proforma_invoice_id = proformaInvoice.value['id'];
+    } else {
+        form.proforma_invoice_id  = null;
     }
 })
 
@@ -257,7 +270,7 @@ invoiceValueWatcher(form);
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- Sale Order -->
                         <UAutocomplete
-                            class="col-sm-6"
+                            class="col-sm-4"
                             :items="models.sale_orders"
                             :custom-title="['title','contract_number']"
                             v-model="salesOrder"
@@ -266,9 +279,21 @@ invoiceValueWatcher(form);
                             Sale Order
                         </UAutocomplete>
 
+                        <!-- Proforma Invoice -->
+                        <UAutocomplete
+                            class="col-sm-4"
+                            :items="models.proforma_invoices"
+                            :custom-title="['prefix_invoice_number','invoice_number','suffix_invoice_number']"
+                            :custom-title-separator="' '"
+                            v-model="proformaInvoice"
+                            return-object
+                        >
+                            Proforma Invoice
+                        </UAutocomplete>
+
                         <!-- Shipment -->
                         <UAutocomplete
-                            class="col-sm-6"
+                            class="col-sm-4"
                             :items="models.shipments"
                             :item-title="'booking_number'"
                             v-model="shipment"

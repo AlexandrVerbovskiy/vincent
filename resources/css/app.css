@@ -326,7 +326,7 @@ span.header.direction-left {
 }
 
 .header-buttons {
-    margin: 25px 25px 10px 0px;
+    margin-right: 15px;
 }
 
 .input-searcher {
@@ -698,4 +698,14 @@ input:-webkit-autofill {
     overflow: scroll;
     height: 500px;
     padding: 15px;
+}
+
+.custom-time-line .v-timeline-item__opposite{
+    padding: 0 !important;
+}
+
+.custom-time-line .v-timeline-divider__dot{
+    width: 24px !important;
+    height: 24px !important;
+    color: grey;
 }

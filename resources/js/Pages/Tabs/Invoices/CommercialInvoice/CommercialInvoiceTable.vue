@@ -6,6 +6,7 @@ import CreateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
 import OperationCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/OperationCommercialInvoiceModal.vue";
+import TimeLineInformComponent from "@/Components/Table/Parts/TimeLineInformComponent.vue";
 
 const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
@@ -106,6 +107,23 @@ const customTableSlots = [
     'item-unit-price',
 ];
 
+const selectedRow = ref(null);
+
+const timeLineParts = [
+    {
+        title: 'Sale Order',
+        value: 'sale_order_id'
+    },
+    {
+        title: 'Proforma Invoice',
+        value: 'proforma_invoice_id'
+    },
+    {
+        title: 'Shipment',
+        value: 'shipment_id'
+    },
+]
+
 provide('routes',{
     get: 'commercial.invoice.get',
     store: 'commercial.invoice.store',
@@ -124,7 +142,12 @@ provide('routes',{
         :custom-slots="customTableSlots"
         :search-items="searchItems"
         :headers="headers"
+        @click-row="(item) => selectedRow = item"
     >
+        <template #state>
+            <TimeLineInformComponent :time-line-parts="timeLineParts" :item="selectedRow"/>
+        </template>
+
         <template #header-table>
             <CreateCommercialInvoiceModal/>
         </template>
