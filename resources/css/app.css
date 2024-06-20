@@ -375,6 +375,7 @@ span.header.direction-left {
     align-items: center;
     width: 100%;
     height: 60px;
+    text-align: center;
 }
 
 .delete-attachment {

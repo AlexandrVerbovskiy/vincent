@@ -2,18 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\BeneficiaryCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\BeneficiaryCertificate\StoreRequest;
 use App\Http\Requests\Certificates\BeneficiaryCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\BeneficiaryCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class BeneficiaryCertificateController extends Controller
+class BeneficiaryCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -75,14 +73,6 @@ class BeneficiaryCertificateController extends Controller
 
     public function preview(Request $request,BeneficiaryCertificate $beneficiaryCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_certificate_for_beneficiary',
-            'certificate' => $beneficiaryCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($beneficiaryCertificate,'preview_certificate_for_beneficiary');
     }
 }

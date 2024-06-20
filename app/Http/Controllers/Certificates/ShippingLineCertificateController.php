@@ -2,19 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\ShippingLineCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\ShippingLineCertificate\StoreRequest;
 use App\Http\Requests\Certificates\ShippingLineCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
-use App\Models\Certificates\LetterCredit;
 use App\Models\Certificates\ShippingLineCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class ShippingLineCertificateController extends Controller
+class ShippingLineCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -67,16 +64,7 @@ class ShippingLineCertificateController extends Controller
 
     public function preview(Request $request,ShippingLineCertificate $shippingLineCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_shipping_line_certificate',
-            'certificate' => $shippingLineCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-            'letterCredit' => LetterCredit::getRandomScrappedLC(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($shippingLineCertificate,'preview_shipping_line_certificate');
     }
 
 }

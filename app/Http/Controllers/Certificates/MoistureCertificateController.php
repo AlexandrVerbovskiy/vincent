@@ -2,18 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\MoistureCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\MoistureCertificate\StoreRequest;
 use App\Http\Requests\Certificates\MoistureCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\MoistureCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class MoistureCertificateController extends Controller
+class MoistureCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -65,15 +63,7 @@ class MoistureCertificateController extends Controller
 
     public function preview(Request $request,MoistureCertificate $moistureCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_certificate_of_moisture',
-            'certificate' => $moistureCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($moistureCertificate,'preview_certificate_of_moisture');
     }
 
 }

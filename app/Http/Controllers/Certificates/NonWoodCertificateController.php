@@ -2,19 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\NonWoodCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\NonWoodCertificate\StoreRequest;
 use App\Http\Requests\Certificates\NonWoodCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\NonWoodCertificate;
-use App\Models\Certificates\NoRadiationCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class NonWoodCertificateController extends Controller
+class NonWoodCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -68,15 +65,7 @@ class NonWoodCertificateController extends Controller
 
     public function preview(Request $request,NonWoodCertificate $nonWoodCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_non_wood_certificate',
-            'certificate' => $nonWoodCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($nonWoodCertificate,'preview_non_wood_certificate');
     }
 
 }

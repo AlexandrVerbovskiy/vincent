@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\OriginCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\OriginCertificate\StoreRequest;
 use App\Http\Requests\Certificates\OriginCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
+use App\Models\Certificates\LetterCredit;
 use App\Models\Certificates\OriginCertificate;
 use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class OriginCertificateController extends Controller
+class OriginCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -67,14 +67,6 @@ class OriginCertificateController extends Controller
 
     public function preview(Request $request,OriginCertificate $originCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_certificate_of_origin',
-            'certificate' => $originCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($originCertificate,'preview_certificate_of_origin');
     }
 }

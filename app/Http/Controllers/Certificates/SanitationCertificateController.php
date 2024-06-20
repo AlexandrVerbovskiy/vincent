@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\SanitationCertificate\StoreRequest;
 use App\Http\Requests\Certificates\SanitationCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\SanitationCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class SanitationCertificateController extends Controller
+class SanitationCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -66,15 +64,7 @@ class SanitationCertificateController extends Controller
 
     public function preview(Request $request,SanitationCertificate $sanitationCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_no_radiation_certificate',
-            'certificate' => $sanitationCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($sanitationCertificate,'preview_no_radiation_certificate');
     }
 
 }

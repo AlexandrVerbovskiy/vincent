@@ -2,20 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Helpers\HtmlToDocxConverter;
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\NoRadiationCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\NoRadiationCertificate\StoreRequest;
 use App\Http\Requests\Certificates\NoRadiationCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\NoRadiationCertificate;
-use App\Models\Invoices\CommercialInvoice;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class NoRadiationCertificateController extends Controller
+class NoRadiationCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -68,14 +64,6 @@ class NoRadiationCertificateController extends Controller
 
     public function preview(Request $request,NoRadiationCertificate $noRadiationCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_no_radiation_certificate',
-            'certificate' => $noRadiationCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($noRadiationCertificate,'preview_no_radiation_certificate');
     }
 }

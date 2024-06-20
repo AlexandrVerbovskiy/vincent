@@ -2,20 +2,16 @@
 
 namespace App\Http\Controllers\Certificates;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Certificates\QuantityAndQualityCertificate\DeleteRequest;
 use App\Http\Requests\Certificates\QuantityAndQualityCertificate\StoreRequest;
 use App\Http\Requests\Certificates\QuantityAndQualityCertificate\UpdateRequest;
 use App\Http\Requests\SortRequest;
 use App\Models\Certificates\BaseCertificate;
-use App\Models\Certificates\LetterCredit;
-use App\Models\Certificates\NoRadiationCertificate;
 use App\Models\Certificates\QuantityAndQualityCertificate;
-use App\Models\Invoices\CommercialInvoice;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class QuantityAndQualityCertificateController extends Controller
+class QuantityAndQualityCertificateController extends BaseCertificateController
 {
     /**
      * Display a listing of the resource.
@@ -68,16 +64,7 @@ class QuantityAndQualityCertificateController extends Controller
 
     public function preview(Request $request, QuantityAndQualityCertificate $quantityAndQualityCertificate)
     {
-        $data = [
-            'htmlTitle' => 'preview_certificate_of_quantity_and_quality',
-            'certificate' => $quantityAndQualityCertificate,
-            'model' => CommercialInvoice::inRandomOrder()->first(),
-            'letterCredit' => LetterCredit::getRandomScrappedLC(),
-        ];
-
-        $view = view('pdf.certificates.template', $data)->render();
-
-        return response()->json(['view' => $view]);
+        return $this->responsePreview($quantityAndQualityCertificate,'preview_certificate_of_quantity_and_quality');
     }
 
 }
