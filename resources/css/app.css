@@ -374,6 +374,7 @@ span.header.direction-left {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    height: 60px;
 }
 
 .delete-attachment {
@@ -708,4 +709,8 @@ input:-webkit-autofill {
     width: 24px !important;
     height: 24px !important;
     color: grey;
+}
+
+.selected-table-row td{
+    background-color: lightgrey !important;
 }

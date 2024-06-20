@@ -130,9 +130,27 @@ const updateHeaders = (val) => {
     updatedTableColumns.value = val;
 }
 
-const clickRow = (item) => {
+const previousRow = ref();
+
+const clickRow = (item,event) => {
+    const clickedRow = event.currentTarget;
+
+    if (previousRow.value) {
+        previousRow.value.classList.remove('selected-table-row');
+    }
+
+    clickedRow.classList.add('selected-table-row');
+    previousRow.value = clickedRow;
+
     emits('clickRow', item)
 };
+
+const resetClickedRow = () => {
+    if (previousRow.value) {
+        previousRow.value.classList.remove('selected-table-row');
+        previousRow.value = null;
+    }
+}
 
 function searchSortByValue(objects, name) {
     for (let i = 0; i < objects.length; i++) {
@@ -211,7 +229,7 @@ provide('updateHeaders', updateHeaders);
 
 <template>
     <HeaderTab :title="tableTitle">
-        <slot name="state"></slot>
+        <slot v-if="previousRow" name="item-information"></slot>
     </HeaderTab>
 
     <div class="custom-table">
@@ -304,6 +322,7 @@ provide('updateHeaders', updateHeaders);
             buttons-pagination
             show-index
             @click-row="clickRow"
+            @update-page-items="resetClickedRow"
         >
             <template #header="header" style="display: flex;">
                 {{ header.text }}

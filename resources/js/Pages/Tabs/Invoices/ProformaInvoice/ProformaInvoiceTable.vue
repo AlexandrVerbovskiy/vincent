@@ -137,7 +137,7 @@ provide('routes', {
         :headers="headers"
         @click-row="(item) => selectedRow = item"
     >
-        <template #state>
+        <template #item-information>
             <TimeLineInformComponent :time-line-parts="timeLineParts" :item="selectedRow"/>
         </template>
 

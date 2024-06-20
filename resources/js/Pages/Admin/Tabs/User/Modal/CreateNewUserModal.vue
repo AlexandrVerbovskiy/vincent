@@ -51,7 +51,7 @@ const close = () => {
         width="60%"
     >
         <template v-slot:activator="{ props }">
-            <button v-bind="props" style="margin: 25px 25px 10px 0px;"
+            <button v-bind="props" style="margin-right: 15px"
                     class="btn btn-primary hstack gap-2 align-self-center">
                 <i class="demo-psi-add fs-5"></i>
                 <span class="vr"></span>

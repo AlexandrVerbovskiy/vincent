@@ -31,7 +31,7 @@ const sendMails = () => {
     <button
         :disabled="selectedUsers.length < 1"
         @click="sendMails"
-        style="margin: 25px 25px 10px 0px;"
+        style="margin-right: 15px"
         class="btn btn-secondary hstack gap-2 align-self-center"
     >
         <i style="height: 16px;" class="mdi mdi-email-fast-outline"></i>
