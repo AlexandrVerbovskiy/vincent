@@ -8,6 +8,8 @@ import useTypes from "@/Components/composables/types.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 import debounce from "lodash.debounce";
+import {all} from "axios";
+import {isArray} from "lodash";
 
 const routes = inject('routes');
 const {types, getTypes} = useTypes();
@@ -112,18 +114,31 @@ const updateServerOptions = () => {
     let allFields = props.searchItems.map(item => item.value);
 
     if (arrayFields.length > 0) {
-        serverOptions.value.searchValue = arrayFields.reduce((obj, key) => {
-            obj[key] = searchValue.value;
-            return obj;
-        }, {})
+        serverOptions.value.searchValue = prepareSearchValues(arrayFields);
     } else if (searchValue.value) {
-        serverOptions.value.searchValue = allFields.reduce((obj, key) => {
-            obj[key] = searchValue.value;
-            return obj;
-        }, {})
+        serverOptions.value.searchValue = prepareSearchValues(allFields);
     }
 
     serverOptions.value.checkBoxes = checkBoxes.value;
+}
+
+const prepareSearchValues = (array) => {
+    return array.reduce((obj, key) => {
+        if (!Array.isArray(obj.multipleColumns)) {
+            obj.multipleColumns = [];
+        }
+
+        if (isArray(key)) {
+            obj.multipleColumns.push({
+                search: searchValue.value,
+                columns: key,
+            });
+        } else {
+            obj[key] = searchValue.value;
+        }
+
+        return obj;
+    }, {})
 }
 
 const updateHeaders = (val) => {
@@ -132,7 +147,7 @@ const updateHeaders = (val) => {
 
 const previousRow = ref();
 
-const clickRow = (item,event) => {
+const clickRow = (item, event) => {
     const clickedRow = event.currentTarget;
 
     if (previousRow.value) {

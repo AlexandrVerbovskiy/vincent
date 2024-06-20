@@ -1,7 +1,7 @@
 <script setup>
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
-import {ref,provide} from "vue";
+import {ref, provide} from "vue";
 import CreateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
 import OperationCommercialInvoiceModal
@@ -12,7 +12,7 @@ const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
 
     // Row 1
-    {text: 'Invoice Number', value: 'invoice_number', sortable: true, width: 150},
+    {text: 'Invoice Number', value: 'invoice-number', sortBy: 'invoice_number', sortable: true, width: 150},
     {text: 'Invoice Issue Date', value: 'invoice_issue_date', sortable: true, width: 150},
 
     {text: 'Export Beneficiary', value: 'export_beneficiary.name', sortable: true, width: 150},
@@ -46,14 +46,14 @@ const headers = [
     // Row 5
     {text: 'Shipping Mark', value: 'shipping_mark', sortable: true, width: 150},
     {text: 'Packages', value: 'packages', sortable: true, width: 150},
-    {text: 'Incoterm', value: 'incoterm.code',sortBy: 'incoterms.code', sortable: true, width: 150},
+    {text: 'Incoterm', value: 'incoterm.code', sortBy: 'incoterms.code', sortable: true, width: 150},
 
     // Row 6
     {text: 'Unit Measure', value: 'unit_measure.name', sortable: true, width: 150},
-    {text: "Commodity", value: "products", sortable: true, sortBy: 'products.name',width: 150},
+    {text: "Commodity", value: "products", sortable: true, sortBy: 'products.name', width: 150},
     {text: 'Payment', value: 'payment.name', sortable: true, width: 150},
     {text: 'Deposit Term', value: 'deposit_term.name', sortable: true, width: 150},
-    {text: "Unit Price", value: "unit-price",sortBy: 'invoice_products.unit_price', sortable: true,width: 150},
+    {text: "Unit Price", value: "unit-price", sortBy: 'invoice_products.unit_price', sortable: true, width: 150},
     {text: 'Total Weight', value: 'total_weight', sortable: true, width: 150},
 
     // Row 7
@@ -64,7 +64,7 @@ const headers = [
 ];
 
 const searchItems = [
-    {'name': 'Invoice Number', 'value': 'invoice_number'},
+    {'name': 'Invoice Number', 'value': ['prefix_invoice_number', 'invoice_number']},
     {'name': 'Invoice Issue Date', 'value': 'invoice_issue_date'},
 
     {'name': 'Export Beneficiary', 'value': 'exportBeneficiary.name'},
@@ -105,6 +105,7 @@ const customTableSlots = [
     'item-operation',
     'item-products',
     'item-unit-price',
+    'item-invoice-number',
 ];
 
 const selectedRow = ref(null);
@@ -124,7 +125,7 @@ const timeLineParts = [
     },
 ]
 
-provide('routes',{
+provide('routes', {
     get: 'commercial.invoice.get',
     store: 'commercial.invoice.store',
     delete: 'commercial.invoice.delete',
@@ -145,12 +146,23 @@ provide('routes',{
         @click-row="(item) => selectedRow = item"
     >
         <template #item-information>
-            <TimeLineInformComponent :time-line-parts="timeLineParts" :item="selectedRow"/>
+            <TimeLineInformComponent
+                :title-parts="['prefix_invoice_number','invoice_number']"
+                :time-line-parts="timeLineParts"
+                :item="selectedRow"
+            />
         </template>
 
         <template #header-table>
             <CreateCommercialInvoiceModal/>
         </template>
+
+        <template #item-invoice-number="props">
+            <div>
+                {{ props.item.prefix_invoice_number }}{{ props.item.invoice_number }}
+            </div>
+        </template>
+
 
         <template #item-products="props">
             <div v-for="product in props.item.products">

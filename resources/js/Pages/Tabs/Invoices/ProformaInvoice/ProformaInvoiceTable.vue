@@ -11,7 +11,7 @@ const headers = [
     {text: "-/-", value: "operation", props: {disabled: true}},
 
     // Row 1
-    {text: 'Invoice Number', value: 'invoice_number', sortable: true, width: 150},
+    {text: 'Invoice Number', value: 'invoice-number', sortBy: 'invoice_number', sortable: true, width: 150},
     {text: 'Invoice Issue Date', value: 'invoice_issue_date', sortable: true, width: 150},
 
     {text: 'Export Beneficiary', value: 'export_beneficiary.name', sortable: true, width: 150},
@@ -64,7 +64,7 @@ const headers = [
 ];
 
 const searchItems = [
-    {'name': 'Invoice Number', 'value': 'invoice_number'},
+    {'name': 'Invoice Number', 'value': ['prefix_invoice_number','invoice_number','suffix_invoice_number']},
     {'name': 'Invoice Issue Date', 'value': 'invoice_issue_date'},
 
     {'name': 'Export Beneficiary', 'value': 'exportBeneficiary.name'},
@@ -106,6 +106,7 @@ const customTableSlots = [
     'item-operation',
     'item-products',
     'item-unit-price',
+    'item-invoice-number',
 ];
 
 const selectedRow = ref(null);
@@ -138,11 +139,21 @@ provide('routes', {
         @click-row="(item) => selectedRow = item"
     >
         <template #item-information>
-            <TimeLineInformComponent :time-line-parts="timeLineParts" :item="selectedRow"/>
+            <TimeLineInformComponent
+                :title-parts="['prefix_invoice_number','invoice_number','suffix_invoice_number']"
+                :time-line-parts="timeLineParts"
+                :item="selectedRow"
+            />
         </template>
 
         <template #header-table>
             <CreateProformaInvoiceModal/>
+        </template>
+
+        <template #item-invoice-number="props">
+            <div>
+                {{ props.item.prefix_invoice_number }}{{ props.item.invoice_number }}{{ props.item.suffix_invoice_number }}
+            </div>
         </template>
 
         <template #item-products="props">

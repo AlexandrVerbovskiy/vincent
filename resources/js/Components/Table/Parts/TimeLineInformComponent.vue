@@ -8,6 +8,10 @@ const props = defineProps({
     timeLineParts: {
         type: Array,
         required: true,
+    },
+    titleParts:{
+        type: Array,
+        required: true,
     }
 })
 
@@ -17,6 +21,18 @@ const setCircleColor = (part) => {
     }
 
     return 'grey';
+}
+
+const getTitle = () => {
+    let result = '';
+
+    props.titleParts.forEach(key => {
+        if (props.item.hasOwnProperty(key)) {
+            result +=  props.item[key];
+        }
+    });
+
+    return result.trim();
 }
 
 const setTitleColor = (part) => {
@@ -29,6 +45,7 @@ const setTitleColor = (part) => {
 </script>
 
 <template>
+    <div style="padding-top: 6px;padding-right: 15px;color: black" class="d-flex align-center justify-center"><b>{{ getTitle() }}</b></div>
     <v-timeline side="start" direction="horizontal">
         <v-timeline-item
             v-for="timeLinePart in timeLineParts"
