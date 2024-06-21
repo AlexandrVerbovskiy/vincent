@@ -308,7 +308,7 @@ const empty = [];
                             </span>
                         </div>
                         <div class="certificate-tab">
-                            <div v-if="models.certificate_types">
+                            <div v-if="models.certificate_types.length">
                                 <div
                                     v-for="(certificateType,index) in models.certificate_types"
                                     class="d-inline-flex row g-3 mb-4 w-100"
