@@ -32,13 +32,12 @@ const onDragLeave = () => {
 };
 
 const onDrop = (event) => {
-    console.log(event)
     isDragover.value = false;
     file.value = event.dataTransfer.files[0];
-    console.log(file.value)
 };
 
 const getFileType = () => {
+    console.log(file.value)
     if (file.value.type.startsWith('application/pdf')) {
         return 'PDF';
     }
