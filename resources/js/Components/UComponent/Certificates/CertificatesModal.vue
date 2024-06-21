@@ -150,7 +150,7 @@ const hasAvailableCertificates = () => {
         }
     }
 
-    return true;
+    return false;
 }
 </script>
 
