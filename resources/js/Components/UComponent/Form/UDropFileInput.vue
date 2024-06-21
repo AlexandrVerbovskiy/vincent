@@ -32,8 +32,10 @@ const onDragLeave = () => {
 };
 
 const onDrop = (event) => {
+    console.log(event)
     isDragover.value = false;
     file.value = event.dataTransfer.files[0];
+    console.log(file.value)
 };
 
 const getFileType = () => {
@@ -70,13 +72,11 @@ watch(file, () => {
                 Drag and drop a file here or click to select a file
             </p>
             <v-file-input
+                style="display: none"
                 v-model="file"
                 ref="fileInput"
                 prepend-icon=""
                 accept="application/pdf"
-                hide-details
-                hide-input
-                hide-spin-buttons
             />
             <div v-if="file" class="file-preview">
                 <div class="file-icon">{{ getFileType() }}</div>
