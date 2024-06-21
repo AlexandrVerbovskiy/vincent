@@ -58,12 +58,12 @@ const open = () => {
     ]);
 
     // get certificates
-    axios.get(props.getCertificatesRoute).then((response)=>{
+    axios.get(props.getCertificatesRoute).then((response) => {
         certificates.value = response.data
     })
 
     // get lc
-    axios.get(props.getLcRoute).then((response)=>{
+    axios.get(props.getLcRoute).then((response) => {
         letterCredits.value = response.data
     })
 };
@@ -139,7 +139,19 @@ const lcHeaders = ref([
     {title: 'Actions', value: 'actions', width: 170},
 ])
 
-const empty = [];
+const hasAvailableCertificates = () => {
+    if (!models.certificate_types.length) {
+        return false;
+    }
+
+    for (let element of models.certificate_types) {
+        if (element.certificates.length) {
+            return true;
+        }
+    }
+
+    return false;
+}
 </script>
 
 <template>
@@ -308,7 +320,7 @@ const empty = [];
                             </span>
                         </div>
                         <div class="certificate-tab">
-                            <div v-if="models.certificate_types.length">
+                            <div v-if="hasAvailableCertificates()">
                                 <div
                                     v-for="(certificateType,index) in models.certificate_types"
                                     class="d-inline-flex row g-3 mb-4 w-100"
@@ -353,7 +365,8 @@ const empty = [];
                                 </div>
                             </div>
                             <div v-else class="d-flex justify-center align-center h-full fs-2">
-                                <span>Certificate templates are not yet available. Please <b><a href="/no-radiation-certificates">create</a></b> them</span>
+                                <span>Certificate templates are not yet available. Please <b><a
+                                    href="/no-radiation-certificates">create</a></b> them</span>
                             </div>
                         </div>
                     </v-window-item>
