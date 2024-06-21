@@ -41,7 +41,6 @@ use App\Http\Controllers\SocialController;
 use App\Http\Controllers\UserController;
 use App\Models\Certificates\CommercialInvoiceCertificate;
 use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 

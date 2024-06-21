@@ -1,13 +1,9 @@
 <script setup>
-import {ref, watch} from "vue";
+import {ref} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditDocumentHeading from "@/Components/Table/Snippets/DocumentHeading/EditDocumentHeading.vue";
-import {el} from "vuetify/locale";
-
-const emits = defineEmits([
-    'update:modelValue'
-]);
+import useModelValue from "@/Components/composables/modelValue.js";
 
 const props = defineProps({
     modelValue: {
@@ -16,21 +12,9 @@ const props = defineProps({
     error: String,
     items: Array,
     label: String,
-    returnId:{
-        type: Boolean,
-        default: false,
-    }
 })
 
-const modalValue = ref(props.modelValue);
-
-watch(modalValue, (newValue) => {
-    emits('update:modelValue', newValue);
-}, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
+const modalValue = useModelValue(props);
 
 const createButton = ref({
     title: 'Add new heading template',
@@ -49,7 +33,7 @@ const updateButton = ref({
         :item-title="'title'"
         :error="error"
         label="Heading"
-        :return-id="returnId"
+        return-id
     >
         <!-- Add new -->
         <template v-slot:create="{ onCreate }">
@@ -64,17 +48,17 @@ const updateButton = ref({
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ onUpdate,updatedItem }">
+        <template v-slot:update="{ updateItemsList,itemForUpdate }">
             <EditDocumentHeading
                 action="update"
                 header-form="Update heading template"
                 route-name="v1.document.heading.update"
                 button-tooltip="Need to select item"
-                :item="updatedItem"
+                :item="itemForUpdate"
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="onUpdate"
+                @on:response="updateItemsList"
             />
         </template>
 

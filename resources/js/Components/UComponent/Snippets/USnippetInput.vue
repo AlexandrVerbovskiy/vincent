@@ -4,6 +4,7 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import useSearch from "@/Components/composables/search.js";
+import {el} from "vuetify/locale";
 
 const {searchById} = useSearch()
 
@@ -68,14 +69,14 @@ const modalValue = ref(props.modelValue);
 
 const items = ref(props.items);
 
-const updatedItem = ref({});
+const itemForUpdate = ref({});
 
 const create = (item) => {
     if (props.multiple) {
         // if multiple snippet
         modalValue.value.push(item);
     } else if (props.returnId) {
-        // if multiple snippet
+        // if returnId
         modalValue.value = item.id;
     } else {
         modalValue.value = item;
@@ -84,7 +85,7 @@ const create = (item) => {
     items.value.push(item);
 }
 
-const update = (item) => {
+const updateItemsList = (item) => {
     // search matches
     for (let i = 0; i < props.items.length; i++) {
         if (props.items[i].id === item.id) {
@@ -101,20 +102,22 @@ const onDelete = (deletedItems) => {
 }
 
 const onUpdate = () => {
-    // set updated selected
-    if (modalValue.value && modalValue.value.length === 1) {
-        // // if multiple
-        updatedItem.value = searchById(modalValue.value[0], items.value);
-    } else if (modalValue.value && typeof modalValue.value === "object") {
-        //if single
-        updatedItem.value = modalValue.value;
-    }
+    // set item for update tab
 
+    if (modalValue.value && modalValue.value.length === 1) {
+        // if multiple
+        itemForUpdate.value = searchById(modalValue.value[0], items.value);
+    }else if (modalValue.value && typeof modalValue.value === "object") {
+        // if single
+        itemForUpdate.value = modalValue.value;
+    }else if(props.returnId){
+        // if return ID
+        itemForUpdate.value = searchById(modalValue.value, items.value);
+    }
 }
 
 watch(modalValue, (newValue) => {
     onUpdate();
-    emits('update:modelValue', newValue);
 }, {immediate: true, deep: true})
 
 // update items in list
@@ -123,7 +126,7 @@ watch(() => props.items, (newItems) => {
         //if just element id
         const foundItem = newItems.find(item => item.id === modalValue.value);
 
-        updatedItem.value = foundItem ? foundItem : null;
+        itemForUpdate.value = foundItem ? foundItem : null;
     }
 
     items.value = newItems;
@@ -164,7 +167,7 @@ watch(() => props.items, (newItems) => {
 
             <!-- Update -->
             <OperationItem>
-                <slot name="update" :onUpdate="update" :updatedItem="updatedItem"/>
+                <slot name="update" :onUpdateItemsList="updateItemsList" :itemForUpdate="itemForUpdate"/>
             </OperationItem>
 
             <!-- Delete-->

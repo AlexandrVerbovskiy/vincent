@@ -37,7 +37,6 @@ const onDrop = (event) => {
 };
 
 const getFileType = () => {
-    console.log(file.value)
     if (file.value.type.startsWith('application/pdf')) {
         return 'PDF';
     }
@@ -76,6 +75,7 @@ watch(file, () => {
                 ref="fileInput"
                 prepend-icon=""
                 accept="application/pdf"
+                multiple
             />
             <div v-if="file" class="file-preview">
                 <div class="file-icon">{{ getFileType() }}</div>

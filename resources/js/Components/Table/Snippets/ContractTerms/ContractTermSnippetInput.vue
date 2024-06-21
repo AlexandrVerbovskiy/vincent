@@ -53,17 +53,17 @@ const updateButton = ref({
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ onUpdate,updatedItem }">
+        <template v-slot:update="{ updateItemsList,itemForUpdate }">
             <EditContractTerm
                 action="update"
                 header-form="Update term"
                 route-name="v1.contract.term.update"
                 button-tooltip="Need to select 1 item"
-                :item="updatedItem"
+                :item="itemForUpdate"
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="onUpdate"
+                @on:response="updateItemsList"
             />
         </template>
 

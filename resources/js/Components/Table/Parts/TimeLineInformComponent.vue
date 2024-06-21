@@ -1,5 +1,9 @@
 <script setup>
 
+import useHelpers from "@/Components/composables/helpers.js";
+
+const { getStringFromKeys } = useHelpers();
+
 const props = defineProps({
     item: {
         type: [Array, Object, null],
@@ -24,15 +28,7 @@ const setCircleColor = (part) => {
 }
 
 const getTitle = () => {
-    let result = '';
-
-    props.titleParts.forEach(key => {
-        if (props.item.hasOwnProperty(key)) {
-            result +=  props.item[key];
-        }
-    });
-
-    return result.trim();
+    return getStringFromKeys(props.titleParts, props.item);
 }
 
 const setTitleColor = (part) => {

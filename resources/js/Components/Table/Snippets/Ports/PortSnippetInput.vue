@@ -3,6 +3,7 @@ import {ref, watch} from "vue";
 import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditPort from "@/Components/Table/Snippets/Ports/EditPort.vue";
+import useModelValue from "@/Components/composables/modelValue.js";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -21,15 +22,7 @@ const props = defineProps({
     }
 })
 
-const modalValue = ref(props.modelValue);
-
-watch(modalValue, (newValue) => {
-    emits('update:modelValue', newValue);
-}, {immediate: true, deep: true})
-
-watch(() => props.modelValue, (newValue) => {
-    modalValue.value = newValue;
-});
+const modalValue = useModelValue(props);
 
 const createButton = ref({
     title: 'Add new port',
@@ -64,17 +57,17 @@ const updateButton = ref({
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ onUpdate,updatedItem }">
+        <template v-slot:update="{ updateItemsList,itemForUpdate }">
             <EditPort
                 action="update"
                 header-form="Update port"
                 route-name="v1.port.update"
                 button-tooltip="Need to select item"
-                :item="updatedItem"
+                :item="itemForUpdate"
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="onUpdate"
+                @on:response="updateItemsList"
             />
         </template>
 

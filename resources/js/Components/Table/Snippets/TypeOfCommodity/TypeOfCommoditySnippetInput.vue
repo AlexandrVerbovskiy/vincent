@@ -43,17 +43,17 @@ const {updateButton} = useUpdateButton('type of commodity', 'update');
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ onUpdate,updatedItem }">
+        <template v-slot:update="{ updateItemsList,itemForUpdate }">
             <EditTypeOfCommodity
                 action="update"
                 header-form="Update type of commodity"
                 route-name="v1.type.of.commodity.update"
                 button-tooltip="Need to select item"
-                :item="updatedItem"
+                :item="itemForUpdate"
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="onUpdate"
+                @on:response="updateItemsList"
             />
         </template>
 

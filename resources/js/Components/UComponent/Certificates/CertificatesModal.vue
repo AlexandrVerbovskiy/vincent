@@ -138,6 +138,8 @@ const lcHeaders = ref([
     {title: 'Date', value: 'created_at'},
     {title: 'Actions', value: 'actions', width: 170},
 ])
+
+const empty = [];
 </script>
 
 <template>
@@ -306,47 +308,52 @@ const lcHeaders = ref([
                             </span>
                         </div>
                         <div class="certificate-tab">
-                            <div
-                                v-for="(certificateType,index) in models.certificate_types"
-                                class="d-inline-flex row g-3 mb-4 w-100"
-                            >
-                                <template v-if="certificateType.certificates.length >= 1">
-                                    <v-checkbox-btn
-                                        class="col-sm-6"
-                                        style="margin-top: 0"
-                                        v-model="checkBoxItems[certificateType.id]"
-                                        :label="certificateType.name"
-                                    />
-
-                                    <UAutocomplete
-                                        class="col-sm-6"
-                                        without-label
-
-                                        :disabled="!checkBoxItems[certificateType.id]"
-                                        v-model="cetificatesForm.certificate_ids[index]"
-                                        :items="certificateType.certificates"
-                                        item-value="id"
-                                        item-title="template_name"
-                                        hide-details
-                                        multiple
-                                        :hide-selected="false"
-                                    />
-                                </template>
-                            </div>
-
-                            <div class="d-flex">
-                                <v-btn
-                                    :loading="loading"
-                                    style="height: 40px;border-radius: 7px;"
-                                    class="btn btn-primary btn-lg ml-auto mr-3"
-                                    height="48"
-                                    variant="tonal"
-                                    @click.prevent="submit"
-                                    :class="{ 'opacity-25': cetificatesForm.processing }"
-                                    :disabled="cetificatesForm.processing"
+                            <div v-if="models.certificate_types">
+                                <div
+                                    v-for="(certificateType,index) in models.certificate_types"
+                                    class="d-inline-flex row g-3 mb-4 w-100"
                                 >
-                                    Generate
-                                </v-btn>
+                                    <template v-if="certificateType.certificates.length >= 1">
+                                        <v-checkbox-btn
+                                            class="col-sm-6"
+                                            style="margin-top: 0"
+                                            v-model="checkBoxItems[certificateType.id]"
+                                            :label="certificateType.name"
+                                        />
+
+                                        <UAutocomplete
+                                            class="col-sm-6"
+                                            without-label
+
+                                            :disabled="!checkBoxItems[certificateType.id]"
+                                            v-model="cetificatesForm.certificate_ids[index]"
+                                            :items="certificateType.certificates"
+                                            item-value="id"
+                                            item-title="template_name"
+                                            hide-details
+                                            multiple
+                                            :hide-selected="false"
+                                        />
+                                    </template>
+                                </div>
+
+                                <div class="d-flex">
+                                    <v-btn
+                                        :loading="loading"
+                                        style="height: 40px;border-radius: 7px;"
+                                        class="btn btn-primary btn-lg ml-auto mr-3"
+                                        height="48"
+                                        variant="tonal"
+                                        @click.prevent="submit"
+                                        :class="{ 'opacity-25': cetificatesForm.processing }"
+                                        :disabled="cetificatesForm.processing"
+                                    >
+                                        Generate
+                                    </v-btn>
+                                </div>
+                            </div>
+                            <div v-else class="d-flex justify-center align-center h-full fs-2">
+                                <span>Certificate templates are not yet available. Please <b><a href="/no-radiation-certificates">create</a></b> them</span>
                             </div>
                         </div>
                     </v-window-item>

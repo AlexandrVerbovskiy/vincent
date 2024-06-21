@@ -44,17 +44,17 @@ const {updateButton} = useUpdateButton('Payment Term');
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ onUpdate,updatedItem }">
+        <template v-slot:update="{ updateItemsList,itemForUpdate }">
             <EditPaymentTerm
                 action="update"
                 header-form="Update Payment Term"
                 route-name="v1.payment.term.update"
                 button-tooltip="Need to select 1 item"
-                :item="updatedItem"
+                :item="itemForUpdate"
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="onUpdate"
+                @on:response="updateItemsList"
             />
         </template>
 
