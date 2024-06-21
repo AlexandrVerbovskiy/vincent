@@ -140,17 +140,17 @@ const lcHeaders = ref([
 ])
 
 const hasAvailableCertificates = () => {
-    if (!models.certificate_types.length) {
+    if (!models.value.certificate_types.length) {
         return false;
     }
 
-    for (let element of models.certificate_types) {
-        if (Array.isArray(element.certificates) && element.certificates.length) {
+    for (let element of models.value.certificate_types) {
+        if (element.certificates.length) {
             return true;
         }
     }
 
-    return false;
+    return true;
 }
 </script>
 
