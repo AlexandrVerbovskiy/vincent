@@ -10,13 +10,15 @@ import useCreateButton from "@/Components/composables/buttons/create.js";
 
 const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
 
-defineProps({
+const props = defineProps({
     item: {
         type: Object,
         default:{},
     }
 })
 
+// attach shipment_id for invoices
+props.item.shipment_id  = props.item.id;
 </script>
 
 <template>

@@ -17,6 +17,9 @@ const props = defineProps({
         type: Object,
     }
 })
+
+// attach proforma_invoice_id for invoices
+props.item.proforma_invoice_id  = props.item.id;
 </script>
 
 <template>

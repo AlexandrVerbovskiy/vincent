@@ -19,6 +19,9 @@ const props = defineProps({
         type: Object,
     }
 })
+
+// attach sale_order_id for invoices
+props.item.sale_order_id  = props.item.id;
 </script>
 
 <template>

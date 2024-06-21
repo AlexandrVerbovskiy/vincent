@@ -17,7 +17,7 @@ const manualButton = ref({
 
 provide('routes', {
     store: 'proforma.invoice.store',
-})
+});
 </script>
 
 <template>

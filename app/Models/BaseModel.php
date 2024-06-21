@@ -45,7 +45,7 @@ class BaseModel extends Model
         return $query;
     }
 
-    protected static function removeNotInIdsFromArray(Collection $collection, array $items)
+    protected static function removeNotInIdsFromArray(Collection $collection, array $items): void
     {
         $requestProductIds = array_column($items, 'id');
         $collection->whereNotIn('id', $requestProductIds)->delete();
@@ -70,7 +70,7 @@ class BaseModel extends Model
 
                 $concatExpression = rtrim($concatExpression, ', ') . ")";
 
-                $query->orWhereRaw("$concatExpression = ?", [$multipleColumns['search']]);
+                $query->orWhereRaw("$concatExpression LIKE ?", ['%' . $multipleColumns['search'] . '%']);
             });
         }
 

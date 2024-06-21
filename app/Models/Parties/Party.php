@@ -3,16 +3,17 @@
 namespace App\Models\Parties;
 
 use App\Models\Attachment;
+use App\Models\BaseModel;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\Note;
 use App\Models\Street;
 use App\Models\Type;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-class Party extends Model
+class Party extends BaseModel
 {
     use HasFactory;
     protected $table = 'parties';
@@ -34,14 +35,20 @@ class Party extends Model
         'post_code',
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('party_street', 'parties.id', '=', 'party_street.party_id')
+        return self::query()
+            ->leftJoin('party_street', 'parties.id', '=', 'party_street.party_id')
             ->leftJoin('party_type', 'parties.id', '=', 'party_type.party_id')
             ->leftJoin('types', 'types.id', '=', 'party_type.type_id')
             ->leftJoin('streets', 'streets.id', '=', 'party_street.street_id')
             ->leftJoin('cities', 'cities.id', '=', 'parties.city_id')
-            ->leftJoin('countries', 'countries.id', '=', 'parties.country_id')
+            ->leftJoin('countries', 'countries.id', '=', 'parties.country_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select(
                 'parties.*',
                 'cities.name as city_name',
@@ -53,51 +60,7 @@ class Party extends Model
             ->with('types','country','city','streets','note','attachments');
 
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-
-                    if (!empty($options['checkBoxes'])) {
-                        $query->where(function ($query) use ($options) {
-                            $query->whereIn("types.title", $options['checkBoxes']);
-                        });
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }else{
-            if (!empty($options['checkBoxes'])) {
-                $query->where(function ($query) use ($options) {
-                    $query->whereIn("types.title", $options['checkBoxes']);
-                });
-            }
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
