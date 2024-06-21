@@ -145,7 +145,7 @@ const hasAvailableCertificates = () => {
     }
 
     for (let element of models.certificate_types) {
-        if (element.certificates && Array.isArray(element.certificates) && element.certificates.length) {
+        if (Array.isArray(element.certificates) && element.certificates.length) {
             return true;
         }
     }
