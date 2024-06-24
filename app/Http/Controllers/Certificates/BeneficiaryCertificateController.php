@@ -45,7 +45,6 @@ class BeneficiaryCertificateController extends BaseCertificateController
      */
     public function store(StoreRequest $request)
     {
-
         BaseCertificate::createFromRequest($request);
 
         return redirect()->back()->with('message', __('certificate.created',['item' => 'Beneficiary Certificate']));

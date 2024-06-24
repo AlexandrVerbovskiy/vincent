@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Certificates\CertificateType;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class CertificateTypesSeeder extends Seeder
 {
@@ -12,6 +13,10 @@ class CertificateTypesSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        DB::table('certificate_types')->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+
         $certificateTypes = [
             [
                 'name' => 'NO RADIATION CERTIFICATE',
