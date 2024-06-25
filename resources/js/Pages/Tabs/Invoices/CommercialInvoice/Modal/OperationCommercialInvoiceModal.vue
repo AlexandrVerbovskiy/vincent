@@ -8,6 +8,7 @@ import UpdateCommercialInvoiceModal
 import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue";
 import CloneCommercialInvoiceModal from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CloneCommercialInvoiceModal.vue";
 import CertificatesModal from "@/Components/UComponent/Certificates/CertificatesModal.vue";
+import UPreviewDialog from "@/Components/UComponent/Dialogs/UPreviewDialog.vue";
 
 const props = defineProps({
     item: {
@@ -18,6 +19,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem title="preview">
+            <UPreviewDialog :item-id="item.id"/>
+        </OperationItem>
+
         <OperationItem title="Certificates">
             <CertificatesModal
                 :item="item"

@@ -201,6 +201,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/proforma-invoices/export/list/excel', 'exportToListExcel')->name('proforma.invoice.list.excel');
         Route::get('/proforma-invoices/export/pdf/{proformaInvoice}', 'exportToPdf')->name('proforma.invoice.export.pdf');
         Route::get('/proforma-invoices/export/excel/{proformaInvoice}', 'exportToExcel')->name('proforma.invoice.export.excel');
+        Route::get('/proforma-invoices/preview/{proformaInvoice}', 'preview')->name('proforma.invoice.preview');
     });
 
     //commercial invoice
@@ -218,6 +219,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/commercial-invoices/certificates/delete/{commercialInvoiceCertificate}', 'deleteCertificate')->name('commercial.invoice.certificate.delete');
         Route::get('/commercial-invoices/certificates/get/{commercialInvoice}', 'getCertificates')->name('commercial.invoice.certificate.get');
         Route::get('/commercial-invoices/lc/get/{commercialInvoice}', 'getLc')->name('commercial.invoice.lc.get');
+        Route::get('/commercial-invoices/preview/{commercialInvoice}', 'preview')->name('commercial.invoice.preview');
 
     });
 

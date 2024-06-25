@@ -176,4 +176,17 @@ class CommercialInvoiceController extends Controller
     {
         return response()->json($commercialInvoice->letterCredits);
     }
+
+    public function preview(Request $request,CommercialInvoice $commercialInvoice)
+    {
+        $data = [
+            'invoiceTitle' => 'Commercial Invoice',
+            'invoice' => $commercialInvoice,
+        ];
+
+        $view = view('excel.invoice', $data)->render();
+
+        return response()->json(['view' => $view]);
+
+    }
 }

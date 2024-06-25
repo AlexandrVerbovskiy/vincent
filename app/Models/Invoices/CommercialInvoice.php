@@ -119,6 +119,9 @@ class CommercialInvoice extends BaseModel
         $query = self::leftJoinRelations()
             ->select('commercial_invoices.*')
             ->groupBy('commercial_invoices.id')
+            ->withExists([
+                'certificates',
+            ])
             ->with([
                 'exportBeneficiary',
                 'consignee',
@@ -138,7 +141,6 @@ class CommercialInvoice extends BaseModel
                 'bank',
                 'incoterm',
                 'packing',
-                'letterCredits',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -246,6 +248,11 @@ class CommercialInvoice extends BaseModel
             'commercial_invoice_id',
             'certificate_id'
         )->withPivot('id','pdf_url', 'docx_url','created_at');
+    }
+
+    public function hasCertificates(): bool
+    {
+        return $this->certificates()->exists();
     }
 
     public function incoterm()

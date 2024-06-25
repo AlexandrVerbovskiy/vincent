@@ -22,18 +22,17 @@ if ($invoice->payment) {
 ?>
 
 
-        <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <style>
-        html, body {
-            font-size: 9px !important;
-            font-family: Ubuntu, sans-serif;
+        .invoice-table p {
+            margin-bottom: 5px;
         }
     </style>
 </head>
 <body>
-<table style="border: 1px solid black;border-collapse: collapse;">
+<table class="invoice-table" style="border: 1px solid black;border-collapse: collapse; font-size: 9px !important;font-family: Ubuntu, sans-serif;">
     <tbody>
     {{--     header --}}
     <tr>
@@ -42,7 +41,7 @@ if ($invoice->payment) {
             AUSWASTE RECYCLING
         </td>
         <td colspan="4"
-            style="text-align: right;font-size: 15px;font-style: italic;font-weight: bold;font-family: Ubuntu;border: 1px solid black">{{ $invoiceTitle }}</td>
+            style="text-align: right;font-size: 15px;font-style: italic;font-weight: bold;border: 1px solid black">{{ $invoiceTitle }}</td>
     </tr>
     <!-- Row 1 -->
     <tr>

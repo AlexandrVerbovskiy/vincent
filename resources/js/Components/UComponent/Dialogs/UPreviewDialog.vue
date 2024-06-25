@@ -1,13 +1,17 @@
 <script setup>
-import {ref,inject} from "vue";
+import {ref, inject, watch} from "vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import usePreviewButton from "@/Components/composables/buttons/preview.js";
 
 const routes = inject('routes');
 const props = defineProps({
-    itemId:{
+    itemId: {
         type: Number,
     },
+    width: {
+        type: Number,
+        default: 40,
+    }
 })
 
 const dialog = ref(false);
@@ -19,16 +23,17 @@ const open = () => {
         .then(response => {
             view.value = response.data.view;
         })
-        .catch(error => {});
+        .catch(error => {
+        });
 };
 
-const {previewButton} = usePreviewButton('No Radiation Certificate')
+const {previewButton} = usePreviewButton()
 </script>
 
 <template>
     <v-dialog
         v-model="dialog"
-        width="40%"
+        :width="`${width}%`"
     >
         <template v-slot:activator="{ props }">
             <OperationButton

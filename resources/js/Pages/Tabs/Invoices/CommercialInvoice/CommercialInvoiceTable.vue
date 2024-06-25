@@ -110,26 +110,12 @@ const customTableSlots = [
 
 const selectedRow = ref(null);
 
-const timeLineParts = [
-    {
-        title: 'Sale Order',
-        value: 'sale_order_id'
-    },
-    {
-        title: 'Proforma Invoice',
-        value: 'proforma_invoice_id'
-    },
-    {
-        title: 'Shipment',
-        value: 'shipment_id'
-    },
-]
-
 provide('routes', {
     get: 'commercial.invoice.get',
     store: 'commercial.invoice.store',
     delete: 'commercial.invoice.delete',
     update: 'commercial.invoice.update',
+    preview: '/commercial-invoices/preview',
     export: '/commercial-invoices/export/list/excel',
 });
 </script>
@@ -148,7 +134,7 @@ provide('routes', {
         <template #item-information>
             <TimeLineInformComponent
                 :title-parts="['prefix_invoice_number','invoice_number']"
-                :time-line-parts="timeLineParts"
+                :current-time-line-key="'commercial_invoice_id'"
                 :item="selectedRow"
             />
         </template>
@@ -162,7 +148,6 @@ provide('routes', {
                 {{ props.item.prefix_invoice_number }}{{ props.item.invoice_number }}
             </div>
         </template>
-
 
         <template #item-products="props">
             <div v-for="product in props.item.products">

@@ -2,8 +2,6 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/CreateNoRadiationModal.vue";
-import OperationNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/OperationNoRadiationModal.vue";
 import CreateMoistureModal from "@/Pages/Tabs/Certificates/Moisture/Modal/CreateMoistureModal.vue";
 import OperationMoistureModal from "@/Pages/Tabs/Certificates/Moisture/Modal/OperationMoistureModal.vue";
 

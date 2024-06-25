@@ -114,4 +114,16 @@ class ProformaInvoiceController extends Controller
         return Excel::download(new InvoiceExport($proformaInvoice), "$fileName.xlsx");
     }
 
+    public function preview(Request $request,ProformaInvoice $proformaInvoice)
+    {
+        $data = [
+            'invoiceTitle' => 'Proforma Invoice',
+            'invoice' => $proformaInvoice,
+        ];
+
+        $view = view('excel.invoice', $data)->render();
+
+        return response()->json(['view' => $view]);
+
+    }
 }

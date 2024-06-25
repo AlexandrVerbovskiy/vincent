@@ -9,6 +9,7 @@ import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue"
 import CreateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
 import useCreateButton from "@/Components/composables/buttons/create.js";
+import UPreviewDialog from "@/Components/UComponent/Dialogs/UPreviewDialog.vue";
 
 const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
 
@@ -24,6 +25,10 @@ props.item.proforma_invoice_id  = props.item.id;
 
 <template>
     <OperationModal>
+        <OperationItem title="preview">
+            <UPreviewDialog :item-id="item.id"/>
+        </OperationItem>
+
         <OperationItem>
             <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
         </OperationItem>

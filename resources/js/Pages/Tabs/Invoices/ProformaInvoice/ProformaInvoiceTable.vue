@@ -111,19 +111,13 @@ const customTableSlots = [
 
 const selectedRow = ref(null);
 
-const timeLineParts = [
-    {
-        title: 'Sale Order',
-        value: 'sale_order_id'
-    },
-]
-
 provide('routes', {
     get: 'proforma.invoice.get',
     store: 'proforma.invoice.store',
     delete: 'proforma.invoice.delete',
     update: 'proforma.invoice.update',
     export: '/proforma-invoices/export/list/excel',
+    preview: '/proforma-invoices/preview',
 });
 </script>
 
@@ -141,7 +135,7 @@ provide('routes', {
         <template #item-information>
             <TimeLineInformComponent
                 :title-parts="['prefix_invoice_number','invoice_number','suffix_invoice_number']"
-                :time-line-parts="timeLineParts"
+                :current-time-line-key="'proforma_invoice_id'"
                 :item="selectedRow"
             />
         </template>
