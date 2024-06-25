@@ -6,6 +6,7 @@ import OperationSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/Operati
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import {ref,provide} from "vue";
+import TimeLineInformComponent from "@/Components/Table/Parts/TimeLineInformComponent.vue";
 
 const headers = [
     {text: "-/-", value: "operation",props:{ disabled: true }},
@@ -78,6 +79,8 @@ const customTableSlots = [
     'header-etas',
 ];
 
+const selectedRow = ref(null);
+
 provide('routes',{
     get: 'sale.order.get',
     store: 'sale.order.store',
@@ -97,7 +100,16 @@ provide('routes',{
         :search-items="searchItems"
         :headers="headers"
         v-model:filters="filterItems"
+        @click-row="(item) => selectedRow = item"
     >
+        <template #item-information>
+            <TimeLineInformComponent
+                :title-parts="['contract_number']"
+                :current-time-line-key="'sale_order_id'"
+                :item="selectedRow"
+            />
+        </template>
+
         <template #header-table>
             <CreateSaleOrderModal/>
         </template>

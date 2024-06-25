@@ -80,18 +80,21 @@ const setTitleColor = (part) => {
 
 <template>
     <div style="padding-top: 6px;padding-right: 15px;color: black" class="d-flex align-center justify-center">
-        <b>{{ getTitle() }}</b></div>
-    <v-timeline side="start" direction="horizontal">
-        <v-timeline-item
-            v-for="timeLinePart in timeLineParts"
-            :dot-color="setCircleColor(timeLinePart.value)"
-            class="custom-time-line"
-        >
-            <template v-slot:opposite>
-                <div :style="{color: setTitleColor(timeLinePart.value)}">{{ timeLinePart.title }}</div>
-            </template>
-        </v-timeline-item>
-    </v-timeline>
+        <b>{{ getTitle() }}</b>
+    </div>
+   <div>
+       <v-timeline side="start" direction="horizontal">
+           <v-timeline-item
+               v-for="timeLinePart in timeLineParts"
+               :dot-color="setCircleColor(timeLinePart.value)"
+               class="custom-time-line"
+           >
+               <template v-slot:opposite>
+                   <div :style="{color: setTitleColor(timeLinePart.value)}">{{ timeLinePart.title }}</div>
+               </template>
+           </v-timeline-item>
+       </v-timeline>
+   </div>
 </template>
 
 <style scoped>

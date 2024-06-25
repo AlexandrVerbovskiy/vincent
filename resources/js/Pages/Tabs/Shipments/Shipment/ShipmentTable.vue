@@ -6,6 +6,7 @@ import CreateShipmentModal from "@/Pages/Tabs/Shipments/Shipment/Modal/CreateShi
 import {ref,provide} from "vue";
 import UMenuIcon from "@/Components/UComponent/UMenuIcon.vue";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
+import TimeLineInformComponent from "@/Components/Table/Parts/TimeLineInformComponent.vue";
 
 const headers = [
     {text: "-/-", value: "operation",props:{ disabled: true }},
@@ -82,6 +83,8 @@ const customTableSlots = [
     'header-etas',
 ];
 
+const selectedRow = ref(null);
+
 provide('routes',{
     get: 'shipment.get',
     store: 'shipment.store',
@@ -101,7 +104,16 @@ provide('routes',{
         :search-items="searchItems"
         :headers="headers"
         v-model:filters="filterItems"
+        @click-row="(item) => selectedRow = item"
     >
+        <template #item-information>
+            <TimeLineInformComponent
+                :title-parts="['booking_number']"
+                :current-time-line-key="'shipment_id'"
+                :item="selectedRow"
+            />
+        </template>
+
         <template #header-table>
             <CreateShipmentModal/>
         </template>
