@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateSanitationModal from "@/Pages/Tabs/Certificates/Sanitation/Modal/CreateSanitationModal.vue";
-import OperationSanitationModal from "@/Pages/Tabs/Certificates/Sanitation/Modal/OperationSanitationModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -47,7 +47,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateSanitationModal/>
+            <CreateCertificateModal :certificate-type="'sanitation certificate'"/>
         </template>
 
         <template #item-content="props">
@@ -55,7 +55,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationSanitationModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'sanitation certificate'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

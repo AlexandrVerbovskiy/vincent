@@ -2,12 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/CreateNoRadiationModal.vue";
-import OperationNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/OperationNoRadiationModal.vue";
-import CreateQuantityAndQualityModal
-    from "@/Pages/Tabs/Certificates/QuantityAndQuality/Modal/CreateQuantityAndQualityModal.vue";
-import OperationQuantityAndQualityModal
-    from "@/Pages/Tabs/Certificates/QuantityAndQuality/Modal/OperationQuantityAndQualityModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -49,7 +45,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateQuantityAndQualityModal/>
+            <CreateCertificateModal :certificate-type="'certificate of quantity and quality'"/>
         </template>
 
         <template #item-content="props">
@@ -57,7 +53,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationQuantityAndQualityModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'certificate of quantity and quality'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

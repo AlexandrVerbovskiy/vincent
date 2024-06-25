@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/CreateNoRadiationModal.vue";
-import OperationNoRadiationModal from "@/Pages/Tabs/Certificates/NoRadiation/Modal/OperationNoRadiationModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -11,19 +11,16 @@ const headers = [
     {text: 'Template Name', value: 'template_name', sortable: true},
     {text: 'Title', value: 'title', sortable: true},
     {text: 'Content', value: 'content',width:550, sortable: true},
-    {text: 'Type', value: 'type', sortable: true},
 ];
 
 const searchItems = [
     {name: 'Template Name', value: 'template_name'},
     {name: 'Title', value: 'title'},
     {name: 'Content', value: 'content'},
-    {name: 'Type', value: 'type'},
 ];
 
 const customTableSlots = [
     'item-operation',
-
     'item-content',
 ];
 
@@ -47,7 +44,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateNoRadiationModal/>
+            <CreateCertificateModal :certificate-type="'no radiation certificate'"/>
         </template>
 
         <template #item-content="props">
@@ -55,7 +52,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationNoRadiationModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'no radiation certificate'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

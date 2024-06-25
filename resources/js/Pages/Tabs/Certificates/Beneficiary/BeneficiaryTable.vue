@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateBeneficiaryModal from "@/Pages/Tabs/Certificates/Beneficiary/Modal/CreateBeneficiaryModal.vue";
-import OperationBeneficiaryModal from "@/Pages/Tabs/Certificates/Beneficiary/Modal/OperationBeneficiaryModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -21,7 +21,6 @@ const searchItems = [
 
 const customTableSlots = [
     'item-operation',
-
     'item-content',
 ];
 
@@ -45,7 +44,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateBeneficiaryModal/>
+            <CreateCertificateModal :certificate-type="'certificate for beneficiary'"/>
         </template>
 
         <template #item-content="props">
@@ -53,7 +52,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationBeneficiaryModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'certificate for beneficiary'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

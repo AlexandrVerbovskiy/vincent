@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateShippingLineModal from "@/Pages/Tabs/Certificates/ShippingLine/Modal/CreateShippingLineModal.vue";
-import OperationShippingLineModal from "@/Pages/Tabs/Certificates/ShippingLine/Modal/OperationShippingLineModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -45,7 +45,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateShippingLineModal/>
+            <CreateCertificateModal :certificate-type="'shipping line certificate'"/>
         </template>
 
         <template #item-content="props">
@@ -53,7 +53,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationShippingLineModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'shipping line certificate'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

@@ -2,28 +2,24 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateNonWoodModal from "@/Pages/Tabs/Certificates/NonWood/Modal/CreateNonWoodModal.vue";
-import OperationNonWoodModal from "@/Pages/Tabs/Certificates/NonWood/Modal/OperationNonWoodModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
-
     {text: 'Template Name', value: 'template_name', sortable: true},
     {text: 'Title', value: 'title', sortable: true},
     {text: 'Content', value: 'content',width:550, sortable: true},
-    {text: 'Type', value: 'type', sortable: true},
 ];
 
 const searchItems = [
     {name: 'Template Name', value: 'template_name'},
     {name: 'Title', value: 'title'},
     {name: 'Content', value: 'content'},
-    {name: 'Type', value: 'type'},
 ];
 
 const customTableSlots = [
     'item-operation',
-
     'item-content',
 ];
 
@@ -47,7 +43,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateNonWoodModal/>
+            <CreateCertificateModal :certificate-type="'non wood certificate'"/>
         </template>
 
         <template #item-content="props">
@@ -55,7 +51,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationNonWoodModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'non wood certificate'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

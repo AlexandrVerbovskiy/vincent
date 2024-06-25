@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateMoistureModal from "@/Pages/Tabs/Certificates/Moisture/Modal/CreateMoistureModal.vue";
-import OperationMoistureModal from "@/Pages/Tabs/Certificates/Moisture/Modal/OperationMoistureModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -11,19 +11,16 @@ const headers = [
     {text: 'Template Name', value: 'template_name', sortable: true},
     {text: 'Title', value: 'title', sortable: true},
     {text: 'Content', value: 'content',width:550, sortable: true},
-    {text: 'Type', value: 'type', sortable: true},
 ];
 
 const searchItems = [
     {name: 'Template Name', value: 'template_name'},
     {name: 'Title', value: 'title'},
     {name: 'Content', value: 'content'},
-    {name: 'Type', value: 'type'},
 ];
 
 const customTableSlots = [
     'item-operation',
-
     'item-content',
 ];
 
@@ -47,7 +44,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateMoistureModal/>
+            <CreateCertificateModal :certificate-type="'certificate of moisture'"/>
         </template>
 
         <template #item-content="props">
@@ -55,7 +52,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationMoistureModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'certificate of moisture'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>

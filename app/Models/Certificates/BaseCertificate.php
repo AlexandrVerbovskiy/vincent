@@ -36,7 +36,6 @@ class BaseCertificate extends BaseModel
         'title',
         'content',
         'footer',
-        'type',
     ];
 
     public function certificateType()

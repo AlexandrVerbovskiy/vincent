@@ -2,6 +2,10 @@ import {ref} from "vue";
 
 export default function useHelpers() {
 
+    const capitalizeWords = (str) => {
+        return str.replace(/\b\w/g, char => char.toUpperCase());
+    }
+
     const getStringFromKeys = (titleParts,item,separator = '') => {
         let result = '';
 
@@ -19,6 +23,7 @@ export default function useHelpers() {
 
 
     return {
-        getStringFromKeys
+        getStringFromKeys,
+        capitalizeWords,
     }
 }

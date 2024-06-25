@@ -1,11 +1,9 @@
 <script setup>
 import {useForm} from "@inertiajs/vue3";
-
 import '@vuepic/vue-datepicker/dist/main.css'
 import useModels from "@/Components/composables/models.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
-import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import useForms from "@/Components/composables/form.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UEditorInput from "@/Components/UComponent/Form/UEditorInput.vue";
@@ -45,16 +43,19 @@ const props = defineProps({
         type: Boolean,
         default: true,
     },
+    certificateType:{
+        type: String,
+        required:true,
+    }
 });
 
 const form = useForm({
-    certificate_type:'certificate of moisture',
+    certificate_type: props.certificateType,
     document_title_id: null,
     template_name: null,
     title: null,
     content: '',
     footer: '',
-    type: null,
 });
 
 const {dialog, close, submit} = useForms(props,form);
@@ -74,7 +75,6 @@ const prepareForm = () => {
         form.title = props.item.title;
         form.content = props.item.content;
         form.footer = props.item.footer;
-        form.type = props.item.type;
     }
 }
 </script>
@@ -113,7 +113,7 @@ const prepareForm = () => {
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- Template Name -->
                         <UInput
-                            class="col-sm-12"
+                            class="col-sm-6"
                             :error="form.errors.template_name"
                             v-model="form.template_name"
                         >
@@ -129,22 +129,7 @@ const prepareForm = () => {
                             return-id
                         />
 
-                        <!-- Type -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.type"
-                            :error="form.errors.type"
-                            :items="[
-                                'ORIGINAL',
-                                'COPY',
-                                'DUPLICATE',
-                                'EMPTY',
-                            ]"
-                        >
-                            Type
-                        </UAutocomplete>
-
-                        <!-- No Radiation Title -->
+                        <!-- Title -->
                         <UInput
                             class="col-sm-12"
                             :error="form.errors.title"
@@ -153,7 +138,7 @@ const prepareForm = () => {
                             Title
                         </UInput>
 
-                        <!-- No Radiation Content -->
+                        <!-- Content -->
                         <UEditorInput
                             class="col-sm-12"
                             :error="form.errors.content"

@@ -140,7 +140,7 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                         />
                     </NavigationMenu>
 
-                    <NavigationMenu :title="`CERTIFICATES`">
+                    <NavigationMenu :title="`CERTIFICATE TEMPLATES`">
                         <MainNavigationTab
                             :title="`NO RADIATION CERTIFICATE`"
                             :link="'/no-radiation-certificates'"

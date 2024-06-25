@@ -2,8 +2,8 @@
 import TableComponent from "@/Components/Table/TableComponent.vue";
 import {Head} from "@inertiajs/vue3";
 import {provide} from "vue";
-import CreateOriginModal from "@/Pages/Tabs/Certificates/Origin/Modal/CreateOriginModal.vue";
-import OperationOriginModal from "@/Pages/Tabs/Certificates/Origin/Modal/OperationOriginModal.vue";
+import CreateCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/CreateCertificateModal.vue";
+import OperationCertificateModal from "@/Pages/Tabs/Certificates/BaseParts/OperationCertificateModal.vue";
 
 const headers = [
     {text: "-/-", value: "operation", width: 100, props: {disabled: true}},
@@ -45,7 +45,7 @@ provide('routes', {
         :headers="headers"
     >
         <template #header-table>
-            <CreateOriginModal/>
+            <CreateCertificateModal :certificate-type="'certificate of origin'"/>
         </template>
 
         <template #item-content="props">
@@ -53,7 +53,7 @@ provide('routes', {
         </template>
 
         <template #item-operation="props">
-            <OperationOriginModal :item="props.item"/>
+            <OperationCertificateModal :certificate-type="'certificate of origin'" :item="props.item"/>
         </template>
     </TableComponent>
 </template>
