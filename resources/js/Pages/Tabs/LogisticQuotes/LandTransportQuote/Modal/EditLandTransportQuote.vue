@@ -6,11 +6,12 @@ import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import ExpansionPanel from "@/Components/UComponent/ExpansionPanels/ExpansionPanel.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 import useForms from "@/Components/composables/form.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const settings = inject('settings');
 
@@ -168,15 +169,7 @@ watchEffect(() => {
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">

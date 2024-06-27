@@ -3,7 +3,7 @@ import {watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
@@ -16,6 +16,7 @@ import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput
 import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {models, getModels} = useModels();
 
@@ -299,15 +300,7 @@ const recalculateRates = () => {
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">

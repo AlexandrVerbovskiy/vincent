@@ -1,12 +1,13 @@
 <script setup>
 import {useForm} from "@inertiajs/vue3";
 import '@vuepic/vue-datepicker/dist/main.css'
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import DocumentHeadingSnippetInput from "@/Components/Table/Snippets/DocumentHeading/DocumentHeadingSnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UEditorInput from "@/Components/UComponent/Form/UEditorInput.vue";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {models, getModels} = useModels();
 
@@ -99,15 +100,7 @@ const prepareForm = () => {
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click.prevent="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">

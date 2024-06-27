@@ -4,6 +4,7 @@ import {onMounted, ref, watch} from "vue";
 import debounce from "lodash.debounce";
 import {isArray} from "lodash";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 
 const emits = defineEmits([
     'clickRow',
@@ -227,15 +228,15 @@ onMounted(() => {
                 </UInput>
             </div>
 
-            <div class="d-flex ml-auto">
-                <button
+            <div class="d-flex ml-auto mr-3 align-center">
+                <OperationButton
+                    class="btn btn-light operation-btn"
+                    icon="mdi mdi-content-save-check-outline"
+                    tooltip="select some row"
                     :disabled="!selectedItem"
-                    @click.prevent="emits('clickRow',selectedItem)"
-                    class="btn btn-secondary hstack gap-2 align-self-center"
-                    style="margin-right: 15px;"
                 >
                     Select
-                </button>
+                </OperationButton>
             </div>
         </div>
 

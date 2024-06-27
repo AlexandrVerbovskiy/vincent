@@ -14,7 +14,7 @@ const props = defineProps({
     },
     class: {
         type: String,
-        default:'btn btn-light operation-btn'
+        default:'btn btn-light operation-btn mb-2'
     }
 })
 </script>

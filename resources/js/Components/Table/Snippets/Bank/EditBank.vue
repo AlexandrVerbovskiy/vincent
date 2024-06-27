@@ -5,7 +5,7 @@ import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UForm from "@/Components/UComponent/Form/UForm.vue";
 import {useForm} from "@inertiajs/vue3";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 

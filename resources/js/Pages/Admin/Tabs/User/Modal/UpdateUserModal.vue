@@ -3,7 +3,7 @@ import {inject, ref} from 'vue';
 import InputError from "@/Components/other/InputError.vue";
 import {useForm} from "@inertiajs/vue3";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 

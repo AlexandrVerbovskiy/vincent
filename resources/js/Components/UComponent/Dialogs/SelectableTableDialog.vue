@@ -2,6 +2,7 @@
 import {ref} from "vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import UTable from "@/Components/UComponent/UTable.vue";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const emits = defineEmits([
     'clickRow'
@@ -49,22 +50,14 @@ const onSelectRow = (item) => {
         <template v-slot:activator="{ props }">
             <OperationButton
                 v-bind="props"
-                icon="mdi mdi-text-search"
+                icon="mdi mdi-tab-search"
             >
                 Look Up
             </OperationButton>
         </template>
 
         <v-card>
-            <div class="u-dialog-header">
-                <h1> {{ title }} </h1>
-                <v-btn
-                    style="font-size: 35px"
-                    class="mdi mdi-close"
-                    variant="text"
-                    @click.prevent="dialog = false"
-                ></v-btn>
-            </div>
+            <u-dialog-header-default @on:close="dialog = false" :title="title"/>
 
             <v-card-text style="padding:15px;height: 100vh;">
                 <UTable

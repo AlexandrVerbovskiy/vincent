@@ -7,6 +7,7 @@ import UInput from "@/Components/UComponent/Form/UInput.vue";
 import useHelpers from "@/Components/composables/helpers.js";
 import useModelValue from "@/Components/composables/modelValue.js";
 import useParties from "@/Components/composables/models/party.js";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 
 const {getErrorKeyFromLabel} = useHelpers();
 const {getPartyRawData} = useParties();
@@ -62,6 +63,11 @@ const onSelectItem = (item) => {
     modelValue.value.raw_data = getPartyRawData(item);
     modelValue.value.id = item.id;
 }
+
+const onRemoveItem = () => {
+    modelValue.value.raw_data = null;
+    modelValue.value.id = null;
+}
 </script>
 
 <template>
@@ -94,6 +100,16 @@ const onSelectItem = (item) => {
                             <div v-for="type in item.types">{{ type.title }}</div>
                         </template>
                     </SelectableTableDialog>
+                </OperationItem>
+
+                <!-- Clear Text -->
+                <OperationItem>
+                    <OperationButton
+                        @click.prevent="onRemoveItem"
+                        icon="mdi mdi-tab-remove"
+                    >
+                        Clear Text
+                    </OperationButton>
                 </OperationItem>
             </OperationSnippetModal>
         </UMultipleInput>

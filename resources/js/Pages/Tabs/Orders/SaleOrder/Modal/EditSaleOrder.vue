@@ -6,7 +6,7 @@ import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentQualityPhotos from "@/Components/Table/Parts/AttachmentQualityPhotos.vue";
@@ -26,6 +26,7 @@ import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/Pa
 import useSearch from "@/Components/composables/search.js";
 import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {searchById} = useSearch();
 const {models, getModels} = useModels();
@@ -279,15 +280,7 @@ contractValueWatcher(form);
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click.prevent="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4 w-100">

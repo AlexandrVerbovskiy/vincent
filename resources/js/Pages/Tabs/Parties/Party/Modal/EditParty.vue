@@ -2,17 +2,18 @@
 import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
-import useCities from "@/Components/composables/cities.js";
+import useCities from "@/Components/composables/models/cities.js";
 import InternalNotesComponent from "@/Components/Table/Parts/Notes/InternalNotesComponent.vue";
 import UEditDialog from "@/Components/UComponent/UEditDialog.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import StreetInputComponent from "@/Components/Table/Parts/StreetInputComponent.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 import useForms from "@/Components/composables/form.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {models, getModels} = useModels();
 const {cities, getCitiesByCountry} = useCities();
@@ -152,15 +153,7 @@ watch(() => form.country, (newValue) => {
 
         <form @submit.prevent="submit">
             <v-card min-height="500px">
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">

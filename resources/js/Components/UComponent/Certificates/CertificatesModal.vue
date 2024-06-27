@@ -3,7 +3,7 @@ import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import useCertificatesButton from "@/Components/composables/buttons/certificates.js";
 import useForms from "@/Components/composables/form.js";
 import {useForm} from "@inertiajs/vue3";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import {ref} from "vue";
 import useFormatters from "@/Components/composables/formatter.js";

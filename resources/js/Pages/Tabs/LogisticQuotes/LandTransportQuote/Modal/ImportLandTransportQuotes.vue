@@ -4,7 +4,7 @@ import {useForm} from "@inertiajs/vue3";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import UDialog from "@/Components/UComponent/Dialogs/UDialog.vue";
@@ -14,8 +14,6 @@ const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
 const saveButton = ref('Get Headers');
-
-const emit = defineEmits();
 
 const currentHeaders = ref(null);
 const closeDialog = ref(false);

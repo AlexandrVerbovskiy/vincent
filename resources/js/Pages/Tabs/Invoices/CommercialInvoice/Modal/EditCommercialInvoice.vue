@@ -5,7 +5,7 @@ import {useForm} from "@inertiajs/vue3";
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
@@ -21,6 +21,7 @@ import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnip
 import PartySnippetInput from "@/Components/Table/Snippets/Party/PartySnippetInput.vue";
 import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 import useParties from "@/Components/composables/models/party.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {models, getModels} = useModels();
 const {getPartyRawData} = useParties();
@@ -281,15 +282,7 @@ invoiceValueWatcher(form);
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click.prevent="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-loading-card-text v-model:loading="loading" v-model:models="models">
                     <div class="d-inline-flex row g-3 mb-4 w-100">
@@ -484,7 +477,7 @@ invoiceValueWatcher(form);
 
                         <!-- Port Loading -->
                         <PortSnippetInput
-                            class="col-sm-3"
+                            class="col-sm-4"
                             label="Port Loading"
                             v-model="form.port_loading_id"
                             :items="models.ports"
@@ -494,7 +487,7 @@ invoiceValueWatcher(form);
 
                         <!-- Origin Country -->
                         <UAutocomplete
-                            class="col-sm-3"
+                            class="col-sm-4"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.origin_country_id"
@@ -505,7 +498,7 @@ invoiceValueWatcher(form);
 
                         <!-- Final Destination -->
                         <PortSnippetInput
-                            class="col-sm-3"
+                            class="col-sm-4"
                             label="Final Destination"
                             v-model="form.final_destination_id"
                             :items="models.ports"
@@ -515,7 +508,7 @@ invoiceValueWatcher(form);
 
                         <!-- Destination Country -->
                         <UAutocomplete
-                            class="col-sm-3"
+                            class="col-sm-4"
                             :items="models.countries"
                             :item-value="'id'"
                             v-model="form.destination_country_id"
