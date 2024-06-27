@@ -38,7 +38,7 @@ const props = defineProps({
     customSlots: {
         type: Array,
     },
-    checkboxesOptions:{
+    checkboxesOptions: {
         type: Array,
         default: [],
     }
@@ -234,6 +234,7 @@ onMounted(() => {
                     icon="mdi mdi-content-save-check-outline"
                     tooltip="select some row"
                     :disabled="!selectedItem"
+                    @click.prevent="emits('clickRow',selectedItem)"
                 >
                     Select
                 </OperationButton>
