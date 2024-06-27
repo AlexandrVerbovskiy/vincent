@@ -22,6 +22,7 @@ use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Http\Request;
 
 class CommercialInvoice extends BaseModel
 {
@@ -33,6 +34,8 @@ class CommercialInvoice extends BaseModel
         'packing_id',
         // row 1
         'export_beneficiary_id',
+        'export_beneficiary_raw',
+
         'phone',
         'fax',
         'export_declaration_number',
@@ -49,11 +52,14 @@ class CommercialInvoice extends BaseModel
 
         // row 2
         'consignee_id',
+        'consignee_raw',
         'buyer_id',
+        'buyer_raw',
         'shipping_company_id',
 
         // row 3
         'notify_party_id',
+        'notify_party_raw',
         'vessel_id',
         'port_loading_id',
         'port_discharge_id',
@@ -90,6 +96,33 @@ class CommercialInvoice extends BaseModel
         'shipment_id',
         'proforma_invoice_id',
     ];
+
+    private static function preparePartyData(array $data): array
+    {
+        $data['export_beneficiary_id'] = $data['export_beneficiary']['id'];
+        $data['export_beneficiary_raw'] =  $data['export_beneficiary']['raw_data'];
+
+        $data['consignee_id'] = $data['consignee']['id'];
+        $data['consignee_raw'] = $data['consignee']['raw_data'];
+
+        $data['buyer_id'] = $data['buyer']['id'];
+        $data['buyer_raw'] = $data['buyer']['raw_data'];
+
+        $data['notify_party_id'] = $data['notify_party']['id'];
+        $data['notify_party_raw'] = $data['notify_party']['raw_data'];
+
+        return $data;
+    }
+
+    public static function createFromRequest(Request $request): CommercialInvoice
+    {
+        return CommercialInvoice::create(self::preparePartyData($request->validated()));
+    }
+
+    public function updateFromRequest(Request $request): bool
+    {
+        return $this->update(self::preparePartyData($request->validated()));
+    }
 
     private static function leftJoinRelations(): Builder
     {

@@ -34,10 +34,6 @@ const searchItems = [
     {name: 'Sales term', value: 'sales_term'},
 ];
 
-const routes = {
-
-};
-
 const customTableSlots = [
     'item-other_information',
     'item-internal_note',

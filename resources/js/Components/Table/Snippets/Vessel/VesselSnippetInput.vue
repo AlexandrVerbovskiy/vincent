@@ -1,6 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
-import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
+import USnippetInput from "@/Components/Table/Snippets/USnippetInput.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import EditDocument from "@/Components/Table/Snippets/Document/EditDocument.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";

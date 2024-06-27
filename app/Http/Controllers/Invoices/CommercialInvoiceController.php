@@ -56,7 +56,7 @@ class CommercialInvoiceController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $commercialInvoice = CommercialInvoice::create($request->validated());
+        $commercialInvoice = CommercialInvoice::createFromRequest($request);
         $commercialInvoice->attachProducts($request);
 
         return redirect()->back()->with('message', __('commercialInvoice.created'));
@@ -83,7 +83,7 @@ class CommercialInvoiceController extends Controller
      */
     public function update(UpdateRequest $request, CommercialInvoice $commercialInvoice)
     {
-        $commercialInvoice->update($request->validated());
+        $commercialInvoice->updateFromRequest($request);
         $commercialInvoice->attachProducts($request);
 
         return redirect()->back()->with('message', __('commercialInvoice.updated'));

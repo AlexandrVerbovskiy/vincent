@@ -4,7 +4,6 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import useSearch from "@/Components/composables/search.js";
-import {el} from "vuetify/locale";
 
 const {searchById} = useSearch()
 

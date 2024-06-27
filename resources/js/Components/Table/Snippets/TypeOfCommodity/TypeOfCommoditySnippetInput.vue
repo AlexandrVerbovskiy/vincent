@@ -1,5 +1,5 @@
 <script setup>
-import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
+import USnippetInput from "@/Components/Table/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import useModelValue from "@/Components/composables/modelValue.js";
 import useCreateButton from "@/Components/composables/buttons/create.js";

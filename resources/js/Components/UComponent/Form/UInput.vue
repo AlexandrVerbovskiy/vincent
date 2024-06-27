@@ -33,6 +33,10 @@ const props = defineProps({
     readonly:{
         type: Boolean,
         default: false,
+    },
+    disabled:{
+        type: Boolean,
+        default: false,
     }
 });
 
@@ -51,12 +55,13 @@ const value = useModelValue(props)
             :step="step"
             :min="0"
             :hide-details="hideDetails"
-            clearable
+            :clearable="!readonly"
             variant="outlined"
             class="nifty-input"
             :error-messages="error"
-            :disabled="readonly"
-            counter
+            :disabled="disabled"
+            :readonly="readonly"
+            :counter="!readonly && !disabled"
         />
 
         <v-textarea
@@ -67,13 +72,6 @@ const value = useModelValue(props)
             :error-messages="error"
             counter
         />
-<!--        <textarea-->
-<!--            v-else-->
-<!--            class="form-control"-->
-<!--            style="min-height: 80%"-->
-<!--            v-model="value"-->
-<!--        >-->
-<!--        </textarea>-->
     </div>
 </template>
 

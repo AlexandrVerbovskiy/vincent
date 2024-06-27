@@ -14,7 +14,7 @@ const props = defineProps({
         <label class="form-input-label">
             {{ label }}
         </label>
-        <div class="input-group" style="width: 100%">
+        <div class="d-flex" style="width: 100%">
             <slot/>
         </div>
     </div>

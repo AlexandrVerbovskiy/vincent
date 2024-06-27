@@ -1,6 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
-import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
+import USnippetInput from "@/Components/Table/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditPayment from "@/Components/Table/Snippets/Payment/EditPayment.vue";
 

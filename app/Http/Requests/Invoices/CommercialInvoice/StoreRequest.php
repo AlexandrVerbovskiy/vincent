@@ -22,7 +22,6 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'export_beneficiary_id' => ['nullable', 'integer', 'exists:parties,id'],
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
             'export_declaration_number' => ['nullable', 'string', 'max:255', 'unique:commercial_invoices'],
@@ -37,10 +36,25 @@ class StoreRequest extends FormRequest
             'contract_number' => ['nullable', 'string', 'max:255'],
             'agent_reference' => ['nullable', 'string', 'max:255'],
             'ss_co_bkg' => ['nullable', 'string', 'max:255'],
-            'consignee_id' => ['nullable', 'integer', 'exists:parties,id'],
-            'buyer_id' => ['nullable', 'integer', 'exists:parties,id'],
+
+            'export_beneficiary' => ['array'],
+            'export_beneficiary.raw_data' => ['required_with:export_beneficiary.id','nullable', 'string', 'max:1000'],
+            'export_beneficiary.id' => ['required_with:export_beneficiary.raw_data','nullable', 'integer', 'exists:parties,id'],
+
+            'consignee' => ['array'],
+            'consignee.raw_data' => ['required_with:consignee.id','nullable', 'string', 'max:1000'],
+            'consignee.id' => ['required_with:consignee.raw_data','nullable', 'integer', 'exists:parties,id'],
+
+            'buyer' => ['array'],
+            'buyer.raw_data' => ['required_with:buyer.id','nullable','nullable', 'string', 'max:1000'],
+            'buyer.id' => ['required_with:buyer.raw_data','nullable', 'integer', 'exists:parties,id'],
+
+            'notify_party' => ['array'],
+            'notify_party.raw_data' => ['required_with:notify_party.id','nullable','nullable', 'string', 'max:1000'],
+            'notify_party.id' => ['required_with:notify_party.raw_data','nullable', 'integer', 'exists:parties,id'],
+
             'shipping_company_id' => ['nullable', 'integer', 'exists:shipping_companies,id'],
-            'notify_party_id' => ['nullable', 'integer', 'exists:parties,id'],
+
             'vessel_id' => ['nullable', 'integer', 'exists:vessel_code_liners,id'],
             'port_loading_id' => ['nullable', 'integer', 'exists:ports,id'],
             'port_discharge_id' => ['nullable', 'integer', 'exists:ports,id'],
@@ -88,6 +102,23 @@ class StoreRequest extends FormRequest
             'products.*.quantity.required' => 'The quantity field is required.',
             'products.*.unit_price.required' => 'The unit price field is required.',
             'products.*.unit_price.numeric' => 'The quantity field must be a number.',
+
+            'export_beneficiary.raw_data.max' => 'The export beneficiary field must not be greater than 1000 characters.',
+            'consignee.raw_data.max' => 'The consignee field must not be greater than 1000 characters.',
+            'buyer.raw_data.max' => 'The buyer field must not be greater than 1000 characters.',
+            'notify_party.raw_data.max' => 'The notify party field must not be greater than 1000 characters.',
+
+            'export_beneficiary.id.required_with' => 'Please select the relation with model.',
+            'export_beneficiary.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+
+            'consignee.id.required_with' => 'Please select the relation with model',
+            'consignee.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+
+            'buyer.id.required_with' => 'Please select the relation with model',
+            'buyer.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+
+            'notify_party.id.required_with' => 'Please select the relation with model',
+            'notify_party.raw_data.required_with' => 'The notify party data field is required when relation is present.',
         ];
     }
 }

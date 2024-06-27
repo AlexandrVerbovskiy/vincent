@@ -1,6 +1,6 @@
 <script setup>
 import {ref} from "vue";
-import USnippetInput from "@/Components/UComponent/Snippets/USnippetInput.vue";
+import USnippetInput from "@/Components/Table/Snippets/USnippetInput.vue";
 import DeleteSnippetsButton from "@/Components/Table/Buttons/DeleteSnippetsButton.vue";
 import EditDocumentHeading from "@/Components/Table/Snippets/DocumentHeading/EditDocumentHeading.vue";
 import useModelValue from "@/Components/composables/modelValue.js";

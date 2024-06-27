@@ -1,7 +1,23 @@
 import {getCurrentInstance, ref, watch} from 'vue';
 
-export default function useModelValue(props) {
-    const modalValue = ref(props.modelValue);
+export default function useModelValue(props, template = null) {
+
+    const modalValue = ref();
+
+    if (Array.isArray(template)) {
+        const result = {};
+
+        template.forEach(key => {
+            if (key && typeof key === 'string') {
+                result[key] = props.modelValue[key] || null;
+            }
+        });
+
+        modalValue.value = result;
+    }else {
+        modalValue.value = props.modelValue
+    }
+
     const instance = getCurrentInstance();
 
     const emits = (event, ...args) => {

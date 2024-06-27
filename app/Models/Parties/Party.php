@@ -59,7 +59,6 @@ class Party extends BaseModel
             ->groupBy('parties.id')
             ->with('types','country','city','streets','note','attachments');
 
-
         $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);

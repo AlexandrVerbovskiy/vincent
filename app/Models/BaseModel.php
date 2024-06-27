@@ -30,7 +30,14 @@ class BaseModel extends Model
                     }
                 }
             }
+        }else{
+            if (!empty($options['checkBoxes'])) {
+                $query->where(function ($query) use ($options) {
+                    $query->whereIn("types.title", $options['checkBoxes']);
+                });
+            }
         }
+
 
         if (!empty($options['filters']['etaRange'])) {
             $etaRange = $options['filters']['etaRange'];

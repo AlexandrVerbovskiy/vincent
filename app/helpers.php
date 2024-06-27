@@ -82,3 +82,8 @@ function getFileNameFromLink(string $fileName): string
         return $fileName;
     }
 }
+
+function convertNewlinesToParagraphs(string $text): string
+{
+    return '<p>' . str_replace("\n", '</p><p>', htmlspecialchars($text)) . '</p>';
+}

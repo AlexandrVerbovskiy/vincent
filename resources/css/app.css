@@ -513,10 +513,15 @@ span.header.direction-left {
     height: 30px;
 }
 
+.nav-item :hover{
+    background-color: #edf1f6;
+}
+
 .mininav-toggle-custom {
     align-items: center;
     display: flex;
     color: #75868f;
+    padding: 0 0 0 20px !important;
 }
 
 .operation-btn-img {
@@ -714,4 +719,13 @@ input:-webkit-autofill {
 
 .selected-table-row td{
     background-color: lightgrey !important;
+}
+
+.easy-data-table__rows-selector ul.select-items{
+    bottom: 0px !important;
+    top: auto !important;
+}
+
+.selectable-table .vue3-easy-data-table__main{
+    height: 59vh;
 }

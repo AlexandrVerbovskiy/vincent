@@ -5,6 +5,7 @@ export default function useForms(props,form) {
     const routes = inject('routes');
 
     const dialog = ref(false);
+    const loading = ref(true);
 
     const submit = () => {
         switch (props.action) {
@@ -37,12 +38,14 @@ export default function useForms(props,form) {
     const close = () => {
         form.errors = {};
         form.reset();
-        dialog.value = false
+        dialog.value = false;
+        loading.value = true;
     }
 
     return {
         dialog,
         close,
-        submit
+        submit,
+        loading,
     }
 }

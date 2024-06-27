@@ -49,10 +49,8 @@ if ($invoice->payment) {
             rowspan="2" colspan="5">
             <div><b>EXPORT/BENEFICIARY</b></div>
 
-            @if($invoice->exportBeneficiary)
-                <p>{{$invoice->exportBeneficiary->name}}</p>
-                <p>{{ implode(', ', $invoice->exportBeneficiary->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
-                {{--                    <div>ABN: 18 102 521 460</div><br>--}}
+            @if($invoice->export_beneficiary_raw)
+                {!! convertNewlinesToParagraphs($invoice->export_beneficiary_raw) !!}
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;width: 170px;" colspan="2">
@@ -99,16 +97,14 @@ if ($invoice->payment) {
         <td style="vertical-align: top;text-align: left;border: 1px solid black;height: 110px" rowspan="2"
             colspan="5">
             <div><b>CONSIGNEE</b></div>
-            @if($invoice->consignee)
-                <p>{{$invoice->consignee->name}}</p>
-                <p>{{ implode(', ', $invoice->consignee->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
-                <p>E MAIL : {{$invoice->consignee->email}}</p>
+            @if($invoice->consignee_raw)
+                {!! convertNewlinesToParagraphs($invoice->consignee_raw) !!}
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="4">
             <div><b>BUYER</b></div>
-            @if($invoice->buyer)
-                <p>{{$invoice->buyer->name}}</p>
+            @if($invoice->buyer_raw)
+                {!! convertNewlinesToParagraphs($invoice->buyer_raw) !!}
             @endif
         </td>
     </tr>
@@ -124,10 +120,8 @@ if ($invoice->payment) {
     <tr>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;" rowspan="3" colspan="5">
             <div><b>NOTIFY PARTY</b></div>
-            @if($invoice->notifyParty)
-                <p>{{$invoice->notifyParty->name}}</p>
-                <p>{{ implode(', ', $invoice->notifyParty->streets->pluck('name')->map(function ($name) { return trim($name); })->toArray()) }}</p>
-                <p>E MAIL : {{$invoice->notifyParty->email}}</p>
+            @if($invoice->notify_party_raw)
+                {!! convertNewlinesToParagraphs($invoice->notify_party_raw) !!}
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">

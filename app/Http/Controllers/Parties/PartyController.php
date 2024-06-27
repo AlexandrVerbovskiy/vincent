@@ -63,14 +63,6 @@ class PartyController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Party $party)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Party $party)

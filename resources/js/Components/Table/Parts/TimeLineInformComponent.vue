@@ -18,10 +18,6 @@ const props = defineProps({
     }
 })
 
-// watch(() => props.item, (newVal) => {
-//     console.log(newVal);
-// })
-
 const setCircleColor = (part) => {
     if (props.currentTimeLineKey === part) {
         return 'blue';

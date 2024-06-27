@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="mainnav__categoriy py-3">
+    <div class="mainnav__categoriy">
         <h6 class="mainnav__caption mt-0 px-3 fw-bold" style="font-size: 17px">{{ title }}</h6>
         <ul class="mainnav__menu nav flex-column">
             <slot/>

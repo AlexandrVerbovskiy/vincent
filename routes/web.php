@@ -427,6 +427,7 @@ Route::middleware('auth')->group(function () {
 
 
 Route::get('/test', function (\Illuminate\Http\Request $request) {
+
 });
 
 // google auth
