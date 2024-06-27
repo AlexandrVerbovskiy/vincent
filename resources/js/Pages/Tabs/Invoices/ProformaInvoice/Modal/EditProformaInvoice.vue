@@ -20,8 +20,11 @@ import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermS
 import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
+import PartySnippetInput from "@/Components/Table/Snippets/Party/PartySnippetInput.vue";
+import useParties from "@/Components/composables/models/party.js";
 
 const {models, getModels} = useModels();
+const {getPartyRawData} = useParties();
 const {totalWeightValueWatcher, insuredInvoiceValueWatcher, invoiceValueWatcher, invoicePortsWatcher} = useWatchers();
 
 const props = defineProps({
@@ -60,7 +63,6 @@ const props = defineProps({
 });
 
 const form = useForm({
-    export_beneficiary_id: null,
     phone: null,
     fax: null,
     export_declaration_number: null,
@@ -72,10 +74,25 @@ const form = useForm({
     contract_number: null,
     agent_reference: null,
     ss_co_bkg: null,
-    consignee_id: null,
-    buyer_id: null,
+
+    export_beneficiary: {
+        id: null,
+        raw_data: null,
+    },
+    consignee: {
+        id: null,
+        raw_data: null,
+    },
+    buyer: {
+        id: null,
+        raw_data: null,
+    },
+    notify_party: {
+        id: null,
+        raw_data: null,
+    },
+
     shipping_company_id: null,
-    notify_party_id: null,
     vessel_id: null,
     port_loading_id: null,
     port_discharge_id: null,
@@ -117,7 +134,6 @@ const prepareForm = (item) => {
         renderItem = item
     }
 
-    form.export_beneficiary_id = renderItem.export_beneficiary_id || renderItem.seller_id || null;
     form.phone = renderItem.phone || null;
     form.fax = renderItem.fax || null;
     form.export_declaration_number = renderItem.export_declaration_number || null;
@@ -129,9 +145,16 @@ const prepareForm = (item) => {
     form.contract_number = renderItem.contract_number || null;
     form.agent_reference = renderItem.agent_reference || null;
     form.ss_co_bkg = renderItem.ss_co_bkg || null;
-    form.consignee_id = renderItem.consignee_id || (renderItem.bl_instructions && renderItem.bl_instructions.consignee_id) || null;
-    form.notify_party_id = renderItem.notify_party_id || (renderItem.bl_instructions && renderItem.bl_instructions.notify_party_id) || null;
-    form.buyer_id = renderItem.buyer_id || null;
+
+    form.export_beneficiary.id = renderItem.export_beneficiary_id || null;
+    form.export_beneficiary.raw_data = renderItem.export_beneficiary_raw || getPartyRawData(renderItem.export_beneficiary) || null;
+    form.consignee.id = renderItem.consignee_id || null;
+    form.consignee.raw_data = renderItem.consignee_raw || getPartyRawData (renderItem.consignee)|| null;
+    form.notify_party.id = renderItem.notify_party_id || null;
+    form.notify_party.raw_data = renderItem.notify_party_raw || getPartyRawData (renderItem.notify_party) || null;
+    form.buyer.id = renderItem.buyer_id || null;
+    form.buyer.raw_data = renderItem.buyer_raw || getPartyRawData (renderItem.buyer) || null;
+
     form.shipping_company_id = renderItem.shipping_company_id || null;
     form.vessel_id = renderItem.vessel_id || null;
     form.port_loading_id = renderItem.port_loading_id || null;
@@ -239,15 +262,39 @@ invoiceValueWatcher(form);
                     </UAutocomplete>
 
                     <!-- Export Benificiary -->
-                    <UAutocomplete
-                        class="col-sm-4"
-                        :items="models.parties"
-                        :item-value="'id'"
-                        v-model="form.export_beneficiary_id"
-                        :error="form.errors.export_beneficiary_id"
-                    >
-                        Export/Beneficiary
-                    </UAutocomplete>
+                    <PartySnippetInput
+                        class="col-lg-3"
+                        label="Export Beneficiary"
+                        v-model="form.export_beneficiary"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
+
+                    <!-- Consignee -->
+                    <PartySnippetInput
+                        class="col-lg-3"
+                        label="Consignee"
+                        :checkboxes-options="['consignee']"
+                        v-model="form.consignee"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
+
+                    <!-- Buyer -->
+                    <PartySnippetInput
+                        class="col-lg-3"
+                        label="Buyer"
+                        :checkboxes-options="['buyer']"
+                        v-model="form.buyer"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
+
+                    <!-- Notify Party -->
+                    <PartySnippetInput
+                        class="col-lg-3"
+                        label="Notify Party"
+                        :checkboxes-options="['notify party']"
+                        v-model="form.notify_party"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
 
                     <!-- Phone -->
                     <UInput
@@ -349,28 +396,6 @@ invoiceValueWatcher(form);
                         SS/CO/BKG
                     </UInput>
 
-                    <!-- Consignee -->
-                    <UAutocomplete
-                        class="col-sm-4"
-                        :items="models.parties"
-                        :item-value="'id'"
-                        v-model="form.consignee_id"
-                        :error="form.errors.consignee_id"
-                    >
-                        Consignee
-                    </UAutocomplete>
-
-                    <!-- Buyer -->
-                    <UAutocomplete
-                        class="col-sm-4"
-                        :items="models.parties"
-                        :item-value="'id'"
-                        v-model="form.buyer_id"
-                        :error="form.errors.buyer_id"
-                    >
-                        Buyer
-                    </UAutocomplete>
-
                     <!-- Shipping Company -->
                     <UAutocomplete
                         class="col-sm-4"
@@ -380,17 +405,6 @@ invoiceValueWatcher(form);
                         :error="form.errors.shipping_company_id"
                     >
                         Shipping Company
-                    </UAutocomplete>
-
-                    <!-- Notify Party -->
-                    <UAutocomplete
-                        class="col-sm-4"
-                        :items="models.parties"
-                        :item-value="'id'"
-                        v-model="form.notify_party_id"
-                        :error="form.errors.notify_party_id"
-                    >
-                        Notify Party
                     </UAutocomplete>
 
                     <!-- Vessel -->
@@ -413,7 +427,7 @@ invoiceValueWatcher(form);
 
                     <!-- Port Loading -->
                     <PortSnippetInput
-                        class="col-sm-3"
+                        class="col-sm-4"
                         label="Port Loading"
                         v-model="form.port_loading_id"
                         :items="models.ports"
@@ -423,7 +437,7 @@ invoiceValueWatcher(form);
 
                     <!-- Origin Country -->
                     <UAutocomplete
-                        class="col-sm-3"
+                        class="col-sm-4"
                         :items="models.countries"
                         :item-value="'id'"
                         v-model="form.origin_country_id"
@@ -434,7 +448,7 @@ invoiceValueWatcher(form);
 
                     <!-- Final Destination -->
                     <PortSnippetInput
-                        class="col-sm-3"
+                        class="col-sm-4"
                         label="Final Destination"
                         v-model="form.final_destination_id"
                         :items="models.ports"
@@ -444,7 +458,7 @@ invoiceValueWatcher(form);
 
                     <!-- Destination Country -->
                     <UAutocomplete
-                        class="col-sm-3"
+                        class="col-sm-4"
                         :items="models.countries"
                         :item-value="'id'"
                         v-model="form.destination_country_id"

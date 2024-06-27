@@ -51,7 +51,7 @@ class ProformaInvoiceController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $proformaInvoice = ProformaInvoice::create($request->validated());
+        $proformaInvoice = ProformaInvoice::createFromRequest($request);
         $proformaInvoice->attachProducts($request);
 
         return redirect()->back()->with('message', __('proformaInvoice.created'));
@@ -62,7 +62,7 @@ class ProformaInvoiceController extends Controller
      */
     public function update(UpdateRequest $request, ProformaInvoice $proformaInvoice)
     {
-        $proformaInvoice->update($request->validated());
+        $proformaInvoice->updateFromRequest($request);
         $proformaInvoice->attachProducts($request);
 
         return redirect()->back()->with('message', __('proformaInvoice.updated'));

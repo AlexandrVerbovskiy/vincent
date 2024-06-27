@@ -19,6 +19,7 @@ use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Http\Request;
 
 class ProformaInvoice extends BaseModel
 {
@@ -28,7 +29,6 @@ class ProformaInvoice extends BaseModel
 
     protected $fillable = [
         // row 1
-        'export_beneficiary_id',
         'phone',
         'fax',
         'export_declaration_number',
@@ -44,8 +44,12 @@ class ProformaInvoice extends BaseModel
         'ss_co_bkg',
 
         // row 2
+        'export_beneficiary_id',
+        'export_beneficiary_raw',
         'consignee_id',
+        'consignee_raw',
         'buyer_id',
+        'buyer_raw',
         'shipping_company_id',
 
         // row 3
@@ -85,6 +89,33 @@ class ProformaInvoice extends BaseModel
         //other
         'sale_order_id',
     ];
+
+    private static function preparePartyData(array $data): array
+    {
+        $data['export_beneficiary_id'] = $data['export_beneficiary']['id'];
+        $data['export_beneficiary_raw'] =  $data['export_beneficiary']['raw_data'];
+
+        $data['consignee_id'] = $data['consignee']['id'];
+        $data['consignee_raw'] = $data['consignee']['raw_data'];
+
+        $data['buyer_id'] = $data['buyer']['id'];
+        $data['buyer_raw'] = $data['buyer']['raw_data'];
+
+        $data['notify_party_id'] = $data['notify_party']['id'];
+        $data['notify_party_raw'] = $data['notify_party']['raw_data'];
+
+        return $data;
+    }
+
+    public static function createFromRequest(Request $request): ProformaInvoice
+    {
+        return ProformaInvoice::create(self::preparePartyData($request->validated()));
+    }
+
+    public function updateFromRequest(Request $request): bool
+    {
+        return $this->update(self::preparePartyData($request->validated()));
+    }
 
     private static function leftJoinRelations(): Builder
     {

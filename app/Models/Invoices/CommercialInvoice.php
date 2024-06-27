@@ -33,9 +33,6 @@ class CommercialInvoice extends BaseModel
     protected $fillable = [
         'packing_id',
         // row 1
-        'export_beneficiary_id',
-        'export_beneficiary_raw',
-
         'phone',
         'fax',
         'export_declaration_number',
@@ -51,6 +48,8 @@ class CommercialInvoice extends BaseModel
         'ss_co_bkg',
 
         // row 2
+        'export_beneficiary_id',
+        'export_beneficiary_raw',
         'consignee_id',
         'consignee_raw',
         'buyer_id',
