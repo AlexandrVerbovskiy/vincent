@@ -12,6 +12,7 @@ import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
 import useForms from "@/Components/composables/form.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 
 const settings = inject('settings');
 
@@ -75,7 +76,7 @@ const form = useForm({
     attachments: [],
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit,loading} = useForms(props, form);
 
 const open = () => {
     getModels(['TransportCompany']);
@@ -104,7 +105,7 @@ const prepareForm = () => {
         form.total_rate_after_au_gst = props.item.total_rate_before_au_gst * totalRateCoefficient;
 
         if (props.item.note) {
-            form.note =  props.item.note
+            form.note = props.item.note
         }
 
         if (props.item.transport_company) {
@@ -121,7 +122,7 @@ watch(() => form.rate_start_date, (value) => {
     let startDate = new Date(form.rate_start_date);
     let endDate = new Date(form.rate_end_date);
 
-    if (startDate > endDate){
+    if (startDate > endDate) {
         form.rate_end_date = value;
     }
 });
@@ -171,194 +172,192 @@ watchEffect(() => {
             <v-card>
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4">
-                        <!-- Quote Number -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.quote_number"
-                            :error="form.errors.quote_number"
-                        >
-                            Quote Number
-                        </UInput>
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Quote Number -->
+                    <UInput
+                        class="col-sm-6"
+                        v-model="form.quote_number"
+                        :error="form.errors.quote_number"
+                    >
+                        Quote Number
+                    </UInput>
 
-                        <!-- Transport Company -->
-                        <UCombobox
-                            class="col-sm-6"
-                            v-model="form.transport_company"
-                            :items="models.transport_companies"
-                            :error="form.errors.transport_company"
-                        >
-                            Transport Company
-                        </UCombobox>
+                    <!-- Transport Company -->
+                    <UCombobox
+                        class="col-sm-6"
+                        v-model="form.transport_company"
+                        :items="models.transport_companies"
+                        :error="form.errors.transport_company"
+                    >
+                        Transport Company
+                    </UCombobox>
 
-                        <!-- Rate Start Date -->
-                        <UDatePicker
-                            class="col-sm-6"
-                            v-model="form.rate_start_date"
-                        >
-                            Rate Start Date
-                        </UDatePicker>
+                    <!-- Rate Start Date -->
+                    <UDatePicker
+                        class="col-sm-6"
+                        v-model="form.rate_start_date"
+                    >
+                        Rate Start Date
+                    </UDatePicker>
 
-                        <!-- Rate End Date -->
-                        <UDatePicker
-                            class="col-sm-6"
-                            v-model="form.rate_end_date"
-                            :min-date="form.rate_start_date"
-                        >
-                            Rate End Date
-                        </UDatePicker>
+                    <!-- Rate End Date -->
+                    <UDatePicker
+                        class="col-sm-6"
+                        v-model="form.rate_end_date"
+                        :min-date="form.rate_start_date"
+                    >
+                        Rate End Date
+                    </UDatePicker>
 
-                        <!-- Item -->
+                    <!-- Item -->
 
-                        <!-- Site -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.site"
-                            :error="form.errors['item.site']"
-                        >
-                            Site
-                        </UInput>
+                    <!-- Site -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.site"
+                        :error="form.errors['item.site']"
+                    >
+                        Site
+                    </UInput>
 
-                        <!-- Suburb -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.suburb"
-                            :error="form.errors['item.suburb']"
-                        >
-                            Suburb
-                        </UInput>
+                    <!-- Suburb -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.suburb"
+                        :error="form.errors['item.suburb']"
+                    >
+                        Suburb
+                    </UInput>
 
-                        <!-- Equipment -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.equipment"
-                            :error="form.errors['item.equipment']"
-                        >
-                            Equipment
-                        </UInput>
+                    <!-- Equipment -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.equipment"
+                        :error="form.errors['item.equipment']"
+                    >
+                        Equipment
+                    </UInput>
 
-                        <!-- RATE -->
+                    <!-- RATE -->
 
-                        <!-- Total Rate Before AU gst -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.total_rate_before_au_gst"
-                            :error="form.errors['item.total_rate_before_au_gst']"
-                            :step="'0.01'"
-                            :type="'number'"
-                        >
-                            Total Rate Before AU gst
-                        </UInput>
+                    <!-- Total Rate Before AU gst -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.total_rate_before_au_gst"
+                        :error="form.errors['item.total_rate_before_au_gst']"
+                        :step="'0.01'"
+                        :type="'number'"
+                    >
+                        Total Rate Before AU gst
+                    </UInput>
 
-                        <!-- Total Rate After AU gst -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.total_rate_after_au_gst"
-                            :error="form.errors['item.total_rate_after_au_gst']"
-                            :step="'0.01'"
-                            :type="'number'"
-                        >
-                            Total Rate After AU gst
-                        </UInput>
+                    <!-- Total Rate After AU gst -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.total_rate_after_au_gst"
+                        :error="form.errors['item.total_rate_after_au_gst']"
+                        :step="'0.01'"
+                        :type="'number'"
+                    >
+                        Total Rate After AU gst
+                    </UInput>
 
-                        <ExpansionPanel
-                            :title="'Transport Rate'"
-                        >
-                            <div class="d-inline-flex row g-3 mb-4">
-                                <!-- Wharf Fee-->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.wharf_fee"
-                                    :error="form.errors['item.wharf_fee']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Wharf Fee
-                                </UInput>
+                    <ExpansionPanel
+                        :title="'Transport Rate'"
+                    >
+                        <div class="d-inline-flex row g-3 mb-4">
+                            <!-- Wharf Fee-->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.wharf_fee"
+                                :error="form.errors['item.wharf_fee']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Wharf Fee
+                            </UInput>
 
-                                <!-- Fuel Surcharge -->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.fuel_surcharge"
-                                    :error="form.errors['item.fuel_surcharge']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Fuel Surcharge
-                                </UInput>
+                            <!-- Fuel Surcharge -->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.fuel_surcharge"
+                                :error="form.errors['item.fuel_surcharge']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Fuel Surcharge
+                            </UInput>
 
-                                <!-- Energy Surcharge -->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.energy_surcharge"
-                                    :error="form.errors['item.energy_surcharge']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Energy Surcharge
-                                </UInput>
+                            <!-- Energy Surcharge -->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.energy_surcharge"
+                                :error="form.errors['item.energy_surcharge']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Energy Surcharge
+                            </UInput>
 
-                                <!-- Booking Fee -->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.booking_fee"
-                                    :error="form.errors['item.booking_fee']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Booking Fee
-                                </UInput>
+                            <!-- Booking Fee -->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.booking_fee"
+                                :error="form.errors['item.booking_fee']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Booking Fee
+                            </UInput>
 
-                                <!-- Container Chain Fee -->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.container_chain_fee"
-                                    :error="form.errors['item.container_chain_fee']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Container Chain Fee
-                                </UInput>
+                            <!-- Container Chain Fee -->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.container_chain_fee"
+                                :error="form.errors['item.container_chain_fee']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Container Chain Fee
+                            </UInput>
 
-                                <!-- Other Fee -->
-                                <UInput
-                                    class="col-sm-4"
-                                    v-model="form.other_fee"
-                                    :error="form.errors['item.other_fee']"
-                                    :step="'0.01'"
-                                    :type="'number'"
-                                >
-                                    Other Fee
-                                </UInput>
-                            </div>
-                        </ExpansionPanel>
-
-                        <!-- note -->
-                        <UInput
-                            class="col-sm-12"
-                            :type="'textarea'"
-                            v-model="form.note.other_note"
-                            :error="form.errors['item.note']"
-                        >
-                            Note
-                        </UInput>
-
-                        <hr>
-
-                        <!-- Supporting Document -->
-                        <div class="col-sm-12">
-                            <label class="form-input-label">Supporting Documents</label>
-
-                            <AttachmentsComponent
-                                v-model:form-error="form.processing"
-                                :attachments="form.attachments"
-                                v-model="form.supporting_documents"
-                                :errors="form.errors"
-                            />
+                            <!-- Other Fee -->
+                            <UInput
+                                class="col-sm-4"
+                                v-model="form.other_fee"
+                                :error="form.errors['item.other_fee']"
+                                :step="'0.01'"
+                                :type="'number'"
+                            >
+                                Other Fee
+                            </UInput>
                         </div>
+                    </ExpansionPanel>
+
+                    <!-- note -->
+                    <UInput
+                        class="col-sm-12"
+                        :type="'textarea'"
+                        v-model="form.note.other_note"
+                        :error="form.errors['item.note']"
+                    >
+                        Note
+                    </UInput>
+
+                    <hr>
+
+                    <!-- Supporting Document -->
+                    <div class="col-sm-12">
+                        <label class="form-input-label">Supporting Documents</label>
+
+                        <AttachmentsComponent
+                            v-model:form-error="form.processing"
+                            :attachments="form.attachments"
+                            v-model="form.supporting_documents"
+                            :errors="form.errors"
+                        />
                     </div>
-                </v-card-text>
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <v-spacer></v-spacer>

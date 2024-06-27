@@ -17,6 +17,7 @@ import ContainerSnippetInput from "@/Components/Table/Snippets/Container/Contain
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 
 const {models, getModels} = useModels();
 
@@ -109,7 +110,7 @@ const form = useForm({
     ],
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit,loading} = useForms(props, form);
 
 const open = () => {
     getModels([
@@ -254,7 +255,7 @@ watch(() => form.rate_start_date, (value) => {
     let startDate = new Date(form.rate_start_date);
     let endDate = new Date(form.rate_end_date);
 
-    if (startDate > endDate){
+    if (startDate > endDate) {
         form.rate_end_date = value;
     }
 });
@@ -302,395 +303,393 @@ const recalculateRates = () => {
             <v-card>
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4">
-                        <h3>Shipping Company</h3>
-                        <!-- Shipping Line Code -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.shipping_company.code"
-                            :error="form.errors['shipping_company.code']"
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <h3>Shipping Company</h3>
+                    <!-- Shipping Line Code -->
+                    <UInput
+                        class="col-sm-6"
+                        v-model="form.shipping_company.code"
+                        :error="form.errors['shipping_company.code']"
+                    >
+                        Shipping Line Code
+                    </UInput>
+
+                    <!-- Shipping Line Name -->
+                    <UCombobox
+                        class="col-sm-6"
+                        v-model="form.shipping_company"
+                        :items="models.shipping_companies"
+                        :error="form.errors['shipping_company.name']"
+                        return-object
+                    >
+                        Shipping Line Name
+                    </UCombobox>
+
+                    <!-- Email -->
+                    <UInput
+                        class="col-sm-6"
+                        v-model="form.shipping_company.email"
+                        :type="'email'"
+                        :error="form.errors['shipping_company.email']"
+                    >
+                        Email
+                    </UInput>
+
+                    <!-- Phone -->
+                    <UInput
+                        class="col-sm-6"
+                        v-model="form.shipping_company.phone"
+                        :error="form.errors['shipping_company.phone']"
+                    >
+                        Phone
+                    </UInput>
+
+                    <!-- Description -->
+                    <UInput
+                        v-model="form.shipping_company.description"
+                        :type="'textarea'"
+                        style="min-height: 200px"
+                        :error="form.errors['shipping_company.description']"
+                    >
+                        Description
+                    </UInput>
+
+                    <hr>
+                    <h3>Rate information</h3>
+
+                    <!-- Rate Start Date -->
+                    <UDatePicker
+                        class="col-sm-6"
+                        v-model="form.rate_start_date"
+                    >
+                        Rate Start Date
+                    </UDatePicker>
+
+                    <!-- Rate End Date -->
+                    <UDatePicker
+                        class="col-sm-6"
+                        v-model="form.rate_end_date"
+                        :min-date="form.rate_start_date"
+                    >
+                        Rate End Date
+                    </UDatePicker>
+
+                    <!-- Quote Contract Reference -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.quote_contract_reference"
+                        :error="form.errors.quote_contract_reference"
+                    >
+                        Quote Contract Reference
+                    </UInput>
+
+                    <!-- Routing Party -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.routing_party"
+                        :error="form.errors.routing_party"
+                    >
+                        Routing Party
+                    </UInput>
+
+                    <!-- Origin Country -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.countries"
+                        v-model="form.origin_country"
+                        :error="form.errors.origin_country"
+                    >
+                        Origin Country
+                    </UAutocomplete>
+
+                    <!-- Load Port -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.load_port"
+                        :items="models.ports"
+                        :error="form.errors.load_port"
+                        label="Load Port"
+                    />
+
+                    <!-- Transshipment Port -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.transshipment_port"
+                        :items="models.ports"
+                        :error="form.errors.transshipment_port"
+                        label="Transshipment Port"
+                    />
+
+                    <!-- Destination Port -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.destination_port"
+                        :items="models.ports"
+                        :error="form.errors.destination_port"
+                        label="Destination Port"
+                    />
+
+                    <!-- Destination Country -->
+                    <UAutocomplete
+                        class="col-sm-6"
+                        :items="models.countries"
+                        v-model="form.destination_country"
+                        :error="form.errors.destination_country"
+                    >
+                        Destination Country
+                    </UAutocomplete>
+
+                    <!-- Free Time Port of Loading -->
+                    <UInput
+                        class="col-sm-6"
+                        v-model="form.free_time_port_of_loading"
+                        :error="form.errors.free_time_port_of_loading"
+                    >
+                        Free Time Port of Loading
+                    </UInput>
+
+                    <!-- Type Of Commodity -->
+                    <TypeOfCommoditySnippetInput
+                        class="col-sm-6"
+                        label="Commodity Type"
+                        v-model="form.commodity_type_id"
+                        :items="models.type_of_commodities"
+                        :error="form.errors.commodity_type_id"
+                    />
+
+                    <!-- Container -->
+                    <ContainerSnippetInput
+                        class="col-sm-6"
+                        v-model="form.container_id"
+                        :items="models.containers"
+                        :error="form.errors.container_id"
+                    />
+
+                    <!-- Currency -->
+                    <UAutocomplete
+                        class="col-sm-6"
+                        v-model="form.currency"
+                        :items="models.currencies"
+                        :item-title="'code'"
+                        :item-value="'id'"
+                        :error="form.errors.currency"
+                        auto-select-first
+                    >
+                        Balance Currency
+                    </UAutocomplete>
+
+                    <hr>
+                    <h3>Rate types</h3>
+
+                    <!-- SEA -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.sea"
+                        :error="form.errors.sea"
+                    >
+                        SEA
+                    </URecalculateInput>
+
+                    <!-- Bunker -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.bunker"
+                        :error="form.errors.bunker"
+                    >
+                        Bunker
+                    </URecalculateInput>
+
+                    <!-- OTHC -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.othc"
+                        :error="form.errors.othc"
+                    >
+                        OTHC
+                    </URecalculateInput>
+
+                    <!-- Carrier Security Fee -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.carrier_security_fee"
+                        :error="form.errors.carrier_security_fee"
+                    >
+                        Carrier Security Fee
+                    </URecalculateInput>
+
+                    <!-- EMS SCC -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.ems_scc"
+                        :error="form.errors.ems_scc"
+                    >
+                        EMS SCC
+                    </URecalculateInput>
+
+                    <!-- Destination Land Freight -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.destination_land_freight"
+                        :error="form.errors.destination_land_freight"
+                    >
+                        Destination Land Freight
+                    </URecalculateInput>
+
+                    <!-- Document Fee -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.document_fee"
+                        :error="form.errors.document_fee"
+                    >
+                        Document Fee
+                    </URecalculateInput>
+
+                    <!-- Destination THC -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.destination_thc"
+                        :error="form.errors.destination_thc"
+                    >
+                        Destination THC
+                    </URecalculateInput>
+
+                    <!-- Destination Doc Fee -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.destination_doc_fee"
+                        :error="form.errors.destination_doc_fee"
+                    >
+                        Destination Doc Fee
+                    </URecalculateInput>
+
+                    <!-- Equipment Maintenance Fee -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.equipment_maintenance_fee"
+                        :error="form.errors.equipment_maintenance_fee"
+                    >
+                        Equipment Maintenance Fee
+                    </URecalculateInput>
+
+                    <!-- Cleaning Charge Destination -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.cleaning_charge_destination"
+                        :error="form.errors.cleaning_charge_destination"
+                    >
+                        Cleaning Charge Destination
+                    </URecalculateInput>
+
+                    <!-- Customs Doc Fee Destination -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.customs_doc_fee_destination"
+                        :error="form.errors.customs_doc_fee_destination"
+                    >
+                        Customs Doc Fee Destination
+                    </URecalculateInput>
+
+                    <!-- Local Supplementary Charge Dest -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.local_supplementary_charge_dest"
+                        :error="form.errors.local_supplementary_charge_dest"
+                    >
+                        Local Supplementary Charge Dest
+                    </URecalculateInput>
+
+                    <!-- Cargo Release Fee -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.cargo_release_fee"
+                        :error="form.errors.cargo_release_fee"
+                    >
+                        Cargo Release Fee
+                    </URecalculateInput>
+
+                    <!-- Sealing Charge Destination -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.sealing_charge_destination"
+                        :error="form.errors.sealing_charge_destination"
+                    >
+                        Sealing Charge Destination
+                    </URecalculateInput>
+
+                    <!-- Tax Import -->
+                    <URecalculateInput
+                        class="col-xxl-6 col-md-12"
+                        :default-currency="form.currency"
+                        :currencies="models.currencies"
+                        :charge-units="models.charge_units"
+                        v-model="form.rate.tax_import"
+                        :error="form.errors.tax_import"
+                    >
+                        Tax Import
+                    </URecalculateInput>
+
+                    <!-- Overall Freight Rate -->
+                    <UMultipleInput
+                        class="col-sm-6"
+                        :label="form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'"
+                        :error="form.errors.overall_freight_rate"
+                    >
+                        <input
+                            style="width: 30%"
+                            v-model="form.overall_freight_rate"
+                            type="number"
+                            step="0.01"
+                            class="form-control multi-input-first"
                         >
-                            Shipping Line Code
-                        </UInput>
-
-                        <!-- Shipping Line Name -->
-                        <UCombobox
-                            class="col-sm-6"
-                            v-model="form.shipping_company"
-                            :items="models.shipping_companies"
-                            :error="form.errors['shipping_company.name']"
-                            return-object
-                        >
-                            Shipping Line Name
-                        </UCombobox>
-
-                        <!-- Email -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.shipping_company.email"
-                            :type="'email'"
-                            :error="form.errors['shipping_company.email']"
-                        >
-                            Email
-                        </UInput>
-
-                        <!-- Phone -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.shipping_company.phone"
-                            :error="form.errors['shipping_company.phone']"
-                        >
-                            Phone
-                        </UInput>
-
-                        <!-- Description -->
-                        <UInput
-                            v-model="form.shipping_company.description"
-                            :type="'textarea'"
-                            style="min-height: 200px"
-                            :error="form.errors['shipping_company.description']"
-                        >
-                            Description
-                        </UInput>
-
-                        <hr>
-                        <h3>Rate information</h3>
-
-                        <!-- Rate Start Date -->
-                        <UDatePicker
-                            class="col-sm-6"
-                            v-model="form.rate_start_date"
-                        >
-                            Rate Start Date
-                        </UDatePicker>
-
-                        <!-- Rate End Date -->
-                        <UDatePicker
-                            class="col-sm-6"
-                            v-model="form.rate_end_date"
-                            :min-date="form.rate_start_date"
-                        >
-                            Rate End Date
-                        </UDatePicker>
-
-                        <!-- Quote Contract Reference -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.quote_contract_reference"
-                            :error="form.errors.quote_contract_reference"
-                        >
-                            Quote Contract Reference
-                        </UInput>
-
-                        <!-- Routing Party -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.routing_party"
-                            :error="form.errors.routing_party"
-                        >
-                            Routing Party
-                        </UInput>
-
-                        <!-- Origin Country -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.countries"
-                            v-model="form.origin_country"
-                            :error="form.errors.origin_country"
-                        >
-                            Origin Country
-                        </UAutocomplete>
-
-                        <!-- Load Port -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.load_port"
-                            :items="models.ports"
-                            :error="form.errors.load_port"
-                            label="Load Port"
-                        />
-
-                        <!-- Transshipment Port -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.transshipment_port"
-                            :items="models.ports"
-                            :error="form.errors.transshipment_port"
-                            label="Transshipment Port"
-                        />
-
-                        <!-- Destination Port -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.destination_port"
-                            :items="models.ports"
-                            :error="form.errors.destination_port"
-                            label="Destination Port"
-                        />
-
-                        <!-- Destination Country -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            :items="models.countries"
-                            v-model="form.destination_country"
-                            :error="form.errors.destination_country"
-                        >
-                            Destination Country
-                        </UAutocomplete>
-
-                        <!-- Free Time Port of Loading -->
-                        <UInput
-                            class="col-sm-6"
-                            v-model="form.free_time_port_of_loading"
-                            :error="form.errors.free_time_port_of_loading"
-                        >
-                            Free Time Port of Loading
-                        </UInput>
-
-                        <!-- Type Of Commodity -->
-                        <TypeOfCommoditySnippetInput
-                            class="col-sm-6"
-                            label="Commodity Type"
-                            v-model="form.commodity_type_id"
-                            :items="models.type_of_commodities"
-                            :error="form.errors.commodity_type_id"
-                        />
-
-                        <!-- Container -->
-                        <ContainerSnippetInput
-                            class="col-sm-6"
-                            v-model="form.container_id"
-                            :items="models.containers"
-                            :error="form.errors.container_id"
-                        />
-
-                        <!-- Currency -->
-                        <UAutocomplete
-                            class="col-sm-6"
-                            v-model="form.currency"
-                            :items="models.currencies"
-                            :item-title="'code'"
-                            :item-value="'id'"
-                            :error="form.errors.currency"
-                            auto-select-first
-                        >
-                            Balance Currency
-                        </UAutocomplete>
-
-                        <hr>
-                        <h3>Rate types</h3>
-
-                        <!-- SEA -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.sea"
-                            :error="form.errors.sea"
-                        >
-                            SEA
-                        </URecalculateInput>
-
-                        <!-- Bunker -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.bunker"
-                            :error="form.errors.bunker"
-                        >
-                            Bunker
-                        </URecalculateInput>
-
-                        <!-- OTHC -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.othc"
-                            :error="form.errors.othc"
-                        >
-                            OTHC
-                        </URecalculateInput>
-
-                        <!-- Carrier Security Fee -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.carrier_security_fee"
-                            :error="form.errors.carrier_security_fee"
-                        >
-                            Carrier Security Fee
-                        </URecalculateInput>
-
-                        <!-- EMS SCC -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.ems_scc"
-                            :error="form.errors.ems_scc"
-                        >
-                            EMS SCC
-                        </URecalculateInput>
-
-                        <!-- Destination Land Freight -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.destination_land_freight"
-                            :error="form.errors.destination_land_freight"
-                        >
-                            Destination Land Freight
-                        </URecalculateInput>
-
-                        <!-- Document Fee -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.document_fee"
-                            :error="form.errors.document_fee"
-                        >
-                            Document Fee
-                        </URecalculateInput>
-
-                        <!-- Destination THC -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.destination_thc"
-                            :error="form.errors.destination_thc"
-                        >
-                            Destination THC
-                        </URecalculateInput>
-
-                        <!-- Destination Doc Fee -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.destination_doc_fee"
-                            :error="form.errors.destination_doc_fee"
-                        >
-                            Destination Doc Fee
-                        </URecalculateInput>
-
-                        <!-- Equipment Maintenance Fee -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.equipment_maintenance_fee"
-                            :error="form.errors.equipment_maintenance_fee"
-                        >
-                            Equipment Maintenance Fee
-                        </URecalculateInput>
-
-                        <!-- Cleaning Charge Destination -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.cleaning_charge_destination"
-                            :error="form.errors.cleaning_charge_destination"
-                        >
-                            Cleaning Charge Destination
-                        </URecalculateInput>
-
-                        <!-- Customs Doc Fee Destination -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.customs_doc_fee_destination"
-                            :error="form.errors.customs_doc_fee_destination"
-                        >
-                            Customs Doc Fee Destination
-                        </URecalculateInput>
-
-                        <!-- Local Supplementary Charge Dest -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.local_supplementary_charge_dest"
-                            :error="form.errors.local_supplementary_charge_dest"
-                        >
-                            Local Supplementary Charge Dest
-                        </URecalculateInput>
-
-                        <!-- Cargo Release Fee -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.cargo_release_fee"
-                            :error="form.errors.cargo_release_fee"
-                        >
-                            Cargo Release Fee
-                        </URecalculateInput>
-
-                        <!-- Sealing Charge Destination -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.sealing_charge_destination"
-                            :error="form.errors.sealing_charge_destination"
-                        >
-                            Sealing Charge Destination
-                        </URecalculateInput>
-
-                        <!-- Tax Import -->
-                        <URecalculateInput
-                            class="col-xxl-6 col-md-12"
-                            :default-currency="form.currency"
-                            :currencies="models.currencies"
-                            :charge-units="models.charge_units"
-                            v-model="form.rate.tax_import"
-                            :error="form.errors.tax_import"
-                        >
-                            Tax Import
-                        </URecalculateInput>
-
-                        <!-- Overall Freight Rate -->
-                        <UMultipleInput
-                            class="col-sm-6"
-                            :label="form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'"
-                            :error="form.errors.overall_freight_rate"
-                        >
-                            <input
-                                style="width: 30%"
-                                v-model="form.overall_freight_rate"
-                                type="number"
-                                step="0.01"
-                                class="form-control multi-input-first"
-                            >
-                            <SelectRates class="multi-input-last" style="width: 50%"
-                                         v-model="form.overall_freight_selected_rate"/>
-                        </UMultipleInput>
-                    </div>
-                </v-card-text>
+                        <SelectRates class="multi-input-last" style="width: 50%"
+                                     v-model="form.overall_freight_selected_rate"/>
+                    </UMultipleInput>
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <button

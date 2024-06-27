@@ -285,7 +285,6 @@ invoiceValueWatcher(form);
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-loading-card-text v-model:loading="loading" v-model:models="models">
-                    <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- Sale Order -->
                         <UAutocomplete
                             class="col-sm-4"
@@ -674,7 +673,6 @@ invoiceValueWatcher(form);
                             :error="form.errors.bank_id"
                             return-id
                         />
-                    </div>
                 </v-loading-card-text>
 
                 <v-card-actions>

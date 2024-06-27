@@ -31,7 +31,9 @@ watch(() => props.models, (newValue) => {
     </v-card-text>
 
     <v-card-text v-else class="edit-modal-body">
-        <slot/>
+        <div class="d-inline-flex row g-3 mb-4 w-100">
+            <slot/>
+        </div>
     </v-card-text>
 </template>
 

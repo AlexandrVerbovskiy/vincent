@@ -16,6 +16,7 @@ import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 
 const {models, getModels} = useModels();
 
@@ -90,7 +91,7 @@ let form = useForm({
     note: null,
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close,submit,loading} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -212,8 +213,7 @@ watch([
             <v-card>
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4 w-100">
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
                         <!-- Booking Number -->
                         <UInput
                             class="col-sm-3"
@@ -499,8 +499,7 @@ watch([
                         >
                             Internal Note
                         </UInput>
-                    </div>
-                </v-card-text>
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <v-spacer></v-spacer>

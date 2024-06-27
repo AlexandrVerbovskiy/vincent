@@ -2,13 +2,11 @@
 import Vue3EasyDataTable from "vue3-easy-data-table";
 import {inject, onMounted, provide, ref, watch} from "vue";
 import HeaderTab from "@/Components/Table/Parts/HeaderTab.vue";
-import TableConfig from "@/Components/Table/Parts/TableConfig.vue";
 import ExportTableButton from "@/Components/Table/Buttons/ExportTableButton.vue";
 import useTypes from "@/Components/composables/types.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import CustomizeTableColumns from "@/Components/Table/Parts/CustomizeTableColumns.vue";
 import debounce from "lodash.debounce";
-import {all} from "axios";
 import {isArray} from "lodash";
 
 const routes = inject('routes');
@@ -251,21 +249,6 @@ provide('updateHeaders', updateHeaders);
         <div class="table-top d-flex">
             <CustomizeTableColumns/>
 
-            <div v-if="checkbox" class="d-flex" style="margin-left: auto">
-                <v-checkbox
-                    color="indigo"
-                    v-for="type in types"
-                    :key="type.id"
-                    v-model="checkBoxes"
-                    :value="type.title"
-                    hide-details
-                >
-                    <template v-slot:label>
-                        <span style="color: black">{{ type.title }}</span>
-                    </template>
-                </v-checkbox>
-            </div>
-
             <div style="padding-right: 0px !important;"
                  class="input-searcher p-2">
                 <v-autocomplete
@@ -294,6 +277,21 @@ provide('updateHeaders', updateHeaders);
                     hide-details
                 >
                 </UInput>
+            </div>
+
+            <div v-if="checkbox" class="d-flex" style="margin-left: auto">
+                <v-checkbox
+                    color="#1f3c5a"
+                    v-for="type in types"
+                    :key="type.id"
+                    v-model="checkBoxes"
+                    :value="type.title"
+                    hide-details
+                >
+                    <template v-slot:label>
+                        <span style="color: black">{{ type.title }}</span>
+                    </template>
+                </v-checkbox>
             </div>
 
             <div class="d-flex ml-auto">

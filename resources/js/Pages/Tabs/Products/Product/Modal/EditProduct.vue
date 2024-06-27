@@ -9,6 +9,7 @@ import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.
 import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
 import useForms from "@/Components/composables/form.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 
 const {models, getModels} = useModels();
 
@@ -52,7 +53,7 @@ const form = useForm({
     name: null,
     type_commodity_id: null,
     product_code: null,
-    vendor_product_code:null,
+    vendor_product_code: null,
     supplier_id: null,
     hs_code: null,
     unit_measure_id: null,
@@ -69,7 +70,7 @@ const form = useForm({
     attachment: [],
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close, submit,loading} = useForms(props, form);
 
 const open = () => {
     getModels([
@@ -129,193 +130,191 @@ const prepareForm = () => {
             <v-card min-height="500px">
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4">
-                        <!-- Product Name -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.name"
-                            :error="form.errors.name"
-                        >
-                            Product Name
-                        </UInput>
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Product Name -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.name"
+                        :error="form.errors.name"
+                    >
+                        Product Name
+                    </UInput>
 
-                        <!-- Type Commodity -->
-                        <TypeOfCommoditySnippetInput
-                            class="col-sm-4"
-                            label="Type Commodity"
-                            v-model="form.type_commodity_id"
-                            :items="models.type_of_commodities"
-                            :error="form.errors.type_commodity_id"
-                        />
+                    <!-- Type Commodity -->
+                    <TypeOfCommoditySnippetInput
+                        class="col-sm-4"
+                        label="Type Commodity"
+                        v-model="form.type_commodity_id"
+                        :items="models.type_of_commodities"
+                        :error="form.errors.type_commodity_id"
+                    />
 
-                        <!-- Product Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.product_code"
-                            :error="form.errors.product_code"
-                        >
-                            Product Code
-                        </UInput>
+                    <!-- Product Code -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.product_code"
+                        :error="form.errors.product_code"
+                    >
+                        Product Code
+                    </UInput>
 
-                        <!-- Vendor Product Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.vendor_product_code"
-                            :error="form.errors.vendor_product_code"
-                        >
-                            Vendor Product Code
-                        </UInput>
+                    <!-- Vendor Product Code -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.vendor_product_code"
+                        :error="form.errors.vendor_product_code"
+                    >
+                        Vendor Product Code
+                    </UInput>
 
-                        <!-- Origin Country -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            v-model="form.origin_country_id"
-                            :items="models.countries"
-                            :item-value="'id'"
-                            :error="form.errors.origin_country_id"
-                        >
-                            Origin Country
-                        </UAutocomplete>
+                    <!-- Origin Country -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        v-model="form.origin_country_id"
+                        :items="models.countries"
+                        :item-value="'id'"
+                        :error="form.errors.origin_country_id"
+                    >
+                        Origin Country
+                    </UAutocomplete>
 
-                        <!-- Suppliers -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.suppliers"
-                            :item-value="'id'"
-                            v-model="form.supplier_id"
-                            :error="form.errors.supplier_id"
-                        >
-                            Supplier
-                        </UAutocomplete>
+                    <!-- Suppliers -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.suppliers"
+                        :item-value="'id'"
+                        v-model="form.supplier_id"
+                        :error="form.errors.supplier_id"
+                    >
+                        Supplier
+                    </UAutocomplete>
 
-                        <!-- HS Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.hs_code"
-                            :error="form.errors.hs_code"
-                        >
-                            HS Code
-                        </UInput>
+                    <!-- HS Code -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.hs_code"
+                        :error="form.errors.hs_code"
+                    >
+                        HS Code
+                    </UInput>
 
-                        <!-- Unit Measure -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.unit_measures"
-                            :item-value="'id'"
-                            v-model="form.unit_measure_id"
-                            :error="form.errors.unit_measure_id"
-                        >
-                            Unit Measure
-                        </UAutocomplete>
+                    <!-- Unit Measure -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.unit_measures"
+                        :item-value="'id'"
+                        v-model="form.unit_measure_id"
+                        :error="form.errors.unit_measure_id"
+                    >
+                        Unit Measure
+                    </UAutocomplete>
 
-                        <!-- Weight (uom) -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.weight_uom"
-                            :error="form.errors.weight_uom"
-                        >
-                            Weight (uom)
-                        </UInput>
+                    <!-- Weight (uom) -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        step="0.1"
+                        v-model="form.weight_uom"
+                        :error="form.errors.weight_uom"
+                    >
+                        Weight (uom)
+                    </UInput>
 
-                        <!-- Packing (uom) -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.packing_uom"
-                            :error="form.errors.packing_uom"
-                        >
-                            Packing (uom)
-                        </UInput>
+                    <!-- Packing (uom) -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.packing_uom"
+                        :error="form.errors.packing_uom"
+                    >
+                        Packing (uom)
+                    </UInput>
 
-                        <!-- Price -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.price"
-                            :error="form.errors.price"
-                        >
-                            Price
-                        </UInput>
+                    <!-- Price -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        step="0.1"
+                        v-model="form.price"
+                        :error="form.errors.price"
+                    >
+                        Price
+                    </UInput>
 
-                        <!-- Unit Net Weight -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.unit_net_weight"
-                            :error="form.errors.unit_net_weight"
-                        >
-                            Unit Net Weigh
-                        </UInput>
+                    <!-- Unit Net Weight -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        step="0.1"
+                        v-model="form.unit_net_weight"
+                        :error="form.errors.unit_net_weight"
+                    >
+                        Unit Net Weigh
+                    </UInput>
 
-                        <!-- Unit Gross Weight -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            step="0.1"
-                            v-model="form.unit_gross_weight"
-                            :error="form.errors.unit_gross_weight"
-                        >
-                            Unit Gross Weight
-                        </UInput>
+                    <!-- Unit Gross Weight -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        step="0.1"
+                        v-model="form.unit_gross_weight"
+                        :error="form.errors.unit_gross_weight"
+                    >
+                        Unit Gross Weight
+                    </UInput>
 
-                        <!-- Purchasing Currency -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.currencies"
-                            :item-title="'code'"
-                            :item-value="'id'"
-                            v-model="form.purchasing_currency_id"
-                            :error="form.errors.purchasing_currency_id"
-                        >
-                            Purchasing Currency
-                        </UAutocomplete>
+                    <!-- Purchasing Currency -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.currencies"
+                        :item-title="'code'"
+                        :item-value="'id'"
+                        v-model="form.purchasing_currency_id"
+                        :error="form.errors.purchasing_currency_id"
+                    >
+                        Purchasing Currency
+                    </UAutocomplete>
 
-                        <!-- Selling Currency -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.currencies"
-                            :item-title="'code'"
-                            :item-value="'id'"
-                            v-model="form.selling_currency_id"
-                            :error="form.errors.selling_currency_id"
-                        >
-                            Selling Currency
-                        </UAutocomplete>
+                    <!-- Selling Currency -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.currencies"
+                        :item-title="'code'"
+                        :item-value="'id'"
+                        v-model="form.selling_currency_id"
+                        :error="form.errors.selling_currency_id"
+                    >
+                        Selling Currency
+                    </UAutocomplete>
 
-                        <!-- Vendor Product Description -->
-                        <UInput
-                            class="col-sm-12"
-                            type="textarea"
-                            style="min-height: 200px"
-                            v-model="form.vendor_product_description"
-                            :error="form.errors.vendor_product_description"
-                        >
-                            Vendor Product Description
-                        </UInput>
+                    <!-- Vendor Product Description -->
+                    <UInput
+                        class="col-sm-12"
+                        type="textarea"
+                        style="min-height: 200px"
+                        v-model="form.vendor_product_description"
+                        :error="form.errors.vendor_product_description"
+                    >
+                        Vendor Product Description
+                    </UInput>
 
-                        <!-- Product Description -->
-                        <UInput
-                            class="col-sm-12"
-                            type="textarea"
-                            style="min-height: 200px"
-                            v-model="form.product_description"
-                            :error="form.errors.product_description"
-                        >
-                            Product Description
-                        </UInput>
+                    <!-- Product Description -->
+                    <UInput
+                        class="col-sm-12"
+                        type="textarea"
+                        style="min-height: 200px"
+                        v-model="form.product_description"
+                        :error="form.errors.product_description"
+                    >
+                        Product Description
+                    </UInput>
 
-                        <AttachmentsComponent
-                            v-model:form-error="form.processing"
-                            v-model="form.attachment"
-                            :attachments="props.item.attachments"
-                            :errors="form.errors"
-                        />
-                    </div>
-                </v-card-text>
+                    <AttachmentsComponent
+                        v-model:form-error="form.processing"
+                        v-model="form.attachment"
+                        :attachments="props.item.attachments"
+                        :errors="form.errors"
+                    />
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <v-spacer></v-spacer>

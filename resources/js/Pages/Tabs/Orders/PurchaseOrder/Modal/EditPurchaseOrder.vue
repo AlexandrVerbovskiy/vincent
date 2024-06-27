@@ -25,6 +25,7 @@ import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermS
 import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
@@ -100,7 +101,7 @@ let form = useForm({
     other_terms: null,
 });
 
-const {dialog, close,submit} = useForms(props,form);
+const {dialog, close,submit,loading} = useForms(props,form);
 
 const open = () => {
     getModels([
@@ -243,9 +244,7 @@ contractValueWatcher(form);
             <v-card>
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4 w-100">
-
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
                         <!-- Heading -->
                         <DocumentHeadingSnippetInput
                             class="col-sm-6"
@@ -532,8 +531,7 @@ contractValueWatcher(form);
                             v-model="form.attachments"
                             :errors="form.errors"
                         />
-                    </div>
-                </v-card-text>
+                </v-loading-card-text >
 
                 <v-card-actions>
                     <v-spacer></v-spacer>
