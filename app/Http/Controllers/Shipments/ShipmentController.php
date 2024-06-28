@@ -55,40 +55,7 @@ class ShipmentController extends Controller
     public function store(StoreRequest $request)
     {
         DB::transaction(function () use ($request) {
-            $shipment = Shipment::create([
-                'booking_number' => $request->validated('booking_number'),
-                'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_number' => $request->validated('containers_number'),
-                'booking_status' => $request->validated('booking_status'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
-                'origin_place_id' => $request->validated('origin_place.id'),
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'first_discharge_port_id' => $request->validated('first_discharge_port.id') ?: null,
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
-                'terminal_id' => $request->validated('terminal.id'),
-                'vessel_id' => $request->validated('vessel.id'),
-                'voyage_number' => $request->validated('voyage_number'),
-                //        <-- dates --->
-                'si_cutoff' => $request->validated('si_cutoff'),
-                'vgm_cutoff' => $request->validated('vgm_cutoff'),
-                'fcl_cutoff' => $request->validated('fcl_cutoff'),
-                'estimated_departure_date' => $request->validated('estimated_departure_date'),
-                'cargo_cutoff' => $request->validated('cargo_cutoff'),
-
-                // ETA (many to many)
-
-                'shipper_id' => $request->validated('shipper_id'),
-                'consignee_id' => $request->validated('consignee_id'),
-                'notify_party_id' => $request->validated('notify_party_id'),
-
-                'hs_code' => $request->validated('hs_code'),
-                'quote_reference' => $request->validated('quote_reference'),
-
-                'note' => $request->validated('note'),
-            ]);
+            $shipment = Shipment::createFromRequest($request);
 
             foreach ($request->validated('ETA') as $eta) {
                 $shipment->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
@@ -120,43 +87,7 @@ class ShipmentController extends Controller
     public function update(UpdateRequest $request, Shipment $shipment)
     {
         DB::transaction(function () use ($request,$shipment) {
-            $shipingLineQuote =  $request->validated('shipping_line_quote.id');
-
-            $shipment->update([
-                'booking_number' => $request->validated('booking_number'),
-                'shipping_line_quote_id' => $shipingLineQuote ?:null,
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_number' => $request->validated('containers_number'),
-                'booking_status' => $request->validated('booking_status'),
-                'commodity_id' => $request->validated('commodity_id'),
-                'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
-                'origin_place_id' => $request->validated('origin_place.id'),
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'first_discharge_port_id' => $request->validated('first_discharge_port.id') ?: null,
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
-                'terminal_id' => $request->validated('terminal.id'),
-                'vessel_id' => $request->validated('vessel_id'),
-                'voyage_number' => $request->validated('voyage_number'),
-                //        <-- dates --->
-                'si_cutoff' => $request->validated('si_cutoff'),
-                'vgm_cutoff' => $request->validated('vgm_cutoff'),
-                'fcl_cutoff' => $request->validated('fcl_cutoff'),
-                'estimated_departure_date' => $request->validated('estimated_departure_date'),
-                'cargo_cutoff' => $request->validated('cargo_cutoff'),
-                //        <----->
-
-                // ETA (many to many)
-
-                'shipper_id' => $request->validated('shipper_id'),
-                'consignee_id' => $request->validated('consignee_id'),
-                'notify_party_id' => $request->validated('notify_party_id'),
-
-                'hs_code' => $request->validated('hs_code'),
-                'quote_reference' => $request->validated('quote_reference'),
-                'note' => $request->validated('note'),
-            ]);
-
+            $shipment->updateFromRequest($request);
 
             $shipment->etas()->detach();
 

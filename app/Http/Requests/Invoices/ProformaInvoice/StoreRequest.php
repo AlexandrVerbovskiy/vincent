@@ -109,10 +109,10 @@ class StoreRequest extends FormRequest
             'export_beneficiary.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
 
             'consignee.id.required_with' => 'Please select the relation with model',
-            'consignee.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+            'consignee.raw_data.required_with' => 'The consignee data field is required when relation is present.',
 
             'buyer.id.required_with' => 'Please select the relation with model',
-            'buyer.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+            'buyer.raw_data.required_with' => 'The buyer data field is required when relation is present.',
 
             'notify_party.id.required_with' => 'Please select the relation with model',
             'notify_party.raw_data.required_with' => 'The notify party data field is required when relation is present.',

@@ -24,16 +24,18 @@ class UpdateRequest extends FormRequest
         return [
             'booking_number' => ['string','nullable'],
             'shipping_line_quote' => ['required','array'],
-            'shipping_company' => ['required','array'],
-            'container' => ['required','string'],
-            'containers_number' => ['numeric','nullable'],
+            'shipping_company_id' => ['required','exists:shipping_companies,id'],
+            'container_id' => ['required','numeric','exists:containers,id'],
+            'containers_number' => ['required','numeric'],
             'booking_status' => ['string','nullable'],
             'commodity_id' => ['required','numeric'],
             'type_of_commodity_id' => ['required','numeric','exists:type_of_commodities,id'],
-            'origin_place' => ['required','array'],
-            'port_loading' => ['required', 'array'],
-            'first_discharge_port' => ['required', 'array'],
-            'port_destination' => ['required', 'array'],
+            'origin_place_id' => ['required','numeric','exists:countries,id'],
+
+            'port_loading_id' => ['required','numeric','exists:ports,id'],
+            'port_destination_id' => ['required','numeric','exists:ports,id'],
+            'first_discharge_port_id' => ['required','numeric','exists:ports,id'],
+
             'empty_depot' => ['required','string'],
             'terminal' => ['array','nullable'],
             'vessel_id' => ['numeric','nullable','exists:vessel_code_liners,id'],
@@ -49,9 +51,17 @@ class UpdateRequest extends FormRequest
             'ETA.*.date' => ['required','string'],
             'ETA.*.quantity' => ['required','numeric'],
             //
-            'shipper_id' => ['numeric', 'nullable'],
-            'consignee_id' => ['numeric', 'nullable'],
-            'notify_party_id' => ['numeric', 'nullable'],
+            'consignee' => ['array'],
+            'consignee.raw_data' => ['required_with:consignee.id','nullable', 'string', 'max:1000'],
+            'consignee.id' => ['required_with:consignee.raw_data','nullable', 'integer', 'exists:parties,id'],
+
+            'shipper' => ['array'],
+            'shipper.raw_data' => ['required_with:shipper.id','nullable','nullable', 'string', 'max:1000'],
+            'shipper.id' => ['required_with:shipper.raw_data','nullable', 'integer', 'exists:parties,id'],
+
+            'notify_party' => ['array'],
+            'notify_party.raw_data' => ['required_with:notify_party.id','nullable','nullable', 'string', 'max:1000'],
+            'notify_party.id' => ['required_with:notify_party.raw_data','nullable', 'integer', 'exists:parties,id'],
 
             'hs_code' => ['string','nullable'],
             'quote_reference' => ['string','nullable'],
@@ -65,6 +75,19 @@ class UpdateRequest extends FormRequest
             'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( Shipping Company + Container + Port Loading + Port Destination ) with the shipping line quote that exists',
             'commodity.required' => 'The cargo commodity field is required',
             'ETA.required' => 'ETA field is required',
+
+            'consignee.raw_data.max' => 'The consignee field must not be greater than 1000 characters.',
+            'shipper.raw_data.max' => 'The shipper field must not be greater than 1000 characters.',
+            'notify_party.raw_data.max' => 'The notify party field must not be greater than 1000 characters.',
+
+            'consignee.id.required_with' => 'Please select the relation with model',
+            'consignee.raw_data.required_with' => 'The export beneficiary data field is required when relation is present.',
+
+            'shipper.id.required_with' => 'Please select the relation with model',
+            'shipper.raw_data.required_with' => 'The shipper data field is required when relation is present.',
+
+            'notify_party.id.required_with' => 'Please select the relation with model',
+            'notify_party.raw_data.required_with' => 'The notify party data field is required when relation is present.',
         ];
     }
 }

@@ -64,22 +64,19 @@ class ShippingLineQuoteController extends Controller
 
     function getMatches(FindMatchesRequest $request)
     {
-        $containerType = $request->validated('container_type');
-        $loadPortName = $request->validated('load_port.name');
-        $destinationPortName = $request->validated('destination_port.name');
-        $shippingCompanyName = $request->validated('shipping_company.name');
+        $data = $request->validated();
 
-        $shippingLineQuotes = ShippingLineQuote::whereHas('container', function ($query) use ($containerType) {
-            $query->where('name', $containerType);
+        $shippingLineQuotes = ShippingLineQuote::whereHas('container', function ($query) use ($data) {
+            $query->where('id', $data['container_id']);
         })
-            ->whereHas('loadPort', function ($query) use ($loadPortName) {
-                $query->where('name', $loadPortName);
+            ->whereHas('loadPort', function ($query) use ($data) {
+                $query->where('id', $data['load_port_id']);
             })
-            ->whereHas('destinationPort', function ($query) use ($destinationPortName) {
-                $query->where('name', $destinationPortName);
+            ->whereHas('destinationPort', function ($query) use ($data) {
+                $query->where('id', $data['destination_port_id']);
             })
-            ->whereHas('shippingCompany', function ($query) use ($shippingCompanyName) {
-                $query->where('name', $shippingCompanyName);
+            ->whereHas('shippingCompany', function ($query) use ($data) {
+                $query->where('id', $data['shipping_company_id']);
             })
             ->get();
 

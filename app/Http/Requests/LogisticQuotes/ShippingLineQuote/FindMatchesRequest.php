@@ -22,10 +22,10 @@ class FindMatchesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'container_type' => ['required','string'],
-            'load_port' => ['required','array'],
-            'destination_port' => ['required','array'],
-            'shipping_company' => ['required','array'],
+            'container_id' => ['required','numeric','exists:containers,id'],
+            'load_port_id' => ['required','numeric','exists:ports,id'],
+            'destination_port_id' => ['required','numeric','exists:ports,id'],
+            'shipping_company_id' => ['required','numeric','exists:shipping_companies,id'],
         ];
     }
 }

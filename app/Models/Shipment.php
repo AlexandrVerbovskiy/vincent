@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 
 class Shipment extends BaseModel
 {
@@ -45,14 +46,88 @@ class Shipment extends BaseModel
 
         // ETA (many to many)
 
-        'shipper_id',
         'consignee_id',
-        'notify_party_id',
+        'consignee_raw',
+        'shipper_id',
+        'shipper_raw',
+        'notify_part_id',
+        'notify_party_raw',
 
         'hs_code',
         'quote_reference',
         'note',
     ];
+
+    public static function createFromRequest(Request $request): Shipment
+    {
+        return Shipment::create([
+            'booking_number' => $request->validated('booking_number'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
+            'container_id' => $request->validated('container_id'),
+            'containers_number' => $request->validated('containers_number'),
+            'booking_status' => $request->validated('booking_status'),
+            'commodity_id' => $request->validated('commodity_id'),
+            'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
+            'origin_place_id' => $request->validated('origin_place_id'),
+            'port_loading_id' => $request->validated('port_loading_id'),
+            'first_discharge_port_id' => $request->validated('first_discharge_port_id'),
+            'port_destination_id' => $request->validated('port_destination_id'),
+            'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
+            'terminal_id' => $request->validated('terminal.id'),
+            'vessel_id' => $request->validated('vessel.id'),
+            'voyage_number' => $request->validated('voyage_number'),
+            'si_cutoff' => $request->validated('si_cutoff'),
+            'vgm_cutoff' => $request->validated('vgm_cutoff'),
+            'fcl_cutoff' => $request->validated('fcl_cutoff'),
+            'estimated_departure_date' => $request->validated('estimated_departure_date'),
+            'cargo_cutoff' => $request->validated('cargo_cutoff'),
+            'shipper_id' => $request->validated('shipper.id'),
+            'shipper_raw' => $request->validated('shipper.raw_data'),
+            'consignee_id' => $request->validated('consignee.id'),
+            'consignee_raw' => $request->validated('consignee.raw_data'),
+            'notify_party_id' => $request->validated('notify_party.id'),
+            'notify_party_raw' => $request->validated('notify_party.raw_data'),
+            'hs_code' => $request->validated('hs_code'),
+            'quote_reference' => $request->validated('quote_reference'),
+            'note' => $request->validated('note'),
+        ]);
+    }
+
+    public function updateFromRequest(Request $request): bool
+    {
+        return $this->update([
+            'booking_number' => $request->validated('booking_number'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
+            'container_id' => $request->validated('container_id'),
+            'containers_number' => $request->validated('containers_number'),
+            'booking_status' => $request->validated('booking_status'),
+            'commodity_id' => $request->validated('commodity_id'),
+            'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
+            'origin_place_id' => $request->validated('origin_place_id'),
+            'port_loading_id' => $request->validated('port_loading_id'),
+            'first_discharge_port_id' => $request->validated('first_discharge_port_id'),
+            'port_destination_id' => $request->validated('port_destination_id'),
+            'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
+            'terminal_id' => $request->validated('terminal.id'),
+            'vessel_id' => $request->validated('vessel.id'),
+            'voyage_number' => $request->validated('voyage_number'),
+            'si_cutoff' => $request->validated('si_cutoff'),
+            'vgm_cutoff' => $request->validated('vgm_cutoff'),
+            'fcl_cutoff' => $request->validated('fcl_cutoff'),
+            'estimated_departure_date' => $request->validated('estimated_departure_date'),
+            'cargo_cutoff' => $request->validated('cargo_cutoff'),
+            'shipper_id' => $request->validated('shipper.id'),
+            'shipper_raw' => $request->validated('shipper.raw_data'),
+            'consignee_id' => $request->validated('consignee.id'),
+            'consignee_raw' => $request->validated('consignee.raw_data'),
+            'notify_party_id' => $request->validated('notify_party.id'),
+            'notify_party_raw' => $request->validated('notify_party.raw_data'),
+            'hs_code' => $request->validated('hs_code'),
+            'quote_reference' => $request->validated('quote_reference'),
+            'note' => $request->validated('note'),
+        ]);
+
+    }
 
     private static function leftJoinRelations(): Builder
     {
