@@ -24,9 +24,8 @@ class StoreRequest extends FormRequest
         return [
             'certificate_type' => ['required', 'string', 'max:255'],
             'document_title_id' => ['required', 'exists:document_titles,id'],
-            'type' => ['required', 'string'],
             'template_name' => ['required', 'max:255', 'unique:certificates,template_name'],
-            'title' => ['string', 'nullable', 'max:255'],
+            'title' => ['required','string','max:255'],
             'content' => ['string', 'nullable', 'max:10000'],
             'footer' => ['string', 'nullable', 'max:10000'],
         ];

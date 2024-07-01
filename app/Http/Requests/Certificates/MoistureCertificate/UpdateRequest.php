@@ -25,7 +25,7 @@ class UpdateRequest extends FormRequest
         return [
             'document_title_id' => ['required', 'exists:document_titles,id'],
             'template_name' => ['required','max:255',Rule::unique('certificates')->ignore($this->moistureCertificate->id)],
-            'title' => ['string','nullable','max:255'],
+            'title' => ['required','string','max:255'],
             'content' => ['string','nullable','max:10000'],
             'footer' => ['string','nullable','max:10000'],
         ];
