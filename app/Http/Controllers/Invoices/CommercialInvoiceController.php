@@ -137,18 +137,14 @@ class CommercialInvoiceController extends Controller
 
     public function generateCertificates(GenereteCertificateRequest $request, CommercialInvoice $commercialInvoice)
     {
-        $certificateIds = $request->validated('certificate_ids');
+        foreach ($request->validated('items') as $item){
+            $options = $item;
 
-        $filteredCertificateIds = array_map(function($item) {
-            return $item ?? [];
-        }, $certificateIds);
+            foreach ($item['ids'] as $baseCertificateId) {
+                $certificate = BaseCertificate::find($baseCertificateId);
 
-        $mergedCertificateIds = array_merge(...$filteredCertificateIds);
-
-        foreach ($mergedCertificateIds as $baseCertificateId) {
-            $certificate = BaseCertificate::find($baseCertificateId);
-
-            BaseCertificate::makeCertificateFromModel($commercialInvoice, $certificate);
+                BaseCertificate::makeCertificateFromModel($commercialInvoice, $certificate, $options);
+            }
         }
 
         return redirect()->back()->with('data', $commercialInvoice->certificates);

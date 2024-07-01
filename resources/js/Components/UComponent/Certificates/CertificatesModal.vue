@@ -5,11 +5,14 @@ import useForms from "@/Components/composables/form.js";
 import {useForm} from "@inertiajs/vue3";
 import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import {ref} from "vue";
+import {ref, watch} from "vue";
 import useFormatters from "@/Components/composables/formatter.js";
 import ShareByEmailModal from "@/Components/other/ShareByEmailModal.vue";
 import UDropFileInput from "@/Components/UComponent/Form/UDropFileInput.vue";
 import axios from "axios";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VCustomAlert from "@/Components/VComponent/Alert/VCustomAlert.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const {models, getModels} = useModels();
 const {getDateTimeFromISO} = useFormatters();
@@ -33,9 +36,30 @@ const props = defineProps({
     }
 })
 
-const cetificatesForm = useForm({
-    certificate_ids: [],
+const certificatesForm = useForm({
+    items: {},
 });
+
+const generateCertificateIDs = ref([]);
+
+//watcher for creating items for generating
+watch(generateCertificateIDs, (certificateIDs) => {
+    certificateIDs.forEach((item, index) => {
+        if (certificatesForm.items && certificatesForm.items[index] && item.length) {
+            certificatesForm.items[index].ids = item;
+        } else if (!item.length) {
+            delete certificatesForm.items[index];
+        } else {
+            certificatesForm.items[index] = {
+                ids: item,
+                original: 1,
+                copy: null,
+                duplicate: null,
+                empty: null,
+            }
+        }
+    })
+}, {deep: true});
 
 const deleteCertificateForm = useForm({});
 
@@ -49,8 +73,6 @@ const letterCreditForm = useForm({
 const certificates = ref([]);
 
 const letterCredits = ref([]);
-
-const checkBoxItems = ref({});
 
 const open = () => {
     getModels([
@@ -68,7 +90,7 @@ const open = () => {
     })
 };
 
-const {dialog, close} = useForms(props, cetificatesForm);
+const {dialog, close} = useForms(props, certificatesForm);
 const {certificateButton} = useCertificatesButton();
 
 const loading = ref(false);
@@ -76,13 +98,29 @@ const loading = ref(false);
 const submit = () => {
     loading.value = true
 
-    cetificatesForm.post(route('commercial.invoice.certificate.generate', {id: props.item.id}), {
+    certificatesForm.post(route('commercial.invoice.certificate.generate', {id: props.item.id}), {
         onSuccess: (response) => {
-            cetificatesForm.reset();
+            certificatesForm.reset();
+            generateCertificateIDs.value = [];
+            panels.value = [];
             loading.value = false;
             certificates.value = response.props.data;
-            checkBoxItems.value = {};
             tab.value = 'certificates';
+        },
+        onError: (errors) => {
+            let panelsWithError = [];
+
+            Object.entries(errors).forEach(([key, value]) => {
+                const match = key.match(/\.(\d+)\./);
+
+                if (match) {
+                    if (!panelsWithError.includes(match[1])) {
+                        panelsWithError.push(match[1]);
+                    }
+                }
+            });
+
+            panels.value = panelsWithError;
         }
     });
 }
@@ -152,6 +190,8 @@ const hasAvailableCertificates = () => {
 
     return false;
 }
+
+const panels = ref()
 </script>
 
 <template>
@@ -159,7 +199,7 @@ const hasAvailableCertificates = () => {
         v-model="dialog"
         persistent
         width="50%"
-        height="70%"
+        height="80%"
     >
         <template v-slot:activator="{ props }">
             <OperationButton
@@ -175,15 +215,7 @@ const hasAvailableCertificates = () => {
 
         <v-card>
             <!-- header -->
-            <div class="modal-create-user">
-                <h1> {{ certificateButton.headerModal }}</h1>
-                <v-btn
-                    style="font-size: 35px"
-                    class="mdi mdi-close"
-                    variant="text"
-                    @click.prevent="close"
-                ></v-btn>
-            </div>
+            <u-dialog-header-default @on:close="close" :title="certificateButton.headerModal"/>
 
             <!-- tabs -->
             <div>
@@ -237,9 +269,17 @@ const hasAvailableCertificates = () => {
                                 </template>
                             </v-data-table>
 
-                            <div v-else class="d-flex justify-center align-center h-full fs-2">
-                                <span>Certificates are not yet available. Please generate them.</span>
-                            </div>
+                            <v-custom-alert type="info" v-else>
+                                Certificates are not yet available. Please
+                                <b
+                                    @click.prevent="tab = 'generate-certificates'"
+                                    class="alert-link btn-link"
+                                    style="cursor: pointer;color: green"
+                                >
+                                    generate
+                                </b>
+                                them.
+                            </v-custom-alert>
                         </div>
                     </v-window-item>
 
@@ -306,48 +346,84 @@ const hasAvailableCertificates = () => {
 
                     <!-- Generate Certificates -->
                     <v-window-item value="generate-certificates">
-                        <div v-if="!letterCredits.length" class="alert alert-warning d-flex justify-center">
-                            <span>
-                                You haven't uploaded any L/C yet. Please
-                                <b
-                                    @click.prevent="tab = 'lc'"
-                                    class="alert-link btn-link"
-                                    style="cursor: pointer"
-                                >
-                                    switch to the L/C
-                                </b>
-                                tab and upload it, or 'Skip' to proceed without L/C information
-                            </span>
-                        </div>
+                        <v-custom-alert v-if="!letterCredits.length">
+                            You haven't uploaded any L/C yet. Please
+                            <b
+                                @click.prevent="tab = 'lc'"
+                                class="alert-link btn-link"
+                                style="cursor: pointer"
+                            >
+                                switch to the L/C
+                            </b>
+                            tab and upload it, or 'Skip' to proceed without L/C information
+                        </v-custom-alert>
+
                         <div class="certificate-tab">
                             <div v-if="hasAvailableCertificates()">
-                                <div
-                                    v-for="(certificateType,index) in models.certificate_types"
-                                    class="d-inline-flex row g-3 mb-4 w-100"
-                                >
-                                    <template v-if="certificateType.certificates.length >= 1">
-                                        <v-checkbox-btn
-                                            class="col-sm-6"
-                                            style="margin-top: 0"
-                                            v-model="checkBoxItems[certificateType.id]"
-                                            :label="certificateType.name"
-                                        />
+                                <v-expansion-panels v-model="panels" class="my-4" variant="popout">
+                                    <v-expansion-panel
+                                        v-for="(certificateType, index) in models.certificate_types"
+                                        :key="index"
+                                        :title="certificateType.name"
+                                        :color="generateCertificateIDs[index] && generateCertificateIDs[index].length > 0 ? 'green' : null"
+                                    >
+                                        <template #text>
+                                            <UAutocomplete
+                                                class="col-sm-12"
+                                                v-model="generateCertificateIDs[index]"
+                                                :items="certificateType.certificates"
+                                                item-value="id"
+                                                item-title="template_name"
+                                                hide-details
+                                                multiple
+                                                :hide-selected="false"
+                                            >
+                                                Templates
+                                            </UAutocomplete>
 
-                                        <UAutocomplete
-                                            class="col-sm-6"
-                                            without-label
+                                            <div
+                                                v-if="generateCertificateIDs[index] && generateCertificateIDs[index].length"
+                                                class="d-flex"
+                                            >
+                                                <UInput
+                                                    class="col-sm-3"
+                                                    type="number"
+                                                    v-model="certificatesForm.items[index].original"
+                                                    :error="certificatesForm.errors[`items.${index}.original`]"
+                                                >
+                                                    Original
+                                                </UInput>
 
-                                            :disabled="!checkBoxItems[certificateType.id]"
-                                            v-model="cetificatesForm.certificate_ids[index]"
-                                            :items="certificateType.certificates"
-                                            item-value="id"
-                                            item-title="template_name"
-                                            hide-details
-                                            multiple
-                                            :hide-selected="false"
-                                        />
-                                    </template>
-                                </div>
+                                                <UInput
+                                                    class="col-sm-3"
+                                                    type="number"
+                                                    v-model="certificatesForm.items[index].copy"
+                                                    :error="certificatesForm.errors[`items.${index}.copy`]"
+                                                >
+                                                    Copy
+                                                </UInput>
+
+                                                <UInput
+                                                    class="col-sm-3"
+                                                    type="number"
+                                                    v-model="certificatesForm.items[index].duplicate"
+                                                    :error="certificatesForm.errors[`items.${index}.duplicate`]"
+                                                >
+                                                    Duplicate
+                                                </UInput>
+
+                                                <UInput
+                                                    class="col-sm-3"
+                                                    type="number"
+                                                    v-model="certificatesForm.items[index].empty"
+                                                    :error="certificatesForm.errors[`items.${index}.empty`]"
+                                                >
+                                                    Empty
+                                                </UInput>
+                                            </div>
+                                        </template>
+                                    </v-expansion-panel>
+                                </v-expansion-panels>
 
                                 <div class="d-flex">
                                     <v-btn
@@ -357,17 +433,18 @@ const hasAvailableCertificates = () => {
                                         height="48"
                                         variant="tonal"
                                         @click.prevent="submit"
-                                        :class="{ 'opacity-25': cetificatesForm.processing }"
-                                        :disabled="cetificatesForm.processing"
+                                        :class="{ 'opacity-25': certificatesForm.processing }"
+                                        :disabled="certificatesForm.processing"
                                     >
                                         Generate
                                     </v-btn>
                                 </div>
                             </div>
-                            <div v-else class="d-flex justify-center align-center h-full fs-2">
-                                <span>Certificate templates are not yet available. Please <b><a
-                                    href="/no-radiation-certificates">create</a></b> them</span>
-                            </div>
+
+                            <v-custom-alert v-else type="info">
+                                Certificate templates are not yet available. Please
+                                <b><a href="/no-radiation-certificates">create</a></b> them
+                            </v-custom-alert>
                         </div>
                     </v-window-item>
                 </v-window>

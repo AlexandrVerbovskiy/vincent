@@ -7,6 +7,7 @@
         @else
             <td style="width: 50%;text-align: left;font-weight: bold;">DD.MM.YYYY</td>
         @endif
+        <td style="width: 50%;text-align: right;font-weight: bold;">{{ isset($documentType) ? strtoupper($documentType) : 'ORIGINAl' }}</td>
     </tr>
 </table>
 <br/>

@@ -37,7 +37,7 @@ const props = defineProps({
     disabled:{
         type: Boolean,
         default: false,
-    }
+    },
 });
 
 const value = useModelValue(props)

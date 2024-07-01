@@ -19,12 +19,18 @@ class HtmlToDocxConverter
     {
         $this->phpWord = new PhpWord();
         $this->setDefaultParagraphStyle(['lineHeight' => 1.5]);
-
-        $this->section = $this->phpWord->addSection(["paperSize" => "Letter", 'marginLeft' => 600, 'marginRight' => 600, 'marginTop' => 1000, 'marginBottom' => 1000]);
-        $this->header = $this->section->addHeader();
-        $this->footer = $this->section->addFooter();
-
         $this->data = $data;
+    }
+
+    private function addSection()
+    {
+        $this->section = $this->phpWord->addSection([
+            "paperSize" => "Letter",
+            'marginLeft' => 600,
+            'marginRight' => 600,
+            'marginTop' => 1000,
+            'marginBottom' => 1000
+        ]);
     }
 
     public function addHeader(string $view): void
@@ -32,9 +38,9 @@ class HtmlToDocxConverter
         Html::addHtml($this->header, view($view, $this->data)->render());
     }
 
-    public function addBlock(string $view, int $textBreakAfter = 0, int $textBreakBefore = 0): void
+    public function addBlock(string $view): void
     {
-        Html::addHtml($this->section, view($view, $this->data)->render(),false,false);
+        Html::addHtml($this->section, view($view, $this->data)->render(), false, false);
     }
 
     public function addFooter(string $view): void
@@ -57,5 +63,33 @@ class HtmlToDocxConverter
     public function setDefaultParagraphStyle(array $confings): void
     {
         $this->phpWord->setDefaultParagraphStyle($confings);
+    }
+
+    public function renderDocxPages(string $slug,array $options)
+    {
+        $this->renderDocxPage($slug, $options,'original');
+        $this->renderDocxPage($slug, $options,'copy');
+        $this->renderDocxPage($slug, $options,'duplicate');
+        $this->renderDocxPage($slug, $options,'empty');
+    }
+
+    private function renderDocxPage(string $slug,array $options, string $certificateType)
+    {
+        if ($options[$certificateType]) {
+            $this->data['documentType'] = $certificateType;
+            for ($i = 0; $i < $options[$certificateType]; $i++) {
+                $this->renderHtml($slug);
+            }
+        }
+    }
+
+    private function renderHtml(string $slug): void
+    {
+        $this->addSection();
+        $this->addBlock("pdf.certificates.$slug.header");
+        $this->addBlock("pdf.certificates.$slug.dates");
+        $this->addBlock("pdf.certificates.$slug.title");
+        $this->addBlock("pdf.certificates.$slug.body");
+        $this->addBlock("pdf.certificates.$slug.footer");
     }
 }

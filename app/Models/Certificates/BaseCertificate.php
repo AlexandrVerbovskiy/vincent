@@ -57,7 +57,36 @@ class BaseCertificate extends BaseModel
         return $this->belongsTo(DocumentTitle::class, 'document_title_id');
     }
 
-    public static function makePdfCertificate(Model $model, BaseCertificate $certificate, array $letterCredit): string
+    private static function renderCertificatePage(array $options, array $data, string $certificateType): string
+    {
+        $html = '';
+
+        if ($options[$certificateType]) {
+            $data['documentType'] = $certificateType;
+            for ($i = 0; $i < $options[$certificateType]; $i++) {
+                $html .= view('pdf.certificates.template', $data)->render();
+            }
+        }
+
+        return $html;
+    }
+
+    private static function renderPdfPages(array $options, array $data)
+    {
+        $html = self::renderCertificatePage($options, $data, 'original');
+        $html .= self::renderCertificatePage($options, $data, 'copy');
+        $html .= self::renderCertificatePage($options, $data, 'duplicate');
+        $html .= self::renderCertificatePage($options, $data, 'empty');
+
+        return $html;
+    }
+
+    public static function makePdfCertificate(
+        Model           $model,
+        BaseCertificate $certificate,
+        array           $letterCredit,
+        array           $options,
+    ): string
     {
         $slug = $certificate->certificateType->slug;
         $tableName = $model->getTable();
@@ -72,7 +101,9 @@ class BaseCertificate extends BaseModel
             'letterCredit' => $letterCredit,
         ];
 
-        $pdf = PDF::loadView("pdf.certificates.template", $data);
+        $html = self::renderPdfPages($options, $data);
+
+        $pdf = PDF::loadHTML($html);
 
         Storage::put($filePath, $pdf->output());
 
@@ -81,7 +112,12 @@ class BaseCertificate extends BaseModel
         return $link;
     }
 
-    public static function makeDocxCertificate(Model $model, BaseCertificate $certificate, array $letterCredit): string
+    public static function makeDocxCertificate(
+        Model $model,
+        BaseCertificate $certificate,
+        array $letterCredit,
+        array $options,
+    ): string
     {
         $now = Carbon::now();
         $slug = $certificate->certificateType->slug;
@@ -98,11 +134,7 @@ class BaseCertificate extends BaseModel
         ];
 
         $docx = new HtmlToDocxConverter($data);
-        $docx->addBlock("pdf.certificates.$slug.header", 1);
-        $docx->addBlock("pdf.certificates.$slug.dates", 1, 1);
-        $docx->addBlock("pdf.certificates.$slug.title", 1);
-        $docx->addBlock("pdf.certificates.$slug.body", 1);
-        $docx->addBlock("pdf.certificates.$slug.footer", 1);
+        $docx->renderDocxPages($slug,$options);
         $docx->saveFile($filePath);
 
         $link = Storage::url($filePath);
@@ -111,14 +143,14 @@ class BaseCertificate extends BaseModel
     }
 
 
-    public static function makeCertificateFromModel(Model $model, BaseCertificate $certificate)
+    public static function makeCertificateFromModel(Model $model, BaseCertificate $certificate, array $options)
     {
         $letterCreditModel = count($model->letterCredits) ? $model->letterCredits[0] : null;
 
         $letterCredit = (new ScrapeLetterOfCreditService($letterCreditModel))->getResults();
 
-        $pdfUrl = self::makePdfCertificate($model, $certificate, $letterCredit);
-        $docxUrl = self::makeDocxCertificate($model, $certificate, $letterCredit);
+        $pdfUrl = self::makePdfCertificate($model, $certificate, $letterCredit, $options);
+        $docxUrl = self::makeDocxCertificate($model, $certificate, $letterCredit,$options);
 
         $model->certificates()->attach([$certificate->id => [
             'pdf_url' => $pdfUrl,
