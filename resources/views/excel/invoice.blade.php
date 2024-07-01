@@ -160,7 +160,16 @@ if ($invoice->payment) {
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black;border-top: none" rowspan="3"
             colspan="4">
-            {{ $invoice->terms_delivery_payment }}
+            @if($invoice->payment)
+                <p>{{ $invoice->payment->name }}</p><br/>
+
+                {{-- final destination  --}}
+                @if($invoice->finalDestination && $invoice->vessel)
+                    <p>{{$invoice->vessel->code}} {{ $invoice->finalDestination->port_country_name }}</p>
+                @endif
+                {{-- country of origin  --}}
+                <p>@php echo 'COUNTRY OF ORIGIN: ' . strtoupper($invoice->originCountry->name) @endphp</p>
+            @endif
         </td>
     </tr>
     <!-- Row 7 -->
@@ -276,7 +285,7 @@ if ($invoice->payment) {
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <p><b>+ GST {{$invoice->gst}}%</b></p>
-            @if($commercialInvoice)
+            @if($commercialInvoice && $invoice->payment && $invoice->payment->payment_type === 'TT')
                 <p><b>INVOICE VALUE</b></p>
                 <p><b>LESS: DEPOSIT</b></p>
                 <p><b>BALANCE DUE</b></p>
@@ -294,7 +303,7 @@ if ($invoice->payment) {
             </p>
 
             @if($invoice->payment)
-                @if($commercialInvoice)
+                @if($commercialInvoice && $invoice->payment->payment_type === 'TT')
                     {{-- invoice value --}}
                     <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
                     {{-- less deposit --}}

@@ -5,13 +5,6 @@ import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UForm from "@/Components/UComponent/Form/UForm.vue";
 import {useForm} from "@inertiajs/vue3";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import useModels from "@/Components/composables/models/models.js";
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
-import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
-import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
-import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
-
-const {models, getModels} = useModels();
 
 const emits = defineEmits([
     'on:response',
@@ -123,7 +116,11 @@ const updateSlugName = () => {
 
     const filteredPayments = payments.filter(str => str !== null).join('/');
 
-    form.name = `${filteredPayments} ${form.payment_type} ${form.payment_suffix}`;
+    if (form.payment_type === 'TT'){
+        form.name = `${filteredPayments} ${form.payment_type} ${form.payment_suffix}`;
+    }else {
+        form.name = `${form.balance} ${form.payment_type} ${form.payment_suffix}`;
+    }
 };
 
 const updateNextPayments = () => {
@@ -182,6 +179,16 @@ watch([form, nextPayments], () => {
                 Preview
             </UInput>
 
+            <!-- Payment Type -->
+            <UAutocomplete
+                class="col-sm-12"
+                :items="['TT','LC','OTHER']"
+                v-model="form.payment_type"
+                :error="errors['payment_type']"
+            >
+                Payment Type
+            </UAutocomplete>
+
 <!--            for adding next payments -->
 <!--            &lt;!&ndash; Add next payment&ndash;&gt;-->
 <!--            <div-->
@@ -200,6 +207,7 @@ watch([form, nextPayments], () => {
 
             <!-- Deposit -->
             <UInput
+                v-if="form.payment_type === 'TT'"
                 class="col-sm-12"
                 type="number"
                 v-model="form.deposit"
@@ -209,27 +217,27 @@ watch([form, nextPayments], () => {
             </UInput>
 
             <!-- Next Payments -->
-            <div>
-                <UMultipleInput
-                    v-for="( value, key ) in nextPayments"
-                    :label="`Next Payment ` + (key + 1)"
-                >
-                    <UInput
-                        class="multi-input-first col-sm"
-                        without-label
-                        type="number"
-                        v-model="nextPayments[key]"
-                    />
-                    <button
-                        @click.prevent="resetNextPayment(key)"
-                        type="button"
-                        style="height: 36px"
-                        class="btn btn-danger create-input-btn d-flex align-center"
-                    >
-                        <i class="mdi mdi-delete-forever-outline" style="font-size: 17px"></i>
-                    </button>
-                </UMultipleInput>
-            </div>
+<!--            <div>-->
+<!--                <UMultipleInput-->
+<!--                    v-for="( value, key ) in nextPayments"-->
+<!--                    :label="`Next Payment ` + (key + 1)"-->
+<!--                >-->
+<!--                    <UInput-->
+<!--                        class="multi-input-first col-sm"-->
+<!--                        without-label-->
+<!--                        type="number"-->
+<!--                        v-model="nextPayments[key]"-->
+<!--                    />-->
+<!--                    <button-->
+<!--                        @click.prevent="resetNextPayment(key)"-->
+<!--                        type="button"-->
+<!--                        style="height: 36px"-->
+<!--                        class="btn btn-danger create-input-btn d-flex align-center"-->
+<!--                    >-->
+<!--                        <i class="mdi mdi-delete-forever-outline" style="font-size: 17px"></i>-->
+<!--                    </button>-->
+<!--                </UMultipleInput>-->
+<!--            </div>-->
 
             <!-- Balance -->
             <UInput
@@ -239,15 +247,6 @@ watch([form, nextPayments], () => {
                 :error="errors['balance']"
             >
                 Balance
-            </UInput>
-
-            <!-- Payment Type -->
-            <UInput
-                class="col-sm-12"
-                v-model="form.payment_type"
-                :error="errors['payment_type']"
-            >
-                Payment Type
             </UInput>
 
             <!-- Payment Suffix -->
