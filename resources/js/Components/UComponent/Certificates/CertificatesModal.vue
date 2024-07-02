@@ -109,7 +109,7 @@ const submit = () => {
         },
         onError: (errors) => {
             let panelsWithError = [];
-
+            loading.value = false;
             Object.entries(errors).forEach(([key, value]) => {
                 const match = key.match(/\.(\d+)\./);
 
@@ -382,11 +382,15 @@ const panels = ref()
                                             </UAutocomplete>
 
                                             <div
-                                                v-if="generateCertificateIDs[index] && generateCertificateIDs[index].length"
-                                                class="d-flex"
+                                                v-if="
+                                                    certificatesForm.items[index] &&
+                                                    generateCertificateIDs[index] &&
+                                                    generateCertificateIDs[index].length
+                                                "
+                                                class="d-flex justify-between"
                                             >
                                                 <UInput
-                                                    class="col-sm-3"
+                                                    class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].original"
                                                     :error="certificatesForm.errors[`items.${index}.original`]"
@@ -395,7 +399,7 @@ const panels = ref()
                                                 </UInput>
 
                                                 <UInput
-                                                    class="col-sm-3"
+                                                    class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].copy"
                                                     :error="certificatesForm.errors[`items.${index}.copy`]"
@@ -404,7 +408,7 @@ const panels = ref()
                                                 </UInput>
 
                                                 <UInput
-                                                    class="col-sm-3"
+                                                    class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].duplicate"
                                                     :error="certificatesForm.errors[`items.${index}.duplicate`]"
@@ -413,7 +417,7 @@ const panels = ref()
                                                 </UInput>
 
                                                 <UInput
-                                                    class="col-sm-3"
+                                                    class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].empty"
                                                     :error="certificatesForm.errors[`items.${index}.empty`]"

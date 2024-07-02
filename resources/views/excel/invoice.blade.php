@@ -22,7 +22,7 @@ if ($invoice->payment) {
 ?>
 
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="ru">
 <head>
     <style>
@@ -32,7 +32,8 @@ if ($invoice->payment) {
     </style>
 </head>
 <body>
-<table class="invoice-table" style="border: 1px solid black;border-collapse: collapse; font-size: 9px !important;font-family: Ubuntu, sans-serif;">
+<table class="invoice-table"
+       style="border: 1px solid black;border-collapse: collapse; font-size: 9px !important;font-family: Ubuntu, sans-serif;">
     <tbody>
     {{--     header --}}
     <tr>
@@ -127,13 +128,13 @@ if ($invoice->payment) {
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">
             <div><b>Country of ORIGIN</b></div>
             @if($invoice->originCountry)
-                <p>@php echo strtoupper($invoice->originCountry->name) @endphp</p>
+                <p>{{ strtoupper($invoice->originCountry->name) }}</p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="2">
             <div><b>Country of DESTINATION</b></div>
             @if($invoice->destinationCountry)
-                <p>@php echo strtoupper($invoice->destinationCountry->name) @endphp</p>
+                <p>{{ strtoupper($invoice->destinationCountry->name) }}</p>
             @endif
         </td>
     </tr>
@@ -168,7 +169,9 @@ if ($invoice->payment) {
                     <p>{{$invoice->vessel->code}} {{ $invoice->finalDestination->port_country_name }}</p>
                 @endif
                 {{-- country of origin  --}}
-                <p>@php echo 'COUNTRY OF ORIGIN: ' . strtoupper($invoice->originCountry->name) @endphp</p>
+                @if($invoice->originCountry)
+                    <p>{{ 'COUNTRY OF ORIGIN: ' . strtoupper($invoice->originCountry->name) }}</p>
+                @endif
             @endif
         </td>
     </tr>
@@ -234,7 +237,9 @@ if ($invoice->payment) {
             <div><b>(ITEM) Description of Goods</b></div>
             @if($invoice->products)
                 @foreach($invoice->products as $product)
-                    <p>{{ $product->commodity->name }}</p>
+                    @if($product->commodity)
+                        <p>{{ $product->commodity->name }}</p>
+                    @endif
                 @endforeach
             @endif
 
@@ -285,17 +290,21 @@ if ($invoice->payment) {
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <p><b>+ GST {{$invoice->gst}}%</b></p>
-            @if($commercialInvoice && $invoice->payment && $invoice->payment->payment_type === 'TT')
-                <p><b>INVOICE VALUE</b></p>
-                <p><b>LESS: DEPOSIT</b></p>
-                <p><b>BALANCE DUE</b></p>
+            @if($invoice->payment && $invoice->payment->payment_type === 'TT')
+                <p><b>INVOICE VALUE:</b></p>
+                @if($commercialInvoice)
+                    <p><b>LESS: DEPOSIT</b></p>
+                @else
+                    <p><b>TO PAY: DEPOSIT</b></p>
+                @endif
+                <p><b>BALANCE DUE:</b></p>
             @else
-                <p><b>INVOICE VALUE</b></p>
+                <p><b>INVOICE VALUE:</b></p>
             @endif
         </td>
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
             <p>
-                @if($invoice->buyer->country->name === 'Australia')
+                @if($invoice->buyer->country && $invoice->buyer->country->name === 'Australia')
                     <b>USD {{ number_format($lessDeposit,2)  }}</b>
                 @else
                     <b>N/A</b>
@@ -303,10 +312,10 @@ if ($invoice->payment) {
             </p>
 
             @if($invoice->payment)
-                @if($commercialInvoice && $invoice->payment->payment_type === 'TT')
+                @if($invoice->payment->payment_type === 'TT')
                     {{-- invoice value --}}
                     <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
-                    {{-- less deposit --}}
+                    {{-- less deposit \ to pay deposit --}}
                     <p><b>USD {{ number_format($lessDeposit,2) }}</b></p>
                     {{-- balance due --}}
                     <p><b>USD {{ number_format($balanceDue, 2) }}</b></p>

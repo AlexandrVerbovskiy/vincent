@@ -471,9 +471,9 @@ const recalculateRates = () => {
                         v-model="form.currency"
                         :items="models.currencies"
                         :item-title="'code'"
-                        :item-value="'id'"
                         :error="form.errors.currency"
                         auto-select-first
+                        return-object
                     >
                         Balance Currency
                     </UAutocomplete>
@@ -679,13 +679,12 @@ const recalculateRates = () => {
                         :label="form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'"
                         :error="form.errors.overall_freight_rate"
                     >
-                        <input
-                            style="width: 30%"
-                            v-model="form.overall_freight_rate"
+                        <UInput
+                            class="multi-input-first"
+                            without-label
                             type="number"
-                            step="0.01"
-                            class="form-control multi-input-first"
-                        >
+                            v-model="form.overall_freight_rate"
+                        />
                         <SelectRates class="multi-input-last" style="width: 50%"
                                      v-model="form.overall_freight_selected_rate"/>
                     </UMultipleInput>

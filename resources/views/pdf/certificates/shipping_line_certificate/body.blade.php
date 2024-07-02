@@ -1,5 +1,5 @@
 {{-- content --}}
-<div style="font-weight: bold"><br/>TO WHOM IT MAY CONCERN<br/></div>
+<p style="font-weight: bold"><br/>TO WHOM IT MAY CONCERN<br/></p>
 
 <div>
     <p>BL DATE : {{ \Carbon\Carbon::create($model->invoice_issue_date)->format('d/m/Y') }}</p>

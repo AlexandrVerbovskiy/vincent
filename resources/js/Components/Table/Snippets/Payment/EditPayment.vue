@@ -213,7 +213,7 @@ watch([form, nextPayments], () => {
                 v-model="form.deposit"
                 :error="errors['deposit']"
             >
-                Deposit
+                Deposit (%)
             </UInput>
 
             <!-- Next Payments -->
@@ -246,7 +246,7 @@ watch([form, nextPayments], () => {
                 v-model="form.balance"
                 :error="errors['balance']"
             >
-                Balance
+                Balance (%)
             </UInput>
 
             <!-- Payment Suffix -->

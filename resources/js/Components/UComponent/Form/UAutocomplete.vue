@@ -88,7 +88,7 @@ watch(() => props.items, (items) => {
     if (items && items.length > 0 && props.autoSelectFirst && !props.modelValue) {
         value.value = items[0];
     }
-});
+},{immediate:true});
 
 //
 const getItemText = (item) => {

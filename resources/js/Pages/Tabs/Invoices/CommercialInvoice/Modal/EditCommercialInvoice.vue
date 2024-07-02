@@ -615,7 +615,7 @@ invoiceValueWatcher(form);
                         <UInput
                             class="col-sm-4"
                             type="number"
-                            step="0.1"
+                            step="0.01"
                             v-model="form.total_weight"
                             :error="form.errors.total_weight"
                         >

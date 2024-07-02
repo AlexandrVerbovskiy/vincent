@@ -1,8 +1,7 @@
 {{-- content --}}
-<div style="font-weight: bold">{!! $certificate->content !!}</div>
+<div style="font-weight: bold"><br/>{!! $certificate->content !!}<br/></div>
 
 <div>
-    <br/>
     <p><b>TOTAL QUANTITY FOR THIS SHIPMENT:</b> {{ $model->total_weight }} {{ $model->unitMeasure->name }} </p>
     <br/>
     <table style="margin: 0;">
