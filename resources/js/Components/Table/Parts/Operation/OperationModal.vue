@@ -1,19 +1,31 @@
 <script setup>
 
+const props = defineProps({
+    openOnHover: {
+        type: Boolean,
+        default: true,
+    },
+    location:{
+        type: String,
+        default: 'start',
+    }
+});
 </script>
 
 <template>
     <div>
         <v-menu
-            open-on-hover
-            location="start"
+            :open-on-hover="openOnHover"
+            :location="location"
         >
             <template v-slot:activator="{ props }">
-                <span
-                    style="font-size: 24px;"
-                    class="mdi mdi-dots-vertical hover-item"
-                    v-bind="props"
-                ></span>
+                <slot name="activator" :props="props">
+                    <span
+                        style="font-size: 24px;"
+                        class="mdi mdi-dots-vertical hover-item"
+                        v-bind="props"
+                    ></span>
+                </slot>
             </template>
 
             <v-list>

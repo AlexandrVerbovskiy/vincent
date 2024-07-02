@@ -290,7 +290,8 @@ if ($invoice->payment) {
     <tr>
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <p><b>+ GST {{$invoice->gst}}%</b></p>
-            @if($invoice->payment && $invoice->payment->payment_type === 'TT')
+
+            @if($invoice->payment && $invoice->payment->payment_type === 'TT' && $invoiceType === 'deposit')
                 <p><b>INVOICE VALUE:</b></p>
                 @if($commercialInvoice)
                     <p><b>LESS: DEPOSIT</b></p>
@@ -311,18 +312,16 @@ if ($invoice->payment) {
                 @endif
             </p>
 
-            @if($invoice->payment)
-                @if($invoice->payment->payment_type === 'TT')
-                    {{-- invoice value --}}
-                    <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
-                    {{-- less deposit \ to pay deposit --}}
-                    <p><b>USD {{ number_format($lessDeposit,2) }}</b></p>
-                    {{-- balance due --}}
-                    <p><b>USD {{ number_format($balanceDue, 2) }}</b></p>
-                @else
-                    {{-- invoice value --}}
-                    <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
-                @endif
+            @if($invoice->payment && $invoice->payment->payment_type === 'TT' && $invoiceType === 'deposit')
+                {{-- invoice value --}}
+                <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
+                {{-- less deposit \ to pay deposit --}}
+                <p><b>USD {{ number_format($lessDeposit,2) }}</b></p>
+                {{-- balance due --}}
+                <p><b>USD {{ number_format($balanceDue, 2) }}</b></p>
+            @else
+                {{-- invoice value --}}
+                <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
             @endif
         </td>
     </tr>

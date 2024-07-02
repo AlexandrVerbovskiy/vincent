@@ -109,6 +109,8 @@ class CommercialInvoiceController extends Controller
 
     public function exportToPdf(Request $request, CommercialInvoice $commercialInvoice)
     {
+        $invoiceType = $request->input('type');
+
         $now = Carbon::now();
 
         $fileNameHtml = "commercial_invoice_$commercialInvoice->export_declaration_number" . '_' . $now->format('Y-m-d_H-i-s');
@@ -117,6 +119,7 @@ class CommercialInvoiceController extends Controller
         $data = [
             'invoiceTitle' => 'Commercial Invoice',
             'invoice' => $commercialInvoice,
+            'invoiceType' => $invoiceType,
         ];
 
         $pdf = PDF::loadView('excel.invoice', $data);
@@ -132,7 +135,7 @@ class CommercialInvoiceController extends Controller
     {
         $fileName = "commercial_invoice_$commercialInvoice->export_declaration_number" . '_' . Carbon::now()->format('Y-m-d_H-i-s');
 
-        return Excel::download(new InvoiceExport($commercialInvoice, 'Commercial Invoice'), "$fileName.xlsx");
+        return Excel::download(new InvoiceExport($commercialInvoice, $request->input('type'),'Commercial Invoice'), "$fileName.xlsx");
     }
 
     public function generateCertificates(GenereteCertificateRequest $request, CommercialInvoice $commercialInvoice)

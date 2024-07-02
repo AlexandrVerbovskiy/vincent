@@ -88,6 +88,8 @@ class ProformaInvoiceController extends Controller
 
     public function exportToPdf(Request $request, ProformaInvoice $proformaInvoice)
     {
+        $invoiceType = $request->input('type');
+
         $now = Carbon::now();
 
         $fileNameHtml = "proforma_invoice_$proformaInvoice->export_declaration_number" . '_' . $now->format('Y-m-d_H-i-s');
@@ -96,6 +98,7 @@ class ProformaInvoiceController extends Controller
         $data = [
             'invoiceTitle' => 'Proforma Invoice',
             'invoice' => $proformaInvoice,
+            'invoiceType' => $invoiceType,
         ];
 
         $pdf = PDF::loadView('excel.invoice', $data);
@@ -111,7 +114,7 @@ class ProformaInvoiceController extends Controller
     {
         $fileName= "proforma_invoice_$proformaInvoice->export_declaration_number" . '_' . Carbon::now()->format('Y-m-d_H-i-s');
 
-        return Excel::download(new InvoiceExport($proformaInvoice), "$fileName.xlsx");
+        return Excel::download(new InvoiceExport($proformaInvoice, $request->input('type'),'Commercial Invoice'), "$fileName.xlsx");
     }
 
     public function preview(Request $request,ProformaInvoice $proformaInvoice)

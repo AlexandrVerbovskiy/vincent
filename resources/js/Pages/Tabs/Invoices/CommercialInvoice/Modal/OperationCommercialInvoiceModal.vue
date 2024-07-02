@@ -9,6 +9,7 @@ import ExportExcelButton from "@/Components/Table/Buttons/ExportExcelButton.vue"
 import CloneCommercialInvoiceModal from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CloneCommercialInvoiceModal.vue";
 import CertificatesModal from "@/Components/UComponent/Certificates/CertificatesModal.vue";
 import UPreviewDialog from "@/Components/UComponent/Dialogs/UPreviewDialog.vue";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 
 const props = defineProps({
     item: {
@@ -33,11 +34,69 @@ const props = defineProps({
         </OperationItem>
 
         <OperationItem title="Export Excel">
-            <ExportExcelButton :path="'commercial-invoices/export/excel'" :item-id="item.id"/>
+            <OperationModal location="end" :open-on-hover="false">
+                <template #activator="{props}">
+                    <OperationButton
+                        icon="mdi mdi-file-excel-box"
+                        v-bind="props"
+                    >
+                        Export Excel
+                    </OperationButton>
+                </template>
+
+                <OperationItem title="As it is">
+                    <ExportExcelButton
+                        type="deposit"
+                        :path="'commercial-invoices/export/excel'"
+                        :item-id="item.id"
+                    >
+                        As it is
+                    </ExportExcelButton>
+                </OperationItem>
+
+                <OperationItem title="General">
+                    <ExportExcelButton
+                        type="general"
+                        :path="'commercial-invoices/export/excel'"
+                        :item-id="item.id"
+                    >
+                        General
+                    </ExportExcelButton>
+                </OperationItem>
+            </OperationModal>
         </OperationItem>
 
         <OperationItem title="Export Pdf">
-            <ExportPdfButton :path="'commercial-invoices/export/pdf'" :item-id="item.id"/>
+            <OperationModal location="end" :open-on-hover="false">
+                <template #activator="{props}">
+                    <OperationButton
+                        icon="mdi mdi-file-pdf-box"
+                        v-bind="props"
+                    >
+                        Export PDF
+                    </OperationButton>
+                </template>
+
+                <OperationItem title="As it is">
+                    <ExportPdfButton
+                        type="deposit"
+                        :path="'commercial-invoices/export/pdf'"
+                        :item-id="item.id"
+                    >
+                        As it is
+                    </ExportPdfButton>
+                </OperationItem>
+
+                <OperationItem title="General">
+                    <ExportPdfButton
+                        type="general"
+                        :path="'commercial-invoices/export/pdf'"
+                        :item-id="item.id"
+                    >
+                        General
+                    </ExportPdfButton>
+                </OperationItem>
+            </OperationModal>
         </OperationItem>
 
         <OperationItem title="Clone">

@@ -11,11 +11,17 @@ class InvoiceExport implements FromView
 {
     private ProformaInvoice|CommercialInvoice $invoice;
     private string $title;
+    private string $invoiceType;
 
-    public function __construct(ProformaInvoice|CommercialInvoice $invoice,string $title = 'Proforma Invoice')
+    public function __construct(
+        ProformaInvoice|CommercialInvoice $invoice,
+        string                            $invoiceType,
+        string                            $title = 'Proforma Invoice'
+    )
     {
         $this->invoice = $invoice;
         $this->title = $title;
+        $this->invoiceType = $invoiceType;
     }
 
     public function view(): View
@@ -23,8 +29,9 @@ class InvoiceExport implements FromView
         $data = [
             'invoiceTitle' => $this->title,
             'invoice' => $this->invoice,
+            'invoiceType' => $this->invoiceType,
         ];
 
-        return view('excel.invoice',$data);
+        return view('excel.invoice', $data);
     }
 }

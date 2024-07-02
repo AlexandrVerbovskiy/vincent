@@ -15,6 +15,10 @@ const props = defineProps({
     class: {
         type: String,
         default:'btn btn-light operation-btn mb-2'
+    },
+    type:{
+        type: String,
+        required: true,
     }
 })
 </script>
@@ -22,7 +26,7 @@ const props = defineProps({
 <template>
     <a
         :class="props.class"
-        :href="path + '/' + itemId"
+        :href="`${path}/${itemId}?type=${type}`"
     >
         <slot>Export Excel</slot>
         <span :class="`${icon} operation-btn-img`"></span>
