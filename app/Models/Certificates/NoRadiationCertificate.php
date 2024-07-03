@@ -15,8 +15,8 @@ class NoRadiationCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::NO_RADIATION_CERTIFICATE)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::NO_RADIATION_CERTIFICATE)
             ->with([
                 'documentTitle',
             ]);

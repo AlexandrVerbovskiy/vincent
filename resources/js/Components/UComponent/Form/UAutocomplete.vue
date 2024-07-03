@@ -1,6 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
-import InputError from "@/Components/other/InputError.vue";
+import useModelValue from "@/Components/composables/modelValue.js";
+import useErrors from "@/Components/composables/errors.js";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -69,15 +70,9 @@ const props = defineProps({
     }
 });
 
-let value = ref(props.modelValue);
+let value = useModelValue(props);
 
-watch(value, () => {
-    emits('update:modelValue', value.value);
-})
-
-watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
-});
+const errorMessage = useErrors(props,value)
 
 // auto-select-first element
 watch(() => props.items, (items) => {
@@ -107,7 +102,6 @@ const getItemText = (item) => {
         return value;
     }).join(props.customTitleSeparator ? props.customTitleSeparator : ', ');
 }
-
 </script>
 
 <template>
@@ -122,16 +116,12 @@ const getItemText = (item) => {
             :item-title="getItemText"
             :item-value="itemValue"
             variant="outlined"
-            hide-details
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
             :disabled="disabled"
             clearable
-        />
-        <InputError
-            class="mt-2"
-            :message="error"
+            :error-messages="errorMessage"
         />
     </div>
 
@@ -151,7 +141,7 @@ const getItemText = (item) => {
             :item-value="itemValue"
             variant="outlined"
             :label="label"
-            :error-messages="error"
+            :error-messages="errorMessage"
             clearable
             :hide-selected="hideSelected"
             :return-object="returnObject"

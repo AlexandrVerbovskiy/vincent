@@ -12,10 +12,9 @@ if ($invoiceTable === 'proforma_invoices') {
 
 $balanceDue = 0;
 $lessDeposit = 0;
-$totalInvoiceValue = 0;
+$totalInvoiceValue = $invoice->invoice_value;
 
 if ($invoice->payment) {
-    $totalInvoiceValue = $invoice->invoice_value;
     $lessDeposit = ($invoice->payment->deposit / 100) * $totalInvoiceValue;
     $balanceDue = $totalInvoiceValue - $lessDeposit;
 }
@@ -262,18 +261,12 @@ if ($invoice->payment) {
         </td>
         <td rowspan="2" style="vertical-align: top;text-align: center;border: 1px solid black">
             <div><b>TOTAL</b></div>
-            @if($invoice->payment)
-                @foreach($invoice->products as $product)
-                    @php
-                        if($proformaInvoice){
-                            $invoiceItemValue = ($invoice->payment->deposit / 100 ) * ($product->unit_price * $product->quantity);
-                        }else{
-                            $invoiceItemValue = $product->unit_price * $product->quantity;
-                        }
-                    @endphp
-                    <p>USD {{ number_format($invoiceItemValue, 2) }}</p>
-                @endforeach
-            @endif
+            @foreach($invoice->products as $product)
+                @php
+                    $invoiceItemValue = $product->unit_price * $product->quantity;
+                @endphp
+                <p>USD {{ number_format($invoiceItemValue, 2) }}</p>
+            @endforeach
         </td>
     </tr>
     <!-- Row 12 -->
@@ -305,7 +298,7 @@ if ($invoice->payment) {
         </td>
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
             <p>
-                @if($invoice->buyer->country && $invoice->buyer->country->name === 'Australia')
+                @if($invoice->buyer && $invoice->buyer->country && $invoice->buyer->country->name === 'Australia')
                     <b>USD {{ number_format($lessDeposit,2)  }}</b>
                 @else
                     <b>N/A</b>

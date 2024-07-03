@@ -196,6 +196,7 @@ watchEffect(() => {
                     <UDatePicker
                         class="col-sm-6"
                         v-model="form.rate_start_date"
+                        :error="form.errors.rate_start_date"
                     >
                         Rate Start Date
                     </UDatePicker>
@@ -205,6 +206,7 @@ watchEffect(() => {
                         class="col-sm-6"
                         v-model="form.rate_end_date"
                         :min-date="form.rate_start_date"
+                        :error="form.errors.rate_end_date"
                     >
                         Rate End Date
                     </UDatePicker>

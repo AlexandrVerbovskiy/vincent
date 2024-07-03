@@ -15,8 +15,8 @@ class QuantityAndQualityCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::CERTIFICATE_OF_QUANTITY_AND_QUALITY)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::CERTIFICATE_OF_QUANTITY_AND_QUALITY)
             ->with([
                 'documentTitle',
             ]);

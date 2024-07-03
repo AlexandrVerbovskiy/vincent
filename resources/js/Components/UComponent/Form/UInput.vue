@@ -1,8 +1,10 @@
 <script setup>
 import useModelValue from "@/Components/composables/modelValue.js";
+import {ref, watch} from "vue";
+import useErrors from "@/Components/composables/errors.js";
 
 const props = defineProps({
-    modelValue: [String,Number],
+    modelValue: [String, Number],
     placeholder: {
         type: String,
     },
@@ -10,7 +12,7 @@ const props = defineProps({
         type: [String],
         default: 'text',
     },
-    step:{
+    step: {
         type: String,
         default: null,
     },
@@ -18,34 +20,42 @@ const props = defineProps({
         type: [String, undefined],
         default: undefined,
     },
-    hideDetails:{
+    hideDetails: {
         type: Boolean,
         default: false,
     },
-    label:{
-        type:String,
+    label: {
+        type: String,
         default: '',
     },
-    withoutLabel:{
+    withoutLabel: {
         type: Boolean,
         default: false,
     },
-    readonly:{
+    readonly: {
         type: Boolean,
         default: false,
     },
-    disabled:{
+    disabled: {
         type: Boolean,
         default: false,
     },
+    rules: {
+        type: [Array, undefined],
+        default: [],
+    }
 });
 
 const value = useModelValue(props)
+
+const errorMessage = useErrors(props,value)
 </script>
 
 <template>
     <div>
-        <label v-if="!label && !withoutLabel" class="form-input-label"> <slot/> </label>
+        <label v-if="!label && !withoutLabel" class="form-input-label">
+            <slot/>
+        </label>
 
         <v-text-field
             v-if="type !== 'textarea'"
@@ -58,10 +68,11 @@ const value = useModelValue(props)
             :clearable="!readonly"
             variant="outlined"
             class="nifty-input"
-            :error-messages="error"
             :disabled="disabled"
             :readonly="readonly"
             :counter="!readonly && !disabled"
+            :rules="rules"
+            :error-messages="errorMessage"
         />
 
         <v-textarea

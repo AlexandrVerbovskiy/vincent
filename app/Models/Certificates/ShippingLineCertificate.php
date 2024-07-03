@@ -15,8 +15,8 @@ class ShippingLineCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::SHIPPING_LINE_CERTIFICATE)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::SHIPPING_LINE_CERTIFICATE)
             ->with([
                 'documentTitle',
             ]);

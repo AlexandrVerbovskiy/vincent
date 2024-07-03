@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\IndexRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Jobs\Mail\SendMailJob;
 use App\Mail\SendPassword;
+use App\Models\Admin\AdminModel;
 use App\Models\Country;
 use App\Models\Role;
 use App\Models\User;
@@ -29,11 +30,8 @@ class AdminController extends Controller
 
     public function get(GetUserRequest $request)
     {
-
-        $limit  = $request->validated('rowsPerPage');
-        $page  = $request->validated('page');
-
-        $users = User::getAllWithFilter($request->validated())->paginate($limit, ["*"], 'page', $page);
+        $users = User::getAllWithFilter($request->validated())
+            ->paginate($request->validated('rowsPerPage'), $request->validated('page'));
 
         return response()->json($users);
     }

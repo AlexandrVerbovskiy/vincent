@@ -16,8 +16,8 @@ class SanitationCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::SANITATION_CERTIFICATE)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::SANITATION_CERTIFICATE)
             ->with([
                 'documentTitle',
             ]);

@@ -121,6 +121,7 @@ const updateServerOptions = () => {
 }
 
 const prepareSearchValues = (array) => {
+
     return array.reduce((obj, key) => {
         if (!Array.isArray(obj.multipleColumns)) {
             obj.multipleColumns = [];
@@ -137,6 +138,7 @@ const prepareSearchValues = (array) => {
 
         return obj;
     }, {})
+
 }
 
 const updateHeaders = (val) => {
@@ -182,8 +184,14 @@ watch(checkBoxes, debounce((newValue) => {
 }, 1000));
 
 // watcher for search value
-watch(searchValue, debounce(() => {
-    loadFromServer();
+watch(searchValue, debounce((val) => {
+    if (searchValue.value){
+        if (searchValue.value.trim().length){
+            loadFromServer();
+        }
+    }else {
+        loadFromServer();
+    }
 }, 1000))
 
 // watcher for filters

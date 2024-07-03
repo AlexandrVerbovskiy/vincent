@@ -122,8 +122,8 @@ class UpdateRequest extends FormRequest
     public function messages()
     {
         return [
-            'shipping_company.code.required' => 'The shipping line name field is required.',
-            'shipping_company.name.required' => 'The shipping line code field is required.',
+            'shipping_company.code.required' => 'The shipping line code field is required.',
+            'shipping_company.name.required' => 'The shipping line name field is required.',
         ];
     }
 }

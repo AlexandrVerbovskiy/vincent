@@ -4,6 +4,7 @@ import UMultipleInput from "@/Components/UComponent/Form/UMultipleInput.vue";
 import OperationSnippetModal from "@/Components/Table/Parts/Operation/OperationSnippetModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import useSearch from "@/Components/composables/search.js";
+import useErrors from "@/Components/composables/errors.js";
 
 const {searchById} = useSearch()
 
@@ -65,6 +66,7 @@ watch(() => props.modelValue, (newValue) => {
 // ## //
 
 const modalValue = ref(props.modelValue);
+const errorMessage = useErrors(props,modalValue)
 
 const items = ref(props.items);
 
@@ -148,7 +150,7 @@ watch(() => props.items, (newItems) => {
             :multiple="multiple"
             :return-object="!returnId "
 
-            :error-messages="error"
+            :error-messages="errorMessage"
             clearable
 
         >

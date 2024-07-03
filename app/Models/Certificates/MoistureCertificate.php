@@ -17,8 +17,8 @@ class MoistureCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::CERTIFICATE_OF_MOISTURE)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::CERTIFICATE_OF_MOISTURE)
             ->with([
                 'documentTitle',
             ]);

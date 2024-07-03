@@ -509,7 +509,7 @@ contractValueWatcher(form);
                             </div>
                             <div style="margin-left: 5px">
                                 {{ item.depositValue }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                {{ depositRounded((item.depositValue / 100) * form.contract_value) }}
+                                {{ ((item.depositValue / 100) * form.contract_value).toFixed(2) }}
                                 {{ item.depositTerm }}
                             </div>
                         </div>

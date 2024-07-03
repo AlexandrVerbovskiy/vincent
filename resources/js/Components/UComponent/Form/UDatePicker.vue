@@ -2,6 +2,7 @@
 import InputError from "@/Components/other/InputError.vue";
 import {onMounted, ref, watch} from "vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
+import useErrors from "@/Components/composables/errors.js";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -26,6 +27,8 @@ const props = defineProps({
 });
 
 let value = ref(props.modelValue);
+
+const errorMessage = useErrors(props,value)
 
 const format = (date) => {
     const day = date.getDate();
@@ -82,7 +85,7 @@ const today = () => {
 
         <vue-date-picker
             v-model="value"
-            :class="{ 'error-border': error }"
+            :class="{ 'error-border': errorMessage }"
             week-numbers="iso"
             :min-date="props.minDate"
             :enable-time-picker="false"
@@ -117,7 +120,7 @@ const today = () => {
 
         <InputError
             class="mt-2 error"
-            :message="error"
+            :message="errorMessage"
         />
     </div>
 </template>

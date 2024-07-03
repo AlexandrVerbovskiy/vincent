@@ -11,12 +11,12 @@ class NonWoodCertificate extends BaseCertificate
         return parent::query();
     }
 
-    public static function getAllWithFilter(array $options)
+    public static function getAllWithFilter(array $options): Builder
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::NO_WOOD_CERTIFICATE)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::NO_WOOD_CERTIFICATE)
             ->with([
                 'documentTitle',
             ]);

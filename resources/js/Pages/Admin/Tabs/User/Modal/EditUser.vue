@@ -1,46 +1,65 @@
 <script setup>
 import {inject, ref} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
-import {useForm, usePage} from "@inertiajs/vue3";
-import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
+import {useForm} from "@inertiajs/vue3";
+import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
+import useModels from "@/Components/composables/models/models.js";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
+import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import useForms from "@/Components/composables/form.js";
 
-const loadFromServer = inject("loadFromServer");
+const {models,getModels} = useModels();
 
-defineProps({
-    status: {
-        type: String,
+const props = defineProps({
+    button: {
+        title: {
+            type: String,
+        },
+        headerModal: {
+            type: String,
+        },
+        icon: {
+            type: String,
+            default: 'mdi mdi-radiobox-blank',
+        },
+        classes: {
+            type: String,
+            default() {
+                return this.icon;
+            },
+        },
+        styles: {
+            type: String,
+        }
     },
-    roles: {
-        type: Object,
-    }
+    item: Object,
+    action: {
+        type: String,
+        required: true,
+    },
 });
-
-const dialog = ref(false);
-
-const {props} = usePage();
 
 const form = useForm({
-    role_id: '',
-    first_name: '',
-    last_name: '',
-    email: '',
+    role_id: null,
+    first_name: null,
+    last_name: null,
+    email: null,
 });
-const submit = () => {
-    form.post(route('admin.create.user'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
+
+const {dialog, close, submit} = useForms(props, form);
+
+const prepareForm = () => {
+   if (props.item){
+       form.role_id = props.item.role_id;
+       form.first_name = props.item.first_name;
+       form.last_name = props.item.last_name;
+       form.email = props.item.email;
+   }
 };
 
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
+const open = () => {
+    getModels(['Role']);
+    prepareForm();
 }
 </script>
 
@@ -51,26 +70,22 @@ const close = () => {
         width="60%"
     >
         <template v-slot:activator="{ props }">
-            <button v-bind="props" style="margin-right: 15px"
-                    class="btn btn-primary hstack gap-2 align-self-center">
-                <i class="demo-psi-add fs-5"></i>
-                <span class="vr"></span>
-                Add New User
-            </button>
+            <OperationButton
+                @click="open"
+                v-bind="props"
+                :icon="button.icon"
+                :style="button.styles"
+                :class="button.class"
+            >
+                {{ button.title }}
+            </OperationButton>
         </template>
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> Add New User</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
-                <v-card-text>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
+
+                <v-card-text >
                     <div class="d-inline-flex row g-3 mb-4 w-100">
                         <!-- First Name -->
                         <UInput
@@ -100,9 +115,10 @@ const close = () => {
                             Email
                         </UInput>
 
-                        <!-- Choose role -->
+                        <!-- Role -->
                         <UAutocomplete
-                            :items="roles"
+                            v-if="!props.item || $page.props.auth.user.id !== props.item.id"
+                            :items="models.roles"
                             class="col-sm-12"
                             :item-title="'title'"
                             :item-value="'id'"
@@ -113,6 +129,7 @@ const close = () => {
                         </UAutocomplete>
                     </div>
                 </v-card-text>
+
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <button class="btn btn-primary btn-lg" :class="{ 'opacity-25': form.processing }"

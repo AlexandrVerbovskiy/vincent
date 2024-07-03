@@ -18,8 +18,8 @@ class OriginCertificate extends BaseCertificate
     {
         $query = self::leftJoinRelations()
             ->select('certificates.*')
+            ->where('certificate_type_id', '=', BaseCertificate::CERTIFICATE_OF_ORIGIN)
             ->groupBy('certificates.id')
-            ->where('certificate_type_id','=',BaseCertificate::CERTIFICATE_OF_ORIGIN)
             ->with([
                 'documentTitle',
             ]);

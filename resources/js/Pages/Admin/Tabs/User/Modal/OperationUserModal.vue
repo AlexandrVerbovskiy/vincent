@@ -1,8 +1,8 @@
 <script setup>
 import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
-import UpdateUserModal from "@/Pages/Admin/Tabs/User/Modal/UpdateUserModal.vue";
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
+import UpdateUserModal from "@/Pages/Admin/Tabs/User/Modal/UpdateUserModal.vue";
 
 defineProps({
     item: {

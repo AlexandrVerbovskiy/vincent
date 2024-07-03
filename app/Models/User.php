@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Searchable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -10,6 +11,8 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
+    use Searchable;
+
     ##admins MANAGEMENT
     const ROLE_DIRECTOR = 1;
     const ROLE_ACCOUNT_MANAGER = 2;
@@ -72,19 +75,12 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::with('role');
+        $query = self::select('users.*')
+            ->with([
+                'role'
+            ]);
 
-        if ($options['searchValue']) {
-            foreach ($options['searchValue'] as $key => $value) {
-                if ($key === 'role'){
-                    $query->orWhereHas('role', function ($query) use ($value) {
-                        $query->where('title', 'like', '%' . $value . '%');
-                    });
-                }else{
-                    $query->orWhere($key, 'like', '%' . $value . '%');
-                }
-            }
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
