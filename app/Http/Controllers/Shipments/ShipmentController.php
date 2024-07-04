@@ -66,22 +66,6 @@ class ShipmentController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Shipment $shipment)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Shipment $shipment)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateRequest $request, Shipment $shipment)

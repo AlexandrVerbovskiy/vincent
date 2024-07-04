@@ -3,6 +3,7 @@
 namespace Database\Factories\LogisticQuotes;
 
 use App\Models\Container;
+use App\Models\Country;
 use App\Models\Currency;
 use App\Models\Port;
 use App\Models\Product;
@@ -32,7 +33,7 @@ class ShippingLineQuoteFactory extends Factory
             'rate_end_date' => $this->faker->date,
             'quote_contract_reference' => $this->faker->text(10),
             'routing_party' => $this->faker->name,
-            'origin_country' => $this->faker->country,
+            'origin_country_id' => Country::inRandomOrder()->id,
 
             'load_port_id' => $loadPort->id,
             'transshipment_port_id' => $transshipmentPort->id,

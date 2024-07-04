@@ -23,7 +23,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'booking_number' => ['string','nullable'],
-            'shipping_line_quote' => ['required','array'],
+            'shipping_line_quote_id' => ['required','numeric','exists:shipping_line_quotes,id'],
             'shipping_company_id' => ['required','exists:shipping_companies,id'],
             'container_id' => ['required','numeric','exists:containers,id'],
             'containers_number' => ['required','numeric'],
@@ -75,6 +75,8 @@ class UpdateRequest extends FormRequest
             'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( Shipping Company + Container + Port Loading + Port Destination ) with the shipping line quote that exists',
             'commodity.required' => 'The cargo commodity field is required',
             'ETA.required' => 'ETA field is required',
+            'ETA.*.date' => 'ETA date field is required',
+            'ETA.*.quantity' => 'ETA quantity field is required',
 
             'consignee.raw_data.max' => 'The consignee field must not be greater than 1000 characters.',
             'shipper.raw_data.max' => 'The shipper field must not be greater than 1000 characters.',

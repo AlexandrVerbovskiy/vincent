@@ -85,6 +85,7 @@ const onRemoveItem = () => {
                 <!-- Look Up -->
                 <OperationItem>
                     <SelectableTableDialog
+                        route-get="party.get"
                         :title="label"
                         :headers="headers"
                         :custom-table-slots="customTableSlots"

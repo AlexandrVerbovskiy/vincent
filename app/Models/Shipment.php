@@ -62,7 +62,7 @@ class Shipment extends BaseModel
     {
         return Shipment::create([
             'booking_number' => $request->validated('booking_number'),
-            'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote_id'),
             'container_id' => $request->validated('container_id'),
             'containers_number' => $request->validated('containers_number'),
             'booking_status' => $request->validated('booking_status'),
@@ -97,7 +97,7 @@ class Shipment extends BaseModel
     {
         return $this->update([
             'booking_number' => $request->validated('booking_number'),
-            'shipping_line_quote_id' => $request->validated('shipping_line_quote.id'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote_id'),
             'container_id' => $request->validated('container_id'),
             'containers_number' => $request->validated('containers_number'),
             'booking_status' => $request->validated('booking_status'),

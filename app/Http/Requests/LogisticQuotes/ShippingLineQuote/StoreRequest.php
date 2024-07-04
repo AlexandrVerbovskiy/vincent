@@ -34,7 +34,7 @@ class StoreRequest extends FormRequest
             'rate_end_date' => ['date','nullable'],
             'quote_contract_reference' => ['string','nullable','max:255'],
             'routing_party' => ['string','nullable','max:255'],
-            'origin_country' => ['string','nullable','max:255'],
+            'origin_country_id' => ['numeric','nullable','exists:countries,id'],
 
             'load_port' => ['required', 'array'],
             'transshipment_port' => ['required', 'array'],

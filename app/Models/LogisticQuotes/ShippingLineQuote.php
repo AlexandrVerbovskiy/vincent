@@ -4,6 +4,7 @@ namespace App\Models\LogisticQuotes;
 
 use App\Models\BaseModel;
 use App\Models\Container;
+use App\Models\Country;
 use App\Models\Currency;
 use App\Models\Port;
 use App\Models\Product;
@@ -53,7 +54,7 @@ class ShippingLineQuote extends BaseModel
         'rate_end_date',
         'quote_contract_reference',
         'routing_party',
-        'origin_country',
+        'origin_country_id',
 
         'load_port_id',
         'transshipment_port_id',
@@ -93,6 +94,7 @@ class ShippingLineQuote extends BaseModel
             ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'shipping_line_quotes.currency_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipping_line_quotes.container_id')
+            ->leftJoin('countries as origin_country', 'origin_country.id', '=', 'shipping_line_quotes.origin_country_id')
             ->leftJoin('type_of_commodities as typeCommodity', 'typeCommodity.id', '=', 'shipping_line_quotes.commodity_type_id')
             ->leftJoin('ports as loadPort', 'loadPort.id', '=', 'shipping_line_quotes.load_port_id')
             ->leftJoin('ports as transshipmentPort', 'transshipmentPort.id', '=', 'shipping_line_quotes.transshipment_port_id')
@@ -129,7 +131,8 @@ class ShippingLineQuote extends BaseModel
                 'localSupplementaryChargeDest',
                 'cargoReleaseFee',
                 'sealingChargeDestination',
-                'taxImport'
+                'taxImport',
+                'originCountry',
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -155,6 +158,11 @@ class ShippingLineQuote extends BaseModel
     public function shippingCompany()
     {
         return $this->belongsTo(ShippingCompany::class);
+    }
+
+    public function originCountry()
+    {
+        return $this->belongsTo(Country::class);
     }
 
     public function typeCommodity()

@@ -24,7 +24,7 @@ const headers = [
     {text: "Destination Port", value: "destination_port.name", sortBy: 'destinationPort.name', sortable: true, width: 150},
 
     {text: "Container", value: "container.name", sortable: true,sortBy: 'containers.name', width: 150},
-    {text: "Origin Country", value: "origin_country", sortable: true, width: 150},
+    {text: "Origin Country", value: "origin_country.name",sortBy: 'origin_country.name', sortable: true, width: 150},
     {text: "Destination Country", value: "destination_country", sortable: true, width: 150},
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email', width: 150},
     {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone',width: 150},
@@ -41,7 +41,7 @@ const searchItems = [
 
     {name: 'Quote Contract Reference', value: 'quote_contract_reference'},
     {name: 'Routing Party', value: 'routing_party'},
-    {name: 'Origin Country', value: 'origin_country'},
+    {name: 'Origin Country', value: 'originCountry.name'},
 
     {name: "Load Port", value: 'loadPort.name'},
     {name: "Transshipment Port", value: 'transshipmentPort.name'},
@@ -58,7 +58,6 @@ const searchItems = [
 
 const customTableSlots = [
     'item-operation',
-    'item-description'
 ];
 
 provide('routes',{

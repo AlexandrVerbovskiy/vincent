@@ -20,6 +20,8 @@ import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue"
 import PartySnippetInput from "@/Components/Table/Snippets/Party/PartySnippetInput.vue";
 import useParties from "@/Components/composables/models/party.js";
 import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
+import RateInput from "@/Pages/Tabs/Shipments/Shipment/Snippets/RateInput.vue";
+import EstimatedTimeArrivalInput from "@/Components/Table/Snippets/Addable/ETA/EstimatedTimeArrivalInput.vue";
 
 const {models, getModels} = useModels();
 const {getPartyRawData} = useParties();
@@ -54,13 +56,11 @@ const props = defineProps({
     },
 });
 
-// const model = ref(models);
-
 const rates = ref([]);
 
 let form = useForm({
     booking_number: null,
-    shipping_line_quote: null,
+    shipping_line_quote_id: null,
     shipping_company_id: null,
     container_id: null,
     containers_number: null,
@@ -122,85 +122,74 @@ const open = () => {
     prepareForm();
 }
 
-const prepareForm = () => {
+const prepareForm = (item) => {
+    let renderItem;
+
+    if (!props.item && !item) {
+        return false;
+    }
+
     if (props.item) {
-        form.booking_number = props.item.booking_number;
-        form.containers_number = props.item.containers_number;
-        form.container_id = props.item.container_id;
-        form.booking_status = props.item.booking_status;
-        form.origin_place_id = props.item.origin_place_id;
-
-        form.port_loading_id = props.item.port_loading_id;
-        form.port_destination_id = props.item.port_destination_id;
-        form.first_discharge_port_id = props.item.first_discharge_port_id;
-
-        form.terminal = props.item.terminal;
-        form.vessel_id = props.item.vessel_id;
-        form.voyage_number = props.item.voyage_number;
-
-        // dates ---
-        form.si_cutoff = props.item.si_cutoff;
-        form.vgm_cutoff = props.item.vgm_cutoff;
-        form.fcl_cutoff = props.item.fcl_cutoff;
-        form.estimated_departure_date = props.item.estimated_departure_date;
-        form.cargo_cutoff = props.item.cargo_cutoff;
-        form.ETA = props.item.etas;
-        //     ---
-
-        form.hs_code = props.item.hs_code;
-        form.quote_reference = props.item.quote_reference;
-
-        form.shipper.id = props.item.shipper_id || null;
-        form.shipper.raw_data = props.item.shipper_raw || getPartyRawData(props.item.shipper) || null;
-        form.consignee.id = props.item.consignee_id || null;
-        form.consignee.raw_data = props.item.consignee_raw || getPartyRawData(props.item.consignee) || null;
-        form.notify_party.id = props.item.notify_party_id || null;
-        form.notify_party.raw_data = props.item.notify_party_raw || getPartyRawData(props.item.notify_party) || null;
-
-        form.note = props.item.note;
-        form.commodity_id = props.item.commodity_id;
-        form.type_of_commodity_id = props.item.type_of_commodity_id;
-
-        if (props.item.empty_depot) {
-            form.empty_depot = props.item.empty_depot.name;
-        }
-
-        if (props.item.shipping_line_quote) {
-            form.shipping_line_quote = props.item.shipping_line_quote;
-            form.shipping_company_id = props.item.shipping_line_quote.shipping_company_id;
-        }
+        renderItem = props.item
     }
+
+    if (item) {
+        renderItem = item
+    }
+
+    form.booking_number = renderItem.booking_number || null;
+    form.containers_number = renderItem.containers_number || null;
+    form.container_id = renderItem.container_id || null;
+    form.booking_status = renderItem.booking_status || null;
+    form.origin_place_id = renderItem.origin_place_id || renderItem.origin_country_id || null;
+
+    form.port_loading_id = renderItem.port_loading_id || renderItem.load_port_id || null;
+    form.port_destination_id = renderItem.port_destination_id || renderItem.destination_port_id || null;
+    form.first_discharge_port_id = renderItem.first_discharge_port_id || null;
+
+    form.terminal = renderItem.terminal || null;
+    form.vessel_id = renderItem.vessel_id || null;
+    form.voyage_number = renderItem.voyage_number || null;
+
+    // dates ---
+    form.si_cutoff = renderItem.si_cutoff || null;
+    form.vgm_cutoff = renderItem.vgm_cutoff || null;
+    form.fcl_cutoff = renderItem.fcl_cutoff || null;
+    form.estimated_departure_date = renderItem.estimated_departure_date || null;
+    form.cargo_cutoff = renderItem.cargo_cutoff || null;
+    form.ETA = renderItem.etas || null;
+
+    //     ---
+    form.hs_code = renderItem.hs_code || null;
+    form.quote_reference = renderItem.quote_reference || null;
+
+    form.shipper.id = renderItem.shipper_id || null;
+    form.shipper.raw_data = renderItem.shipper_raw || getPartyRawData(renderItem.shipper) || null;
+    form.consignee.id = renderItem.consignee_id || null;
+    form.consignee.raw_data = renderItem.consignee_raw || getPartyRawData(renderItem.consignee) || null;
+    form.notify_party.id = renderItem.notify_party_id || null;
+    form.notify_party.raw_data = renderItem.notify_party_raw || getPartyRawData(renderItem.notify_party) || null;
+
+    form.note = renderItem.note || null;
+    form.commodity_id = renderItem.commodity_id  || null;
+    form.type_of_commodity_id = renderItem.type_of_commodity_id || renderItem.commodity_type_id || null;
+
+    form.empty_depot = renderItem.empty_depot && renderItem.empty_depot.name || null;
+    form.shipping_line_quote_id = renderItem.shipping_line_quote_id || null;
+    form.shipping_company_id = renderItem.shipping_line_quote && renderItem.shipping_line_quote.shipping_company_id || renderItem.shipping_company_id || null;
 }
 
-const updateETA = (value) => {
-    form.ETA = value;
-}
+const rate = ref(props.item ? props.item.shipping_line_quote : null);
 
-//watcher for rate matches
-watch([
-    () => form.shipping_company_id,
-    () => form.container_id,
-    () => form.port_loading_id,
-    () => form.port_destination_id,
-], debounce((newValue) => {
-
-    let getMatchesForm = useForm({
-        container_id: form.container_id,
-        load_port_id: form.port_loading_id,
-        destination_port_id: form.port_destination_id,
-        shipping_company_id: form.shipping_company_id,
-    });
-
-    let hasNullValue = newValue.some((value) => value === null);
-
-    if (!hasNullValue) {
-        getMatchesForm.post(route('v1.shipping.line.quote.get.matches'), {
-            onSuccess: (response) => {
-                rates.value = response.props.data;
-            }
-        });
+// rate watcher
+watch(rate, () => {
+    if (rate.value) {
+        rate.value['shipping_line_quote_id'] = rate.value['id'];
+        prepareForm(rate.value);
+    } else {
+        form.reset();
     }
-}, 2500));
+})
 </script>
 
 <template>
@@ -226,6 +215,14 @@ watch([
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Rate -->
+                    <rate-input
+                        class="col-sm-12"
+                        label="Rate"
+                        v-model="rate"
+                        :error="form.errors.shipping_line_quote_id"
+                    />
+
                     <!-- Booking Number -->
                     <UInput
                         class="col-sm-3"
@@ -443,25 +440,11 @@ watch([
 
                     <hr>
 
-                    <!-- Rate -->
-                    <UAutocomplete
-                        v-model="form.shipping_line_quote"
-                        :items="rates"
-                        :custom-title="['shipping_company.name','load_port.name','destination_port.name','overall_freight_rate']"
-                        return-object
-                        clearable
-                        :error="form.errors.shipping_line_quote"
-                    >
-                        Rate
-                    </UAutocomplete>
-
-                    <hr>
-
                     <!-- ETA -->
-                    <ETAInputComponent
-                        @update-item="updateETA"
-                        :items="form.ETA"
-                        :error="form.errors"
+                    <EstimatedTimeArrivalInput
+                        v-model="form.ETA"
+                        :models="models"
+                        :errors="form.errors"
                     />
 
                     <hr>
@@ -494,7 +477,6 @@ watch([
 
                     <UInput
                         class="col-sm-12"
-                        style="height: 350px"
                         :type="'textarea'"
                         v-model="form.note"
                         :error="form.errors.note"

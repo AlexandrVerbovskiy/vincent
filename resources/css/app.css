@@ -728,3 +728,7 @@ input:-webkit-autofill {
 .selectable-table .vue3-easy-data-table__main{
     height: 59vh;
 }
+
+.addable-body {
+    border: 2px solid grey;
+}

@@ -23,11 +23,15 @@ const props = defineProps({
     },
     customTableSlots: {
         type: Array,
-        required: true,
+        default: [],
     },
     checkboxesOptions: {
         type: Array,
         default: [],
+    },
+    routeGet: {
+        type: String,
+        required: true,
     }
 })
 
@@ -63,7 +67,7 @@ const onSelectRow = (item) => {
                 <UTable
                     class="selectable-table"
                     :checkboxes-options="checkboxesOptions"
-                    :route-get="'party.get'"
+                    :route-get="routeGet"
                     :headers="headers"
                     table-title="test"
                     :custom-slots="customTableSlots"

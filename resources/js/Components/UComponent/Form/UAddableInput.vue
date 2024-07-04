@@ -130,8 +130,8 @@ watch(() => props.errors, (newValue) => {
                     :aria-labelledby="`_dm-transAccHeading-${index - 1}`"
                     data-bs-parent="#_dm-transAccordion"
                 >
-                    <div class="accordion-body px-0">
-                        <div class="d-inline-flex row w-full">
+                    <div class="accordion-body py-0 px-0 addable-body">
+                        <div class="d-inline-flex row w-full p-3">
                             <slot
                                 v-if="items"
                                 :index="index - 1"

@@ -24,7 +24,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'booking_number' => ['string','nullable'],
-            'shipping_line_quote' => ['required','array'],
+            'shipping_line_quote_id' => ['required','numeric','exists:shipping_line_quotes,id'],
             'shipping_company_id' => ['required','exists:shipping_companies,id'],
             'container_id' => ['required','numeric','exists:containers,id'],
             'containers_number' => ['required','numeric'],
@@ -75,6 +75,8 @@ class StoreRequest extends FormRequest
         return [
             'shipping_line_quote.required' => 'The shipping line quote field is required please check the ( Shipping Company + Container + Port Loading + Port Destination ) with the shipping line quote that exists',
             'ETA.required' => 'ETA field is required',
+            'ETA.*.date' => 'ETA date field is required',
+            'ETA.*.quantity' => 'ETA quantity field is required',
 
             'shipping_company_id.required' => 'The shipping company field is required.',
             'commodity_id.required' => 'The commodity field is required.',

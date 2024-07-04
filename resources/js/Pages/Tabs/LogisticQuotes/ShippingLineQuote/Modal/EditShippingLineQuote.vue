@@ -68,7 +68,7 @@ const form = useForm({
     rate_end_date: '',
     quote_contract_reference: '',
     routing_party: '',
-    origin_country: null,
+    origin_country_id: null,
 
     load_port: null,
     transshipment_port: null,
@@ -132,7 +132,7 @@ const prepareForm = () => {
         form.rate_end_date = props.item.rate_end_date;
         form.quote_contract_reference = props.item.quote_contract_reference;
         form.routing_party = props.item.routing_party;
-        form.origin_country = props.item.origin_country;
+        form.origin_country_id = props.item.origin_country_id;
         form.destination_country = props.item.destination_country;
         form.free_time_port_of_loading = props.item.free_time_port_of_loading;
         form.rate_types = props.item.rate_types;
@@ -396,8 +396,8 @@ const recalculateRates = () => {
                     <UAutocomplete
                         class="col-sm-4"
                         :items="models.countries"
-                        v-model="form.origin_country"
-                        :error="form.errors.origin_country"
+                        v-model="form.origin_country_id"
+                        :error="form.errors.origin_country_id"
                     >
                         Origin Country
                     </UAutocomplete>

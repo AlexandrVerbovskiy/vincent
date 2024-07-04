@@ -115,7 +115,7 @@ class ShippingLineQuoteController extends Controller
                 'rate_end_date' => $request->validated('rate_end_date'),
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
-                'origin_country' => $request->validated('origin_country'),
+                'origin_country_id' => $request->validated('origin_country_id'),
 
                 'load_port_id' => $request->validated('load_port.id') ?: null,
                 'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
@@ -182,7 +182,7 @@ class ShippingLineQuoteController extends Controller
                 'rate_end_date' => $request->validated('rate_end_date'),
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
-                'origin_country' => $request->validated('origin_country'),
+                'origin_country_id' => $request->validated('origin_country_id'),
 
                 'load_port_id' => $request->validated('load_port.id') ?: null,
                 'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
