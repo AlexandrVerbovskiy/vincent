@@ -2,34 +2,43 @@
 
 namespace App\Models;
 
+use App\Http\Requests\SaleOrder\StoreRequest;
+use App\Http\Requests\SaleOrder\UpdateRequest;
+use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
+use App\Models\Preffixes\LoadingPrefix;
+use App\Models\Preffixes\ShipmentSchedulePrefix;
+use App\Traits\AttachesProducts;
 use App\Traits\NoteTrait;
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class SaleOrder extends Model
+class SaleOrder extends BaseModel
 {
-    use HasFactory, NoteTrait;
+    use HasFactory, NoteTrait, AttachesProducts;
 
     protected $table = 'sale_orders';
 
-    protected $hidden = [
-        'buyer_id',
-        'seller_id',
-        'commodity_id',
-        'container_id',
-        'currency_id',
-        'unit_measure_id',
-        'port_discharge_id',
-        'port_destination_id',
-        'port_loading_id',
-        'incoterm_id',
-        'packing_id',
-        'payment_id',
-        'seller_bank_id',
-        'note_id',
-        'updated_at',
+    protected $with = [
+        'buyer',
+        'seller',
+        'container',
+        'currency',
+        'unitMeasure',
+        'portDestination',
+        'portLoading',
+        'incoterm',
+        'packing',
+        'payment',
+        'paymentTerms',
+        'contractTerms',
+        'otherTerms',
+        'bank',
+        'blInstructions',
+        'note',
+        'etas',
+        'documents',
+        'products',
     ];
 
     protected $fillable = [
@@ -39,18 +48,13 @@ class SaleOrder extends Model
         'contract_date',
         'buyer_id',
         'seller_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'quantity',
         'quantity_tolerance',
         'container_id',
         'containers_quantity',
-        'unit_price',
         'currency_id',
         'unit_measure_id',
         'total_value',
         'contract_value',
-        'port_discharge_id',
         'port_destination_id',
         'port_loading_id',
         'incoterm_id',
@@ -60,6 +64,7 @@ class SaleOrder extends Model
         // payment terms
         // ETA
         // documents
+        //products
         'shipment_schedule',
         'shipment_schedule_prefix',
         'loading_requirement',
@@ -70,99 +75,128 @@ class SaleOrder extends Model
         'additional_conditions',
 
         'quality_photos',
+        'purchase_order_id',
+        'shipment_id',
     ];
 
     protected $casts = [
         'quality_photos' => 'array',
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
+        return self::query()
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'sale_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'sale_orders.seller_id')
-            ->leftJoin('ports as port_discharge', 'port_discharge.id', '=', 'sale_orders.port_discharge_id')
             ->leftJoin('ports as port_destination', 'port_destination.id', '=', 'sale_orders.port_destination_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'sale_orders.port_loading_id')
-            ->leftJoin('commodities', 'commodities.id', '=', 'sale_orders.commodity_id')
-            ->leftJoin('type_of_commodities', 'type_of_commodities.id', '=', 'sale_orders.type_of_commodity_id')
+            ->leftJoin('order_products', 'order_products.sale_order_id', '=', 'sale_orders.id')
+            ->leftJoin('products', 'products.id', '=', 'order_products.product_id')
+            ->leftJoin('type_of_commodities as typeOfCommodity', 'typeOfCommodity.id', '=', 'order_products.type_of_commodity_id')
             ->leftJoin('containers', 'containers.id', '=', 'sale_orders.container_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'sale_orders.currency_id')
             ->leftJoin('incoterms', 'incoterms.id', '=', 'sale_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'sale_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'sale_orders.payment_id')
-            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'sale_orders.unit_measure_id')
+            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'sale_orders.unit_measure_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select('sale_orders.*')
-            ->groupBy('sale_orders.id')
-            ->with(
-                'buyer',
-                'seller',
-                'commodity',
-                'typeOfCommodity',
-                'container',
-                'currency',
-                'unitMeasure',
-                'portDischarge',
-                'portDestination',
-                'portLoading',
-                'incoterm',
-                'packing',
-                'payment',
-                'paymentTerms',
-                'contractTerms',
-                'otherTerms',
-                'sellerBank',
-                'blInstructions',
-                'note',
-                'etas',
-                'documents'
-            );
+            ->groupBy('sale_orders.id');
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2) {
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    } else {
-                        for ($i = 0; $i < count($relations) - 2; $i++) {
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value, $nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
+    }
+
+    public static function createFromRequest(StoreRequest $request): SaleOrder
+    {
+        $loadingPrefix = $request->validated('loading_prefix');
+        $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+        $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
+
+        $saleOrder = SaleOrder::create([
+            'title' => $request->validated('title'),
+            'contract_number' => $request->validated('contract_number'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'container_id' => $request->validated('container_id'),
+            'containers_quantity' => $request->validated('containers_quantity'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_destination_id' => $request->validated('port_destination.id') ?: null,
+            'port_loading_id' => $request->validated('port_loading.id') ?: null,
+            'incoterm_id' => $request->validated('incoterm_id'),
+            'packing_id' => $request->validated('packing_id'),
+            'payment_id' => $request->validated('payment_id'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'shipment_schedule_prefix' =>
+                $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                    'title' => $shipmentSchedulePrefix])->title : null,
+            'loading_requirement' => $request->validated('loading_requirement'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+            'seller_bank_id' => $request->validated('seller_bank_id'),
+            'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
+            'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
+            'additional_conditions' => $request->validated('additional_conditions'),
+            'purchase_order_id' => $request->validated('purchase_order_id'),
+            'shipment_id' => $request->validated('shipment_id'),
+        ]);
+
+        $saleOrder->attachProducts($request);
+        $saleOrder->updateModelProductAvailableQuantity(new OrderProduct(), 'purchase_order');
+
+        return $saleOrder;
+    }
+
+    public function updateFromRequest(UpdateRequest $request): void
+    {
+        $loadingPrefix = $request->validated('loading_prefix');
+        $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+        $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
+        $note = $this->createOrUpdateNote($request);
+
+        $this->update([
+            'title' => $request->validated('title'),
+            'contract_number' => $request->validated('contract_number'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'container_id' => $request->validated('container_id'),
+            'containers_quantity' => $request->validated('containers_quantity'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_destination_id' => $request->validated('port_destination.id') ?: null,
+            'port_loading_id' => $request->validated('port_loading.id') ?: null,
+            'incoterm_id' => $request->validated('incoterm_id'),
+            'packing_id' => $request->validated('packing_id'),
+            'payment_id' => $request->validated('payment_id'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'shipment_schedule_prefix' =>
+                $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
+                    'title' => $shipmentSchedulePrefix])->title : null,
+            'loading_requirement' => $request->validated('loading_requirement'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
+                'title' => $loadingPrefix])->title : null,
+            'seller_bank_id' => $request->validated('seller_bank_id'),
+            'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
+            'note_id' => $note?->id,
+            'additional_conditions' => $request->validated('additional_conditions'),
+            'purchase_order_id' => $request->validated('purchase_order_id'),
+            'shipment_id' => $request->validated('shipment_id'),
+        ]);
+
+        $this->attachProducts($request);
+        $this->updateModelProductAvailableQuantity(new OrderProduct(), 'purchase_order');
+
     }
 
     public function saleOrder()
@@ -182,7 +216,7 @@ class SaleOrder extends Model
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class);
+        return $this->belongsTo(Product::class, 'commodity_id');
     }
 
     public function typeOfCommodity()
@@ -203,11 +237,6 @@ class SaleOrder extends Model
     public function unitMeasure()
     {
         return $this->belongsTo(UnitMeasure::class);
-    }
-
-    public function portDischarge()
-    {
-        return $this->belongsTo(Port::class);
     }
 
     public function portDestination()
@@ -250,9 +279,9 @@ class SaleOrder extends Model
         return $this->belongsToMany(OtherTerm::class, 'sale_order_other_term', 'sale_order_id', 'other_term_id');
     }
 
-    public function sellerBank()
+    public function bank()
     {
-        return $this->belongsTo(SellerBank::class);
+        return $this->belongsTo(Bank::class, 'seller_bank_id');
     }
 
     public function blInstructions()
@@ -277,5 +306,10 @@ class SaleOrder extends Model
     public function note()
     {
         return $this->belongsTo(Note::class);
+    }
+
+    public function products()
+    {
+        return $this->hasMany(OrderProduct::class, 'sale_order_id', 'id');
     }
 }

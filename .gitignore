@@ -2,13 +2,14 @@
 /.phpunit.cache
 /node_modules
 /public/build
-/public/font
-/public/images
 /public/hot
 /public/storage
 /storage/*.key
 /storage/logs/*
+
 /storage/fonts/*
+!/storage/fonts/Noto
+
 /vendor
 package-lock.json
 .env
@@ -24,3 +25,6 @@ yarn-error.log
 /.idea
 /.vscode
 makefile
+
+composer.lock
+lando-x64-stable.deb

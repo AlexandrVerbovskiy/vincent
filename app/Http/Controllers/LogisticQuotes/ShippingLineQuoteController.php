@@ -14,6 +14,8 @@ use App\Http\Requests\LogisticQuotes\ShippingLineQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\ShippingLineQuote\UpdateRequest;
 use App\Models\ChargeUnit;
+use App\Models\Commodity;
+use App\Models\Container;
 use App\Models\Currency;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Port;
@@ -46,7 +48,7 @@ class ShippingLineQuoteController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/LogisticQuotes/ShippingLineQuote');
+        return Inertia::render('Tabs/LogisticQuotes/ShippingLineQuote/ShippingLineQuoteView');
     }
 
     /**
@@ -62,20 +64,19 @@ class ShippingLineQuoteController extends Controller
 
     function getMatches(FindMatchesRequest $request)
     {
-        $containerType = $request->validated('container_type');
-        $loadPortName = $request->validated('load_port.name');
-        $destinationPortName = $request->validated('destination_port.name');
-        $shippingCompanyName = $request->validated('shipping_company.name');
+        $data = $request->validated();
 
-        $shippingLineQuotes = ShippingLineQuote::where('container_type', $containerType)
-            ->whereHas('loadPort', function ($query) use ($loadPortName) {
-                $query->where('name', $loadPortName);
+        $shippingLineQuotes = ShippingLineQuote::whereHas('container', function ($query) use ($data) {
+            $query->where('id', $data['container_id']);
+        })
+            ->whereHas('loadPort', function ($query) use ($data) {
+                $query->where('id', $data['load_port_id']);
             })
-            ->whereHas('destinationPort', function ($query) use ($destinationPortName) {
-                $query->where('name', $destinationPortName);
+            ->whereHas('destinationPort', function ($query) use ($data) {
+                $query->where('id', $data['destination_port_id']);
             })
-            ->whereHas('shippingCompany', function ($query) use ($shippingCompanyName) {
-                $query->where('name', $shippingCompanyName);
+            ->whereHas('shippingCompany', function ($query) use ($data) {
+                $query->where('id', $data['shipping_company_id']);
             })
             ->get();
 
@@ -114,7 +115,7 @@ class ShippingLineQuoteController extends Controller
                 'rate_end_date' => $request->validated('rate_end_date'),
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
-                'origin_country' => $request->validated('origin_country'),
+                'origin_country_id' => $request->validated('origin_country_id'),
 
                 'load_port_id' => $request->validated('load_port.id') ?: null,
                 'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
@@ -122,10 +123,8 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity' => $request->validated('commodity'),
-                'container_size' => $request->validated('container_size'),
-                'container_type' => $request->validated('container_type'),
-
+                'commodity_type_id' => $request->validated('commodity_type_id'),
+                'container_id' => $request->validated('container_id'),
                 'currency_id' => $request->validated('currency.id'),
 
                 'sea_id' => Sea::createOrUpdateAndGetId($request),
@@ -183,7 +182,7 @@ class ShippingLineQuoteController extends Controller
                 'rate_end_date' => $request->validated('rate_end_date'),
                 'quote_contract_reference' => $request->validated('quote_contract_reference'),
                 'routing_party' => $request->validated('routing_party'),
-                'origin_country' => $request->validated('origin_country'),
+                'origin_country_id' => $request->validated('origin_country_id'),
 
                 'load_port_id' => $request->validated('load_port.id') ?: null,
                 'transshipment_port_id' => $request->validated('transshipment_port.id') ?: null,
@@ -191,12 +190,9 @@ class ShippingLineQuoteController extends Controller
 
                 'destination_country' => $request->validated('destination_country'),
                 'free_time_port_of_loading' => $request->validated('free_time_port_of_loading'),
-                'commodity' => $request->validated('commodity'),
-                'container_size' => $request->validated('container_size'),
-                'container_type' => $request->validated('container_type'),
-
+                'commodity_type_id' => $request->validated('commodity_type_id'),
+                'container_id' => $request->validated('container_id'),
                 'currency_id' => $request->validated('currency.id'),
-
                 'sea_id' => Sea::createOrUpdateAndGetId($request),
                 'bunker_id' => Bunker::createOrUpdateAndGetId($request),
                 'othc_id' => Othc::createOrUpdateAndGetId($request),
@@ -244,7 +240,7 @@ class ShippingLineQuoteController extends Controller
         $offset = $request->validated('header_offset');
         $file = $request->file('file')[0]->getRealPath();
 
-        $defaultCurrency = Currency::where('code', $request->validated('default_currency.code'))->first();
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
 
         $data = PrepareSheetToImportAction::run($file, $offset);
 
@@ -257,7 +253,7 @@ class ShippingLineQuoteController extends Controller
 
             foreach ($request->validated('headers') as $header => $currentHeader) {
                 if (array_key_exists($currentHeader, $item)) {
-                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $request->validated('default_currency'));
+                    $mergedArray[$header] = CheckImportValueAction::run($item[$currentHeader], $currentHeader, $defaultCurrency);
                 }
             }
 
@@ -280,7 +276,7 @@ class ShippingLineQuoteController extends Controller
 
                     'destination_country' => $mergedArray['destination_country'],
                     'free_time_port_of_loading' => $mergedArray['free_time_port_of_loading'],
-                    'commodity' => $mergedArray['commodity'],
+                    'commodity_id' => Commodity::firstOrCreate(['name' => $mergedArray['commodity']])->id,
                     'container_size' => $mergedArray['container_size'],
                     'container_type' => $mergedArray['container_type'],
 

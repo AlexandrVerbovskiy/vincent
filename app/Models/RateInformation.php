@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\LogisticQuotes\ShippingLineQuote;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -41,6 +40,6 @@ class RateInformation extends Model
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class);
+        return $this->belongsTo(Product::class,'commodity_id');
     }
 }

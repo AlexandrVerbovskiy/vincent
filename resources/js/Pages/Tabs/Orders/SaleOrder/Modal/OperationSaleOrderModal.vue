@@ -6,6 +6,17 @@ import CloneSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CloneSaleOr
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
+import useCreateButton from "@/Components/composables/buttons/create.js";
+import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
+import CreateCommercialInvoiceModal
+    from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+import CreatePurchaseOrderModal from "@/Pages/Tabs/Orders/PurchaseOrder/Modal/CreatePurchaseOrderModal.vue";
+import CreateShipmentModal from "@/Pages/Tabs/Shipments/Shipment/Modal/CreateShipmentModal.vue";
+
+const { createButton: createProformaInvoiceButton } = useCreateButton('Proforma Invoice', 'proformaInvoice');
+const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
+const { createButton: createPurchaseOrderButton } = useCreateButton('Purchase Order', 'purchaseOrder');
+const { createButton: createShipmentButton } = useCreateButton('Shipment', 'shipment');
 
 const props = defineProps({
     item: {
@@ -16,6 +27,22 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CreateShipmentModal create-from="sale_order" :item="item" :button="createShipmentButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreatePurchaseOrderModal create-from="sale_order" :item="item" :button="createPurchaseOrderButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateProformaInvoiceModal create-from="sale_order" :item="item" :button="createProformaInvoiceButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateCommercialInvoiceModal create-from="sale_order" :item="item" :button="createCommercialInvoiceButton"/>
+        </OperationItem>
+
         <OperationItem v-if="item.note">
             <InfoModal :text="item.note.other_note">Note</InfoModal>
         </OperationItem>

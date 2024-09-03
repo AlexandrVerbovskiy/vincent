@@ -3,16 +3,22 @@
 namespace App\Models\Parties;
 
 use App\Models\Attachment;
+use App\Models\BaseModel;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\Note;
 use App\Models\Street;
 use App\Models\Type;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
-class Partner extends Model
+class Partner extends BaseModel
 {
     use HasFactory;
 
@@ -36,14 +42,20 @@ class Partner extends Model
         'post_code'
     ];
 
-    public static function getAllWithFilter(array $options)
+    private static function leftJoinRelations(): Builder
     {
-        $query = self::leftJoin('partner_street', 'partners.id', '=', 'partner_street.partner_id')
+        return self::query()
+            ->leftJoin('partner_street', 'partners.id', '=', 'partner_street.partner_id')
             ->leftJoin('partner_type', 'partners.id', '=', 'partner_type.partner_id')
             ->leftJoin('types', 'types.id', '=', 'partner_type.type_id')
             ->leftJoin('streets', 'streets.id', '=', 'partner_street.street_id')
             ->leftJoin('cities', 'cities.id', '=', 'partners.city_id')
-            ->leftJoin('countries', 'countries.id', '=', 'partners.country_id')
+            ->leftJoin('countries', 'countries.id', '=', 'partners.country_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select(
                 'partners.*',
                 'cities.name as city_name',
@@ -52,60 +64,22 @@ class Partner extends Model
                 DB::raw('GROUP_CONCAT(DISTINCT types.title) as type_names'),
             )
             ->groupBy('partners.id')
-            ->with('types','country','city','streets','note','attachments');
+            ->with(['types', 'country', 'city', 'streets', 'note', 'attachments']);
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-
-                    if (!empty($options['checkBoxes'])) {
-                        $query->where(function ($query) use ($options) {
-                            $query->whereIn("types.title", $options['checkBoxes']);
-                        });
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }else{
-            if (!empty($options['checkBoxes'])) {
-                $query->where(function ($query) use ($options) {
-                    $query->whereIn("types.title", $options['checkBoxes']);
-                });
-            }
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
 
     public function partner()
     {
-        return $this->belongsTo(Partner::class,'id','id');
+        return $this->belongsTo(Partner::class, 'id', 'id');
+    }
+
+    public function supplier(): BelongsToMany
+    {
+        return $this->belongsToMany(Type::class, 'partner_type', 'partner_id', 'type_id')
+            ->where('title', 'suppliers');
     }
 
     public function city()
@@ -140,7 +114,7 @@ class Partner extends Model
 
     public function createNote(array|null $internalNote)
     {
-        if (!empty($internalNote) && $internalNote){
+        if (!empty($internalNote) && $internalNote) {
             $note = Note::create($internalNote);
 
             $this->note_id = $note->id;
@@ -150,10 +124,10 @@ class Partner extends Model
 
     public function updateNote(array|null $internalNote)
     {
-        if ($internalNote){
+        if ($internalNote) {
             $internalNote['other_note'] = htmlspecialchars($internalNote['other_note']);
 
-            if ($internalNote['id']){
+            if ($internalNote['id']) {
                 $note = Note::find($internalNote['id']);
 
                 $note->update($internalNote);
@@ -168,18 +142,18 @@ class Partner extends Model
 
     public function attachStreets(string|null $streetNames)
     {
-        if ($streetNames){
+        if ($streetNames) {
             $streetNames = explode(',', $streetNames);
 
-            $streets = collect($streetNames)->map(function ($streetName){
+            $streets = collect($streetNames)->map(function ($streetName) {
                 return Street::firstOrCreate(['name' => $streetName]);
             });
 
             $this->streets()->sync($streets->pluck('id')->toArray());
-        }else{
+        } else {
             $this->streets()->detach();
         }
 
-        return  true;
+        return true;
     }
 }

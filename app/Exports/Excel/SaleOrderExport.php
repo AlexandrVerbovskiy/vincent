@@ -30,13 +30,13 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
     {
         // Заголовки для столбцов в Excel
         return [
-            'HEADING',
             'TITLE',
             'CONTRACT NUMBER',
             'CONTRACT DATE',
             'BUYER',
             'SELLER',
             'COMMODITY',
+            'TYPE OF COMMODITY',
             'QUANTITY',
             'QUANTITY TOLERANCE (%)',
             'CONTAINER',
@@ -44,7 +44,7 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
             'CURRENCY',
             'UNIT MEASURE',
             'CONTRACT VALUE',
-            'PORT DISCHARGE',
+            'PORT LOADING',
             'PORT DESTINATION',
             'INCOTERM',
             'PACKING',
@@ -67,21 +67,21 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
         }
 
         return [
-            $model->heading,
             $model->title,
             $model->contract_number,
             $model->contract_date,
             $model->buyer ? $model->buyer->name : '',
             $model->seller ? $model->seller->name : '',
-            $model->commodity ? $model->commodity->name : '',
-            $model->quantity,
+            formatModelFieldList($model->products,'name','commodity'),
+            formatModelFieldList($model->products,'name','typeOfCommodity'),
+            formatModelFieldList($model->products,'quantity'),
             $model->quantity_tolerance,
             $model->container ? $model->container->name : '',
-            $model->unit_price,
-            $model->currency ? $model->currency->code: '',
+            formatModelFieldList($model->products,'unit_price'),
+            $model->currency ? $model->currency->code : '',
             $model->unitMeasure ? $model->unitMeasure->name : '',
             $model->contract_value,
-            $model->portDischarge ? $model->portDischarge->name : '',
+            $model->portLoading ? $model->portLoading->name : '',
             $model->portDestination ? $model->portDestination->name : '',
             $model->portLoading ? $model->portLoading->name : '',
             $model->incoterm ? $model->incoterm->name : '',
@@ -91,7 +91,7 @@ class SaleOrderExport implements FromCollection, WithHeadings, WithMapping
             rtrim($formattedEta),
             $model->shipment_schedule,
             $model->loading_requirement,
-            $model->sellerBank->title,
+            $model->sellerBank ? $model->sellerBank->title : null ,
 
             $model->created_at->format('Y-m-d H:i:s')
         ];

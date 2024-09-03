@@ -6,13 +6,13 @@
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: normal;
-            src: url("storage/fonts/NotoSerifHK-ExtraLight.ttf") format('truetype');
+            src: url({{ storage_path('fonts/Noto/NotoSerifHK-ExtraLight.ttf') }}) format('truetype');
         }
 
         @font-face {
             font-family: 'NotoSerifHK-ExtraLight';
             font-weight: bold;
-            src: url("storage/fonts/NotoSerifHK-Bold.ttf") format('truetype');
+            src: url({{ storage_path('fonts/Noto/NotoSerifHK-Bold.ttf') }}) format('truetype');
         }
 
         body {
@@ -86,44 +86,73 @@
 {{--  content  --}}
 <div style="margin-top: 45px">
     <div>
-        <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell {{ $typeOfCommodity }} to
+        We, <b>{{ $seller->name }}</b>, confirm that we are ready, willing and able to sell
+        {{ getUniqueStringByModelFields($products,'typeOfCommodity.name',',') }}
+        to
         <b>{{ $buyer->name }}</b> under the following terms and conditions:
     </div>
 
     <div style="margin-top: 15px">
-        <div><b>• Commodity 商品名称 :</b> {{ $commodity }}</div>
-        <div><b>• Quantity 数量 :</b> {{ $quantity }} {{ $unitMeasure }} +/- {{ $quantityTorelance }}%;
-            @if ($numberOfContainers)
-                {{ $numberOfContainers }} x {{ $container }}
-            @endif
-        </div>
-        <div><b>• Unit price 单价 :</b> {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}
-            - {{ $portDestination }} , {{ $portDestinationCountry }}</div>
-        <div><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Commodity 商品名称 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $product->commodity->name }}</td>
+                @endforeach
+            </tr>
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Quantity 数量 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $product->quantity }} {{ $unitMeasure }} +/- {{ $quantityTolerance }}%</td>
+                @endforeach
+            </tr>
+            <tr>
+                <td style="text-align: left; width: 30%; border: 1px solid black;"><b>• Unit price 单价 :</b></td>
+                @foreach($products as $product)
+                    <td style="text-align: left; border: 1px solid black;padding-left: 5px;padding-right: 5px">{{ $currency }} {{ $product->unit_price }}/{{ $unitMeasure }}; {{ $incoterm }} - {{ $portDestination }}, {{ $portDestinationCountry }}</td>
+                @endforeach
+            </tr>
+        </table>
+
+
+        {{--        <div><b>• Commodity 商品名称 :</b> {{ $commodity }}</div>--}}
+        {{--        <div><b>• Quantity 数量 :</b> {{ $quantity }} {{ $unitMeasure }} +/- {{ $quantityTorelance }}%;--}}
+        {{--            @if ($numberOfContainers)--}}
+        {{--                {{ $numberOfContainers }} x {{ $container }}--}}
+        {{--            @endif--}}
+        {{--        </div>--}}
+        {{--        <div><b>• Unit price 单价 :</b> {{ $currency }} {{ $unitPrice }}/{{ $unitMeasure }}; {{ $incoterm }}--}}
+        {{--            - {{ $portDestination }} , {{ $portDestinationCountry }}</div>--}}
+
+
+        <div style="margin-top: 15px"><b>• Contract total price 合同总价</b>: {{ $currency }} {{ number_format($contractValue, 2, '.', ',') }}
         </div>
         <div><b>• Port of Destination 目的港:</b> {{ $portDestination }}, {{ $portDestinationCountry }}</div>
         <div><b>• Port of Loading 起运港:</b> {{ $portLoading }}, {{ $portLoadingCountry }}</div>
         <div><b>• Packing 包装:</b> {{ $packing }}</div>
         <div><b>• Payment 付款条款:</b> {{ $payment }}</div>
+
         @if(count($deposits))
-            <div><b>• Payment terms:</b>
+            <div><b>• Payment terms 支付条件:</b>
                 <@foreach($deposits as $index => $deposit)
                     @if ($index === 0)
                         <div style="margin-left: 45px">
                             deposit: {{$deposit}}% {{ $currency }}
-                            {{ number_format(round($contractValue / $deposit), 2, '.', ',') }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ number_format((round($contractValue * $deposit) / 100), 2, '.', ',') }}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
-                    @elseif($index > 0 && $index < count($deposits) - 1)
+                    @elseif($deposit > 0 && $index < count($deposits) - 1)
                         <div style="margin-left: 45px">
                             other: {{$deposit}}% {{ $currency }}
-                            {{  number_format(round($contractValue / $deposit), 2, '.', ',') }}
-                            {{ $paymentTerms ? $paymentTerms[$index]->name : null }}
+                            {{ (round($contractValue * $deposit) / 100)}}
+                            {{ isset($paymentTerms[$index]) ? $paymentTerms[$index]->name : null }}
                         </div>
-                    @elseif(isset($paymentTerms[$index]))
-                        <div style="margin-left: 45px">
-                            balance: {{ $paymentTerms[$index]->name }}
-                        </div>
+                    @else
+                        @if(isset($paymentTerms[$index]))
+                            <div style="margin-left: 45px">
+                                balance: {{ $paymentTerms[$index]->name }}
+                            </div>
+                        @endif
                     @endif
                 @endforeach
             </div>
@@ -179,7 +208,7 @@
 {{--  Sellers BANK DETAILS  --}}
 @if($sellerBank)
     <div style="margin-top: 35px">
-        <div><b>• Sellers BANK DETAILS 银行资料:</b></div>
+        <div><b>• Seller's BANK DETAILS 银行资料:</b></div>
 
         <div style="margin-top: 10px;margin-left: 15px"><b>{{ $sellerBank->title }}</b></div>
         <div style="margin-top: 7px;margin-left: 15px">{{ $sellerBank->bank_name }}</div>
@@ -329,11 +358,11 @@
             above.
         </div>
 
-        <div style="font-weight: bold;margin-top: 40px;">
+        <div style="font-weight: bold;margin-top: 20px;">
             Thanks & best regards,
         </div>
 
-        <table style="width: 100%;margin-top: 45px">
+        <table style="width: 100%;margin-top: 25px">
             <tr style="width: 50%; text-align: center">
                 <td>THE BUYER</td>
                 <td>THE SELLER</td>

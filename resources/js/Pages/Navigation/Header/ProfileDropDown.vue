@@ -38,11 +38,18 @@ onMounted(() => {
 
                 <!-- User menu link -->
                 <div class="list-group list-group-borderless h-100 py-3">
-                    <Link class="list-group-item list-group-item-action" :href="route('profile.edit')">
+                    <Link
+                        class="list-group-item list-group-item-action"
+                        :href="route('profile.edit')"
+                    >
                         <i class="demo-pli-male fs-5 me-2"></i> Profile
                     </Link>
 
-                    <Link v-if="page.props.ability.isAdmin" class="list-group-item list-group-item-action" :href="route('admin.index')">
+                    <Link
+                        v-if="page.props.ability.isAdmin && page.props.auth.user_approved"
+                        class="list-group-item list-group-item-action"
+                        :href="route('admin.index')"
+                    >
                         <i class="mdi mdi-security fs-5 me-2"></i> Admin Panel
                     </Link>
 

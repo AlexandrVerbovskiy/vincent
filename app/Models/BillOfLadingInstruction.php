@@ -30,9 +30,9 @@ class BillOfLadingInstruction extends Model
             $model = [
                 'hs_code' => $request->validated('bl_instructions.hs_code'),
                 'description' => $request->validated('bl_instructions.description'),
-                'shipper_id' => $request->validated('bl_instructions.shipper.id'),
-                'consignee_id' => $request->validated('bl_instructions.consignee.id'),
-                'notify_party_id' => $request->validated('bl_instructions.notify_party.id'),
+                'shipper_id' => $request->validated('bl_instructions.shipper_id'),
+                'consignee_id' => $request->validated('bl_instructions.consignee_id'),
+                'notify_party_id' => $request->validated('bl_instructions.notify_party_id'),
             ];
 
             if (array_key_exists('id',$data)){

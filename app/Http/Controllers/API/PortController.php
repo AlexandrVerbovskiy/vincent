@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\Port\DeleteRequest;
-use App\Http\Requests\Api\v1\Port\StoreRequest;
-use App\Http\Requests\Api\v1\Port\UpdateRequest;
+use App\Http\Requests\API\v1\Port\DeleteRequest;
+use App\Http\Requests\API\v1\Port\StoreRequest;
+use App\Http\Requests\API\v1\Port\UpdateRequest;
 use App\Models\Port;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -67,7 +67,9 @@ class PortController extends Controller
 
             foreach ($request->validated('items_id') as $id) {
                 $port = Port::find($id);
-                $port->delete();
+                if ($port){
+                    $port->delete();
+                }
             }
 
             return redirect()->back()->with('message', __('port.deleted'));

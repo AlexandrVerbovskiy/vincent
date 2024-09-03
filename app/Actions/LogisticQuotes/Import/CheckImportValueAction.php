@@ -9,7 +9,7 @@ class CheckImportValueAction
 {
     use AsAction;
 
-    public function handle(string|null $value, string|null $header, array $defaultCurrency)
+    public function handle(string|null $value, string|null $header, Currency $defaultCurrency)
     {
         $currencyPattern = '/([A-Z]{3}) (\d+)/'; // USD 100
         $currencyInBracketsPattern = "/\((.*?)\)/"; // Document Fee (AUD)
@@ -28,8 +28,8 @@ class CheckImportValueAction
                 $currencyRate = Currency::where('code', $valueInBrackets)->first()->rate;
 
                 return round($value / $currencyRate, 5);
-            } else if ($defaultCurrency['code'] !== 'USD') {
-                $currencyRate = $defaultCurrency['rate'];
+            } else if ($defaultCurrency->code !== 'USD') {
+                $currencyRate = $defaultCurrency->rate;
                 return round(intval($value) / floatval($currencyRate), 5);
             } else if (preg_match('/^\d+$/', $value)) {
                 return intval($value);

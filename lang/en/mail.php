@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'sent' => 'mail was sent',
+    'sent' => 'Mail was sent',
 ];

@@ -2,35 +2,22 @@
 
 namespace App\Models;
 
+use App\Http\Requests\PurchaseOrder\StoreRequest;
+use App\Http\Requests\PurchaseOrder\UpdateRequest;
+use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
+use App\Models\Preffixes\LoadingPrefix;
+use App\Models\Suffixes\LoadingSuffix;
+use App\Traits\AttachesProducts;
 use App\Traits\NoteTrait;
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class PurchaseOrder extends Model
+class PurchaseOrder extends BaseModel
 {
-    use HasFactory, NoteTrait;
+    use HasFactory, NoteTrait, AttachesProducts;
 
     protected $table = 'purchase_orders';
-
-    protected $hidden = [
-        'buyer_id',
-        'seller_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'container_id',
-        'currency_id',
-        'unit_measure_id',
-        'port_loading_id',
-        'incoterm_id',
-        'packing_id',
-        'payment_id',
-        'note_id',
-        'created_at',
-        'updated_at',
-        'document_heading_id',
-    ];
 
     protected $fillable = [
         'po_number',
@@ -38,13 +25,9 @@ class PurchaseOrder extends Model
         'contract_date',
         'buyer_id',
         'seller_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'quantity',
         'quantity_tolerance',
         'currency_id',
         'unit_measure_id',
-        'unit_price',
         'origin_country_id',
         'incoterm_id',
         'packing_id',
@@ -55,6 +38,7 @@ class PurchaseOrder extends Model
         //        ETA
         'port_loading_id',
         'latest_date_shipment',
+        'shipment_schedule',
         'loading',
         'loading_prefix',
         'loading_suffix',
@@ -64,27 +48,115 @@ class PurchaseOrder extends Model
         'additional_conditions',
 
         'document_heading_id',
+        'sale_order_id',
     ];
 
-    public static function getAllWithFilter(array $options)
+    public static function createFromRequest(StoreRequest $request): PurchaseOrder
     {
-        $query = self::leftJoin('parties as buyer', 'buyer.id', '=', 'purchase_orders.buyer_id')
+        $noteId = null;
+
+        if ($request->validated('note.other_note')) {
+            $noteId = Note::create(['other_note' => $request->validated('note.other_note')])->id;
+        }
+
+        $loadingPrefix = $request->validated('loading_prefix');
+        $loadingSuffix = $request->validated('loading_suffix');
+
+        $purchaseOrder = PurchaseOrder::create([
+            'po_number' => $request->validated('po_number'),
+            'title' => $request->validated('title'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_loading_id' => $request->validated('port_loading.id'),
+            'loading' => $request->validated('loading'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+            'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
+            'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
+            'incoterm_id' => $request->validated('incoterm_id'),
+            'packing_id' => $request->validated('packing_id'),
+            'payment_id' => $request->validated('payment_id'),
+            'latest_date_shipment' => $request->validated('latest_date_shipment'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'note_id' => $noteId,
+            'additional_conditions' => $request->validated('additional_conditions'),
+            'document_heading_id' => $request->validated('document_heading_id'),
+            'sale_order_id' => $request->validated('sale_order_id'),
+        ]);
+
+        $purchaseOrder->attachProducts($request);
+        $purchaseOrder->updateModelProductAvailableQuantity(new OrderProduct(), 'sale_order');
+
+        return $purchaseOrder;
+    }
+
+    public function updateFromRequest(UpdateRequest $request): PurchaseOrder
+    {
+        $note = $this->createOrUpdateNote($request);
+        $loadingPrefix = $request->validated('loading_prefix');
+        $loadingSuffix = $request->validated('loading_suffix');
+
+        $this->update([
+            'po_number' => $request->validated('po_number'),
+            'title' => $request->validated('title'),
+            'contract_date' => $request->validated('contract_date'),
+            'buyer_id' => $request->validated('buyer.id'),
+            'seller_id' => $request->validated('seller.id'),
+            'quantity_tolerance' => $request->validated('quantity_tolerance'),
+            'currency_id' => $request->validated('currency.id'),
+            'unit_measure_id' => $request->validated('unit_measure.id'),
+            'contract_value' => $request->validated('contract_value'),
+            'port_loading_id' => $request->validated('port_loading.id'),
+            'loading' => $request->validated('loading'),
+            'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
+            'loading_suffix' => $loadingSuffix ? LoadingSuffix::firstOrCreate(['name' => $loadingSuffix])->name : null,
+            'origin_country_id' => Country::find($request->validated('origin_country.id'))->id,
+            'incoterm_id' => $request->validated('incoterm_id'),
+            'packing_id' => $request->validated('packing_id'),
+            'payment_id' => $request->validated('payment_id'),
+            'latest_date_shipment' => $request->validated('latest_date_shipment'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
+            'note_id' => $note?->id,
+            'additional_conditions' => $request->validated('additional_conditions'),
+            'document_heading_id' => $request->validated('document_heading_id'),
+            'sale_order_id' => $request->validated('sale_order_id'),
+        ]);
+
+        $this->attachProducts($request);
+        $this->updateModelProductAvailableQuantity(new OrderProduct(), 'sale_order');
+
+        return $this;
+    }
+
+    private static function leftJoinRelations(): Builder
+    {
+        return self::query()
+            ->leftJoin('parties as buyer', 'buyer.id', '=', 'purchase_orders.buyer_id')
             ->leftJoin('parties as seller', 'seller.id', '=', 'purchase_orders.seller_id')
             ->leftJoin('ports as port_loading', 'port_loading.id', '=', 'purchase_orders.port_loading_id')
             ->leftJoin('countries', 'countries.id', '=', 'purchase_orders.origin_country_id')
-            ->leftJoin('commodities', 'commodities.id', '=', 'purchase_orders.commodity_id')
+            ->leftJoin('order_products', 'order_products.purchase_order_id', '=', 'purchase_orders.id')
+            ->leftJoin('products', 'products.id', '=', 'order_products.product_id')
+            ->leftJoin('type_of_commodities as typeOfCommodity', 'typeOfCommodity.id', '=', 'order_products.type_of_commodity_id')
             ->leftJoin('currencies', 'currencies.id', '=', 'purchase_orders.currency_id')
             ->leftJoin('incoterms', 'incoterms.id', '=', 'purchase_orders.incoterm_id')
             ->leftJoin('packings', 'packings.id', '=', 'purchase_orders.packing_id')
             ->leftJoin('payments', 'payments.id', '=', 'purchase_orders.payment_id')
-            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'purchase_orders.unit_measure_id')
+            ->leftJoin('unit_measures', 'unit_measures.id', '=', 'purchase_orders.unit_measure_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
             ->select('purchase_orders.*')
             ->groupBy('purchase_orders.id')
             ->with(
                 'buyer',
                 'seller',
-                'commodity',
-                'typeOfCommodity',
                 'currency',
                 'unitMeasure',
                 'portLoading',
@@ -98,53 +170,10 @@ class PurchaseOrder extends Model
                 'etas',
                 'attachments',
                 'contractTerms',
-                'documentHeading'
+                'products',
             );
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
@@ -164,16 +193,6 @@ class PurchaseOrder extends Model
         return $this->belongsTo(Party::class);
     }
 
-    public function commodity()
-    {
-        return $this->belongsTo(Commodity::class);
-    }
-
-    public function typeOfCommodity()
-    {
-        return $this->belongsTo(TypeOfCommodity::class);
-    }
-
     public function currency()
     {
         return $this->belongsTo(Currency::class);
@@ -191,7 +210,7 @@ class PurchaseOrder extends Model
 
     public function originCountry()
     {
-        return $this->belongsTo(Country::class,'origin_country_id');
+        return $this->belongsTo(Country::class, 'origin_country_id');
     }
 
     public function incoterm()
@@ -237,5 +256,10 @@ class PurchaseOrder extends Model
     public function documentHeading()
     {
         return $this->belongsTo(DocumentTitle::class);
+    }
+
+    public function products()
+    {
+        return $this->hasMany(OrderProduct::class, 'purchase_order_id', 'id');
     }
 }

@@ -1,6 +1,7 @@
 <script setup>
 import {ref, watch} from "vue";
-import InputError from "@/Components/other/InputError.vue";
+import useModelValue from "@/Components/composables/modelValue.js";
+import useErrors from "@/Components/composables/errors.js";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -19,7 +20,7 @@ const props = defineProps({
     },
     itemValue: {
         type: String,
-        default: 'name'
+        default: 'id'
     },
     error: {
         type: [String, undefined],
@@ -28,11 +29,11 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    multiple:{
+    multiple: {
         type: Boolean,
         default: false,
     },
-    hideSelected:{
+    hideSelected: {
         type: Boolean,
         default: true,
     },
@@ -40,45 +41,49 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    defaultItem:{
-        type: [Number,Boolean],
+    defaultItem: {
+        type: [Number, Boolean],
         default: false,
     },
-    label:{
-        type:String,
+    label: {
+        type: String,
         default: '',
     },
-    clearable:{
+    clearable: {
         type: Boolean,
-        required:false,
+        required: false,
     },
-
-    customTitle : {
-        type: [Object,Boolean],
+    customTitle: {
+        type: [Object, Boolean],
         default: false,
     },
+    customTitleSeparator:{
+        type: String,
+    },
+    withoutLabel: {
+        type: Boolean,
+        default: false,
+    },
+    disabled:{
+        type:Boolean,
+        default: false,
+    }
 });
 
-let value = ref(props.modelValue);
+let value = useModelValue(props);
 
-watch(value, () => {
-    emits('update:modelValue', value.value);
-})
-
-watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
-});
+const errorMessage = useErrors(props,value)
 
 // auto-select-first element
 watch(() => props.items, (items) => {
-    if (props.defaultItem){
+    if (props.defaultItem) {
         value.value = props.items.find(item => item.id === props.defaultItem)
     }
 
     if (items && items.length > 0 && props.autoSelectFirst && !props.modelValue) {
         value.value = items[0];
     }
-});
+},{immediate:true});
 
 //
 const getItemText = (item) => {
@@ -87,15 +92,16 @@ const getItemText = (item) => {
         let value = item;
 
         for (let key of keys) {
-            if (value[key]){
+            if (value[key]) {
                 value = value[key];
+            } else {
+                value = 0;
             }
         }
 
         return value;
-    }).join(', ');
+    }).join(props.customTitleSeparator ? props.customTitleSeparator : ', ');
 }
-
 </script>
 
 <template>
@@ -110,26 +116,23 @@ const getItemText = (item) => {
             :item-title="getItemText"
             :item-value="itemValue"
             variant="outlined"
-            hide-details
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
-            :clearable="clearable"
-        >
-        </v-autocomplete>
-        <InputError
-            class="mt-2"
-            :message="error"
+            :disabled="disabled"
+            clearable
+            :error-messages="errorMessage"
         />
     </div>
 
     <div v-else>
         <label
-            v-if="!label"
+            v-if="!label && !withoutLabel"
             class="form-input-label"
         >
             <slot></slot>
         </label>
+
         <v-autocomplete
             class="nifty-autocomplete"
             v-model="value"
@@ -138,14 +141,15 @@ const getItemText = (item) => {
             :item-value="itemValue"
             variant="outlined"
             :label="label"
-            :error-messages="error"
+            :error-messages="errorMessage"
             clearable
             :hide-selected="hideSelected"
             :return-object="returnObject"
             :multiple="multiple"
+            :disabled="disabled"
         >
-            <template v-slot:selection="{ item }">
-                {{ item.title.length > 40 ? item.title.trim().slice(0, 40) + '... ' : item.title }}
+            <template v-if="multiple" v-slot:selection="{ item, index }">
+                <span v-if="index <= 0">{{ value.length }} item(s) selected</span>
             </template>
         </v-autocomplete>
     </div>

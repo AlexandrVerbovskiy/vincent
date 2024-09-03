@@ -126,14 +126,78 @@ import FleshMessage from "@/Components/Notification/FleshMessage.vue";
                         />
                     </NavigationMenu>
 
-                    <NavigationMenu :title="`ALLOCATIONS`">
-                        <li class="nav-item">
-                            <Link href="/" class="mininav-toggle nav-link">
-                                <span style="font-size: 25px" class="mdi mdi-table-large"></span>
-                                <span style="font-size: 16px" class="nav-label ms-1">ALLOCATION</span>
-                            </Link>
-                        </li>
+                    <NavigationMenu :title="`INVOICES`">
+                        <MainNavigationTab
+                            :title="`PROFORMA INVOICES`"
+                            :link="'/proforma-invoices'"
+                            :img="`mdi mdi-receipt-text-arrow-right`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`COMMERCIAL INVOICES`"
+                            :link="'/commercial-invoices'"
+                            :img="`mdi mdi-receipt-text-check`"
+                        />
                     </NavigationMenu>
+
+                    <NavigationMenu :title="`CERTIFICATE TEMPLATES`">
+                        <MainNavigationTab
+                            :title="`NO RADIATION CERTIFICATE`"
+                            :link="'/no-radiation-certificates'"
+                            :img="`mdi mdi-radioactive-off`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE FOR BENEFICIARY`"
+                            :link="'/beneficiary-certificates'"
+                            :img="`mdi mdi-account-file-text`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF ORIGIN`"
+                            :link="'/origin-certificates'"
+                            :img="`mdi mdi-certificate-outline`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`SANITATION CERTIFICATE`"
+                            :link="'/sanitation-certificates'"
+                            :img="`mdi mdi-lotion-plus-outline`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`NO WOOD CERTIFICATE`"
+                            :link="'/non-wood-certificates'"
+                            :img="`mdi mdi-leaf-off`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF MOISTURE`"
+                            :link="'/moisture-certificates'"
+                            :img="`mdi mdi-water-plus`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`SHIPPING LINE CERTIFICATE`"
+                            :link="'/shipping-line-certificates'"
+                            :img="`mdi mdi-sail-boat`"
+                        />
+
+                        <MainNavigationTab
+                            :title="`CERTIFICATE OF QUANTITY AND QUALITY`"
+                            :link="'/quantity-and-quality-certificates'"
+                            :img="`mdi mdi-counter`"
+                        />
+                    </NavigationMenu>
+
+<!--                    <NavigationMenu :title="`ALLOCATIONS`">-->
+<!--                        <li class="nav-item">-->
+<!--                            <Link href="/" class="mininav-toggle nav-link">-->
+<!--                                <span style="font-size: 25px" class="mdi mdi-table-large"></span>-->
+<!--                                <span style="font-size: 16px" class="nav-label ms-1">ALLOCATION</span>-->
+<!--                            </Link>-->
+<!--                        </li>-->
+<!--                    </NavigationMenu>-->
                 </div>
             </div>
         </nav>

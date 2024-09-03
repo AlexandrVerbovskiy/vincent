@@ -187,7 +187,7 @@ return [
         'Role' => \App\Models\Role::class,
         'Country' => App\Models\Country::class,
         'Currency' => App\Models\Currency::class,
-        'Commodity' => App\Models\Commodity::class,
+        'Product' => App\Models\Product::class,
         'TypeOfCommodity' => App\Models\TypeOfCommodity::class,
         'ShippingCompany' => App\Models\ShippingCompany::class,
         'TransportCompany' => App\Models\TransportCompany::class,
@@ -195,6 +195,8 @@ return [
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 
         'Party' => \App\Models\Parties\Party::class,
+        'Supplier' => \App\Models\Parties\Partners\Supplier::class,
+        'PartyType' => \App\Models\Type::class,
         'Container' => \App\Models\Container::class,
         'UnitMeasure' => \App\Models\UnitMeasure::class,
         'Port' => \App\Models\Port::class,
@@ -202,7 +204,7 @@ return [
         'Packing' => \App\Models\Packing::class,
         'Payment' => \App\Models\Payment::class,
         'PaymentTerm' => \App\Models\PaymentTerm::class,
-        'SellerBank' => \App\Models\SellerBank::class,
+        'SellerBank' => \App\Models\Bank::class,
         'BLInstuction' => \App\Models\BillOfLadingInstruction::class,
         'Document' => \App\Models\Document::class,
         'ContractTerm' => \App\Models\ContractTerm::class,
@@ -217,6 +219,14 @@ return [
         'ChargeUnit' => \App\Models\ChargeUnit::class,
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,
+        'SaleOrder' => \App\Models\SaleOrder::class,
+        'PurchaseOrder' => \App\Models\PurchaseOrder::class,
+        'Shipment' => \App\Models\Shipment::class,
+        'ProformaInvoice' => \App\Models\Invoices\ProformaInvoice::class,
+
+        'CertificateType' => \App\Models\Certificates\CertificateType::class,
+
+        'PaymentType' => \App\Models\PaymentType::class,
     ])->toArray(),
 
 ];

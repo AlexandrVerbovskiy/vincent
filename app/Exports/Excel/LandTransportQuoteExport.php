@@ -53,7 +53,7 @@ class LandTransportQuoteExport implements FromCollection, WithHeadings, WithMapp
     public function map($model): array
     {
         return [
-            $model->id,
+            $model->quote_number,
             $model->transportCompany ? $model->transportCompany->name : '',
             $model->rate_start_date,
             $model->rate_end_date,

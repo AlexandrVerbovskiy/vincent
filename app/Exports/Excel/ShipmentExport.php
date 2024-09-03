@@ -28,33 +28,33 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
     {
         // Заголовки для столбцов в Excel
         return [
-            'BOOKING_NUMBER',
-            'SHIPPING_LINE_QUOTE',
+            'BOOKING NUMBER',
+            'SHIPPING LINE COMPANY',
             'CONTAINER',
-            'CONTAINERS_NUMBER',
-            'BOOKING_STATUS',
+            'CONTAINERS NUMBER',
+            'BOOKING STATUS',
             'COMMODITY',
-            'ORIGIN_PLACE',
-            'PORT_LOADING',
-            'FIRST_DISCHARGE_PORT',
-            'PORT_DESTINATION',
-            'EMPTY_DEPOT',
+            'ORIGIN PLACE',
+            'PORT LOADING',
+            'FIRST DISCHARGE PORT',
+            'PORT DESTINATION',
+            'EMPTY DEPOT',
             'TERMINAL',
-            'VESSEL_NAME',
+            'VESSEL NAME',
             'LLOYDS/IMO NO',
-            'VOYAGE_NUMBER',
+            'VOYAGE NUMBER',
 
-            'SI_CUTOFF',
-            'VGM_CUTOFF',
-            'FCL_CUTOFF',
-            'ESTIMATED_DEPARTURE_DATE',
-            'CARGO_CUTOFF',
+            'SI CUTOFF',
+            'VGM CUTOFF',
+            'FCL CUTOFF',
+            'ESTIMATED DEPARTURE DATE',
+            'CARGO CUTOFF',
 
             'ETA',
 
-            'SHIPPER_ID',
-            'CONSIGNEE_ID',
-            'NOTIFY_PARTY',
+            'SHIPPER ID',
+            'CONSIGNEE ID',
+            'NOTIFY PARTY',
             'CREATED AT',
         ];
     }
@@ -69,7 +69,7 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
 
         return [
             $model->booking_number,
-            $model->shippingLine ? $model->shippingLine->shippingCompany->name : null,
+            $model->shippingLineQuote ? $model->shippingLineQuote->shippingCompany->name : null,
             $model->container ? $model->container->name : null,
             $model->containers_number,
             $model->booking_status,
@@ -91,7 +91,7 @@ class ShipmentExport implements FromCollection, WithHeadings, WithMapping
             rtrim($formattedEta),
             $model->shipper ? $model->shipper->name : null,
             $model->consignee ? $model->consignee->name : null,
-            $model->notify_party ? $model->notify_party->name : null,
+            $model->notifyParty ? $model->notifyParty->name : null,
             $model->created_at->format('Y-m-d H:i:s')
         ];
     }

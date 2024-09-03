@@ -50,7 +50,7 @@ const submit = () => {
                     <!-- Email -->
                     <UInput
                         v-model="form.email"
-                        :error="form.errors.email"
+                        v-model:error="form.errors.email"
                         label="Email"
                     />
 
@@ -59,7 +59,7 @@ const submit = () => {
                         class="col-sm-12"
                         type="password"
                         v-model="form.password"
-                        :error="form.errors.password"
+                        v-model:error="form.errors.password"
                         label="Password"
                     />
 

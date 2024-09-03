@@ -5,32 +5,19 @@ namespace App\Models;
 use App\Models\LogisticQuotes\ShippingLineQuote;
 use App\Models\Parties\Party;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 
-class Shipment extends Model
+class Shipment extends BaseModel
 {
     use HasFactory;
 
     protected $table = 'shipments';
 
-    protected $hidden = [
-        'container_id',
-        'commodity_id',
-        'type_of_commodity_id',
-        'origin_place_id',
-        'port_loading_id',
-        'first_discharge_port_id',
-        'port_destination_id',
-        'empty_depot_id',
-        'terminal_id',
-        'vessel_id',
-        'shipper_id',
-        'consignee_id',
-        'notify_party_id',
-
-        'created_at',
-        'updated_at',
+    protected $with = [
+        'shippingLineQuote'
     ];
 
     protected $fillable = [
@@ -59,18 +46,96 @@ class Shipment extends Model
 
         // ETA (many to many)
 
-        'shipper_id',
         'consignee_id',
-        'notify_party_id',
+        'consignee_raw',
+        'shipper_id',
+        'shipper_raw',
+        'notify_part_id',
+        'notify_party_raw',
 
         'hs_code',
         'quote_reference',
         'note',
+        'sale_order_id',
     ];
 
-    public static function getAllWithFilter(array $options)
+    public static function createFromRequest(Request $request): Shipment
     {
-        $query = self::leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
+        return Shipment::create([
+            'booking_number' => $request->validated('booking_number'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote_id'),
+            'container_id' => $request->validated('container_id'),
+            'containers_number' => $request->validated('containers_number'),
+            'booking_status' => $request->validated('booking_status'),
+            'commodity_id' => $request->validated('commodity_id'),
+            'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
+            'origin_place_id' => $request->validated('origin_place_id'),
+            'port_loading_id' => $request->validated('port_loading_id'),
+            'first_discharge_port_id' => $request->validated('first_discharge_port_id'),
+            'port_destination_id' => $request->validated('port_destination_id'),
+            'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
+            'terminal_id' => $request->validated('terminal.id'),
+            'vessel_id' => $request->validated('vessel.id'),
+            'voyage_number' => $request->validated('voyage_number'),
+            'si_cutoff' => $request->validated('si_cutoff'),
+            'vgm_cutoff' => $request->validated('vgm_cutoff'),
+            'fcl_cutoff' => $request->validated('fcl_cutoff'),
+            'estimated_departure_date' => $request->validated('estimated_departure_date'),
+            'cargo_cutoff' => $request->validated('cargo_cutoff'),
+            'shipper_id' => $request->validated('shipper.id'),
+            'shipper_raw' => $request->validated('shipper.raw_data'),
+            'consignee_id' => $request->validated('consignee.id'),
+            'consignee_raw' => $request->validated('consignee.raw_data'),
+            'notify_party_id' => $request->validated('notify_party.id'),
+            'notify_party_raw' => $request->validated('notify_party.raw_data'),
+            'hs_code' => $request->validated('hs_code'),
+            'quote_reference' => $request->validated('quote_reference'),
+            'note' => $request->validated('note'),
+            'sale_order_id' => $request->validated('sale_order_id'),
+        ]);
+    }
+
+    public function updateFromRequest(Request $request): bool
+    {
+        return $this->update([
+            'booking_number' => $request->validated('booking_number'),
+            'shipping_line_quote_id' => $request->validated('shipping_line_quote_id'),
+            'container_id' => $request->validated('container_id'),
+            'containers_number' => $request->validated('containers_number'),
+            'booking_status' => $request->validated('booking_status'),
+            'commodity_id' => $request->validated('commodity_id'),
+            'type_of_commodity_id' => $request->validated('type_of_commodity_id'),
+            'origin_place_id' => $request->validated('origin_place_id'),
+            'port_loading_id' => $request->validated('port_loading_id'),
+            'first_discharge_port_id' => $request->validated('first_discharge_port_id'),
+            'port_destination_id' => $request->validated('port_destination_id'),
+            'empty_depot_id' => Depot::firstOrCreate(['name' => $request->validated('empty_depot')])->id,
+            'terminal_id' => $request->validated('terminal.id'),
+            'vessel_id' => $request->validated('vessel.id'),
+            'voyage_number' => $request->validated('voyage_number'),
+            'si_cutoff' => $request->validated('si_cutoff'),
+            'vgm_cutoff' => $request->validated('vgm_cutoff'),
+            'fcl_cutoff' => $request->validated('fcl_cutoff'),
+            'estimated_departure_date' => $request->validated('estimated_departure_date'),
+            'cargo_cutoff' => $request->validated('cargo_cutoff'),
+            'shipper_id' => $request->validated('shipper.id'),
+            'shipper_raw' => $request->validated('shipper.raw_data'),
+            'consignee_id' => $request->validated('consignee.id'),
+            'consignee_raw' => $request->validated('consignee.raw_data'),
+            'notify_party_id' => $request->validated('notify_party.id'),
+            'notify_party_raw' => $request->validated('notify_party.raw_data'),
+            'hs_code' => $request->validated('hs_code'),
+            'quote_reference' => $request->validated('quote_reference'),
+            'note' => $request->validated('note'),
+            'sale_order_id' => $request->validated('sale_order_id'),
+        ]);
+
+    }
+
+    private static function leftJoinRelations(): Builder
+    {
+        return self::query()
+            ->leftJoin('shipping_line_quotes', 'shipping_line_quotes.id', '=', 'shipments.shipping_line_quote_id')
             ->leftJoin('shipping_companies', 'shipping_companies.id', '=', 'shipping_line_quotes.shipping_company_id')
             ->leftJoin('containers', 'containers.id', '=', 'shipments.container_id')
             ->leftJoin('commodities', 'commodities.id', '=', 'shipments.commodity_id')
@@ -83,12 +148,15 @@ class Shipment extends Model
             ->leftJoin('vessel_code_liners as vessels', 'vessels.id', '=', 'shipments.vessel_id')
             ->leftJoin('parties as shipper', 'shipper.id', '=', 'shipments.shipper_id')
             ->leftJoin('parties as consignee', 'consignee.id', '=', 'shipments.consignee_id')
-            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'shipments.notify_party_id')
-            ->select(
-                'shipments.*',
-            )
+            ->leftJoin('parties as notify_party', 'notify_party.id', '=', 'shipments.notify_party_id');
+    }
+
+    public static function getAllWithFilter(array $options)
+    {
+        $query = self::leftJoinRelations()
+            ->select('shipments.*',)
             ->groupBy('shipments.id')
-            ->with(
+            ->with([
                 'shippingLineQuote',
                 'container',
                 'commodity',
@@ -104,52 +172,9 @@ class Shipment extends Model
                 'consignee',
                 'notifyParty',
                 'etas'
-            );
+            ]);
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
-
-        if (!empty($options['filters']['etaRange'])) {
-            $etaRange = $options['filters']['etaRange'];
-
-            $query->whereHas('etas', function ($subquery) use ($etaRange) {
-                $subquery->whereBetween('date', [
-                    Carbon::create($etaRange[0])->format('Y-m-d'),
-                    Carbon::create($etaRange[1])->format('Y-m-d')
-                ]);
-            });
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
@@ -161,7 +186,7 @@ class Shipment extends Model
 
     public function shippingLineQuote()
     {
-        return $this->belongsTo(ShippingLineQuote::class,'shipping_line_quote_id')
+        return $this->belongsTo(ShippingLineQuote::class, 'shipping_line_quote_id')
             ->with(['shippingCompany']);
     }
 
@@ -172,7 +197,7 @@ class Shipment extends Model
 
     public function commodity()
     {
-        return $this->belongsTo(Commodity::class);
+        return $this->belongsTo(Product::class,'commodity_id');
     }
 
     public function typeOfCommodity()
@@ -182,7 +207,7 @@ class Shipment extends Model
 
     public function originPlace()
     {
-        return $this->belongsTo(Country::class,'origin_place_id');
+        return $this->belongsTo(Country::class, 'origin_place_id');
     }
 
     public function portLoading()
@@ -212,7 +237,7 @@ class Shipment extends Model
 
     public function vessel()
     {
-        return $this->belongsTo(VesselCodeLiner::class,'vessel_id');
+        return $this->belongsTo(VesselCodeLiner::class, 'vessel_id');
     }
 
     public function shipper()

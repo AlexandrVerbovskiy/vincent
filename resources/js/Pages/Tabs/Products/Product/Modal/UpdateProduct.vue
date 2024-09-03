@@ -1,6 +1,5 @@
 <script setup>
 import {ref} from "vue";
-import EditPartner from "@/Pages/Tabs/Parties/Partner/Modal/Partner/EditPartner.vue";
 import EditProduct from "@/Pages/Tabs/Products/Product/Modal/EditProduct.vue";
 
 const props = defineProps({

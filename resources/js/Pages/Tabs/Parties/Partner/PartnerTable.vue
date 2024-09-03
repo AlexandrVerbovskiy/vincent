@@ -35,14 +35,6 @@ const searchItems = [
     {name: 'Party Type', value: 'types.title'},
 ];
 
-const routes = {
-    get: 'partner.get',
-    store: 'partner.store',
-    delete: 'partner.delete',
-    update: 'partner.update',
-    export: '/partners/export/excel',
-};
-
 const customTableSlots = [
     'item-other_information',
     'item-internal_note',
@@ -51,13 +43,13 @@ const customTableSlots = [
     'item-type_names'
 ];
 
-const checkbox = [
-    'suppliers',
-    'shipping lines',
-];
-
-provide('routes',routes);
-provide('expectedTypes', checkbox);
+provide('routes',{
+    get: 'partner.get',
+    store: 'partner.store',
+    delete: 'partner.delete',
+    update: 'partner.update',
+    export: '/partners/export/excel',
+});
 </script>
 
 <template>
@@ -66,7 +58,7 @@ provide('expectedTypes', checkbox);
     <TableComponent
         :multiselect="false"
         :checkbox="true"
-        :expected-types="checkbox"
+        :expected-types="['suppliers','shipping lines']"
         :table-title="`Partners`"
         :custom-slots="customTableSlots"
         :search-items="searchItems"

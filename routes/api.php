@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\API\CommodityController;
 use App\Http\Controllers\CityController;
-use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ModelController;
@@ -27,9 +27,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/models', [ModelController::class, 'get'])->name('model.get');
-
 Route::get('/transport-companies', [TransportCompanyController::class, 'get'])->name('companies.get');
-
 Route::get('/cities', [CityController::class, 'index'])->name('cities.index');
 Route::get('/cities/get', [CityController::class, 'get'])->name('city.get');
 Route::get('/countries', [CountryController::class, 'get'])->name('countries.get');

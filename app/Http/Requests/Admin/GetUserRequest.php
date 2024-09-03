@@ -22,11 +22,13 @@ class GetUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'page' => ['numeric'],
-            'rowsPerPage' => ['numeric'],
-            'sortBy' => ['string'],
-            'sortType' => ['string'],
-            'searchValue' => ['array'],
+            "page" => ['required', 'numeric'],
+            "rowsPerPage" => ['required', 'numeric'],
+            "sortBy" => ['required', 'string'],
+            "sortType" => ['required', 'string'],
+            "searchValue" => ['array'],
+            "checkBoxes" => ['array'],
+            "filters" => ['array'],
         ];
     }
 }

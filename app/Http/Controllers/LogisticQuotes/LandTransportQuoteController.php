@@ -5,6 +5,7 @@ namespace App\Http\Controllers\LogisticQuotes;
 use App\Actions\LogisticQuotes\Import\CheckImportValueAction;
 use App\Actions\LogisticQuotes\Import\PrepareSheetToImportAction;
 use App\Actions\LogisticQuotes\LandTransportQuote\CalculateTotalRateAction;
+use App\DTO\LogisticQuotes\LandTransportQuoteDTO;
 use App\Exports\Excel\LandTransportQuoteExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\DeleteRequest;
@@ -13,6 +14,7 @@ use App\Http\Requests\LogisticQuotes\LandTransportQuote\SortRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\StoreRequest;
 use App\Http\Requests\LogisticQuotes\LandTransportQuote\UpdateRequest;
 use App\Models\Attachment;
+use App\Models\Currency;
 use App\Models\LogisticQuotes\LandTransportQuote;
 use App\Models\Note;
 use App\Models\Setting;
@@ -31,7 +33,7 @@ class LandTransportQuoteController extends Controller
     {
         $settings = Setting::all();
 
-        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote', [
+        return Inertia::render('Tabs/LogisticQuotes/LandTransportQuote/LandTransportQuoteView', [
             'settings' => $settings->pluck('value', 'key')->toArray(),
         ]);
     }
@@ -58,22 +60,28 @@ class LandTransportQuoteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreRequest $request, Attachment $attachment)
+    public function store(
+        StoreRequest $request,
+        Attachment $attachment,
+        Note $note,
+    )
     {
-        $data = $request->validated();
+        DB::transaction(function () use ($request, $attachment, $note) {
+            $data = $request->validated();
 
-        $data['transport_company_id'] = TransportCompany::firstOrCreate([
-            'name' => $request->validated('transport_company'),
-        ])->id;
+            $data['transport_company_id'] = TransportCompany::firstOrCreate([
+                'name' => $request->validated('transport_company'),
+            ])->id;
 
-        if ($request->validated('note.other_note')) {
-            $data['note_id'] = Note::create($request->validated('note'))->id;
-        }
+            $data['transport_rate'] = $request->validated('total_rate_before_au_gst');
 
-        $landTransportQuote = LandTransportQuote::create($data);
+            $data['note_id'] = $note->createOrUpdate($request);
 
-        $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
+            $landTransportQuote = LandTransportQuote::create($data);
 
+            $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
+
+        });
         return redirect()->back()->with('message', __('landTransportQuote.created'));
     }
 
@@ -96,21 +104,22 @@ class LandTransportQuoteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRequest $request, LandTransportQuote $landTransportQuote, Attachment $attachment)
+    public function update(
+        UpdateRequest $request,
+        LandTransportQuote $landTransportQuote,
+        Attachment $attachment,
+        Note $note,
+    )
     {
-        DB::transaction(function () use ($landTransportQuote, $request, $attachment) {
-            $data = $request->validated();
-
-            $data['transport_company_id'] = TransportCompany::firstOrCreate([
+        DB::transaction(function () use ($landTransportQuote, $request, $attachment, $note) {
+            $landTransportQuoteDto = new LandTransportQuoteDTO($request->validated());
+            $landTransportQuoteDto->transport_company_id = TransportCompany::firstOrCreate([
                 'name' => $request->validated('transport_company'),
             ])->id;
+            $landTransportQuoteDto->transport_rate = $request->validated('total_rate_before_au_gst');
+            $landTransportQuoteDto->note_id = $note->createOrUpdate($request);
 
-            if ($request->has('note.id') && $request->validated('note.other_note')) {
-                $note = Note::find($request->validated('note.id'));
-                $note->update(['other_note' => $request->validated('note.other_note')]);
-            }
-
-            $landTransportQuote->update($data);
+            $landTransportQuote->update($landTransportQuoteDto->all());
 
             $attachment->store($request->file('supporting_documents'), 'land_transport_quote', $landTransportQuote->id);
         });
@@ -141,7 +150,7 @@ class LandTransportQuoteController extends Controller
         $file = $request->file('file')[0]->getRealPath();
         $rateStartDate = $request->validated('validity')[0];
         $rateStartEnd = $request->validated('validity')[0];
-        $defaultCurrency = $request->validated('default_currency');
+        $defaultCurrency = Currency::where('code', $request->validated('default_currency'))->first();
         $data = PrepareSheetToImportAction::run($file, $offset);
 
         foreach ($data as $item) {

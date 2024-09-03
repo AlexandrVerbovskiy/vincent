@@ -15,18 +15,19 @@ class FileController extends Controller
         $fileName = $request->validated('file_name');
         $modelID = $request->validated('id');
 
-        $filePath = "public/$model/$modelID/$fileName";
+        $filePath = "attachments/$model/$modelID/$fileName";
 
         return Storage::download($filePath);
     }
 
     public function delete(DeleteRequest $request, Attachment $attachment)
     {
-        $path = str_replace('/storage/', '', $attachment->path);
+        // get file path from url
+        $filePath = explode('/storage',$attachment->path)[1];
 
-        Storage::delete($path);
+        Storage::delete($filePath);
 
-        if (!Storage::exists($path)) {
+        if (!Storage::exists($filePath)) {
             $attachment->delete();
         }
 

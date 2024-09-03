@@ -34,14 +34,6 @@ const searchItems = [
     {name: 'Sales term', value: 'sales_term'},
 ];
 
-const routes = {
-    get: 'party.get',
-    store: 'party.store',
-    delete: 'party.delete',
-    update: 'party.update',
-    export: '/parties/export/excel',
-};
-
 const customTableSlots = [
     'item-other_information',
     'item-internal_note',
@@ -50,15 +42,13 @@ const customTableSlots = [
     'item-type_names'
 ];
 
-const expectedTypes = [
-    'buyer',
-    'consignee',
-    'exporter',
-    'notify party',
-];
-
-provide('routes',routes)
-provide('expectedTypes', expectedTypes);
+provide('routes',{
+    get: 'party.get',
+    store: 'party.store',
+    delete: 'party.delete',
+    update: 'party.update',
+    export: '/parties/export/excel',
+})
 </script>
 
 <template>
@@ -71,7 +61,7 @@ provide('expectedTypes', expectedTypes);
         :custom-slots="customTableSlots"
         :search-items="searchItems"
         :headers="headers"
-        :expected-types="expectedTypes"
+        :expected-types="[ 'buyer','consignee','exporter','notify party',]"
     >
         <template #header-table>
             <CreatePartyModal/>

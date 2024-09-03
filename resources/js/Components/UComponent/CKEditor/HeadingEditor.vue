@@ -1,7 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
 import ClassicEditor from '../../composables/ckeditor/heading_ckeditor.js';
-import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const emits = defineEmits([
     'update:modelValue',

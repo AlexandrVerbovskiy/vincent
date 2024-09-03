@@ -1,27 +1,33 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-import UFlashMessage from "@/Components/UComponent/UFlashMessage.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-
-const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
-const routes = inject('routes');
 import debounce from 'lodash.debounce'
-import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
 import ETAInputComponent from "@/Components/Table/Parts/ETAInputComponent.vue";
 import VesselSnippetInput from "@/Components/Table/Snippets/Vessel/VesselSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import TypeOfCommoditySnippetInput from "@/Components/Table/Snippets/TypeOfCommodity/TypeOfCommoditySnippetInput.vue";
+import useForms from "@/Components/composables/form.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
+import PartySnippetInput from "@/Components/Table/Snippets/Party/PartySnippetInput.vue";
+import useParties from "@/Components/composables/models/party.js";
+import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
+import RateInput from "@/Pages/Tabs/Shipments/Shipment/Snippets/RateInput.vue";
+import EstimatedTimeArrivalInput from "@/Components/Table/Snippets/Addable/ETA/EstimatedTimeArrivalInput.vue";
+import useInertiaForm from "@/Components/composables/inertiaForm.js";
+import UReplaceInput from "@/Components/UComponent/Form/UReplaceInput.vue";
 
+const inertiaForm = useInertiaForm();
 const {models, getModels} = useModels();
-
+const {getPartyRawData} = useParties();
 const props = defineProps({
     item: {
         type: Object,
@@ -51,33 +57,28 @@ const props = defineProps({
             type: String,
         }
     },
+    createFrom: {
+        type: [String, null],
+        default: null,
+    }
 });
 
-const dialog = ref(false);
-
-const model = ref(models);
-
-const rates = ref([]);
-
-let form = useForm({
+let form = inertiaForm.get({
     booking_number: null,
-    shipping_line_quote: null,
-    shipping_company: null,
-    container: null,
+    shipping_line_quote_id: null,
+    shipping_company_id: null,
+    container_id: null,
     containers_number: null,
     booking_status: null,
-    commodity: null,
-    type_of_commodity: null,
-    origin_place: null,
-    port_loading: null,
-    first_discharge_port: null,
-    port_destination: null,
+    commodity_id: null,
+    type_of_commodity_id: null,
+    origin_place_id: null,
+    port_loading_id: null,
+    port_destination_id: null,
+    first_discharge_port_id: null,
     empty_depot: null,
     terminal: null,
-    vessel: {
-        name: null,
-        imo: null,
-    },
+    vessel_id: null,
     voyage_number: null,
 
     // dates ---
@@ -89,49 +90,34 @@ let form = useForm({
     ETA: null,
     //     ---
 
-    shipper: null,
-    consignee: null,
-    notify_party: null,
+    shipper: {
+        id: null,
+        raw_data: null,
+    },
+    consignee: {
+        id: null,
+        raw_data: null,
+    },
+    notify_party: {
+        id: null,
+        raw_data: null,
+    },
 
     hs_code: null,
     quote_reference: null,
     note: null,
+
+    sale_order_id: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close, submit, loading} = useForms(props, form);
 
 const open = () => {
     getModels([
         'ShippingCompany',
         'ShippingLineQuote',
         'Container',
-        'Commodity',
+        'Product',
         'TypeOfCommodity',
         'Country',
         'Depot',
@@ -139,101 +125,67 @@ const open = () => {
         'VesselCodeLiner',
         'Party',
         'Port',
+        'SaleOrder',
     ]);
     prepareForm();
 }
 
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
-}
+const prepareForm = (item) => {
+    inertiaForm.prepare(item, props, form, (renderItem) => {
+        form.booking_number = renderItem.booking_number || null;
+        form.containers_number = renderItem.containers_number || null;
+        form.container_id = renderItem.container_id || null;
+        form.booking_status = renderItem.booking_status || null;
+        form.origin_place_id = renderItem.origin_place_id || renderItem.origin_country_id || null;
 
-const prepareForm = () => {
-    if (props.item) {
-        form.booking_number = props.item.booking_number;
-        form.containers_number = props.item.containers_number;
-        form.booking_status = props.item.booking_status;
-        form.origin_place = props.item.origin_place;
+        form.port_loading_id = renderItem.port_loading_id || renderItem.load_port_id || null;
+        form.port_destination_id = renderItem.port_destination_id || renderItem.destination_port_id || null;
+        form.first_discharge_port_id = renderItem.first_discharge_port_id || null;
 
-        form.port_loading = props.item.port_loading;
-        form.first_discharge_port = props.item.first_discharge_port;
-        form.port_destination = props.item.port_destination;
-
-        form.terminal = props.item.terminal;
-        form.vessel = props.item.vessel;
-        form.voyage_number = props.item.voyage_number;
+        form.terminal = renderItem.terminal || null;
+        form.vessel_id = renderItem.vessel_id || null;
+        form.voyage_number = renderItem.voyage_number || null;
 
         // dates ---
-        form.si_cutoff = props.item.si_cutoff;
-        form.vgm_cutoff = props.item.vgm_cutoff;
-        form.fcl_cutoff = props.item.fcl_cutoff;
-        form.estimated_departure_date = props.item.estimated_departure_date;
-        form.cargo_cutoff = props.item.cargo_cutoff;
-        form.ETA = props.item.etas;
+        form.si_cutoff = renderItem.si_cutoff || null;
+        form.vgm_cutoff = renderItem.vgm_cutoff || null;
+        form.fcl_cutoff = renderItem.fcl_cutoff || null;
+        form.estimated_departure_date = renderItem.estimated_departure_date || null;
+        form.cargo_cutoff = renderItem.cargo_cutoff || null;
+        form.ETA = renderItem.etas || null;
+
         //     ---
+        form.hs_code = renderItem.hs_code || null;
+        form.quote_reference = renderItem.quote_reference || null;
 
-        form.hs_code = props.item.hs_code;
-        form.quote_reference = props.item.quote_reference;
+        form.shipper.id = renderItem.shipper_id || null;
+        form.shipper.raw_data = renderItem.shipper_raw || getPartyRawData(renderItem.shipper) || null;
+        form.consignee.id = renderItem.consignee_id || null;
+        form.consignee.raw_data = renderItem.consignee_raw || getPartyRawData(renderItem.consignee) || null;
+        form.notify_party.id = renderItem.notify_party_id || null;
+        form.notify_party.raw_data = renderItem.notify_party_raw || getPartyRawData(renderItem.notify_party) || null;
 
-        form.shipper = props.item.shipper;
-        form.consignee = props.item.consignee;
-        form.notify_party = props.item.notify_party;
+        form.note = renderItem.note || null;
+        form.commodity_id = renderItem.commodity_id || null;
+        form.type_of_commodity_id = renderItem.type_of_commodity_id || renderItem.commodity_type_id || null;
 
-        form.note = props.item.note;
+        form.empty_depot = renderItem.empty_depot && renderItem.empty_depot.name || null;
+        form.shipping_company_id = renderItem.shipping_line_quote && renderItem.shipping_line_quote.shipping_company_id || renderItem.shipping_company_id || null;
 
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
-        }
-
-        if (props.item.type_of_commodity) {
-            form.type_of_commodity = props.item.type_of_commodity.name;
-        }
-
-        if (props.item.empty_depot) {
-            form.empty_depot = props.item.empty_depot.name;
-        }
-
-        if (props.item.container) {
-            form.container = props.item.container.name;
-        }
-
-        if (props.item.shipping_line_quote) {
-            form.shipping_line_quote = props.item.shipping_line_quote;
-            form.shipping_company = props.item.shipping_line_quote.shipping_company;
-        }
-    }
-}
-
-const updateETA = (value) => {
-    form.ETA = value;
-}
-
-//watcher for rate matches
-watch([
-    () => form.shipping_company,
-    () => form.container,
-    () => form.port_loading,
-    () => form.port_destination,
-], debounce((newValue) => {
-
-    let getMatchesForm = useForm({
-        container_type: form.container,
-        load_port: form.port_loading,
-        destination_port: form.port_destination,
-        shipping_company: form.shipping_company,
+        form.sale_order_id = renderItem.sale_order_id || null;
+        form.shipping_line_quote_id = renderItem.shipping_line_quote_id || null;
     });
+}
 
-    let hasNullValue = newValue.some((value) => value === null);
+const onReplaceSaleOrder = (saleOrder) => {
+    saleOrder.sale_order_id = saleOrder.id;
+    prepareForm(saleOrder);
+}
 
-    if (!hasNullValue) {
-        getMatchesForm.post(route('v1.shipping.line.quote.get.matches'), {
-            onSuccess: (response) => {
-                rates.value = response.props.data;
-            }
-        });
-    }
-},2500));
+const onReplaceShippingLineQuote = (shippingLineQuote) => {
+    shippingLineQuote.shipping_line_quote_id = shippingLineQuote.id;
+    prepareForm(shippingLineQuote);
+}
 </script>
 
 <template>
@@ -256,305 +208,290 @@ watch([
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4 w-100">
-                        <!-- Booking Number -->
-                        <UInput
-                            class="col-sm-3"
-                            v-model="form.booking_number"
-                            :error="form.errors.booking_number"
-                        >
-                            Booking Number
-                        </UInput>
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Sale Order -->
+                    <UReplaceInput
+                        v-model="form.sale_order_id"
+                        :custom-title="['title','contract_number']"
+                        :items="models.sale_orders"
+                        class="col-sm-6"
+                        @on:replace="onReplaceSaleOrder"
+                    >
+                        Sale Order
+                    </UReplaceInput>
 
-                        <!--  HS Code -->
-                        <UInput
-                            class="col-sm-3"
-                            v-model="form.hs_code"
-                            :error="form.errors.hs_code"
-                        >
-                            HS Code
-                        </UInput>
+                    <!-- Rate -->
+                    <rate-input
+                        v-model="form.shipping_line_quote_id"
+                        v-model:error="form.errors.shipping_line_quote_id"
+                        class="col-sm-6"
+                        label="Rate"
+                        @on:replace="onReplaceShippingLineQuote"
+                    />
 
-                        <!-- Quote Reference -->
-                        <UInput
-                            class="col-sm-3"
-                            v-model="form.quote_reference"
-                            :error="form.errors.quote_reference"
-                        >
-                            Quote Reference
-                        </UInput>
+                    <!-- Booking Number -->
+                    <UInput
+                        class="col-sm-3"
+                        v-model="form.booking_number"
+                        v-model:error="form.errors.booking_number"
+                    >
+                        Booking Number
+                    </UInput>
 
-                        <!-- booking_status -->
-                        <UAutocomplete
-                            class="col-sm-3"
-                            :items="[
+                    <!--  HS Code -->
+                    <UInput
+                        class="col-sm-3"
+                        v-model="form.hs_code"
+                        v-model:error="form.errors.hs_code"
+                    >
+                        HS Code
+                    </UInput>
+
+                    <!-- Quote Reference -->
+                    <UInput
+                        class="col-sm-3"
+                        v-model="form.quote_reference"
+                        v-model:error="form.errors.quote_reference"
+                    >
+                        Quote Reference
+                    </UInput>
+
+                    <!-- booking_status -->
+                    <UAutocomplete
+                        class="col-sm-3"
+                        :items="[
                                 'Pending',
                                 'Confirmed - Original',
                                 'Confirmed - Amended',
                                 'Cancelled',
                                 'Archieved',
                             ]"
-                            v-model="form.booking_status"
-                            :error="form.errors.booking_status"
-                        >
-                            Booking Status
-                        </UAutocomplete>
+                        v-model="form.booking_status"
+                        v-model:error="form.errors.booking_status"
+                    >
+                        Booking Status
+                    </UAutocomplete>
 
-                        <!-- Cargo Commodity -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Cargo Commodity
-                        </UCombobox>
+                    <!-- Cargo Commodity -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        v-model="form.commodity_id"
+                        :items="models.products"
+                        :item-title="'name'"
+                        :item-value="'id'"
+                        v-model:error="form.errors.commodity_id"
+                    >
+                        Cargo Commodity
+                    </UAutocomplete>
 
-                        <!-- Type Of Commodity -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.type_of_commodities"
-                            v-model="form.type_of_commodity"
-                            :error="form.errors.type_of_commodity"
-                        >
-                            Type Of Commodity
-                        </UCombobox>
+                    <!-- Type Of Commodity -->
+                    <TypeOfCommoditySnippetInput
+                        class="col-sm-4"
+                        label="Type Of Commodity"
+                        v-model="form.type_of_commodity_id"
+                        v-model:error="form.errors.type_of_commodity_id"
+                        :items="models.type_of_commodities"
+                    />
 
-                        <!-- origin_place -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.countries"
-                            v-model="form.origin_place"
-                            :error="form.errors.origin_place"
-                            return-object
-                        >
-                            Origin Place
-                        </UAutocomplete>
+                    <!-- origin_place -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.countries"
+                        v-model="form.origin_place_id"
+                        v-model:error="form.errors.origin_place_id"
+                    >
+                        Origin Place
+                    </UAutocomplete>
 
-                        <!-- Shipping Company -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.shipping_companies"
-                            v-model="form.shipping_company"
-                            :error="form.errors.shipping_company"
-                            return-object
-                        >
-                            Shipping Company
-                        </UAutocomplete>
+                    <!-- Shipping Company -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.shipping_companies"
+                        v-model="form.shipping_company_id"
+                        v-model:error="form.errors.shipping_company_id"
+                    >
+                        Shipping Company
+                    </UAutocomplete>
 
-                        <!-- Container -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.containers"
-                            v-model="form.container"
-                            :error="form.errors.container"
-                        >
-                            Container
-                        </UAutocomplete>
+                    <!-- Container -->
+                    <ContainerSnippetInput
+                        class="col-sm-4"
+                        :items="models.containers"
+                        v-model="form.container_id"
+                        v-model:error="form.errors.container_id"
+                    />
 
-                        <!-- Number of Containers -->
-                        <UInput
-                            class="col-sm-4"
-                            :type="'number'"
-                            v-model="form.containers_number"
-                            :error="form.errors.containers_number"
-                        >
-                            Number of Containers
-                        </UInput>
+                    <!-- Number of Containers -->
+                    <UInput
+                        class="col-sm-4"
+                        :type="'number'"
+                        v-model="form.containers_number"
+                        v-model:error="form.errors.containers_number"
+                    >
+                        Number of Containers
+                    </UInput>
 
-                        <!-- Port Loading -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.port_loading"
-                            :items="models.ports"
-                            :error="form.errors.port_loading"
-                            label="Port Loading"
-                        />
+                    <!-- Port Loading -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.port_loading_id"
+                        :items="models.ports"
+                        v-model:error="form.errors.port_loading_id"
+                        label="Port Loading"
+                        return-id
+                    />
 
-                        <!-- Port Destination -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.port_destination"
-                            :items="models.ports"
-                            :error="form.errors.port_destination"
-                            label="Port Destination"
-                        />
+                    <!-- Port Destination -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.port_destination_id"
+                        :items="models.ports"
+                        v-model:error="form.errors.port_destination_id"
+                        label="Port Destination"
+                        return-id
+                    />
 
-                        <!-- First Discharge Port -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.first_discharge_port"
-                            :items="models.ports"
-                            :error="form.errors.first_discharge_port"
-                            label="First Discharge Port"
-                        />
+                    <!-- First Discharge Port -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.first_discharge_port_id"
+                        :items="models.ports"
+                        v-model:error="form.errors.first_discharge_port_id"
+                        label="First Discharge Port"
+                        return-id
+                    />
 
-                        <!-- Empty Depot -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.depots"
-                            v-model="form.empty_depot"
-                            :error="form.errors.empty_depot"
-                        >
-                            Empty Depot
-                        </UCombobox>
+                    <!-- Empty Depot -->
+                    <UCombobox
+                        class="col-sm-4"
+                        :items="models.depots"
+                        v-model="form.empty_depot"
+                        v-model:error="form.errors.empty_depot"
+                    >
+                        Empty Depot
+                    </UCombobox>
 
-                        <!-- Terminal -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.terminals"
-                            v-model="form.terminal"
-                            :error="form.errors.terminal"
-                            return-object
-                        >
-                            Terminal
-                        </UAutocomplete>
+                    <!-- Terminal -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.terminals"
+                        v-model="form.terminal"
+                        v-model:error="form.errors.terminal"
+                        return-object
+                    >
+                        Terminal
+                    </UAutocomplete>
 
-                        <!-- Vessel -->
-                        <VesselSnippetInput
-                            class="col-sm-4"
-                            v-model="form.vessel"
-                            :items="models.vessel_code_liners"
-                            :error="form.errors.vessel"
-                            :multiple="false"
-                        />
+                    <!-- Vessel -->
+                    <VesselSnippetInput
+                        class="col-sm-4"
+                        v-model="form.vessel_id"
+                        :items="models.vessel_code_liners"
+                        v-model:error="form.errors.vessel"
+                    />
 
-                        <!-- voyage_number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.voyage_number"
-                            :error="form.errors.voyage_number"
-                        >
-                            Voyage Number
-                        </UInput>
+                    <!-- voyage_number -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.voyage_number"
+                        v-model:error="form.errors.voyage_number"
+                    >
+                        Voyage Number
+                    </UInput>
 
-                        <!-- estimated_departure_date -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.estimated_departure_date"
-                            :error="form.errors.estimated_departure_date"
-                        >
-                            Estimated Departure Date
-                        </UDatePicker>
+                    <!-- estimated_departure_date -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.estimated_departure_date"
+                        v-model:error="form.errors.estimated_departure_date"
+                    >
+                        Estimated Departure Date
+                    </UDatePicker>
 
-                        <!-- si_cutoff -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.si_cutoff"
-                            :error="form.errors.si_cutoff"
-                        >
-                            SI Cutoff
-                        </UDatePicker>
+                    <!-- si_cutoff -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.si_cutoff"
+                        v-model:error="form.errors.si_cutoff"
+                    >
+                        SI Cutoff
+                    </UDatePicker>
 
-                        <!-- vgm_cutoff -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.vgm_cutoff"
-                            :error="form.errors.vgm_cutoff"
-                        >
-                            VGM Cutoff
-                        </UDatePicker>
+                    <!-- vgm_cutoff -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.vgm_cutoff"
+                        v-model:error="form.errors.vgm_cutoff"
+                    >
+                        VGM Cutoff
+                    </UDatePicker>
 
-                        <!-- fcl_cutoff -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.fcl_cutoff"
-                            :error="form.errors.fcl_cutoff"
-                        >
-                            FCL Cutoff
-                        </UDatePicker>
+                    <!-- fcl_cutoff -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.fcl_cutoff"
+                        v-model:error="form.errors.fcl_cutoff"
+                    >
+                        FCL Cutoff
+                    </UDatePicker>
 
-                        <!-- cargo_cutoff -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.cargo_cutoff"
-                            :error="form.errors.cargo_cutoff"
-                        >
-                            Cargo Cutoff
-                        </UDatePicker>
+                    <!-- cargo_cutoff -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.cargo_cutoff"
+                        v-model:error="form.errors.cargo_cutoff"
+                    >
+                        Cargo Cutoff
+                    </UDatePicker>
 
-                        <hr>
+                    <hr>
 
-                        <!-- Rate -->
-                        <UAutocomplete
-                            v-model="form.shipping_line_quote"
-                            :items="rates"
-                            :custom-title="['shipping_company.name','load_port.name','destination_port.name','overall_freight_rate']"
-                            return-object
-                            clearable
-                            :error="form.errors.shipping_line_quote"
-                        >
-                            Rate
-                        </UAutocomplete>
+                    <!-- ETA -->
+                    <EstimatedTimeArrivalInput
+                        v-model="form.ETA"
+                        :models="models"
+                        :errors="form.errors"
+                    />
 
-                        <hr>
+                    <hr>
 
-                        <!-- ETA -->
-                        <ETAInputComponent
-                            @update-item="updateETA"
-                            :items="form.ETA"
-                            :error="form.errors.ETA"
-                        />
+                    <!-- Shipper -->
+                    <PartySnippetInput
+                        class="col-lg-4"
+                        label="Shipper"
+                        v-model="form.shipper"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
 
-                        <hr>
+                    <!-- Consignee -->
+                    <PartySnippetInput
+                        class="col-lg-4"
+                        label="Consignee"
+                        v-model="form.consignee"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
 
-                        <!-- shipper -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.shipper"
-                            :error="form.errors.shipper"
-                            return-object
-                        >
-                            Shipper
-                        </UAutocomplete>
+                    <!-- Notify Party -->
+                    <PartySnippetInput
+                        class="col-lg-4"
+                        label="Notify Party"
+                        v-model="form.notify_party"
+                        :errors="form.errors"
+                    ></PartySnippetInput>
 
-                        <!-- consignee -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.consignee"
-                            :error="form.errors.consignee"
-                            return-object
-                        >
-                            Consignee
-                        </UAutocomplete>
+                    <hr>
 
-                        <!-- notify_party -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.notify_party"
-                            :error="form.errors.notify_party"
-                            return-object
-                        >
-                            Notify Party
-                        </UAutocomplete>
-
-                        <hr>
-
-                        <UInput
-                            class="col-sm-12"
-                            style="height: 350px"
-                            :type="'textarea'"
-                            v-model="form.note"
-                            :error="form.errors.note"
-                        >
-                            Internal Note
-                        </UInput>
-                    </div>
-                </v-card-text>
+                    <UInput
+                        class="col-sm-12"
+                        :type="'textarea'"
+                        v-model="form.note"
+                        v-model:error="form.errors.note"
+                    >
+                        Internal Note
+                    </UInput>
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <v-spacer></v-spacer>

@@ -4,18 +4,32 @@ import UpdateShipmentModal from "@/Pages/Tabs/Shipments/Shipment/Modal/UpdateShi
 import CloneShipmentModal from "@/Pages/Tabs/Shipments/Shipment/Modal/CloneShipmentModal.vue";
 import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vue";
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
+import CreateCommercialInvoiceModal
+    from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+import useCreateButton from "@/Components/composables/buttons/create.js";
+import CreateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CreateSaleOrderModal.vue";
 
-defineProps({
+const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
+const { createButton: createSaleOrderButton } = useCreateButton('Sale Order', 'saleOrder');
+
+const props = defineProps({
     item: {
         type: Object,
         default:{},
     }
 })
-
 </script>
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CreateSaleOrderModal create-from="shipment" :item="item" :button="createSaleOrderButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
+        </OperationItem>
+
         <OperationItem title="Clone">
             <CloneShipmentModal :item="item"/>
         </OperationItem>

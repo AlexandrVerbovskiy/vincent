@@ -7,6 +7,13 @@ import OperationModal from "@/Components/Table/Parts/Operation/OperationModal.vu
 import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue";
 import AttachmentsModal from "@/Components/Table/Parts/AttachmentsModal.vue";
 import InfoModal from "@/Components/Table/Parts/InfoModal.vue";
+import CreateCommercialInvoiceModal
+    from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+import CreateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CreateSaleOrderModal.vue";
+import useCreateButton from "@/Components/composables/buttons/create.js";
+import {onMounted, provide} from "vue";
+
+const { createButton: createSaleOrderButton } = useCreateButton('Sale Order', 'saleOrder');
 
 const props = defineProps({
     item: {
@@ -18,6 +25,10 @@ const props = defineProps({
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CreateSaleOrderModal create-from="purchase_order" :item="item" :button="createSaleOrderButton"/>
+        </OperationItem>
+
         <OperationItem v-if="item.note">
             <InfoModal :text="item.note.other_note">Note</InfoModal>
         </OperationItem>

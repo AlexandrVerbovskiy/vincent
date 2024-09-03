@@ -11,7 +11,7 @@ const emits = defineEmits([
 
 const props = defineProps({
     item: {
-        type: Object,
+        type: [Array,Number, Object],
     },
     action: {
         type: String,
@@ -90,7 +90,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.title"
-                :error="errors['title']"
+                v-model:error="errors['title']"
             >
                 Title
             </UInput>

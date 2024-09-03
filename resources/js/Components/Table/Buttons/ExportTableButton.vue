@@ -18,24 +18,19 @@ const exportExcel = () => {
     let url = `${routes.export}`;
 
     axios.post(url, props.serverOptions, {
-        responseType: 'blob', // Указываем, что ожидаем ответ в виде Blob
+        responseType: 'blob',
     })
         .then(response => {
             let fileName = props.tableTitle + '__' + Date.now() + '.xlsx';
-            // Создаем ссылку для скачивания файла
             let downloadUrl = window.URL.createObjectURL(new Blob([response.data]));
 
-            // Создаем ссылку для скачивания
             let link = document.createElement('a');
             link.href = downloadUrl;
 
-            link.setAttribute('download', fileName); // Устанавливаем имя файла для скачивания
+            link.setAttribute('download', fileName);
             document.body.appendChild(link);
 
-            // Кликаем по ссылке для скачивания файла
             link.click();
-
-            // Удаляем ссылку после скачивания
             link.remove();
         })
         .catch(error => {
@@ -46,7 +41,10 @@ const exportExcel = () => {
 </script>
 
 <template>
-    <button @click="exportExcel" style="margin: 25px 25px 10px 0px;"
+    <button
+        v-if="routes.export"
+        @click="exportExcel"
+        style="margin-right: 15px"
             class="btn btn-warning hstack gap-2 align-self-center">
         <i style="height: 16px;" class="mdi mdi-file-excel-outline"></i>
         <span class="vr"></span>

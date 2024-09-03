@@ -1,20 +1,16 @@
 <script setup>
-import {ref} from "vue";
 import EditSaleOrder from "@/Pages/Tabs/Orders/SaleOrder/Modal/EditSaleOrder.vue";
+import useCloneButton from "@/Components/composables/buttons/clone.js";
 
-const button = ref({
-    title:'Clone',
-    headerModal:'Clone Sale Order',
-    icon:'mdi mdi-plus-box-multiple'
-});
-
+const { cloneButton } = useCloneButton('Sale Order')
 </script>
 
 <template>
     <EditSaleOrder
-        :button="button"
         :action="'create'"
         :auto-close="false"
+        :button="cloneButton"
+        is-clone
     />
 </template>
 

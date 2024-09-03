@@ -4,7 +4,7 @@ import {useForm} from "@inertiajs/vue3";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import UDialog from "@/Components/UComponent/Dialogs/UDialog.vue";
@@ -23,9 +23,7 @@ const form = useForm({
     file: null,
     header_offset: null,
     validity: null,
-    default_currency: {
-        code: 'USD',
-    },
+    default_currency: 'USD',
 
     headers: {
         shipping_company: null,
@@ -138,14 +136,14 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.shipping_company"
                             :items="models.shipping_companies"
-                            :error="form.errors['headers.shipping_company']"
+                            v-modelv-model:error="form.errors['headers.shipping_company']"
                         >
                             Shipping Company
                         </UCombobox>
 
                         <UDatePickerRange
                             v-model="form.validity"
-                            :error="form.errors.validity"
+                            v-modelv-model:error="form.errors.validity"
                         >
                             Validity
                         </UDatePickerRange>
@@ -155,8 +153,8 @@ const openForm = () => {
                             v-model="form.default_currency"
                             :items="models.currencies"
                             :item-title="'code'"
-                            :error="form.errors.default_currency"
-                            return-object
+                            :item-value="'code'"
+                            v-model:error="form.errors.default_currency"
                         >
                             Default Currency
                         </UAutocomplete>
@@ -237,7 +235,7 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.commodity"
                             :items="currentHeaders"
-                            :error="form.errors['headers.commodity']"
+                            v-model:error="form.errors['headers.commodity']"
                         >
                             Commodity
                         </UAutocomplete>

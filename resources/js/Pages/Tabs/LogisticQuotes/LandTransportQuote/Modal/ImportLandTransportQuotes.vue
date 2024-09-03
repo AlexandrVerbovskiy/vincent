@@ -4,7 +4,7 @@ import {useForm} from "@inertiajs/vue3";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
 import InputError from "@/Components/other/InputError.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UDatePickerRange from "@/Components/UComponent/Form/UDatePickerRange.vue";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import UDialog from "@/Components/UComponent/Dialogs/UDialog.vue";
@@ -14,8 +14,6 @@ const loadFromServer = inject("loadFromServer");
 const routes = inject('routes');
 
 const saveButton = ref('Get Headers');
-
-const emit = defineEmits();
 
 const currentHeaders = ref(null);
 const closeDialog = ref(false);
@@ -113,14 +111,14 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.transport_company"
                             :items="models.shipping_companies"
-                            :error="form.errors['headers.transport_company']"
+                            v-model:error="form.errors['headers.transport_company']"
                         >
                             Transport Company
                         </UCombobox>
 
                         <UDatePickerRange
                             v-model="form.validity"
-                            :error="form.errors.validity"
+                            v-model:error="form.errors.validity"
                         >
                             Validity
                         </UDatePickerRange>
@@ -131,8 +129,7 @@ const openForm = () => {
                             :items="models.currencies"
                             :item-title="'code'"
                             :item-value="'code'"
-                            :error="form.errors.default_currency"
-                            return-object
+                            v-model:error="form.errors.default_currency"
                         >
                             Default Currency
                         </UAutocomplete>
@@ -222,7 +219,7 @@ const openForm = () => {
                         <UInput
                             v-model="form.header_offset"
                             type="number"
-                            :error="form.errors.header_offset"
+                            v-model:error="form.errors.header_offset"
                         >
                             Header Offset
                         </UInput>

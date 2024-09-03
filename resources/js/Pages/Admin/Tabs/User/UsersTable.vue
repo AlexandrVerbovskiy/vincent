@@ -2,13 +2,11 @@
 import {Head} from '@inertiajs/vue3';
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import TableComponent from "@/Components/Table/TableComponent.vue";
-import CreateNewUserModal from "@/Pages/Admin/Tabs/User/Modal/CreateNewUserModal.vue";
-import DeleteButton from "@/Components/Table/Buttons/DeleteButton.vue";
 import ApproveButton from "@/Pages/Admin/Buttons/ApproveButton.vue";
 import SendMailsButton from "@/Components/Table/Buttons/SendMailsButton.vue";
-import {ref, provide, watch} from "vue";
-import UpdateUserModal from "@/Pages/Admin/Tabs/User/Modal/UpdateUserModal.vue";
+import {ref, provide} from "vue";
 import OperationUserModal from "@/Pages/Admin/Tabs/User/Modal/OperationUserModal.vue";
+import CreateUserModal from "@/Pages/Admin/Tabs/User/Modal/CreateUserModal.vue";
 
 const props = defineProps({
     roles: {
@@ -36,14 +34,8 @@ const searchItems = [
     {name: 'First Name', value: 'first_name'},
     {name: 'Last Name', value: 'last_name'},
     {name: 'Email', value: 'email'},
-    {name: 'Role', value: 'role'},
+    {name: 'Role', value: 'role.title'},
 ];
-
-const routes = {
-    get: 'users.get',
-    delete: 'user.delete',
-    export: '/user/export/excel',
-};
 
 const customTableSlots = [
     'item-approved',
@@ -59,7 +51,13 @@ const handleSendMails = (condition) => {
     }
 }
 
-provide('routes', routes)
+provide('routes', {
+    get: 'users.get',
+    store: 'admin.create.user',
+    update: 'admin.update.user',
+    delete: 'user.delete',
+    export: '/user/export/excel',
+})
 </script>
 
 <template>
@@ -80,7 +78,7 @@ provide('routes', routes)
                     :selected-users="itemsSelected"
                 />
 
-                <CreateNewUserModal :roles="roles"/>
+                <CreateUserModal :roles="roles"/>
             </template>
 
             <template #item-approved="item">

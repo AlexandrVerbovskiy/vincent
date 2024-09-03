@@ -23,6 +23,10 @@ const items = ref({
     },
 });
 
+if (props.items){
+    items.value = {...props.items};
+}
+
 const addItem = () => {
     const newIndex = Object.keys(items.value).length + 1;
     items.value[newIndex] = {
@@ -47,13 +51,6 @@ const removeItem = (index) => {
 watch(items, (newItem) => {
     emits('updateItem', items);
 }, {deep: true});
-
-
-onMounted(() => {
-    if (props.items && Object.keys(props.items).length > 0) {
-        items.value = {...props.items};
-    }
-})
 </script>
 
 <template>
@@ -64,38 +61,40 @@ onMounted(() => {
         </div>
 
         <div
-            style="display: flex;align-items: flex-end"
             v-for="(item, index) in items"
             :key="index"
-            class="mt-3"
         >
-            <div class="ml-8 mb-2"> ETA {{ index }}</div>
+            <div class="d-flex mt-3">
+                <div class="ml-8 d-flex align-center"> ETA {{ index }}</div>
 
-            <UInput
-                class="ml-8"
-                :type="'number'"
-                :hide-details="true"
-                v-model="items[index].quantity"
-            >
-                Quantity
-            </UInput>
+                <UInput
+                    style="width: 300px"
+                    class="ml-8"
+                    :type="'number'"
+                    v-model="items[index].quantity"
+                    v-model:error="error[`ETA.${index}.quantity`]"
+                >
+                    Quantity
+                </UInput>
 
-            <UDatePicker
-                class="ml-8"
-                v-model="items[index].date"
-            >
-                Before Date
-            </UDatePicker>
+                <UDatePicker
+                    class="ml-8"
+                    v-model="items[index].date"
+                    v-model:error="error[`ETA.${index}.date`]"
+                >
+                    Before Date
+                </UDatePicker>
 
-            <button
-                class="btn btn-danger ml-8"
-                @click.prevent="removeItem(index)">Remove
-            </button>
+                <div class="d-flex align-center">
+                    <button
+                        class="btn btn-danger ml-8"
+                        @click.prevent="removeItem(index)">Remove
+                    </button>
+                </div>
+            </div>
+
+            <InputError class="error" :message="error['ETA']"></InputError>
         </div>
-        <InputError
-            class="mt-2 error"
-            :message="error"
-        />
     </div>
 </template>
 

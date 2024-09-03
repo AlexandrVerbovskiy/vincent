@@ -34,7 +34,7 @@ class UpdateRequest extends FormRequest
             'rate_end_date' => ['date','nullable'],
             'quote_contract_reference' => ['string','nullable','max:255'],
             'routing_party' => ['string','nullable','max:255'],
-            'origin_country' => ['string','nullable','max:255'],
+            'origin_country_id' => ['numeric','nullable','exists:countries,id'],
 
             'load_port' => ['required', 'array'],
             'transshipment_port' => ['required', 'array'],
@@ -42,9 +42,8 @@ class UpdateRequest extends FormRequest
 
             'destination_country' => ['string','nullable','max:255'],
             'free_time_port_of_loading' => ['string','nullable','max:255'],
-            'commodity' => ['string','required','max:255'],
-            'container_size' => ['string','nullable','max:255'],
-            'container_type' => ['string','nullable','max:255'],
+            'commodity_type_id' => ['required','numeric'],
+            'container_id' => ['nullable','numeric','exists:containers,id'],
             'rate_types' => ['string','nullable','max:255'],
             'currency' => ['array','required'],
             //  rates
@@ -122,6 +121,9 @@ class UpdateRequest extends FormRequest
 
     public function messages()
     {
-        return [];
+        return [
+            'shipping_company.code.required' => 'The shipping line code field is required.',
+            'shipping_company.name.required' => 'The shipping line name field is required.',
+        ];
     }
 }

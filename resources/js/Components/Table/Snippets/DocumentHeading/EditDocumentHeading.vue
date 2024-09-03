@@ -94,7 +94,7 @@ const form = useForm({
             <UInput
                 class="pl-5 pr-5"
                 v-model="form.heading.title"
-                :error="form.errors['heading.title']"
+                v-model:error="form.errors['heading.title']"
             >
                 Name of template
             </UInput>
@@ -102,7 +102,7 @@ const form = useForm({
             <!--  Template -->
             <HeadingEditor
                 v-model="form.heading.template"
-                class="p-5"
+                class="pl-5 pr-5"
             >
                 Template
             </HeadingEditor>

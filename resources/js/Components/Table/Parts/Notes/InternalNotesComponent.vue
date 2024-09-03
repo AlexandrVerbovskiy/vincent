@@ -57,7 +57,7 @@ onMounted(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.company_number"
-                        :error="errors['internal_note.company_number']"
+                        v-model:error="errors['internal_note.company_number']"
                     >
                         Company number
                     </UInput>
@@ -66,7 +66,7 @@ onMounted(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.taxation_number"
-                        :error="errors['internal_note.taxation_number']"
+                        v-model:error="errors['internal_note.taxation_number']"
                     >
                         Taxation number
                     </UInput>
@@ -75,7 +75,7 @@ onMounted(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.authority_number"
-                        :error="errors['internal_note.authority_number']"
+                        v-model:error="errors['internal_note.authority_number']"
                     >
                         Authority number
                     </UInput>
@@ -86,7 +86,7 @@ onMounted(() => {
                         type="textarea"
                         style="min-height: 200px;width: 100%"
                         v-model="form.other_note"
-                        :error="errors['internal_note.other_note']"
+                        v-model:error="errors['internal_note.other_note']"
                     >
                         Other Note
                     </UInput>

@@ -19,8 +19,8 @@ defineProps({
 <template>
     <li v-if="tabs" class="nav-item has-sub">
         <a href="#" class="mininav-toggle nav-link">
-            <span style="font-size: 25px" :class="img"></span>
-            <span style="font-size: 16px" class="nav-label ms-1">{{ title }}</span>
+            <span style="font-size: 20px" :class="img"></span>
+            <span style="font-size:14px" class="nav-label ms-1">{{ title }}</span>
         </a>
 
         <ul class="mininav-content nav collapse show" style="">
@@ -31,8 +31,8 @@ defineProps({
     </li>
     <li v-else class="nav-item">
         <Link :href="link" class="nav-link mininav-toggle-custom">
-            <span style="font-size: 25px" :class="img"></span>
-            <span style="font-size: 16px" class="nav-label ms-1">{{ title }}</span>
+            <span style="font-size: 20px" :class="img"></span>
+            <span style="font-size: 14px" class="nav-label ms-1">{{ title }}</span>
         </Link>
     </li>
 </template>

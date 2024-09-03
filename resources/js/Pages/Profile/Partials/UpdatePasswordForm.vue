@@ -1,9 +1,7 @@
 <script setup>
 import {useForm} from '@inertiajs/vue3';
-import {ref} from 'vue';
 import UInput from "@/Components/UComponent/Form/UInput.vue";
-
-const passwordInput = ref(null);
+import {ref} from "vue";
 
 const form = useForm({
     current_password: '',
@@ -13,18 +11,20 @@ const form = useForm({
 
 const updatePassword = () => {
     form.put(route('password.update'), {
-        preserveScroll: true,
         onSuccess: () => form.reset(),
-        onError: () => {
-            if (form.errors.password) {
-                form.reset('password', 'password_confirmation');
-            }
-            if (form.errors.current_password) {
-                form.reset('current_password');
-            }
-        },
     });
 };
+
+const rules = ref({
+    required: value => !!value || 'Required.',
+    maxLength: value => value.length <= 20 || 'Max 20 characters.',
+    minLength8: value => value.length >= 8 || 'Must be at least 8 characters long.',
+    mixedCase: value => /[a-z]/.test(value) && /[A-Z]/.test(value) || 'Must contain both upper and lower case letters.',
+    numbers: value => /\d/.test(value) || 'Must contain at least one number.',
+    symbols: value => /[!@#$%^&*(),.?":{}|<>]/.test(value) || 'Must contain at least one special character.',
+    confirmed: (password, password_confirmation) =>
+        (!password || !password_confirmation) || (password === password_confirmation) || 'Passwords do not match.',
+});
 </script>
 
 <template>
@@ -40,18 +40,36 @@ const updatePassword = () => {
 
             <!-- Current Password -->
             <UInput
+                :rules="[
+                    rules.required,
+                    rules.minLength8,
+                    rules.maxLength,
+                    rules.mixedCase,
+                    rules.numbers,
+                    rules.symbols,
+                    rules.confirmed(form.password_confirmation,form.password)
+                    ]"
                 label="New Password"
                 v-model="form.password"
                 type="password"
-                :error="form.errors.password"
+                v-model:error="form.errors.password"
             />
 
             <!-- Confirm Password -->
             <UInput
+                :rules="[
+                    rules.required,
+                    rules.minLength8,
+                    rules.maxLength,
+                    rules.mixedCase,
+                    rules.numbers,
+                    rules.symbols,
+                    rules.confirmed(form.password,form.password_confirmation)
+                    ]"
                 label="Confirm Password"
                 v-model="form.password_confirmation"
                 type="password"
-                :error="form.errors.password_confirmation"
+                v-model:error="form.errors.password_confirmation"
             />
 
             <div class="mt-5 reset-password-footer">

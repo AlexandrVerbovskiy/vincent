@@ -1,14 +1,10 @@
 <script setup>
-import InputError from "@/Components/other/InputError.vue";
-import {ref, watch} from "vue";
-import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
-
-const emits = defineEmits([
-    'update:modelValue'
-]);
+import useModelValue from "@/Components/composables/modelValue.js";
+import useErrors from "@/Components/composables/errors.js";
+import {watch} from "vue";
 
 const props = defineProps({
-    modelValue: [String,Number],
+    modelValue: [String, Number],
     placeholder: {
         type: String,
     },
@@ -16,7 +12,7 @@ const props = defineProps({
         type: [String],
         default: 'text',
     },
-    step:{
+    step: {
         type: String,
         default: null,
     },
@@ -24,30 +20,51 @@ const props = defineProps({
         type: [String, undefined],
         default: undefined,
     },
-    hideDetails:{
+    hideDetails: {
         type: Boolean,
         default: false,
     },
-    label:{
-        type:String,
+    label: {
+        type: String,
         default: '',
+    },
+    withoutLabel: {
+        type: Boolean,
+        default: false,
+    },
+    readonly: {
+        type: Boolean,
+        default: false,
+    },
+    disabled: {
+        type: Boolean,
+        default: false,
+    },
+    rules: {
+        type: [Array, undefined],
+        default: [],
     }
 });
 
-const value = ref(props.modelValue);
+const value = useModelValue(props)
 
-watch(value, () => {
-    emits('update:modelValue', value.value);
+const errorMessage = useErrors(props, value)
+
+const emits = defineEmits([
+    'update:error',
+    'update:modelValue',
+])
+
+watch(errorMessage, () => {
+    emits('update:error', errorMessage);
 })
-
-watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
-});
 </script>
 
 <template>
     <div>
-        <label v-if="!label" class="form-input-label"> <slot/> </label>
+        <label v-if="!label && !withoutLabel" class="form-input-label">
+            <slot/>
+        </label>
 
         <v-text-field
             v-if="type !== 'textarea'"
@@ -55,21 +72,26 @@ watch(() => props.modelValue, (newValue) => {
             :label="label"
             :type="type"
             :step="step"
+            :min="0"
             :hide-details="hideDetails"
-            clearable
+            :clearable="!readonly"
             variant="outlined"
             class="nifty-input"
-            :error-messages="error"
-        ></v-text-field>
+            :disabled="disabled"
+            :readonly="readonly"
+            :counter="!readonly && !disabled"
+            :rules="rules"
+            :error-messages="errorMessage"
+        />
 
-
-        <textarea
+        <v-textarea
             v-else
-            class="form-control"
-            style="min-height: 80%"
+            clearable
+            variant="outlined"
             v-model="value"
-        >
-        </textarea>
+            :error-messages="error"
+            counter
+        />
     </div>
 </template>
 

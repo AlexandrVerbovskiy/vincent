@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\v1\Document\DeleteRequest;
-use App\Http\Requests\Api\v1\Document\StoreRequest;
-use App\Http\Requests\Api\v1\Document\UpdateRequest;
+use App\Http\Requests\API\v1\Document\DeleteRequest;
+use App\Http\Requests\API\v1\Document\StoreRequest;
+use App\Http\Requests\API\v1\Document\UpdateRequest;
 use App\Models\Document;
 use Illuminate\Support\Facades\DB;
 
@@ -40,8 +40,10 @@ class DocumentController extends Controller
 
             foreach ($request->validated('items_id') as $id) {
                 $document = Document::find($id);
-                $document->delete();
-                $deletedCount++;
+                if ($document){
+                    $document->delete();
+                    $deletedCount++;
+                }
             }
 
             return redirect()->back()->with('message', __('document.deleted', ['count' => $deletedCount]));

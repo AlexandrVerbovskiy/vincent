@@ -3,12 +3,14 @@
 namespace App\Models\LogisticQuotes;
 
 use App\Models\Attachment;
+use App\Models\BaseModel;
 use App\Models\Note;
 use App\Models\TransportCompany;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class LandTransportQuote extends Model
+class LandTransportQuote extends BaseModel
 {
     use HasFactory;
 
@@ -35,58 +37,26 @@ class LandTransportQuote extends Model
         'total_rate_after_au_gst',
     ];
 
-    protected $casts = [
-        'rate_start_date'  => 'date:d-m-Y',
-        'rate_end_date'  => 'date:d-m-Y',
-    ];
+    private static function leftJoinRelations(): Builder
+    {
+        return self::query()->leftJoin('transport_companies', 'transport_companies.id', '=', 'land_transport_quotes.transport_company_id');
+    }
 
     public static function getAllWithFilter(array $options)
     {
-        $query = self::leftJoin('transport_companies', 'transport_companies.id', '=', 'land_transport_quotes.transport_company_id')
+        $query = self::leftJoinRelations()
             ->select('land_transport_quotes.*')
             ->groupBy('land_transport_quotes.id')
             ->with('attachments', 'note', 'transportCompany');
 
-        if (!empty($options['searchValue'])) {
-            foreach ($options['searchValue'] as $column => $value) {
-                if (str_contains($column, '.')) {
-                    // Split the column by dot and get the table and field names
-                    $relations = explode('.', $column);
-
-                    //  if model has not relation has not
-                    if (count($relations) <= 2){
-                        $relation = $relations[0];
-                        $field = $relations[1];
-
-                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
-                            $query->where($field, 'LIKE', "%$value%");
-                        });
-                    }else{
-                        for($i = 0; $i < count($relations) - 2; $i++){
-                            $currentRelation = $relations[$i];
-                            $nextRelation = $relations[$i + 1];
-                            $field = $relations[count($relations) - 1];
-
-                            $query->orWhereHas($currentRelation, function ($query) use ($field, $value,$nextRelation) {
-                                $query->whereHas($nextRelation, function ($query) use ($field, $value) {
-                                    $query->where($field, 'LIKE', "%$value%");
-                                });
-                            });
-                        }
-                    }
-                } else {
-                    // If there's no dot in the column name, perform a regular OR condition
-                    $query->orWhere($column, 'LIKE', "%$value%");
-                }
-            }
-        }
+        $query = self::searchByFilterValues($options, $query);
 
         return $query->orderBy($options['sortBy'], $options['sortType']);
     }
 
     public function landTransportQuote()
     {
-        return $this->hasMany(LandTransportQuote::class,'id','id');
+        return $this->hasMany(LandTransportQuote::class, 'id', 'id');
     }
 
     public function attachments()
@@ -96,7 +66,7 @@ class LandTransportQuote extends Model
 
     public function note()
     {
-        return $this->belongsTo(Note::class,'note_id','id');
+        return $this->belongsTo(Note::class, 'note_id', 'id');
     }
 
     public function transportCompany()

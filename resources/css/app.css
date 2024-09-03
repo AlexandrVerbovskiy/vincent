@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 
+*:not(strong,u) {
+    scrollbar-width: thin;
+    /*font-size: 12px;*/
+    font-family: "Ubuntu", sans-serif !important;
+}
+
 /*multi inputs*/
 
 /* autocomplete */
@@ -21,6 +27,8 @@
 .create-input-btn {
     height: 38px !important;
     border-radius: 0 5px 5px 0 !important; /* Set border-radius for top-right and bottom-right corners */
+
+    color: white !important;
 
     border-right: 1px solid #00000030 !important;
     border-top: 1px solid #00000030 !important;
@@ -52,6 +60,10 @@
 
 .dp__action_buttons {
     min-width: 74%;
+}
+
+.dp__active_date {
+    background: #0f375f !important;
 }
 
 /**/
@@ -106,11 +118,6 @@
 
 .v-combobox__selection-text:hover {
     overflow: visible; /* Display the full content on hover */
-}
-
-* {
-    font-size: 14px;
-    font-family: "Ubuntu", sans-serif !important;
 }
 
 .table-top {
@@ -319,7 +326,7 @@ span.header.direction-left {
 }
 
 .header-buttons {
-    margin: 25px 25px 10px 0px;
+    margin-right: 15px;
 }
 
 .input-searcher {
@@ -367,6 +374,8 @@ span.header.direction-left {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    height: 60px;
+    text-align: center;
 }
 
 .delete-attachment {
@@ -504,10 +513,15 @@ span.header.direction-left {
     height: 30px;
 }
 
+.nav-item :hover{
+    background-color: #edf1f6;
+}
+
 .mininav-toggle-custom {
     align-items: center;
     display: flex;
     color: #75868f;
+    padding: 0 0 0 20px !important;
 }
 
 .operation-btn-img {
@@ -528,7 +542,6 @@ span.header.direction-left {
     justify-content: space-between;
     align-items: center;
     flex-direction: row;
-    margin-bottom: 7px;
 }
 
 .operation-item-container {
@@ -552,7 +565,6 @@ span.header.direction-left {
     justify-content: center;
     align-items: center;
 }
-
 
 .nifty-autocomplete .v-label {
     font-size: 14px;
@@ -622,4 +634,101 @@ span.header.direction-left {
 
 .nifty-input .v-input__control .v-field .v-field__field .v-field__input:focus {
     box-shadow: none !important;
+}
+
+.customize-table-row {
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
+}
+
+.v-messages__message {
+    font-family: Ubuntu, sans-serif;
+    font-size: 14px;
+}
+
+/* text width */
+.v-autocomplete__selection{
+    font-size: 1rem;
+}
+
+.v-autocomplete__selection-text{
+    font-size: 1rem;
+}
+
+.v-combobox__selection-text{
+    font-size: 1rem;
+}
+
+.v-autocomplete__selection span{
+    font-size: 1rem;
+}
+/* ### */
+
+.cke_contents{
+    margin:5px;
+}
+
+.accordion-button:hover{
+    background-color: #e6ecf3 !important;
+}
+
+.accordion-button::after{
+    margin-right: 25px !important;
+}
+
+.accordion-button-title:after{
+    margin-right: 15px;
+}
+
+.accordion-button-title{
+    margin-left: 7px;
+    font-family: Ubuntu, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+    box-shadow: 0 0 0 1000px white inset !important;
+    -webkit-text-fill-color: #000 !important;
+    caret-color: auto !important;
+}
+
+.certificate-select:hover{
+    background-color: #e6ecf3;
+    cursor: pointer;
+}
+
+.certificate-tab{
+    overflow: scroll;
+    height: 500px;
+    padding: 15px;
+}
+
+.custom-time-line .v-timeline-item__opposite{
+    padding: 0 !important;
+}
+
+.custom-time-line .v-timeline-divider__dot{
+    width: 24px !important;
+    height: 24px !important;
+    color: grey;
+}
+
+.selected-table-row td{
+    background-color: lightgrey !important;
+}
+
+.easy-data-table__rows-selector ul.select-items{
+    bottom: 0px !important;
+    top: auto !important;
+}
+
+.selectable-table .vue3-easy-data-table__main{
+    height: 59vh;
+}
+
+.addable-body {
+    border: 2px solid grey;
 }

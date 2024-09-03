@@ -3,13 +3,12 @@
 namespace Database\Factories\LogisticQuotes;
 
 use App\Models\Container;
+use App\Models\Country;
 use App\Models\Currency;
 use App\Models\Port;
-use App\Models\RateInformation;
+use App\Models\Product;
 use App\Models\ShippingCompany;
-use Database\Factories\CommodityFactory;
-use Database\Factories\RateInformationFactory;
-use Database\Factories\ShippingCompanyFactory;
+use App\Models\TypeOfCommodity;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -34,7 +33,7 @@ class ShippingLineQuoteFactory extends Factory
             'rate_end_date' => $this->faker->date,
             'quote_contract_reference' => $this->faker->text(10),
             'routing_party' => $this->faker->name,
-            'origin_country' => $this->faker->country,
+            'origin_country_id' => Country::inRandomOrder()->id,
 
             'load_port_id' => $loadPort->id,
             'transshipment_port_id' => $transshipmentPort->id,
@@ -42,9 +41,8 @@ class ShippingLineQuoteFactory extends Factory
 
             'destination_country' => $this->faker->country,
             'free_time_port_of_loading' => $this->faker->text(10),
-            'commodity' => $this->faker->text(6),
-            'container_size' => $this->faker->word,
-            'container_type' => Container::inRandomOrder()->first()->name,
+            'commodity_type_id' => TypeOfCommodity::inRandomOrder()->first()->id,
+            'container_id' => Container::inRandomOrder()->first()->id,
             'rate_types' => $this->faker->word,
             'currency_id' => Currency::inRandomOrder()->first()->id,
         ];

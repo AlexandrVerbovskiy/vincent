@@ -27,7 +27,7 @@ class PartiesSeeder extends Seeder
             "name" => "Auswaste Recycling Pty Ltd",
             "city_id" => 2328,
             "country_id" => 11,
-
+            "post_code" => '68000',
         ];
 
         $buyer = Party::create($buyer);

@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\API\v1\Commodity\DeleteRequest;
+use App\Http\Requests\API\v1\Commodity\StoreRequest;
+use App\Http\Requests\API\v1\Commodity\UpdateRequest;
+use App\Models\Commodity;
+use Illuminate\Support\Facades\DB;
+
+class CommodityController extends Controller
+{
+    public function get()
+    {
+        $commodities = Commodity::all();
+
+        return response()->json($commodities);
+    }
+
+    public function store(StoreRequest $request)
+    {
+        $commodity = Commodity::create($request->validated());
+
+        return redirect()->back()->with([
+            'message' => __('commodity.created'),
+            'data' => $commodity,
+        ]);
+    }
+
+    public function update(UpdateRequest $request, Commodity $commodity)
+    {
+        $commodity->update([
+            'name' => $request->validated('name'),
+        ]);
+
+        return redirect()->back()->with([
+            'message' => __('commodity.updated'),
+            'data' => $commodity,
+        ]);
+    }
+
+    public function delete(DeleteRequest $request)
+    {
+        DB::transaction(function () use ($request) {
+            foreach ($request->validated('items_id') as $id) {
+                $commodity = Commodity::find($id);
+                if ($commodity){
+                    $commodity->delete();
+                }
+            }
+
+            return redirect()->back()->with('message', __('commodity.deleted'));
+        });
+    }
+}

@@ -2,6 +2,7 @@
 import {onMounted, ref, watch} from "vue";
 import InputError from "@/Components/other/InputError.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
+import UInput from "@/Components/UComponent/Form/UInput.vue";
 
 const emits = defineEmits([
     'update:modelValue'
@@ -32,6 +33,7 @@ const value = ref(props.modelValue);
 const chargeUnit = ref('PER CONTAINER');
 
 const defaultCurrency = ref(props.defaultCurrency);
+
 const currency = ref({
     code: 'USD',
     rate: 1
@@ -39,9 +41,9 @@ const currency = ref({
 
 const recalculateInput = () => {
     if (value.value && currency.value) {
-        let usdTotal = value.value / currency.value.rate;
+        let usdTotal = Number(value.value) / Number(currency.value.rate);
 
-        let total = usdTotal * defaultCurrency.value.rate;
+        let total = usdTotal * Number(defaultCurrency.value.rate);
 
         let parsedTotal = {
             value: parseFloat(total.toFixed(2)),
@@ -86,12 +88,8 @@ onMounted(() => {
             <slot/>
         </label>
         <div class="input-group" style="width: 100%">
-            <input
-                style="width: 30%"
-                v-model="value"
-                type="number"
-                class="form-control"
-            >
+            <UInput without-label type="number" style="width: 30%"  v-model="value"/>
+
             <v-autocomplete
                 style="width: 10%"
                 class="nifty-autocomplete recalculate-center"

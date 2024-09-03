@@ -14,11 +14,15 @@ const props = defineProps({
     },
     icon: {
         type: String,
-        default: 'mdi mdi-file-download-outline',
+        default: 'mdi mdi-file-pdf-box',
     },
     class: {
         type: String,
-        default:'btn btn-light operation-btn'
+        default:'btn btn-light operation-btn mb-2'
+    },
+    type:{
+        type: String,
+        required: false,
     }
 })
 </script>
@@ -26,9 +30,9 @@ const props = defineProps({
 <template>
     <button
         :class="props.class"
-        @click="doPrint(path + '/' + itemId)"
+        @click="doPrint(`${path}/${itemId}?type=${type}`)"
     >
-        <slot>Export</slot>
+        <slot>Export PDF</slot>
         <span :class="`${icon} operation-btn-img`"></span>
     </button>
 </template>

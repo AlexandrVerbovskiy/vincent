@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="mainnav__categoriy py-3">
+    <div class="mainnav__categoriy pt-3">
         <MainNavigationComponent :title="title">
             <slot/>
         </MainNavigationComponent>

@@ -1,27 +1,21 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
-import InputError from "@/Components/other/InputError.vue";
+import {ref, watch} from 'vue';
 import {useForm} from "@inertiajs/vue3";
 
-import useCities from "@/Components/composables/cities.js";
-import useTypes from "@/Components/composables/types.js";
+import useCities from "@/Components/composables/models/cities.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import ULazyAutocompleteInput from "@/Components/UComponent/Form/ULazyAutocompleteInput.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import StreetInputComponent from "@/Components/Table/Parts/StreetInputComponent.vue";
 import InternalNotesComponent from "@/Components/Table/Parts/Notes/InternalNotesComponent.vue";
 import AttachmentsComponent from "@/Components/Table/Parts/AttachmentsComponent.vue";
-
-const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
-const routes = inject('routes');
+import useForms from "@/Components/composables/form.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const {models, getModels} = useModels();
-
 const {cities, getCitiesByCountry} = useCities();
-const {types, getTypes} = useTypes();
 
 const props = defineProps({
     item: {
@@ -57,8 +51,6 @@ const props = defineProps({
     },
 });
 
-const dialog = ref(false);
-
 const selectedTypesID = ref([]);
 
 const form = useForm({
@@ -78,48 +70,15 @@ const form = useForm({
     attachment: [],
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close,submit} = useForms(props,form);
 
 const open = () => {
-    getModels(['Country']);
-    getTypes(expectedTypes);
+    getModels(['Country','PartyType']);
 
     if (props.item.country_id) {
         getCitiesByCountry(props.item.country_id);
         prepareForm();
     }
-}
-
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
 }
 
 const prepareForm = () => {
@@ -186,7 +145,6 @@ watch(selectedTypesID, (newValue) => {
         persistent
         width="80%"
     >
-
         <template v-slot:activator="{ props }">
             <OperationButton
                 @click="open"
@@ -200,19 +158,8 @@ watch(selectedTypesID, (newValue) => {
         </template>
 
         <form @submit.prevent="submit">
-            <v-card
-                min-height="500px"
-
-            >
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click="close"
-                    ></v-btn>
-                </div>
+            <v-card min-height="500px">
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-card-text class="edit-modal-body">
                     <div class="d-inline-flex row g-3 mb-4">
@@ -220,7 +167,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-2"
                             v-model="form.partner_code"
-                            :error="form.errors.partner_code"
+                            v-model:error="form.errors.partner_code"
                         >
                             Code
                         </UInput>
@@ -229,7 +176,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.name"
-                            :error="form.errors.name"
+                            v-model:error="form.errors.name"
                         >
                             Name
                         </UInput>
@@ -238,7 +185,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-6"
                             v-model="form.email"
-                            :error="form.errors.email"
+                            v-model:error="form.errors.email"
                         >
                             Email
                         </UInput>
@@ -249,7 +196,7 @@ watch(selectedTypesID, (newValue) => {
                             v-model="form.country"
                             api-route-name="countries.get"
                             :items="models.countries"
-                            :error="form.errors.country"
+                            v-model:error="form.errors.country"
                         >
                             Country
                         </ULazyAutocompleteInput>
@@ -275,7 +222,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.post_code"
-                            :error="form.errors.post_code"
+                            v-model:error="form.errors.post_code"
                         >
                             Post Code
                         </UInput>
@@ -290,7 +237,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.phone"
-                            :error="form.errors.phone"
+                            v-model:error="form.errors.phone"
                         >
                             Phone
                         </UInput>
@@ -299,7 +246,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.fax"
-                            :error="form.errors.fax"
+                            v-model:error="form.errors.fax"
                         >
                             Fax
                         </UInput>
@@ -308,7 +255,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.sales_term"
-                            :error="form.errors.sales_term"
+                            v-model:error="form.errors.sales_term"
                         >
                             Sales term
                         </UInput>
@@ -316,11 +263,12 @@ watch(selectedTypesID, (newValue) => {
                         <!-- Party type -->
                         <UAutocomplete
                             v-model="selectedTypesID"
-                            :items="types"
+                            :items="models.types"
                             item-title="title"
                             item-value="id"
                             multiple
-                            :error="form.errors.partner_types_id"
+                            :hide-selected="false"
+                            v-model:error="form.errors.partner_types_id"
                         >
                             Party type
                         </UAutocomplete>

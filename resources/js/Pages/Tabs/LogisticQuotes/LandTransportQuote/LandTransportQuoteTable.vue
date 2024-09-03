@@ -47,15 +47,6 @@ const searchItems = [
     {name: 'Total Rate After AU gst', value: 'total_rate_after_au_gst'},
 ];
 
-const routes = {
-    get: 'land.transport.quote.get',
-    store: 'land.transport.quote.store',
-    delete: 'land.transport.quote.delete',
-    update: 'land.transport.quote.update',
-    import: 'land.transport.quote.import',
-    export: '/land-transport-quote/export/excel',
-};
-
 const customTableSlots = [
     'item-operation',
 
@@ -64,7 +55,14 @@ const customTableSlots = [
     'header-item.total_rate_after_au_gst',
 ];
 
-provide('routes',routes)
+provide('routes',{
+    get: 'land.transport.quote.get',
+    store: 'land.transport.quote.store',
+    delete: 'land.transport.quote.delete',
+    update: 'land.transport.quote.update',
+    import: 'land.transport.quote.import',
+    export: '/land-transport-quote/export/excel',
+})
 </script>
 
 <template>

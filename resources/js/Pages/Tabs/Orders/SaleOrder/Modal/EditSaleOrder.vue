@@ -1,12 +1,11 @@
 <script setup>
-import {inject, ref, watch} from 'vue';
-import {useForm} from "@inertiajs/vue3";
+import {ref, watch} from 'vue';
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
 import UCombobox from "@/Components/UComponent/Form/UCombobox.vue";
-import useModels from "@/Components/composables/models.js";
+import useModels from "@/Components/composables/models/models.js";
 import UAutocomplete from "@/Components/UComponent/Form/UAutocomplete.vue";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
 import AttachmentQualityPhotos from "@/Components/Table/Parts/AttachmentQualityPhotos.vue";
@@ -15,16 +14,35 @@ import DocumentSnippetInput from "@/Components/Table/Snippets/Document/DocumentS
 import OtherTermSnippetInput from "@/Components/Table/Snippets/OtherTerms/OtherTermSnippetInput.vue";
 import ContractTermSnippetInput from "@/Components/Table/Snippets/ContractTerms/ContractTermSnippetInput.vue";
 import PortSnippetInput from "@/Components/Table/Snippets/Ports/PortSnippetInput.vue";
+import BankSnippetInput from "@/Components/Table/Snippets/Bank/BankSnippetInput.vue";
+import PaymentSnippetInput from "@/Components/Table/Snippets/Payment/PaymentSnippetInput.vue";
+import CommoditySnippetInput from "@/Components/Table/Snippets/Addable/Commodity/CommoditySnippetInput.vue";
+import useObjects from "@/Components/composables/object.js";
+import IncotermSnippetInput from "@/Components/Table/Snippets/Incoterm/IncotermSnippetInput.vue";
+import ContainerSnippetInput from "@/Components/Table/Snippets/Container/ContainerSnippetInput.vue";
+import PackingSnippetInput from "@/Components/Table/Snippets/Packing/PackingSnippetInput.vue";
+import PaymentTermSnippetInput from "@/Components/Table/Snippets/PaymentTerms/PaymentTermSnippetInput.vue";
+import useSearch from "@/Components/composables/search.js";
+import useForms from "@/Components/composables/form.js";
+import useWatchers from "@/Components/composables/watchers.js";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
+import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
+import useInertiaForm from "@/Components/composables/inertiaForm.js";
+import UReplaceInput from "@/Components/UComponent/Form/UReplaceInput.vue";
 
-const loadFromServer = inject("loadFromServer");
-const expectedTypes = inject('expectedTypes', null);
-const routes = inject('routes');
-
+const inertiaForm = useInertiaForm();
+const {searchById} = useSearch();
 const {models, getModels} = useModels();
+const {pluckValues, trimNulls} = useObjects()
+const {contractValueWatcher} = useWatchers()
 
 const props = defineProps({
     item: {
         type: Object,
+    },
+    isClone: {
+        type: Boolean,
+        default: false,
     },
     action: {
         type: String,
@@ -54,48 +72,44 @@ const props = defineProps({
     autoClose: {
         type: Boolean,
         default: true,
+    },
+    createFrom: {
+        type: [String, null],
+        default: null,
     }
 });
 
-const dialog = ref(false);
-
-let form = useForm({
-    clone_id: null,
+let form = inertiaForm.get({
+    clone_id: null, // for cloning photos
+    purchase_order_id: null,
+    shipment_id: null,
 
     title: null,
     contract_number: null,
     contract_date: null,
     buyer: null,
     seller: null,
-    commodity: null,
-    type_of_commodity: null,
-    quantity: null,
+    products: null,
     quantity_tolerance: null,
-    container: null,
+    container_id: null,
     containers_quantity: null,
-    unit_price: null,
     currency: null,
     unit_measure: null,
     contract_value: null,
     port_discharge: null,
     port_destination: null,
     port_loading: null,
-    incoterm: null,
-    packing: null,
+    incoterm_id: null,
+    packing_id: null,
     payment: null,
+    payment_id: null,
     payment_terms: null,
     ETA: null,
     shipment_schedule: null,
     shipment_schedule_prefix: null,
     loading_requirement: null,
     loading_prefix: null,
-    seller_bank: {
-        title: null,
-        bank_name: null,
-        swift_code: null,
-        account_number: null,
-        address: null,
-    },
+    seller_bank_id: null,
     bl_instructions: {},
     note: {
         other_note: null,
@@ -103,41 +117,17 @@ let form = useForm({
     documents: null,
     contract_terms: null,
     other_terms: null,
-    additional_conditions: false,
+    additional_conditions: null,
     quality_photos: null,
     attachments: null,
 });
 
-const submit = () => {
-    switch (props.action) {
-        case 'create':
-            return post();
-        case 'update':
-            return put();
-    }
-}
-const post = () => {
-    form.post(route(routes.store), {
-        onSuccess: () => {
-            form.reset();
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
-const put = () => {
-    form.post(route(routes.update, {id: props.item.id}), {
-        onSuccess: () => {
-            dialog.value = false;
-            loadFromServer();
-        }
-    });
-};
+const {dialog, close, submit, loading} = useForms(props, form);
 
 const open = () => {
     getModels([
         'Party',
-        'Commodity',
+        'Product',
         'TypeOfCommodity',
         'Currency',
         'Container',
@@ -153,187 +143,138 @@ const open = () => {
         'ContractTerm',
         'OtherTerm',
         'LoadingPrefix',
-        'ShipmentSchedulePrefix'
+        'ShipmentSchedulePrefix',
+        'PurchaseOrder',
+        'Shipment'
     ]);
     prepareForm();
 }
 
-const close = () => {
-    form.errors = '';
-    form.reset();
-    dialog.value = false
+const prepareForm = (item) => {
+    inertiaForm.prepare(item, props, form, (renderItem) => {
+        if (props.isClone) {
+            form.clone_id = renderItem.id;
+        }
+
+        form.quality_photos = renderItem.quality_photos;
+
+        form.title = renderItem.title;
+        form.contract_number = renderItem.contract_number;
+        form.contract_date = renderItem.contract_date;
+        form.containers_quantity = renderItem.containers_quantity;
+        form.buyer = renderItem.buyer;
+        form.seller = renderItem.seller;
+        form.quantity = renderItem.quantity;
+        form.quantity_tolerance = renderItem.quantity_tolerance;
+        form.container_id = renderItem.container_id;
+        form.unit_price = renderItem.unit_price;
+        form.currency = renderItem.currency;
+        form.unit_measure = renderItem.unit_measure;
+        form.contract_value = renderItem.contract_value;
+
+        form.packing_id = renderItem.packing_id;
+        form.payment = renderItem.payment;
+        form.payment_id = renderItem.payment_id;
+
+        form.ETA = renderItem.etas;
+        form.shipment_schedule = renderItem.shipment_schedule;
+        form.shipment_schedule_prefix = renderItem.shipment_schedule_prefix;
+        form.loading_requirement = renderItem.loading_requirement;
+        form.loading_prefix = renderItem.loading_prefix;
+        form.seller_bank_id = renderItem.seller_bank_id;
+        form.incoterm_id = renderItem.incoterm_id;
+
+        form.products = renderItem.products;
+
+        form.contract_terms = pluckValues(renderItem.contract_terms);
+        form.other_terms = pluckValues(renderItem.other_terms);
+        form.documents = pluckValues(renderItem.documents);
+        form.payment_terms = pluckValues(renderItem.payment_terms);
+        form.additional_conditions = Boolean(renderItem.additional_conditions);
+
+        form.port_discharge = renderItem.port_discharge;
+        form.port_destination = renderItem.port_destination;
+        form.port_loading = renderItem.port_loading;
+        form.purchase_order_id = renderItem.purchase_order_id;
+        form.shipment_id = renderItem.shipment_id;
+
+        if (renderItem.bl_instructions) {
+            form.bl_instructions = {
+                id: renderItem.bl_instructions.id,
+                hs_code: renderItem.bl_instructions.hs_code,
+                description: renderItem.bl_instructions.description,
+                shipper_id: renderItem.bl_instructions.shipper_id,
+                consignee_id: renderItem.bl_instructions.consignee_id,
+                notify_party_id: renderItem.bl_instructions.notify_party_id,
+            };
+        }
+
+        if (renderItem.note) {
+            form.note = renderItem.note;
+        }
+    });
 }
 
-const prepareForm = () => {
-    if (props.item) {
-        form.clone_id = props.item.id;
+const onReplacePurchaseOrder = (purchaseOrder) => {
+    purchaseOrder.purchase_order_id = purchaseOrder.id;
+    prepareForm(purchaseOrder);
+}
 
-        form.quality_photos = props.item.quality_photos;
-
-        form.title = props.item.title;
-        form.contract_number = props.item.contract_number;
-        form.contract_date = props.item.contract_date;
-        form.containers_quantity = props.item.containers_quantity;
-        form.buyer = props.item.buyer;
-        form.seller = props.item.seller;
-        form.quantity = props.item.quantity;
-        form.quantity_tolerance = props.item.quantity_tolerance;
-        form.container = props.item.container.name;
-        form.unit_price = props.item.unit_price;
-        form.currency = props.item.currency;
-        form.unit_measure = props.item.unit_measure;
-        form.contract_value = props.item.contract_value;
-
-        form.packing = props.item.packing.name;
-        form.payment = props.item.payment.name;
-
-        form.ETA = props.item.etas;
-        form.shipment_schedule = props.item.shipment_schedule;
-        form.shipment_schedule_prefix = props.item.shipment_schedule_prefix;
-        form.loading_requirement = props.item.loading_requirement;
-        form.loading_prefix = props.item.loading_prefix;
-        form.seller_bank = props.item.seller_bank;
-
-        form.other_terms = props.item.other_terms;
-
-        if (props.item.commodity) {
-            form.commodity = props.item.commodity.name;
-        }
-
-        if (props.item.type_of_commodity) {
-            form.type_of_commodity = props.item.type_of_commodity.name;
-        }
-
-        if (props.item.contract_terms) {
-            form.contract_terms = props.item.contract_terms;
-        }
-
-        if (props.item.payment_terms) {
-            form.payment_terms = props.item.payment_terms.map(term => term.name);
-        }
-
-        if (props.item.additional_conditions) {
-            form.additional_conditions = true;
-        }
-
-        if (props.item.incoterm) {
-            form.incoterm = props.item.incoterm.title;
-        }
-
-        form.port_discharge = props.item.port_discharge;
-        form.port_destination = props.item.port_destination;
-        form.port_loading = props.item.port_loading;
-
-        if (props.item.port_loading) {
-            form.port_test = props.item.port_loading;
-        }
-
-        if (props.item.bl_instructions) {
-            form.bl_instructions = {
-                id: props.item.bl_instructions.id,
-                hs_code: props.item.bl_instructions.hs_code,
-                description: props.item.bl_instructions.description,
-                shipper: props.item.bl_instructions.shipper,
-                consignee: props.item.bl_instructions.consignee,
-                notify_party: props.item.bl_instructions.notify_party,
-            };
-
-            form.contract_terms = props.item.bl_instructions.contract_terms;
-        }
-
-        if (props.item.documents) {
-            form.documents = props.item.documents;
-        }
-
-        if (props.item.note) {
-            form.note = props.item.note;
-        }
-    }
+const onReplaceShipment = (shipment) => {
+    shipment.shipment_id = shipment.id;
+    prepareForm(shipment);
 }
 
 const updateETA = (value) => {
     form.ETA = value;
 }
 
-const depositRounded = (value) => {
-    return Math.round(value);
-}
-
 const updatePaymentDeposits = () => {
     if (form.payment) {
-        let inputString = [form.payment];
+        let depositsValue = trimNulls([
+            form.payment.deposit,
+            form.payment.next_payment_1,
+            form.payment.next_payment_2,
+            form.payment.next_payment_3,
+            form.payment.next_payment_4,
+            form.payment.next_payment_5,
+            form.payment.balance,
+        ]);
 
-        let regex = /(\d+)/g;
+        deposits.value = [];
+        depositsValue.forEach((depositValue, index) => {
+            let depositTerm = null;
 
-        inputString.map(inputString => {
-            const resultArray = [];
-            let match;
-            while ((match = regex.exec(inputString)) !== null) {
-                resultArray.push(parseInt(match[1], 10));
+            if (models.value.payment_terms && form.payment_terms && form.payment_terms[index]) {
+                depositTerm = searchById(form.payment_terms[index], models.value.payment_terms).name;
             }
-            deposits.value = resultArray;
-        });
+
+            deposits.value[index] = {
+                depositValue: depositValue,
+                depositTerm: depositTerm,
+            };
+        })
+
+        form.payment_id = form.payment.id;
+    } else {
+        form.payment_id = null;
     }
 }
 
 const deposits = ref([]);
 
-// seller bank watcher
-watch(() => form.seller_bank.title, (value) => {
-    if (typeof value === 'object' && value != null) {
-        form.seller_bank.title = value.title;
-        form.seller_bank.bank_name = value.bank_name;
-        form.seller_bank.swift_code = value.swift_code;
-        form.seller_bank.swift_code = value.swift_code;
-        form.seller_bank.account_number = value.account_number;
-        form.seller_bank.address = value.address;
-    } else if (typeof value === 'string') {
-        form.seller_bank.title = value;
-    } else {
-        form.seller_bank = {
-            title: null,
-            bank_name: null,
-            swift_code: null,
-            account_number: null,
-            address: null,
-        };
-    }
-})
-
-watch(() => form.bl_instructions.shipper, (value) => {
-    if (value) {
-        form.bl_instructions.shipper_id = value.id
-    }
-})
-watch(() => form.bl_instructions.consignee, (value) => {
-    if (value) {
-        form.bl_instructions.consignee_id = value.id
-    }
-})
-watch(() => form.bl_instructions.notify_party, (value) => {
-    if (value) {
-        form.bl_instructions.notify_party_id = value.id
-    }
-})
-
+// update deposits
 watch([
-    () => form.quantity,
-    () => form.unit_price
-], (values) => {
-    let hasNotNullValue = values.some((value) => value !== null);
-
-    if (hasNotNullValue) {
-        form.contract_value = form.quantity * form.unit_price;
-    }
-})
-
-watch([
+    () => models.value.payment_terms,
     () => form.contract_value,
     () => form.payment,
     () => form.payment_terms,
 ], () => {
     updatePaymentDeposits();
 })
+
+// update contract value
+contractValueWatcher(form);
 </script>
 
 <template>
@@ -356,470 +297,381 @@ watch([
 
         <form @submit.prevent="submit">
             <v-card>
-                <div class="modal-create-user">
-                    <h1> {{ button.headerModal }}</h1>
-                    <v-btn
-                        style="font-size: 35px"
-                        class="mdi mdi-close"
-                        variant="text"
-                        @click.prevent="close"
-                    ></v-btn>
-                </div>
+                <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
-                <v-card-text class="edit-modal-body">
-                    <div class="d-inline-flex row g-3 mb-4 w-100">
-                        <!-- Title -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.title"
-                            :error="form.errors.title"
-                        >
-                            Title
-                        </UInput>
+                <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Purchase Order -->
+                    <UReplaceInput
+                        v-model="form.purchase_order_id"
+                        :custom-title="['title','po_number']"
+                        :items="models.purchase_orders"
+                        class="col-sm-6"
+                        @on:replace="onReplacePurchaseOrder"
+                    >
+                        Purchase Order
+                    </UReplaceInput>
 
-                        <!-- Contract Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.contract_number"
-                            :error="form.errors.contract_number"
-                        >
-                            Contract Number
-                        </UInput>
+                    <!-- Shipment -->
+                    <UReplaceInput
+                        v-model="form.shipment_id"
+                        :item-title="'booking_number'"
+                        :items="models.shipments"
+                        class="col-sm-6"
+                        @on:replace="onReplaceShipment"
+                    >
+                        Shipment
+                    </UReplaceInput>
 
-                        <!-- Contract Date -->
-                        <UDatePicker
-                            class="col-sm-4"
-                            v-model="form.contract_date"
-                            :error="form.errors.contract_date"
-                            :default-date="new Date()"
-                        >
-                            Contract Date
-                        </UDatePicker>
+                    <!-- Title -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.title"
+                        v-model:error="form.errors.title"
+                    >
+                        Title
+                    </UInput>
 
-                        <!-- Buyer -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.buyer"
-                            :error="form.errors.buyer"
-                            return-object
-                        >
-                            Buyer
-                        </UAutocomplete>
+                    <!-- Contract Number -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.contract_number"
+                        v-model:error="form.errors.contract_number"
+                    >
+                        Contract Number
+                    </UInput>
 
-                        <!-- Seller -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.seller"
-                            :error="form.errors.seller"
-                            return-object
-                            auto-select-first
-                        >
-                            Seller
-                        </UAutocomplete>
+                    <!-- Contract Date -->
+                    <UDatePicker
+                        class="col-sm-4"
+                        v-model="form.contract_date"
+                        v-model:error="form.errors.contract_date"
+                        :default-date="new Date()"
+                    >
+                        Contract Date
+                    </UDatePicker>
 
-                        <!-- Commodity -->
-                        <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
-                            :items="models.commodities"
-                            v-model="form.commodity"
-                            :error="form.errors.commodity"
-                        >
-                            Commodity
-                        </UCombobox>
+                    <!-- Buyer -->
+                    <UAutocomplete
+                        class="col-sm-6"
+                        :items="models.parties"
+                        v-model="form.buyer"
+                        v-model:error="form.errors.buyer"
+                        return-object
+                    >
+                        Buyer
+                    </UAutocomplete>
 
-                        <!-- Type Of Commodity -->
-                        <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12 col-lg-6"
-                            :items="models.type_of_commodities"
-                            v-model="form.type_of_commodity"
-                            :error="form.errors.type_of_commodity"
-                        >
-                            Type Of Commodity
-                        </UCombobox>
+                    <!-- Seller -->
+                    <UAutocomplete
+                        class="col-sm-6"
+                        :items="models.parties"
+                        v-model="form.seller"
+                        v-model:error="form.errors.seller"
+                        return-object
+                        auto-select-first
+                    >
+                        Seller
+                    </UAutocomplete>
 
-                        <!-- Quantity Tolerance -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity_tolerance"
-                            :error="form.errors.quantity_tolerance"
+                    <!-- Commodity -->
+                    <CommoditySnippetInput
+                        v-model="form.products"
+                        :models="models"
+                        :errors="form.errors"
+                    />
 
-                        >
-                            Quantity Tolerance (%)
-                        </UInput>
-
-                        <!-- Quantity -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.quantity"
-                            :error="form.errors.quantity"
-
-                        >
-                            Quantity
-                        </UInput>
-
-                        <!-- Unit Measure -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.unit_measures"
-                            v-model="form.unit_measure"
-                            :error="form.errors.unit_measure"
-                            return-object
-                        >
-                            Unit Measure
-                        </UAutocomplete>
-
-                        <!-- Number of Containers -->
-                        <UInput
-                            class="col-sm-4"
-                            :type="'number'"
-                            v-model="form.containers_quantity"
-                            :error="form.errors.containers_quantity"
-                        >
-                            Number of Containers
-                        </UInput>
-
-                        <!-- Container -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.containers"
-                            v-model="form.container"
-                            :error="form.errors.container"
-
-                        >
-                            Container
-                        </UCombobox>
-
-                        <!-- Incoterm -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.incoterms"
-                            :item-title="'title'"
-                            v-model="form.incoterm"
-                            :error="form.errors.incoterm"
-                        >
-                            Incoterm
-                        </UCombobox>
-
-                        <!-- Currency -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.currencies"
-                            :item-title="'code'"
-                            v-model="form.currency"
-                            :error="form.errors.currency"
-                            return-object
-                        >
-                            Currency
-                        </UAutocomplete>
-
-                        <!-- Unit Price -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.unit_price"
-                            :error="form.errors.unit_price"
-
-                        >
-                            Unit Price
-                        </UInput>
-
-                        <!-- Contract Value -->
-                        <UInput
-                            class="col-sm-4"
-                            type="number"
-                            v-model="form.contract_value"
-                            :error="form.errors.contract_value"
-                        >
-                            Contract Value
-                        </UInput>
-
-                        <!-- Port Loading -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.port_loading"
-                            :items="models.ports"
-                            :error="form.errors.port_loading"
-                            label="Port Loading"
-                        />
-
-                        <!-- Port Destination -->
-                        <PortSnippetInput
-                            class="col-sm-4"
-                            v-model="form.port_destination"
-                            :items="models.ports"
-                            :error="form.errors.port_destination"
-                            label="Port Destination"
-                        />
-
-                        <!-- Packing -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.packings"
-                            v-model="form.packing"
-                            :error="form.errors.packing"
-                        >
-                            Packing
-                        </UCombobox>
+                    <!-- Quantity Tolerance -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        v-model="form.quantity_tolerance"
+                        v-model:error="form.errors.quantity_tolerance"
+                    >
+                        Quantity Tolerance (%)
+                    </UInput>
 
 
-                        <!-- Shipment Schedule Prefix -->
-                        <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12"
-                            :items="models.shipment_schedule_prefixes"
-                            :item-title="'title'"
-                            v-model="form.shipment_schedule_prefix"
-                        >
-                            Shipment Schedule Prefix
-                        </UCombobox>
+                    <!-- Unit Measure -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.unit_measures"
+                        v-model="form.unit_measure"
+                        v-model:error="form.errors.unit_measure"
+                        return-object
+                    >
+                        Unit Measure
+                    </UAutocomplete>
 
-                        <!-- Shipment Schedule -->
-                        <UDatePicker
-                            class="col-xxl-2 col-xl-6 col-sm-12"
-                            v-model="form.shipment_schedule"
-                            :error="form.errors.shipment_schedule"
-                        >
-                            Shipment Schedule
-                        </UDatePicker>
+                    <!-- Number of Containers -->
+                    <UInput
+                        class="col-sm-4"
+                        :type="'number'"
+                        v-model="form.containers_quantity"
+                        v-model:error="form.errors.containers_quantity"
+                    >
+                        Number of Containers
+                    </UInput>
 
-                        <!-- Loading Prefix -->
-                        <UCombobox
-                            class="col-xxl-2 col-xl-6 col-sm-12"
-                            :items="models.loading_prefixes"
-                            :item-title="'title'"
-                            v-model="form.loading_prefix"
-                        >
-                            Loading Prefix
-                        </UCombobox>
+                    <!-- Container -->
+                    <ContainerSnippetInput
+                        class="col-sm-4"
+                        :items="models.containers"
+                        v-model="form.container_id"
+                        v-model:error="form.errors.container_id"
+                    />
 
-                        <!-- Loading Requirement -->
-                        <UInput
-                            class="col-xxl-2 col-xl-6 col-sm-12"
-                            type="number"
-                            v-model="form.loading_requirement"
-                            :error="form.errors.loading_requirement"
-                        >
-                            Loading Requirement
-                        </UInput>
+                    <!-- Incoterm -->
+                    <IncotermSnippetInput
+                        class="col-sm-4"
+                        :items="models.incoterms"
+                        v-model="form.incoterm_id"
+                        v-model:error="form.errors.incoterm_id"
+                    />
 
-                        <!-- Payment -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.payments"
-                            v-model="form.payment"
-                            :error="form.errors.payment"
-                        >
-                            Payment
-                        </UCombobox>
+                    <!-- Currency -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.currencies"
+                        :item-title="'code'"
+                        v-model="form.currency"
+                        v-model:error="form.errors.currency"
+                        return-object
+                    >
+                        Currency
+                    </UAutocomplete>
 
-                        <!-- Payment Terms -->
-                        <UCombobox
-                            class="col-sm-6"
-                            :items="models.payment_terms"
-                            v-model="form.payment_terms"
-                            :error="form.errors.payment_terms"
-                            multiple
-                            trim-selected-title
-                        >
-                            Payment Terms {{
-                                form.payment_terms && deposits[form.payment_terms.length] ? '(for ' + deposits[form.payment_terms.length] + '%)' : null
-                            }}
-                        </UCombobox>
+                    <!-- Contract Value -->
+                    <UInput
+                        class="col-sm-4"
+                        type="number"
+                        v-model="form.contract_value"
+                        v-model:error="form.errors.contract_value"
+                    >
+                        Contract Value
+                    </UInput>
 
-                        <!-- Deposits -->
-                        <div
-                            class="col-sm-8"
-                            style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
-                        >
-                            <div v-for="(deposit, index)  in deposits" class="d-flex">
-                                <div v-if="index === 0">
-                                    <div>deposit</div>
-                                </div>
-                                <div v-else-if="deposit > 0 && index < deposits.length - 1">
-                                    <div>other</div>
-                                </div>
-                                <div v-else>
-                                    <div>balance</div>
-                                </div>
-                                <div style="margin-left: 5px">
-                                    {{ deposit }}% {{ form.currency ? form.currency.code : 'USD' }}
-                                    {{ depositRounded( (deposit / 100) * form.contract_value) }}
-                                    {{
-                                        form.payment_terms && form.payment_terms[index] ? form.payment_terms[index] : null
-                                    }}
-                                </div>
+                    <!-- Port Loading -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.port_loading"
+                        :items="models.ports"
+                        v-model:error="form.errors.port_loading"
+                        label="Port Loading"
+                    />
+
+                    <!-- Port Destination -->
+                    <PortSnippetInput
+                        class="col-sm-4"
+                        v-model="form.port_destination"
+                        :items="models.ports"
+                        v-model:error="form.errors.port_destination"
+                        label="Port Destination"
+                    />
+
+                    <!-- Packing -->
+                    <PackingSnippetInput
+                        class="col-sm-12"
+                        :items="models.packings"
+                        v-model="form.packing_id"
+                        v-model:error="form.errors.packing_id"
+                    />
+
+                    <UCombobox
+                        class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
+                        :items="models.shipment_schedule_prefixes"
+                        :item-title="'title'"
+                        v-model="form.shipment_schedule_prefix"
+                    >
+                        Shipment Schedule Prefix
+                    </UCombobox>
+
+                    <!-- Shipment Schedule -->
+                    <UDatePicker
+                        class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
+                        v-model="form.shipment_schedule"
+                        v-model:error="form.errors.shipment_schedule"
+                    >
+                        Shipment Schedule
+                    </UDatePicker>
+
+                    <!-- Loading Prefix -->
+                    <UCombobox
+                        class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
+                        :items="models.loading_prefixes"
+                        :item-title="'title'"
+                        v-model="form.loading_prefix"
+                    >
+                        Loading Prefix
+                    </UCombobox>
+
+                    <!-- Loading Requirement -->
+                    <UInput
+                        class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
+                        type="number"
+                        v-model="form.loading_requirement"
+                        v-model:error="form.errors.loading_requirement"
+                    >
+                        Loading Requirement
+                    </UInput>
+
+                    <!-- Payment -->
+                    <PaymentSnippetInput
+                        class="col-sm-6"
+                        v-model="form.payment"
+                        :items="models.payments"
+                        v-model:error="form.errors.payment_id"
+                    />
+
+                    <!-- Payment Terms -->
+                    <PaymentTermSnippetInput
+                        class="col-sm-6"
+                        :items="models.payment_terms"
+                        v-model="form.payment_terms"
+                    />
+
+                    <!-- Deposits -->
+                    <div
+                        v-if="form.payment"
+                        class="col-sm-8"
+                        style="display: flex;flex-direction: column;align-items: flex-start;justify-content: center;"
+                    >
+                        <div v-for="(item, index)  in deposits" class="d-flex">
+                            <div v-if="index === 0">
+                                <div>deposit</div>
+                            </div>
+                            <div v-else-if="item > 0 && index < deposits.length - 1">
+                                <div>other</div>
+                            </div>
+                            <div v-else>
+                                <div>balance</div>
+                            </div>
+                            <div style="margin-left: 5px">
+                                {{ item.depositValue }}% {{ form.currency ? form.currency.code : 'USD' }}
+                                {{ ((item.depositValue / 100) * form.contract_value).toFixed(2) }}
+                                {{ item.depositTerm }}
                             </div>
                         </div>
-
-                        <!-- Quality Photos -->
-                        <AttachmentQualityPhotos
-                            :item-id="props.item ? props.item.id : null"
-                            v-model:form-error="form.processing"
-                            v-model="form.quality_photos"
-                            :attachments="props.item ? props.item.quality_photos : []"
-                            :errors="form.errors.quality_photos"
-                        />
-
-                        <hr>
-                        <!-- ETA -->
-                        <ETAInputComponent
-                            @update-item="updateETA"
-                            :items="form.ETA"
-                            :error="form.errors.ETA"
-                        />
-
-                        <hr>
-                        <h3> Seller Bank </h3>
-                        <!-- Seller Bank -->
-                        <UCombobox
-                            class="col-sm-4"
-                            :items="models.seller_banks"
-                            :item-title="'title'"
-                            v-model="form.seller_bank.title"
-                            :error="form.errors['seller_bank.title']"
-                            return-object
-                        >
-                            Bank Title
-                        </UCombobox>
-
-                        <!-- Bank Name -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.bank_name"
-                            :error="form.errors['seller_bank.bank_name']"
-                        >
-                            Bank Name
-                        </UInput>
-
-                        <!-- Account Number -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.account_number"
-                            :error="form.errors['seller_bank.account_number']"
-                        >
-                            Account Number
-                        </UInput>
-
-                        <!-- Swift Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.swift_code"
-                            :error="form.errors['seller_bank.swift_code']"
-                        >
-                            Swift Code
-                        </UInput>
-
-                        <!-- Address -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.seller_bank.address"
-                            :error="form.errors['seller_bank.address']"
-                        >
-                            Address
-                        </UInput>
-
-                        <hr>
-
-                        <h3> BL Instruction </h3>
-
-                        <!-- Shipper -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.bl_instructions.shipper"
-                            return-object
-                        >
-                            Shipper
-                        </UAutocomplete>
-
-                        <!-- Consignee -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.bl_instructions.consignee"
-                            return-object
-                        >
-                            Consignee
-                        </UAutocomplete>
-
-                        <!-- Notify Party -->
-                        <UAutocomplete
-                            class="col-sm-4"
-                            :items="models.parties"
-                            v-model="form.bl_instructions.notify_party"
-                            return-object
-                        >
-                            Notify Party
-                        </UAutocomplete>
-
-                        <!--  HS Code -->
-                        <UInput
-                            class="col-sm-4"
-                            v-model="form.bl_instructions.hs_code"
-                        >
-                            HS Code
-                        </UInput>
-
-                        <!-- Description -->
-                        <UInput
-                            class="col-sm-12"
-                            style="min-height: 155px"
-                            :type="'textarea'"
-                            v-model="form.bl_instructions.description"
-                            :error="form.errors['bl_instructions.description']"
-                        >
-                            Description
-                        </UInput>
-
-                        <!-- Contract Terms -->
-                        <ContractTermSnippetInput
-                            :items="models.contract_terms"
-                            v-model="form.contract_terms"
-                            :error="form.errors.contract_terms"
-                        />
-
-                        <!-- Other Terms -->
-                        <OtherTermSnippetInput
-                            :items="models.other_terms"
-                            v-model="form.other_terms"
-                            :error="form.errors.other_terms"
-                        />
-
-                        <hr>
-
-                        <v-checkbox
-                            :key="134"
-                            label="Additional Conditions"
-                            v-model="form.additional_conditions"
-                        />
-
-                        <!-- Documents -->
-                        <h3> Documents </h3>
-
-                        <DocumentSnippetInput
-                            class="col-sm-12"
-                            :items="models.documents"
-                            v-model="form.documents"
-                        />
-
-                        <hr>
-                        <!-- Note -->
-                        <UInput
-                            class="col-sm-12"
-                            style="min-height: 155px"
-                            :type="'textarea'"
-                            v-model="form.note.other_note"
-                            :error="form.errors.note"
-                        >
-                            Note
-                        </UInput>
-
-                        <!-- check box -->
                     </div>
-                </v-card-text>
+
+                    <!-- Quality Photos -->
+                    <AttachmentQualityPhotos
+                        :item-id="props.item ? props.item.id : null"
+                        v-model:form-error="form.processing"
+                        v-model="form.quality_photos"
+                        :attachments="props.item ? props.item.quality_photos : []"
+                        :errors="form.errors.quality_photos"
+                    />
+
+                    <hr>
+                    <!-- ETA -->
+                    <ETAInputComponent
+                        @update-item="updateETA"
+                        :items="form.ETA"
+                        v-model:error="form.errors"
+                    />
+
+                    <!-- Seller Bank -->
+                    <BankSnippetInput
+                        class="col-sm-12"
+                        label="Seller Bank"
+                        v-model="form.seller_bank_id"
+                        :items="models.banks"
+                        v-model:error="form.errors.seller_bank_id"
+                    />
+
+                    <hr>
+
+                    <h3> BL Instruction </h3>
+
+                    <!-- Shipper -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.parties"
+                        v-model="form.bl_instructions.shipper_id"
+                    >
+                        Shipper
+                    </UAutocomplete>
+
+                    <!-- Consignee -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.parties"
+                        v-model="form.bl_instructions.consignee_id"
+                    >
+                        Consignee
+                    </UAutocomplete>
+
+                    <!-- Notify Party -->
+                    <UAutocomplete
+                        class="col-sm-4"
+                        :items="models.parties"
+                        v-model="form.bl_instructions.notify_party_id"
+                    >
+                        Notify Party
+                    </UAutocomplete>
+
+                    <!--  HS Code -->
+                    <UInput
+                        class="col-sm-4"
+                        v-model="form.bl_instructions.hs_code"
+                    >
+                        HS Code
+                    </UInput>
+
+                    <!-- Description -->
+                    <UInput
+                        class="col-sm-12"
+                        style="min-height: 155px"
+                        :type="'textarea'"
+                        v-model="form.bl_instructions.description"
+                        v-model:error="form.errors['bl_instructions.description']"
+                    >
+                        Description
+                    </UInput>
+
+                    <!-- Contract Terms -->
+                    <ContractTermSnippetInput
+                        :items="models.contract_terms"
+                        v-model="form.contract_terms"
+                    />
+
+                    <!-- Other Terms -->
+                    <OtherTermSnippetInput
+                        :items="models.other_terms"
+                        v-model="form.other_terms"
+                        v-model:error="form.errors.other_terms"
+                    />
+
+                    <hr>
+                    <!-- Documents -->
+                    <h3> Documents </h3>
+
+                    <DocumentSnippetInput
+                        class="col-sm-12"
+                        :items="models.documents"
+                        v-model="form.documents"
+                    />
+
+                    <v-checkbox
+                        label="Additional Conditions"
+                        v-model="form.additional_conditions"
+                        hide-details
+                    />
+
+                    <hr>
+                    <!-- Note -->
+                    <UInput
+                        class="col-sm-12"
+                        style="min-height: 155px"
+                        :type="'textarea'"
+                        v-model="form.note.other_note"
+                        v-model:error="form.errors.note"
+                    >
+                        Note
+                    </UInput>
+
+                    <!-- check box -->
+                </v-loading-card-text>
 
                 <v-card-actions>
                     <button

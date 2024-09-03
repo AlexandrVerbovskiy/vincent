@@ -21,7 +21,7 @@ class PartyController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Parties/Party');
+        return Inertia::render('Tabs/Parties/Party/PartyView');
     }
 
     public function get(SortRequest $request)
@@ -60,14 +60,6 @@ class PartyController extends Controller
         $attachment->store($request->file('attachment'),'party',$party->id);
 
         return redirect()->back()->with('message', __('party.created'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Party $party)
-    {
-        //
     }
 
     /**

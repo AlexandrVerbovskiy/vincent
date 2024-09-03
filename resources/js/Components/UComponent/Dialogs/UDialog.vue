@@ -1,5 +1,6 @@
 <script setup>
 import {ref, watch} from "vue";
+import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 
 const emits = defineEmits([
     'closeDialog',
@@ -75,15 +76,7 @@ const handleButtonClick = () => {
         </template>
 
         <v-card>
-            <div class="u-dialog-header">
-                <h1> {{ modalTitle }}</h1>
-                <v-btn
-                    style="font-size: 35px"
-                    class="mdi mdi-close"
-                    variant="text"
-                    @click="close"
-                ></v-btn>
-            </div>
+            <u-dialog-header-default @on:close="close" :title="modalTitle"/>
 
             <slot></slot>
 

@@ -36,7 +36,7 @@ const submit = () => {
         <Head title="Reset Password" />
 
         <form @submit.prevent="submit">
-            <div>
+            <div style="display: none">
                 <InputLabel for="email" value="Email" />
 
                 <TextInput

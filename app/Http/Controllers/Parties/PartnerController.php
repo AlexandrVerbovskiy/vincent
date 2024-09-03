@@ -21,7 +21,7 @@ class PartnerController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Parties/Partner');
+        return Inertia::render('Tabs/Parties/Partner/PartnerView');
     }
 
     public function get(SortRequest $request)

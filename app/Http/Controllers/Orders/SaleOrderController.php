@@ -10,21 +10,9 @@ use App\Http\Requests\SaleOrder\DeleteRequest;
 use App\Http\Requests\SaleOrder\StoreRequest;
 use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\Attachment;
-use App\Models\BillOfLadingInstruction;
-use App\Models\Commodity;
-use App\Models\Container;
 use App\Models\EstimatedTimeAccomplishment;
-use App\Models\Incoterm;
-use App\Models\Note;
-use App\Models\Packing;
-use App\Models\Payment;
-use App\Models\PaymentTerm;
-use App\Models\Port;
-use App\Models\Preffixes\LoadingPrefix;
-use App\Models\Preffixes\ShipmentSchedulePrefix;
+use App\Models\Orders\OrderProduct;
 use App\Models\SaleOrder;
-use App\Models\SellerBank;
-use App\Models\TypeOfCommodity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -40,7 +28,7 @@ class SaleOrderController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Tabs/Orders/SaleOrder');
+        return Inertia::render('Tabs/Orders/SaleOrder/SaleOrderView');
     }
 
     /**
@@ -54,13 +42,6 @@ class SaleOrderController extends Controller
         return response()->json($saleOrders);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -68,70 +49,16 @@ class SaleOrderController extends Controller
     public function store(StoreRequest $request, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $attachment) {
-            $loadingPrefix = $request->validated('loading_prefix');
-            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
-            $blInstruction = BillOfLadingInstruction::firstOrCreate($request);
+            $saleOrder = SaleOrder::createFromRequest($request);
 
-            $saleOrder = SaleOrder::create([
-                'title' => $request->validated('title'),
-                'contract_number' => $request->validated('contract_number'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_quantity' => $request->validated('containers_quantity'),
-                'unit_price' => $request->validated('unit_price'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
-                'shipment_schedule_prefix' =>
-                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
-                        'title' => $shipmentSchedulePrefix])->title : null,
-                'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate(['title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => SellerBank::firstOrCreate($request->validated('seller_bank'))->id,
-                'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
-                'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
-                'additional_conditions' => $request->validated('additional_conditions'),
-            ]);
+            $saleOrder->contractTerms()->attach($request->validated('contract_terms'));
+            $saleOrder->otherTerms()->attach($request->validated('other_terms'));
+            $saleOrder->documents()->attach($request->validated('documents'));
+            $saleOrder->paymentTerms()->attach($request->validated('payment_terms'));
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
-                }
-            }
-
-            if ($request->filled('payment_terms')) {
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
-                }
-            }
-
-            if ($request->validated('contract_terms')) {
-                foreach ($request->validated('contract_terms') as $contractTerms) {
-                    $saleOrder->contractTerms()->attach($contractTerms['id']);
-                }
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $saleOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
-
-            if ($request->validated('documents')) {
-                foreach ($request->validated('documents') as $document) {
-                    $saleOrder->documents()->attach($document['id']);
                 }
             }
 
@@ -146,106 +73,23 @@ class SaleOrderController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(SaleOrder $saleOrder)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(SaleOrder $saleOrder)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateRequest $request, SaleOrder $saleOrder, Attachment $attachment)
     {
         DB::transaction(function () use ($request, $saleOrder, $attachment) {
-            $loadingPrefix = $request->validated('loading_prefix');
-            $shipmentSchedulePrefix = $request->validated('shipment_schedule_prefix');
+            $saleOrder->updateFromRequest($request);
 
-            $sellerBank = SellerBank::find($request->validated('seller_bank.id'));
-            $sellerBank->update($request->validated('seller_bank'));
-            $sellerBank->save();
-
-            $billOfLadingInstruction = BillOfLadingInstruction::firstOrCreate($request);
-
-            $note = $saleOrder->createOrUpdateNote($request);
-
-            $saleOrder->update([
-                'title' => $request->validated('title'),
-                'contract_number' => $request->validated('contract_number'),
-                'contract_date' => $request->validated('contract_date'),
-                'buyer_id' => $request->validated('buyer.id'),
-                'seller_id' => $request->validated('seller.id'),
-                'commodity_id' => Commodity::firstOrCreate(['name' => $request->validated('commodity')])->id,
-                'type_of_commodity_id' => TypeOfCommodity::firstOrCreate(['name' => $request->validated('type_of_commodity')])->id,
-                'quantity' => $request->validated('quantity'),
-                'quantity_tolerance' => $request->validated('quantity_tolerance'),
-                'container_id' => Container::firstOrCreate(['name' => $request->validated('container')])->id,
-                'containers_quantity' => $request->validated('containers_quantity'),
-                'unit_price' => $request->validated('unit_price'),
-                'currency_id' => $request->validated('currency.id'),
-                'unit_measure_id' => $request->validated('unit_measure.id'),
-                'contract_value' => $request->validated('contract_value'),
-                'port_destination_id' => $request->validated('port_destination.id') ?: null,
-                'port_loading_id' => $request->validated('port_loading.id') ?: null,
-                'incoterm_id' => Incoterm::firstOrCreate(['title' => $request->validated('incoterm')])->id,
-                'packing_id' => Packing::firstOrCreate(['name' => $request->validated('packing')])->id,
-                'payment_id' => Payment::firstOrCreate(['name' => $request->validated('payment')])->id,
-                'shipment_schedule' => $request->validated('shipment_schedule'),
-                'shipment_schedule_prefix' =>
-                    $shipmentSchedulePrefix ? ShipmentSchedulePrefix::firstOrCreate([
-                        'title' => $shipmentSchedulePrefix])->title : null,
-                'loading_requirement' => $request->validated('loading_requirement'),
-                'loading_prefix' => $loadingPrefix ? LoadingPrefix::firstOrCreate([
-                    'title' => $loadingPrefix])->title : null,
-                'seller_bank_id' => $sellerBank->id,
-                'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
-                'note_id' => $note?->id,
-                'additional_conditions' => $request->validated('additional_conditions'),
-            ]);
+            $saleOrder->contractTerms()->sync($request->validated('contract_terms'));
+            $saleOrder->otherTerms()->sync($request->validated('other_terms'));
+            $saleOrder->documents()->sync($request->validated('documents'));
+            $saleOrder->paymentTerms()->sync($request->validated('payment_terms'));
 
             $saleOrder->etas()->detach();
-            $saleOrder->paymentTerms()->detach();
-            $saleOrder->contractTerms()->detach();
-            $saleOrder->otherTerms()->detach();
-            $saleOrder->documents()->detach();
-
 
             if ($request->validated('ETA')) {
                 foreach ($request->validated('ETA') as $eta) {
                     $saleOrder->etas()->attach(EstimatedTimeAccomplishment::create($eta)->id);
-                }
-            }
-
-            if ($request->filled('payment_terms')) {
-                foreach ($request->validated('payment_terms') as $paymentTerm) {
-                    $saleOrder->paymentTerms()->attach(PaymentTerm::firstOrCreate(['name' => $paymentTerm])->id);
-                }
-            }
-
-            if ($request->validated('contract_terms')) {
-                foreach ($request->validated('contract_terms') as $contractTerms) {
-                    $saleOrder->contractTerms()->attach($contractTerms['id']);
-                }
-            }
-
-            if ($request->validated('other_terms')) {
-                foreach ($request->validated('other_terms') as $otherTerm) {
-                    $saleOrder->otherTerms()->attach($otherTerm['id']);
-                }
-            }
-
-            if ($request->validated('documents')) {
-                foreach ($request->validated('documents') as $document) {
-                    $saleOrder->documents()->attach($document['id']);
                 }
             }
 
@@ -262,15 +106,18 @@ class SaleOrderController extends Controller
      */
     public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
-        $saleOrder->etas()->detach();
-        $saleOrder->paymentTerms()->detach();
-        $saleOrder->contractTerms()->detach();
-        $saleOrder->otherTerms()->detach();
-        $saleOrder->documents()->detach();
+        DB::transaction(function () use ($request, $saleOrder) {
+            $saleOrder->detachModelProductsProducts(new OrderProduct(),'purchase_order');
+            $saleOrder->etas()->detach();
+            $saleOrder->paymentTerms()->detach();
+            $saleOrder->contractTerms()->detach();
+            $saleOrder->otherTerms()->detach();
+            $saleOrder->documents()->detach();
 
-        Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
+            Storage::deleteDirectory("attachments/sale_order/quality_photos/$saleOrder->id");
 
-        $saleOrder->delete();
+            $saleOrder->delete();
+        });
 
         return redirect()->back()->with('message', __('saleOrder.deleted'));
     }
@@ -300,7 +147,7 @@ class SaleOrderController extends Controller
 
     public function exportToExcel(Request $request)
     {
-        $fileName = 'land_transport_quotes_' . now() . '.xlsx';
+        $fileName = 'sale_orders_' . now() . '.xlsx';
 
         return Excel::download(new SaleOrderExport($request->input()), $fileName);
     }
@@ -341,12 +188,10 @@ class SaleOrderController extends Controller
             'seller' => $saleOrder->seller ?: null,
             'buyer' => $saleOrder->buyer ?: null,
             'sellerBank' => $saleOrder->sellerBank ?: null,
-            'commodity' => $saleOrder->commodity ? $saleOrder->commodity->name : "",
-            'typeOfCommodity' => $saleOrder->typeOfCommodity ? $saleOrder->typeOfCommodity->name : "",
+            'products' => $saleOrder->products,
             'origin' => $saleOrder->originCountry ? $saleOrder->originCountry->name : "",
             'unitMeasure' => $saleOrder->unitMeasure ? $saleOrder->unitMeasure->name : "",
-            'quantity' => $saleOrder->quantity ?: "",
-            'quantityTorelance' => $saleOrder->quantity_tolerance ?: "",
+            'quantityTolerance' => $saleOrder->quantity_tolerance ?: "",
             'currency' => $saleOrder->currency ? $saleOrder->currency->code : "USD",
             'unitPrice' => $saleOrder->unit_price ?: "",
             'incoterm' => $saleOrder->incoterm ? $saleOrder->incoterm->code : "",
