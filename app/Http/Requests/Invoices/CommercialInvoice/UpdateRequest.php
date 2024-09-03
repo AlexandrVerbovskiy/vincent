@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Invoices\CommercialInvoice;
 
+use App\Rules\Invoices\ValidInvoiceProduct;
+use App\Rules\Invoices\ValidInvoiceProductQuantity;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -73,9 +75,18 @@ class UpdateRequest extends FormRequest
 
             'products' => ['array'],
             'products.*.id' => ['numeric','nullable'],
-            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.product_id' => [
+                'required',
+                'numeric',
+                new ValidInvoiceProduct('proforma_invoice'),
+                'exists:products,id',
+            ],
             'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
-            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.quantity' => [
+                'required',
+                'numeric',
+                new ValidInvoiceProductQuantity('proforma_invoice')
+            ],
             'products.*.unit_price' => ['required','numeric', 'min:1'],
 
             'payment_id' => ['nullable', 'integer', 'exists:payments,id'],

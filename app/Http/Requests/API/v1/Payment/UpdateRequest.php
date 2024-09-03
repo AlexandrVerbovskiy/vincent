@@ -33,7 +33,7 @@ class UpdateRequest extends FormRequest
             'balance' => ['required','numeric'],
             'deposit' => ['required_if:payment_type,TT','numeric','nullable'],
             'payment_count' => ['required','numeric'],
-            'payment_type' => ['required','string','max:255'],
+            'payment_type_id' => ['required','integer','exists:payment_types,id'],
             'payment_suffix' => ['required','string'],
 
             'description' => ['string', 'nullable', 'max:255'],

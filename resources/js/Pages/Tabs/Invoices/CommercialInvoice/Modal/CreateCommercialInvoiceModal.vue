@@ -5,6 +5,10 @@ import EditCommercialInvoice from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal
 const props = defineProps({
     button: {
         type: Object,
+    },
+    createFrom: {
+        type: [String, null],
+        default: null,
     }
 })
 
@@ -22,6 +26,7 @@ provide('routes', {
 
 <template>
     <EditCommercialInvoice
+        :create-from="createFrom"
         :button="button ? button : manualButton"
         :action="'create'"
     />

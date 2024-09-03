@@ -220,10 +220,13 @@ return [
 
         'DocumentTitle' => \App\Models\DocumentTitle::class,
         'SaleOrder' => \App\Models\SaleOrder::class,
+        'PurchaseOrder' => \App\Models\PurchaseOrder::class,
         'Shipment' => \App\Models\Shipment::class,
         'ProformaInvoice' => \App\Models\Invoices\ProformaInvoice::class,
 
         'CertificateType' => \App\Models\Certificates\CertificateType::class,
+
+        'PaymentType' => \App\Models\PaymentType::class,
     ])->toArray(),
 
 ];

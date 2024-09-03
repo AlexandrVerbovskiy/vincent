@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests\SaleOrder;
 
+use App\Rules\Orders\ValidOrderProduct;
+use App\Rules\Orders\ValidOrderProductQuantity;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
 {
@@ -33,9 +34,18 @@ class StoreRequest extends FormRequest
 
             'products' => ['array'],
             'products.*.id' => ['numeric','nullable'],
-            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.product_id' => [
+                'required',
+                'numeric',
+                new ValidOrderProduct('purchase_order'),
+                'exists:products,id',
+            ],
             'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
-            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.quantity' => [
+                'required',
+                'numeric',
+                new ValidOrderProductQuantity('purchase_order')
+            ],
             'products.*.unit_price' => ['required','numeric', 'min:1'],
 
             'quantity_tolerance' => ['numeric', 'nullable'],
@@ -75,6 +85,8 @@ class StoreRequest extends FormRequest
             'documents' => ['array', 'nullable'],
 
             'quality_photos' => ['array', 'nullable'],
+            'purchase_order_id' => ['nullable', 'integer', 'exists:purchase_orders,id'],
+            'shipment_id' => ['nullable', 'integer', 'exists:shipments,id'],
         ];
     }
 

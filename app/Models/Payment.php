@@ -11,6 +11,8 @@ class Payment extends Model
 
     protected $table = 'payments';
 
+    protected $with = ['paymentType'];
+
     protected $fillable = [
         'name',
         'deposit',
@@ -21,8 +23,13 @@ class Payment extends Model
         'next_payment_5',
         'balance',
         'payment_count',
-        'payment_type',
+        'payment_type_id',
         'payment_suffix',
         'description',
     ];
+
+    public function paymentType()
+    {
+       return $this->hasOne(PaymentType::class, 'id', 'payment_type_id');
+    }
 }

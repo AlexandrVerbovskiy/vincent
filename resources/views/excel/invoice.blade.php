@@ -13,10 +13,18 @@ if ($invoiceTable === 'proforma_invoices') {
 $balanceDue = 0;
 $lessDeposit = 0;
 $totalInvoiceValue = $invoice->invoice_value;
+$payment = $invoice->payment;
+$paymentType = $payment ? $payment->toArray()['payment_type']['name'] : null;
 
 if ($invoice->payment) {
     $lessDeposit = ($invoice->payment->deposit / 100) * $totalInvoiceValue;
     $balanceDue = $totalInvoiceValue - $lessDeposit;
+}
+
+
+function getNumberFormat($number)
+{
+    return number_format($number,3);
 }
 ?>
 
@@ -202,7 +210,7 @@ if ($invoice->payment) {
         </td>
         <td style="vertical-align: top;text-align: left;border: 1px solid black" colspan="4">
             <div><b>INSURED VALUE</b></div>
-            <p>USD {{ number_format($invoice->insured_value,2) }}</p>
+            <p>USD {{ getNumberFormat($invoice->insured_value) }}</p>
         </td>
     </tr>
     <!-- Row 10 -->
@@ -228,7 +236,7 @@ if ($invoice->payment) {
             <div><b>NETT/ GROSS CARGO WT</b></div>
             @if($invoice->products)
                 @foreach($invoice->products as $product)
-                    <p>{{ number_format($product->quantity, 2) }}</p>
+                    <p>{{ getNumberFormat($product->quantity) }}</p>
                 @endforeach
             @endif
         </td>
@@ -255,7 +263,7 @@ if ($invoice->payment) {
             @if($invoice->products)
                 @foreach($invoice->products as $product)
                     {{-- price per 1 item --}}
-                    <p>USD {{ number_format($product->unit_price,2) }}</p>
+                    <p>USD {{ getNumberFormat($product->unit_price) }}</p>
                 @endforeach
             @endif
         </td>
@@ -265,7 +273,7 @@ if ($invoice->payment) {
                 @php
                     $invoiceItemValue = $product->unit_price * $product->quantity;
                 @endphp
-                <p>USD {{ number_format($invoiceItemValue, 2) }}</p>
+                <p>USD {{ getNumberFormat($invoiceItemValue) }}</p>
             @endforeach
         </td>
     </tr>
@@ -273,7 +281,7 @@ if ($invoice->payment) {
     <tr>
         <td colspan="3"
             style="vertical-align: bottom;text-align: right;border: 1px solid black;border-right: none;border-top: none">
-            <div>TOTAL WEIGHT/MT {{ number_format($invoice->total_weight, 2) }}</div>
+            <div>TOTAL WEIGHT/MT {{ getNumberFormat($invoice->total_weight) }}</div>
             @if($invoice->unit_measure)
                 <p>{{ $invoice->unit_measure->name }}</p>
             @endif
@@ -284,7 +292,7 @@ if ($invoice->payment) {
         <td style="vertical-align: top;text-align: right;border: 1px solid black;" colspan="8">
             <p><b>+ GST {{$invoice->gst}}%</b></p>
 
-            @if($invoice->payment && $invoice->payment->payment_type === 'TT' && $invoiceType === 'deposit')
+            @if($payment && $paymentType === 'TT' && $invoiceType === 'deposit')
                 <p><b>INVOICE VALUE:</b></p>
                 @if($commercialInvoice)
                     <p><b>LESS: DEPOSIT</b></p>
@@ -299,22 +307,22 @@ if ($invoice->payment) {
         <td style="vertical-align: top;text-align: center;border: 1px solid black">
             <p>
                 @if($invoice->buyer && $invoice->buyer->country && $invoice->buyer->country->name === 'Australia')
-                    <b>USD {{ number_format($lessDeposit,2)  }}</b>
+                    <b>USD {{ getNumberFormat($lessDeposit)  }}</b>
                 @else
                     <b>N/A</b>
                 @endif
             </p>
 
-            @if($invoice->payment && $invoice->payment->payment_type === 'TT' && $invoiceType === 'deposit')
+            @if($payment && $paymentType === 'TT' && $invoiceType === 'deposit')
                 {{-- invoice value --}}
-                <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
+                <p><b>USD {{ getNumberFormat($totalInvoiceValue) }}</b></p>
                 {{-- less deposit \ to pay deposit --}}
-                <p><b>USD {{ number_format($lessDeposit,2) }}</b></p>
+                <p><b>USD {{ getNumberFormat($lessDeposit) }}</b></p>
                 {{-- balance due --}}
-                <p><b>USD {{ number_format($balanceDue, 2) }}</b></p>
+                <p><b>USD {{ getNumberFormat($balanceDue) }}</b></p>
             @else
                 {{-- invoice value --}}
-                <p><b>USD {{ number_format($totalInvoiceValue, 2) }}</b></p>
+                <p><b>USD {{ getNumberFormat($totalInvoiceValue) }}</b></p>
             @endif
         </td>
     </tr>

@@ -44,7 +44,7 @@ const {updateButton} = useUpdateButton('Incoterm');
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ updateItemsList,itemForUpdate }">
+        <template v-slot:update="{ onUpdateItemsList,itemForUpdate }">
             <EditIncoterm
                 action="update"
                 header-form="Update Incoterm"
@@ -54,7 +54,7 @@ const {updateButton} = useUpdateButton('Incoterm');
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="updateItemsList"
+                @on:response="onUpdateItemsList"
             />
         </template>
 

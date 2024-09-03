@@ -107,7 +107,7 @@ const prepareForm = () => {
                         <!-- Template Name -->
                         <UInput
                             class="col-sm-6"
-                            :error="form.errors.template_name"
+                            v-model:error="form.errors.template_name"
                             v-model="form.template_name"
                         >
                             Template Name
@@ -116,7 +116,7 @@ const prepareForm = () => {
                         <!-- Heading -->
                         <DocumentHeadingSnippetInput
                             class="col-sm-6"
-                            :error="form.errors.document_title_id"
+                            v-model:error="form.errors.document_title_id"
                             :items="models.document_titles"
                             v-model="form.document_title_id"
                             return-id
@@ -125,7 +125,7 @@ const prepareForm = () => {
                         <!-- Title -->
                         <UInput
                             class="col-sm-12"
-                            :error="form.errors.title"
+                            v-model:error="form.errors.title"
                             v-model="form.title"
                         >
                             Title
@@ -134,7 +134,7 @@ const prepareForm = () => {
                         <!-- Content -->
                         <UEditorInput
                             class="col-sm-12"
-                            :error="form.errors.content"
+                            v-model:error="form.errors.content"
                             v-model="form.content"
                         >
                             Content
@@ -143,7 +143,7 @@ const prepareForm = () => {
                         <!-- Footer -->
                         <UEditorInput
                             class="col-sm-12"
-                            :error="form.errors.footer"
+                            v-model:error="form.errors.footer"
                             v-model="form.footer"
                         >
                             Footer

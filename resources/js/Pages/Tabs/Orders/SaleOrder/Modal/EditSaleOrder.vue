@@ -1,6 +1,5 @@
 <script setup>
 import {ref, watch} from 'vue';
-import {useForm} from "@inertiajs/vue3";
 
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
@@ -28,7 +27,10 @@ import useForms from "@/Components/composables/form.js";
 import useWatchers from "@/Components/composables/watchers.js";
 import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialogHeaderDefault.vue";
 import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
+import useInertiaForm from "@/Components/composables/inertiaForm.js";
+import UReplaceInput from "@/Components/UComponent/Form/UReplaceInput.vue";
 
+const inertiaForm = useInertiaForm();
 const {searchById} = useSearch();
 const {models, getModels} = useModels();
 const {pluckValues, trimNulls} = useObjects()
@@ -37,6 +39,10 @@ const {contractValueWatcher} = useWatchers()
 const props = defineProps({
     item: {
         type: Object,
+    },
+    isClone: {
+        type: Boolean,
+        default: false,
     },
     action: {
         type: String,
@@ -66,11 +72,17 @@ const props = defineProps({
     autoClose: {
         type: Boolean,
         default: true,
+    },
+    createFrom: {
+        type: [String, null],
+        default: null,
     }
 });
 
-let form = useForm({
-    clone_id: null,
+let form = inertiaForm.get({
+    clone_id: null, // for cloning photos
+    purchase_order_id: null,
+    shipment_id: null,
 
     title: null,
     contract_number: null,
@@ -105,12 +117,12 @@ let form = useForm({
     documents: null,
     contract_terms: null,
     other_terms: null,
-    additional_conditions: false,
+    additional_conditions: null,
     quality_photos: null,
     attachments: null,
 });
 
-const {dialog, close, submit,loading} = useForms(props, form);
+const {dialog, close, submit, loading} = useForms(props, form);
 
 const open = () => {
     getModels([
@@ -131,85 +143,90 @@ const open = () => {
         'ContractTerm',
         'OtherTerm',
         'LoadingPrefix',
-        'ShipmentSchedulePrefix'
+        'ShipmentSchedulePrefix',
+        'PurchaseOrder',
+        'Shipment'
     ]);
     prepareForm();
 }
 
-const prepareForm = () => {
-    if (props.item) {
-        form.clone_id = props.item.id;
-
-        form.quality_photos = props.item.quality_photos;
-
-        form.title = props.item.title;
-        form.contract_number = props.item.contract_number;
-        form.contract_date = props.item.contract_date;
-        form.containers_quantity = props.item.containers_quantity;
-        form.buyer = props.item.buyer;
-        form.seller = props.item.seller;
-        form.quantity = props.item.quantity;
-        form.quantity_tolerance = props.item.quantity_tolerance;
-        form.container_id = props.item.container_id;
-        form.unit_price = props.item.unit_price;
-        form.currency = props.item.currency;
-        form.unit_measure = props.item.unit_measure;
-        form.contract_value = props.item.contract_value;
-
-        form.packing_id = props.item.packing_id;
-        form.payment = props.item.payment;
-        form.payment_id = props.item.payment_id;
-
-        form.ETA = props.item.etas;
-        form.shipment_schedule = props.item.shipment_schedule;
-        form.shipment_schedule_prefix = props.item.shipment_schedule_prefix;
-        form.loading_requirement = props.item.loading_requirement;
-        form.loading_prefix = props.item.loading_prefix;
-        form.seller_bank_id = props.item.seller_bank_id;
-        form.incoterm_id = props.item.incoterm_id;
-
-        form.products = props.item.products;
-
-        form.contract_terms = pluckValues(props.item.contract_terms);
-        form.other_terms = pluckValues(props.item.other_terms);
-        form.documents = pluckValues(props.item.documents);
-        form.payment_terms = pluckValues(props.item.payment_terms);
-
-        if (props.item.additional_conditions) {
-            form.additional_conditions = true;
+const prepareForm = (item) => {
+    inertiaForm.prepare(item, props, form, (renderItem) => {
+        if (props.isClone) {
+            form.clone_id = renderItem.id;
         }
 
-        form.port_discharge = props.item.port_discharge;
-        form.port_destination = props.item.port_destination;
-        form.port_loading = props.item.port_loading;
+        form.quality_photos = renderItem.quality_photos;
 
-        if (props.item.port_loading) {
-            form.port_test = props.item.port_loading;
-        }
+        form.title = renderItem.title;
+        form.contract_number = renderItem.contract_number;
+        form.contract_date = renderItem.contract_date;
+        form.containers_quantity = renderItem.containers_quantity;
+        form.buyer = renderItem.buyer;
+        form.seller = renderItem.seller;
+        form.quantity = renderItem.quantity;
+        form.quantity_tolerance = renderItem.quantity_tolerance;
+        form.container_id = renderItem.container_id;
+        form.unit_price = renderItem.unit_price;
+        form.currency = renderItem.currency;
+        form.unit_measure = renderItem.unit_measure;
+        form.contract_value = renderItem.contract_value;
 
-        if (props.item.bl_instructions) {
+        form.packing_id = renderItem.packing_id;
+        form.payment = renderItem.payment;
+        form.payment_id = renderItem.payment_id;
+
+        form.ETA = renderItem.etas;
+        form.shipment_schedule = renderItem.shipment_schedule;
+        form.shipment_schedule_prefix = renderItem.shipment_schedule_prefix;
+        form.loading_requirement = renderItem.loading_requirement;
+        form.loading_prefix = renderItem.loading_prefix;
+        form.seller_bank_id = renderItem.seller_bank_id;
+        form.incoterm_id = renderItem.incoterm_id;
+
+        form.products = renderItem.products;
+
+        form.contract_terms = pluckValues(renderItem.contract_terms);
+        form.other_terms = pluckValues(renderItem.other_terms);
+        form.documents = pluckValues(renderItem.documents);
+        form.payment_terms = pluckValues(renderItem.payment_terms);
+        form.additional_conditions = Boolean(renderItem.additional_conditions);
+
+        form.port_discharge = renderItem.port_discharge;
+        form.port_destination = renderItem.port_destination;
+        form.port_loading = renderItem.port_loading;
+        form.purchase_order_id = renderItem.purchase_order_id;
+        form.shipment_id = renderItem.shipment_id;
+
+        if (renderItem.bl_instructions) {
             form.bl_instructions = {
-                id: props.item.bl_instructions.id,
-                hs_code: props.item.bl_instructions.hs_code,
-                description: props.item.bl_instructions.description,
-                shipper_id: props.item.bl_instructions.shipper_id,
-                consignee_id: props.item.bl_instructions.consignee_id,
-                notify_party_id: props.item.bl_instructions.notify_party_id,
+                id: renderItem.bl_instructions.id,
+                hs_code: renderItem.bl_instructions.hs_code,
+                description: renderItem.bl_instructions.description,
+                shipper_id: renderItem.bl_instructions.shipper_id,
+                consignee_id: renderItem.bl_instructions.consignee_id,
+                notify_party_id: renderItem.bl_instructions.notify_party_id,
             };
         }
 
-        if (props.item.note) {
-            form.note = props.item.note;
+        if (renderItem.note) {
+            form.note = renderItem.note;
         }
-    }
+    });
+}
+
+const onReplacePurchaseOrder = (purchaseOrder) => {
+    purchaseOrder.purchase_order_id = purchaseOrder.id;
+    prepareForm(purchaseOrder);
+}
+
+const onReplaceShipment = (shipment) => {
+    shipment.shipment_id = shipment.id;
+    prepareForm(shipment);
 }
 
 const updateETA = (value) => {
     form.ETA = value;
-}
-
-const depositRounded = (value) => {
-    return Math.round(value);
 }
 
 const updatePaymentDeposits = () => {
@@ -258,7 +275,6 @@ watch([
 
 // update contract value
 contractValueWatcher(form);
-
 </script>
 
 <template>
@@ -284,11 +300,33 @@ contractValueWatcher(form);
                 <u-dialog-header-default @on:close="close" :title="button.headerModal"/>
 
                 <v-loading-card-text v-model:loading="loading" v-model:models="models">
+                    <!-- Purchase Order -->
+                    <UReplaceInput
+                        v-model="form.purchase_order_id"
+                        :custom-title="['title','po_number']"
+                        :items="models.purchase_orders"
+                        class="col-sm-6"
+                        @on:replace="onReplacePurchaseOrder"
+                    >
+                        Purchase Order
+                    </UReplaceInput>
+
+                    <!-- Shipment -->
+                    <UReplaceInput
+                        v-model="form.shipment_id"
+                        :item-title="'booking_number'"
+                        :items="models.shipments"
+                        class="col-sm-6"
+                        @on:replace="onReplaceShipment"
+                    >
+                        Shipment
+                    </UReplaceInput>
+
                     <!-- Title -->
                     <UInput
                         class="col-sm-4"
                         v-model="form.title"
-                        :error="form.errors.title"
+                        v-model:error="form.errors.title"
                     >
                         Title
                     </UInput>
@@ -297,7 +335,7 @@ contractValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.contract_number"
-                        :error="form.errors.contract_number"
+                        v-model:error="form.errors.contract_number"
                     >
                         Contract Number
                     </UInput>
@@ -306,7 +344,7 @@ contractValueWatcher(form);
                     <UDatePicker
                         class="col-sm-4"
                         v-model="form.contract_date"
-                        :error="form.errors.contract_date"
+                        v-model:error="form.errors.contract_date"
                         :default-date="new Date()"
                     >
                         Contract Date
@@ -317,7 +355,7 @@ contractValueWatcher(form);
                         class="col-sm-6"
                         :items="models.parties"
                         v-model="form.buyer"
-                        :error="form.errors.buyer"
+                        v-model:error="form.errors.buyer"
                         return-object
                     >
                         Buyer
@@ -328,7 +366,7 @@ contractValueWatcher(form);
                         class="col-sm-6"
                         :items="models.parties"
                         v-model="form.seller"
-                        :error="form.errors.seller"
+                        v-model:error="form.errors.seller"
                         return-object
                         auto-select-first
                     >
@@ -347,7 +385,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         type="number"
                         v-model="form.quantity_tolerance"
-                        :error="form.errors.quantity_tolerance"
+                        v-model:error="form.errors.quantity_tolerance"
                     >
                         Quantity Tolerance (%)
                     </UInput>
@@ -358,7 +396,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         :items="models.unit_measures"
                         v-model="form.unit_measure"
-                        :error="form.errors.unit_measure"
+                        v-model:error="form.errors.unit_measure"
                         return-object
                     >
                         Unit Measure
@@ -369,7 +407,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         :type="'number'"
                         v-model="form.containers_quantity"
-                        :error="form.errors.containers_quantity"
+                        v-model:error="form.errors.containers_quantity"
                     >
                         Number of Containers
                     </UInput>
@@ -379,7 +417,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         :items="models.containers"
                         v-model="form.container_id"
-                        :error="form.errors.container_id"
+                        v-model:error="form.errors.container_id"
                     />
 
                     <!-- Incoterm -->
@@ -387,7 +425,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         :items="models.incoterms"
                         v-model="form.incoterm_id"
-                        :error="form.errors.incoterm_id"
+                        v-model:error="form.errors.incoterm_id"
                     />
 
                     <!-- Currency -->
@@ -396,7 +434,7 @@ contractValueWatcher(form);
                         :items="models.currencies"
                         :item-title="'code'"
                         v-model="form.currency"
-                        :error="form.errors.currency"
+                        v-model:error="form.errors.currency"
                         return-object
                     >
                         Currency
@@ -407,7 +445,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         type="number"
                         v-model="form.contract_value"
-                        :error="form.errors.contract_value"
+                        v-model:error="form.errors.contract_value"
                     >
                         Contract Value
                     </UInput>
@@ -417,7 +455,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         v-model="form.port_loading"
                         :items="models.ports"
-                        :error="form.errors.port_loading"
+                        v-model:error="form.errors.port_loading"
                         label="Port Loading"
                     />
 
@@ -426,7 +464,7 @@ contractValueWatcher(form);
                         class="col-sm-4"
                         v-model="form.port_destination"
                         :items="models.ports"
-                        :error="form.errors.port_destination"
+                        v-model:error="form.errors.port_destination"
                         label="Port Destination"
                     />
 
@@ -435,7 +473,7 @@ contractValueWatcher(form);
                         class="col-sm-12"
                         :items="models.packings"
                         v-model="form.packing_id"
-                        :error="form.errors.packing_id"
+                        v-model:error="form.errors.packing_id"
                     />
 
                     <UCombobox
@@ -451,7 +489,7 @@ contractValueWatcher(form);
                     <UDatePicker
                         class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                         v-model="form.shipment_schedule"
-                        :error="form.errors.shipment_schedule"
+                        v-model:error="form.errors.shipment_schedule"
                     >
                         Shipment Schedule
                     </UDatePicker>
@@ -471,7 +509,7 @@ contractValueWatcher(form);
                         class="col-xxl-3 col-xl-3 col-lg-4 col-sm-12"
                         type="number"
                         v-model="form.loading_requirement"
-                        :error="form.errors.loading_requirement"
+                        v-model:error="form.errors.loading_requirement"
                     >
                         Loading Requirement
                     </UInput>
@@ -481,7 +519,7 @@ contractValueWatcher(form);
                         class="col-sm-6"
                         v-model="form.payment"
                         :items="models.payments"
-                        :error="form.errors.payment_id"
+                        v-model:error="form.errors.payment_id"
                     />
 
                     <!-- Payment Terms -->
@@ -529,7 +567,7 @@ contractValueWatcher(form);
                     <ETAInputComponent
                         @update-item="updateETA"
                         :items="form.ETA"
-                        :error="form.errors"
+                        v-model:error="form.errors"
                     />
 
                     <!-- Seller Bank -->
@@ -538,7 +576,7 @@ contractValueWatcher(form);
                         label="Seller Bank"
                         v-model="form.seller_bank_id"
                         :items="models.banks"
-                        :error="form.errors.seller_bank_id"
+                        v-model:error="form.errors.seller_bank_id"
                     />
 
                     <hr>
@@ -586,7 +624,7 @@ contractValueWatcher(form);
                         style="min-height: 155px"
                         :type="'textarea'"
                         v-model="form.bl_instructions.description"
-                        :error="form.errors['bl_instructions.description']"
+                        v-model:error="form.errors['bl_instructions.description']"
                     >
                         Description
                     </UInput>
@@ -601,7 +639,7 @@ contractValueWatcher(form);
                     <OtherTermSnippetInput
                         :items="models.other_terms"
                         v-model="form.other_terms"
-                        :error="form.errors.other_terms"
+                        v-model:error="form.errors.other_terms"
                     />
 
                     <hr>
@@ -627,7 +665,7 @@ contractValueWatcher(form);
                         style="min-height: 155px"
                         :type="'textarea'"
                         v-model="form.note.other_note"
-                        :error="form.errors.note"
+                        v-model:error="form.errors.note"
                     >
                         Note
                     </UInput>

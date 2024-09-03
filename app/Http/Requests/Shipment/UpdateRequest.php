@@ -66,6 +66,8 @@ class UpdateRequest extends FormRequest
             'hs_code' => ['string','nullable'],
             'quote_reference' => ['string','nullable'],
             'note' => ['string','nullable','max:10000'],
+
+            'sale_order_id' => ['numeric','nullable','exists:sale_orders,id'],
         ];
     }
 

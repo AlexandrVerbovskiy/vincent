@@ -8,14 +8,14 @@ use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
 use App\Models\Preffixes\LoadingPrefix;
 use App\Models\Suffixes\LoadingSuffix;
+use App\Traits\AttachesProducts;
 use App\Traits\NoteTrait;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PurchaseOrder extends BaseModel
 {
-    use HasFactory, NoteTrait;
+    use HasFactory, NoteTrait, AttachesProducts;
 
     protected $table = 'purchase_orders';
 
@@ -38,6 +38,7 @@ class PurchaseOrder extends BaseModel
         //        ETA
         'port_loading_id',
         'latest_date_shipment',
+        'shipment_schedule',
         'loading',
         'loading_prefix',
         'loading_suffix',
@@ -47,9 +48,10 @@ class PurchaseOrder extends BaseModel
         'additional_conditions',
 
         'document_heading_id',
+        'sale_order_id',
     ];
 
-    public static function createFromRequest(StoreRequest $request) : PurchaseOrder
+    public static function createFromRequest(StoreRequest $request): PurchaseOrder
     {
         $noteId = null;
 
@@ -79,17 +81,20 @@ class PurchaseOrder extends BaseModel
             'packing_id' => $request->validated('packing_id'),
             'payment_id' => $request->validated('payment_id'),
             'latest_date_shipment' => $request->validated('latest_date_shipment'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
             'note_id' => $noteId,
             'additional_conditions' => $request->validated('additional_conditions'),
-            'document_heading_id' => $request->validated('heading.id') ?: null,
+            'document_heading_id' => $request->validated('document_heading_id'),
+            'sale_order_id' => $request->validated('sale_order_id'),
         ]);
 
         $purchaseOrder->attachProducts($request);
+        $purchaseOrder->updateModelProductAvailableQuantity(new OrderProduct(), 'sale_order');
 
         return $purchaseOrder;
     }
 
-    public function updateFromRequest(UpdateRequest $request) : PurchaseOrder
+    public function updateFromRequest(UpdateRequest $request): PurchaseOrder
     {
         $note = $this->createOrUpdateNote($request);
         $loadingPrefix = $request->validated('loading_prefix');
@@ -114,12 +119,15 @@ class PurchaseOrder extends BaseModel
             'packing_id' => $request->validated('packing_id'),
             'payment_id' => $request->validated('payment_id'),
             'latest_date_shipment' => $request->validated('latest_date_shipment'),
+            'shipment_schedule' => $request->validated('shipment_schedule'),
             'note_id' => $note?->id,
             'additional_conditions' => $request->validated('additional_conditions'),
-            'document_heading_id' => $request->validated('heading.id') ?: null,
+            'document_heading_id' => $request->validated('document_heading_id'),
+            'sale_order_id' => $request->validated('sale_order_id'),
         ]);
 
         $this->attachProducts($request);
+        $this->updateModelProductAvailableQuantity(new OrderProduct(), 'sale_order');
 
         return $this;
     }
@@ -162,7 +170,6 @@ class PurchaseOrder extends BaseModel
                 'etas',
                 'attachments',
                 'contractTerms',
-                'documentHeading',
                 'products',
             );
 
@@ -203,7 +210,7 @@ class PurchaseOrder extends BaseModel
 
     public function originCountry()
     {
-        return $this->belongsTo(Country::class,'origin_country_id');
+        return $this->belongsTo(Country::class, 'origin_country_id');
     }
 
     public function incoterm()
@@ -254,16 +261,5 @@ class PurchaseOrder extends BaseModel
     public function products()
     {
         return $this->hasMany(OrderProduct::class, 'purchase_order_id', 'id');
-    }
-
-    public function attachProducts(UpdateRequest|StoreRequest $request): void
-    {
-        $requestProducts = $request->validated('products');
-
-        foreach ($requestProducts as $productRequest) {
-            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
-        }
-
-        OrderProduct::removeHasMany($this->products(), $requestProducts);
     }
 }

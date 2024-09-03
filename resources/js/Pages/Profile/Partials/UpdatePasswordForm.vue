@@ -52,7 +52,7 @@ const rules = ref({
                 label="New Password"
                 v-model="form.password"
                 type="password"
-                :error="form.errors.password"
+                v-model:error="form.errors.password"
             />
 
             <!-- Confirm Password -->
@@ -69,7 +69,7 @@ const rules = ref({
                 label="Confirm Password"
                 v-model="form.password_confirmation"
                 type="password"
-                :error="form.errors.password_confirmation"
+                v-model:error="form.errors.password_confirmation"
             />
 
             <div class="mt-5 reset-password-footer">

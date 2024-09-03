@@ -8,13 +8,14 @@ use App\Models\Orders\OrderProduct;
 use App\Models\Parties\Party;
 use App\Models\Preffixes\LoadingPrefix;
 use App\Models\Preffixes\ShipmentSchedulePrefix;
+use App\Traits\AttachesProducts;
 use App\Traits\NoteTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class SaleOrder extends BaseModel
 {
-    use HasFactory, NoteTrait;
+    use HasFactory, NoteTrait, AttachesProducts;
 
     protected $table = 'sale_orders';
 
@@ -74,6 +75,8 @@ class SaleOrder extends BaseModel
         'additional_conditions',
 
         'quality_photos',
+        'purchase_order_id',
+        'shipment_id',
     ];
 
     protected $casts = [
@@ -142,9 +145,12 @@ class SaleOrder extends BaseModel
             'bl_instruction_id' => $blInstruction ? $blInstruction->id : null,
             'note_id' => $request->validated('note.other_note') ? Note::create(['other_note' => $request->validated('note.other_note')])->id : null,
             'additional_conditions' => $request->validated('additional_conditions'),
+            'purchase_order_id' => $request->validated('purchase_order_id'),
+            'shipment_id' => $request->validated('shipment_id'),
         ]);
 
         $saleOrder->attachProducts($request);
+        $saleOrder->updateModelProductAvailableQuantity(new OrderProduct(), 'purchase_order');
 
         return $saleOrder;
     }
@@ -184,20 +190,13 @@ class SaleOrder extends BaseModel
             'bl_instruction_id' => $billOfLadingInstruction ? $billOfLadingInstruction->id : null,
             'note_id' => $note?->id,
             'additional_conditions' => $request->validated('additional_conditions'),
+            'purchase_order_id' => $request->validated('purchase_order_id'),
+            'shipment_id' => $request->validated('shipment_id'),
         ]);
+
         $this->attachProducts($request);
-    }
+        $this->updateModelProductAvailableQuantity(new OrderProduct(), 'purchase_order');
 
-    public function attachProducts(UpdateRequest|StoreRequest $request): void
-    {
-        $requestProducts = $request->validated('products');
-
-        foreach ($requestProducts as $productRequest) {
-            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
-        }
-
-        // remove products
-        OrderProduct::removeHasMany($this->products(), $requestProducts);
     }
 
     public function saleOrder()

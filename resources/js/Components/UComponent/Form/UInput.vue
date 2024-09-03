@@ -1,7 +1,7 @@
 <script setup>
 import useModelValue from "@/Components/composables/modelValue.js";
-import {ref, watch} from "vue";
 import useErrors from "@/Components/composables/errors.js";
+import {watch} from "vue";
 
 const props = defineProps({
     modelValue: [String, Number],
@@ -48,7 +48,16 @@ const props = defineProps({
 
 const value = useModelValue(props)
 
-const errorMessage = useErrors(props,value)
+const errorMessage = useErrors(props, value)
+
+const emits = defineEmits([
+    'update:error',
+    'update:modelValue',
+])
+
+watch(errorMessage, () => {
+    emits('update:error', errorMessage);
+})
 </script>
 
 <template>

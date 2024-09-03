@@ -57,7 +57,7 @@ const autoSelectProduct = (productID, form, index) => {
                 :item-value="'id'"
                 v-model="form[index].product_id"
                 @update:model-value="(productID) => autoSelectProduct(productID,form,index)"
-                :error="errors[`products.${index}.product_id`]"
+                v-model:error="errors[`products.${index}.product_id`]"
             >
                 Product
             </UAutocomplete>
@@ -68,16 +68,16 @@ const autoSelectProduct = (productID, form, index) => {
                 label="Type Of Commodity"
                 v-model="form[index].type_of_commodity_id"
                 :items="models.type_of_commodities"
-                :error="errors[`products.${index}.type_of_commodity_id`]"
+                v-model:error="errors[`products.${index}.type_of_commodity_id`]"
             />
 
             <!-- Unit Price -->
             <UInput
                 class="col-sm-3"
                 type="number"
-                step="0.01"
+                step="0.001"
                 v-model="form[index].unit_price"
-                :error="errors[`products.${index}.unit_price`]"
+                v-model:error="errors[`products.${index}.unit_price`]"
             >
                 Unit Price
             </UInput>
@@ -86,9 +86,9 @@ const autoSelectProduct = (productID, form, index) => {
             <UInput
                 class="col-sm-3"
                 type="number"
-                step="0.01"
+                step="0.001"
                 v-model="form[index].quantity"
-                :error="errors[`products.${index}.quantity`]"
+                v-model:error="errors[`products.${index}.quantity`]"
             >
                 Quantity
             </UInput>

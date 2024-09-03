@@ -9,19 +9,9 @@ use App\Http\Requests\PurchaseOrder\SortRequest;
 use App\Http\Requests\PurchaseOrder\StoreRequest;
 use App\Http\Requests\PurchaseOrder\UpdateRequest;
 use App\Models\Attachment;
-use App\Models\Commodity;
-use App\Models\Country;
 use App\Models\EstimatedTimeAccomplishment;
-use App\Models\Incoterm;
-use App\Models\Note;
-use App\Models\Packing;
-use App\Models\Payment;
-use App\Models\PaymentTerm;
-use App\Models\Port;
-use App\Models\Preffixes\LoadingPrefix;
+use App\Models\Orders\OrderProduct;
 use App\Models\PurchaseOrder;
-use App\Models\Suffixes\LoadingSuffix;
-use App\Models\TypeOfCommodity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -84,22 +74,6 @@ class PurchaseOrderController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(PurchaseOrder $purchaseOrder)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(PurchaseOrder $purchaseOrder)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateRequest $request, PurchaseOrder $purchaseOrder, Attachment $attachment)
@@ -131,7 +105,7 @@ class PurchaseOrderController extends Controller
     public function delete(DeleteRequest $request, PurchaseOrder $purchaseOrder)
     {
         DB::transaction(function () use ($request, $purchaseOrder) {
-            $purchaseOrder->products()->delete();
+            $purchaseOrder->detachModelProductsProducts(new OrderProduct(),'sale_order');
             $purchaseOrder->etas()->detach();
             $purchaseOrder->paymentTerms()->detach();
             $purchaseOrder->contractTerms()->detach();

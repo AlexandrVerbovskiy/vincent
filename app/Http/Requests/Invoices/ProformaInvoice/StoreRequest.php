@@ -24,7 +24,7 @@ class StoreRequest extends FormRequest
         return [
             'phone' => ['nullable', 'string', 'max:255'],
             'fax' => ['nullable', 'string', 'max:255'],
-            'export_declaration_number' => ['required', 'string', 'max:255','unique:proforma_invoices'],
+            'export_declaration_number' => ['nullable', 'string', 'max:255','unique:proforma_invoices'],
 
             'prefix_invoice_number' => ['required_with:invoice_number','nullable', 'string', 'max:255'],
             'invoice_number' => ['nullable', 'string', 'max:255'],

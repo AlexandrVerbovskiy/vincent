@@ -93,7 +93,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.name"
-                :error="errors['name']"
+                v-model:error="errors['name']"
             >
                 Name
             </UInput>

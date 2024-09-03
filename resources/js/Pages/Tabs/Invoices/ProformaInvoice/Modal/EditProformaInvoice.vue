@@ -1,7 +1,4 @@
 <script setup>
-import {ref, watch} from 'vue';
-import {useForm} from "@inertiajs/vue3";
-
 import '@vuepic/vue-datepicker/dist/main.css'
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import UDatePicker from "@/Components/UComponent/Form/UDatePicker.vue";
@@ -22,7 +19,10 @@ import UDialogHeaderDefault from "@/Components/UComponent/Dialogs/Headers/UDialo
 import VLoadingCardText from "@/Components/VComponent/Card/VLoadingCardText.vue";
 import PartySnippetInput from "@/Components/Table/Snippets/Party/PartySnippetInput.vue";
 import useParties from "@/Components/composables/models/party.js";
+import useInertiaForm from "@/Components/composables/inertiaForm.js";
+import UReplaceInput from "@/Components/UComponent/Form/UReplaceInput.vue";
 
+const inertiaForm = useInertiaForm();
 const {models, getModels} = useModels();
 const {getPartyRawData} = useParties();
 const {totalWeightValueWatcher, insuredInvoiceValueWatcher, invoiceValueWatcher, invoicePortsWatcher} = useWatchers();
@@ -60,9 +60,13 @@ const props = defineProps({
         type: Boolean,
         default: true,
     },
+    createFrom: {
+        type: [String, null],
+        default: null,
+    }
 });
 
-const form = useForm({
+const form = inertiaForm.get({
     phone: null,
     fax: null,
     export_declaration_number: null,
@@ -120,67 +124,55 @@ const form = useForm({
 });
 
 const prepareForm = (item) => {
-    let renderItem;
+    inertiaForm.prepare(item, props, form, (renderItem) => {
+        form.phone = renderItem.phone || null;
+        form.fax = renderItem.fax || null;
+        form.export_declaration_number = renderItem.export_declaration_number || null;
+        form.prefix_invoice_number = renderItem.prefix_invoice_number || null;
+        form.invoice_number = renderItem.invoice_number || null;
+        form.suffix_invoice_number = renderItem.suffix_invoice_number || null;
+        form.import_permit_number = renderItem.import_permit_number || null;
+        form.invoice_issue_date = renderItem.invoice_issue_date || null;
+        form.contract_number = renderItem.contract_number || null;
+        form.agent_reference = renderItem.agent_reference || null;
+        form.ss_co_bkg = renderItem.ss_co_bkg || null;
 
-    if (!props.item && !item) {
-        return false;
-    }
+        form.export_beneficiary.id = renderItem.export_beneficiary_id || null;
+        form.export_beneficiary.raw_data = renderItem.export_beneficiary_raw || getPartyRawData(renderItem.export_beneficiary) || null;
+        form.consignee.id = renderItem.consignee_id || null;
+        form.consignee.raw_data = renderItem.consignee_raw || getPartyRawData(renderItem.consignee) || null;
+        form.notify_party.id = renderItem.notify_party_id || null;
+        form.notify_party.raw_data = renderItem.notify_party_raw || getPartyRawData(renderItem.notify_party) || null;
+        form.buyer.id = renderItem.buyer_id || null;
+        form.buyer.raw_data = renderItem.buyer_raw || getPartyRawData(renderItem.buyer) || null;
 
-    if (props.item) {
-        renderItem = props.item
-    }
+        form.shipping_company_id = renderItem.shipping_company_id || null;
+        form.vessel_id = renderItem.vessel_id || null;
+        form.port_loading_id = renderItem.port_loading_id || null;
+        form.port_discharge_id = renderItem.port_discharge_id || null;
+        form.origin_country_id = renderItem.origin_country_id || null;
+        form.destination_country_id = renderItem.destination_country_id || null;
+        form.bl_mawb_number = renderItem.bl_mawb_number || null;
+        form.terms_delivery_payment = renderItem.terms_delivery_payment || null;
+        form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id || null;
+        form.insured_percents = renderItem.insured_percents || null;
+        form.insured_value = renderItem.insured_value || null;
+        form.invoice_value = renderItem.invoice_value || renderItem.contract_value || null;
+        form.shipping_mark = renderItem.shipping_mark || null;
+        form.packages = renderItem.packages || null;
+        form.incoterm_id = renderItem.incoterm_id || null;
+        form.packing_id = renderItem.packing_id || null;
+        form.unit_measure_id = renderItem.unit_measure_id || null;
+        form.products = renderItem.products || null;
+        form.payment_id = renderItem.payment_id || null;
+        form.deposit_term_id = renderItem.deposit_term_id || null;
+        form.unit_price = renderItem.unit_price || null;
+        form.total_weight = renderItem.total_weight || null;
+        form.gst = renderItem.gst || null;
+        form.bank_id = renderItem.bank_id || renderItem.seller_bank_id || null;
 
-    if (item) {
-        renderItem = item
-    }
-
-    form.phone = renderItem.phone || null;
-    form.fax = renderItem.fax || null;
-    form.export_declaration_number = renderItem.export_declaration_number || null;
-    form.prefix_invoice_number = renderItem.prefix_invoice_number || null;
-    form.invoice_number = renderItem.invoice_number || null;
-    form.suffix_invoice_number = renderItem.suffix_invoice_number || null;
-    form.import_permit_number = renderItem.import_permit_number || null;
-    form.invoice_issue_date = renderItem.invoice_issue_date || null;
-    form.contract_number = renderItem.contract_number || null;
-    form.agent_reference = renderItem.agent_reference || null;
-    form.ss_co_bkg = renderItem.ss_co_bkg || null;
-
-    form.export_beneficiary.id = renderItem.export_beneficiary_id || null;
-    form.export_beneficiary.raw_data = renderItem.export_beneficiary_raw || getPartyRawData(renderItem.export_beneficiary) || null;
-    form.consignee.id = renderItem.consignee_id || null;
-    form.consignee.raw_data = renderItem.consignee_raw || getPartyRawData (renderItem.consignee)|| null;
-    form.notify_party.id = renderItem.notify_party_id || null;
-    form.notify_party.raw_data = renderItem.notify_party_raw || getPartyRawData (renderItem.notify_party) || null;
-    form.buyer.id = renderItem.buyer_id || null;
-    form.buyer.raw_data = renderItem.buyer_raw || getPartyRawData (renderItem.buyer) || null;
-
-    form.shipping_company_id = renderItem.shipping_company_id || null;
-    form.vessel_id = renderItem.vessel_id || null;
-    form.port_loading_id = renderItem.port_loading_id || null;
-    form.port_discharge_id = renderItem.port_discharge_id || null;
-    form.origin_country_id = renderItem.origin_country_id || null;
-    form.destination_country_id = renderItem.destination_country_id || null;
-    form.bl_mawb_number = renderItem.bl_mawb_number || null;
-    form.terms_delivery_payment = renderItem.terms_delivery_payment || null;
-    form.final_destination_id = renderItem.final_destination_id || renderItem.port_destination_id || null;
-    form.insured_percents = renderItem.insured_percents || null;
-    form.insured_value = renderItem.insured_value || null;
-    form.invoice_value = renderItem.invoice_value || renderItem.contract_value || null;
-    form.shipping_mark = renderItem.shipping_mark || null;
-    form.packages = renderItem.packages || null;
-    form.incoterm_id = renderItem.incoterm_id || null;
-    form.packing_id = renderItem.packing_id || null;
-    form.unit_measure_id = renderItem.unit_measure_id || null;
-    form.products = renderItem.products || null;
-    form.payment_id = renderItem.payment_id || null;
-    form.deposit_term_id = renderItem.deposit_term_id || null;
-    form.unit_price = renderItem.unit_price || null;
-    form.total_weight = renderItem.total_weight || null;
-    form.gst = renderItem.gst || null;
-    form.bank_id = renderItem.bank_id || renderItem.seller_bank_id || null;
-
-    form.sale_order_id = renderItem.sale_order_id || null;
+        form.sale_order_id = renderItem.sale_order_id || null;
+    });
 }
 
 const open = () => {
@@ -204,18 +196,12 @@ const open = () => {
     prepareForm();
 }
 
-const {dialog, close, submit,loading} = useForms(props, form);
+const {dialog, close, submit, loading} = useForms(props, form);
 
-const salesOrder = ref(props.item ? props.item.sale_order_id : null);
-
-watch(salesOrder, () => {
-    if (salesOrder.value) {
-        salesOrder.value['sale_order_id'] = salesOrder.value['id'];
-        prepareForm(salesOrder.value);
-    } else {
-        form.reset();
-    }
-})
+const onReplaceSaleOrder = (saleOrder) => {
+    saleOrder.sale_order_id = saleOrder.id;
+    prepareForm(saleOrder);
+}
 
 //port(country) loading & destination watcher
 invoicePortsWatcher(form, models);
@@ -251,15 +237,15 @@ invoiceValueWatcher(form);
 
                 <v-loading-card-text v-model:loading="loading" v-model:models="models">
                     <!-- Sale Order -->
-                    <UAutocomplete
-                        class="col-sm-12"
+                    <UReplaceInput
+                        v-model="form.sale_order_id"
                         :items="models.sale_orders"
+                        @on:replace="onReplaceSaleOrder"
                         :custom-title="['title','contract_number']"
-                        v-model="salesOrder"
-                        return-object
+                        class="col-sm-12"
                     >
                         Sale Order
-                    </UAutocomplete>
+                    </UReplaceInput>
 
                     <!-- Export Benificiary -->
                     <PartySnippetInput
@@ -300,7 +286,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.phone"
-                        :error="form.errors.phone"
+                        v-model:error="form.errors.phone"
                     >
                         Phone
                     </UInput>
@@ -309,7 +295,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.fax"
-                        :error="form.errors.fax"
+                        v-model:error="form.errors.fax"
                     >
                         Fax
                     </UInput>
@@ -318,7 +304,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.export_declaration_number"
-                        :error="form.errors.export_declaration_number"
+                        v-model:error="form.errors.export_declaration_number"
                     >
                         Export Declaration Number
                     </UInput>
@@ -328,7 +314,7 @@ invoiceValueWatcher(form);
                         <UInput
                             style="width: 25%"
                             v-model="form.prefix_invoice_number"
-                            :error="form.errors.prefix_invoice_number"
+                            v-model:error="form.errors.prefix_invoice_number"
                             withoutLabel
                         />
 
@@ -337,7 +323,7 @@ invoiceValueWatcher(form);
                             style="width: 50%"
                             type="number"
                             v-model="form.invoice_number"
-                            :error="form.errors.invoice_number"
+                            v-model:error="form.errors.invoice_number"
                             withoutLabel
                         />
 
@@ -346,7 +332,7 @@ invoiceValueWatcher(form);
                             style="width: 25%"
                             :items="['A','B','C','D','E','F','G']"
                             v-model="form.suffix_invoice_number"
-                            :error="form.errors.suffix_invoice_number"
+                            v-model:error="form.errors.suffix_invoice_number"
                             withoutLabel
                         />
                     </UMultipleInput>
@@ -355,7 +341,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.import_permit_number"
-                        :error="form.errors.import_permit_number"
+                        v-model:error="form.errors.import_permit_number"
                     >
                         Import Permit Number
                     </UInput>
@@ -364,7 +350,7 @@ invoiceValueWatcher(form);
                     <UDatePicker
                         class="col-sm-4"
                         v-model="form.invoice_issue_date"
-                        :error="form.errors.invoice_issue_date"
+                        v-model:error="form.errors.invoice_issue_date"
                     >
                         Invoice Issue Date
                     </UDatePicker>
@@ -373,7 +359,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.contract_number"
-                        :error="form.errors.contract_number"
+                        v-model:error="form.errors.contract_number"
                     >
                         Contract Number
                     </UInput>
@@ -382,7 +368,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-2"
                         v-model="form.agent_reference"
-                        :error="form.errors.agent_reference"
+                        v-model:error="form.errors.agent_reference"
                     >
                         Agent Reference
                     </UInput>
@@ -391,7 +377,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-2"
                         v-model="form.ss_co_bkg"
-                        :error="form.errors.ss_co_bkg"
+                        v-model:error="form.errors.ss_co_bkg"
                     >
                         SS/CO/BKG
                     </UInput>
@@ -402,7 +388,7 @@ invoiceValueWatcher(form);
                         :items="models.shipping_companies"
                         :item-value="'id'"
                         v-model="form.shipping_company_id"
-                        :error="form.errors.shipping_company_id"
+                        v-model:error="form.errors.shipping_company_id"
                     >
                         Shipping Company
                     </UAutocomplete>
@@ -412,7 +398,7 @@ invoiceValueWatcher(form);
                         class="col-sm-4"
                         v-model="form.vessel_id"
                         :items="models.vessel_code_liners"
-                        :error="form.errors.vessel_id"
+                        v-model:error="form.errors.vessel_id"
                     />
 
                     <!-- Port Discharge -->
@@ -421,7 +407,7 @@ invoiceValueWatcher(form);
                         label="Port Discharge"
                         v-model="form.port_discharge_id"
                         :items="models.ports"
-                        :error="form.errors.port_discharge_id"
+                        v-model:error="form.errors.port_discharge_id"
                         return-id
                     />
 
@@ -431,7 +417,7 @@ invoiceValueWatcher(form);
                         label="Port Loading"
                         v-model="form.port_loading_id"
                         :items="models.ports"
-                        :error="form.errors.port_loading_id"
+                        v-model:error="form.errors.port_loading_id"
                         return-id
                     />
 
@@ -441,7 +427,7 @@ invoiceValueWatcher(form);
                         :items="models.countries"
                         :item-value="'id'"
                         v-model="form.origin_country_id"
-                        :error="form.errors.origin_country_id"
+                        v-model:error="form.errors.origin_country_id"
                     >
                         Origin Country
                     </UAutocomplete>
@@ -452,7 +438,7 @@ invoiceValueWatcher(form);
                         label="Final Destination"
                         v-model="form.final_destination_id"
                         :items="models.ports"
-                        :error="form.errors.final_destination_id"
+                        v-model:error="form.errors.final_destination_id"
                         return-id
                     />
 
@@ -462,7 +448,7 @@ invoiceValueWatcher(form);
                         :items="models.countries"
                         :item-value="'id'"
                         v-model="form.destination_country_id"
-                        :error="form.errors.destination_country_id"
+                        v-model:error="form.errors.destination_country_id"
                     >
                         Destination Country
                     </UAutocomplete>
@@ -471,7 +457,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.bl_mawb_number"
-                        :error="form.errors.bl_mawb_number"
+                        v-model:error="form.errors.bl_mawb_number"
                     >
                         BILL of LADING / MAWB
                     </UInput>
@@ -480,7 +466,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.shipping_mark"
-                        :error="form.errors.shipping_mark"
+                        v-model:error="form.errors.shipping_mark"
                     >
                         Shipping Mark
                     </UInput>
@@ -489,9 +475,9 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         type="number"
-                        step="0.1"
+                        step="0.001"
                         v-model="form.invoice_value"
-                        :error="form.errors.invoice_value"
+                        v-model:error="form.errors.invoice_value"
                     >
                         Invoice Value
                     </UInput>
@@ -501,7 +487,7 @@ invoiceValueWatcher(form);
                         class="col-sm-2"
                         type="number"
                         v-model="form.insured_percents"
-                        :error="form.errors.insured_percents"
+                        v-model:error="form.errors.insured_percents"
                     >
                         Insured Percents (%)
                     </UInput>
@@ -510,9 +496,9 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-2"
                         type="number"
-                        step="0.1"
+                        step="0.001"
                         v-model="form.insured_value"
-                        :error="form.errors.insured_value"
+                        v-model:error="form.errors.insured_value"
                     >
                         Insured Value
                     </UInput>
@@ -521,7 +507,7 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         v-model="form.packages"
-                        :error="form.errors.packages"
+                        v-model:error="form.errors.packages"
                     >
                         Packages
                     </UInput>
@@ -531,7 +517,7 @@ invoiceValueWatcher(form);
                         class="col-sm-4"
                         :items="models.incoterms"
                         v-model="form.incoterm_id"
-                        :error="form.errors.incoterm_id"
+                        v-model:error="form.errors.incoterm_id"
                     />
 
                     <!-- Product -->
@@ -547,7 +533,7 @@ invoiceValueWatcher(form);
                         label="Payment"
                         v-model="form.payment_id"
                         :items="models.payments"
-                        :error="form.errors.payment_id"
+                        v-model:error="form.errors.payment_id"
                         return-id
                     />
 
@@ -557,7 +543,7 @@ invoiceValueWatcher(form);
                         :items="models.payment_terms"
                         :item-value="'id'"
                         v-model="form.deposit_term_id"
-                        :error="form.errors.deposit_term_id"
+                        v-model:error="form.errors.deposit_term_id"
                     >
                         Deposit Term
                     </UAutocomplete>
@@ -566,9 +552,9 @@ invoiceValueWatcher(form);
                     <UInput
                         class="col-sm-4"
                         type="number"
-                        step="0.01"
+                        step="0.001"
                         v-model="form.total_weight"
-                        :error="form.errors.total_weight"
+                        v-model:error="form.errors.total_weight"
                     >
                         Total Weight
                     </UInput>
@@ -579,7 +565,7 @@ invoiceValueWatcher(form);
                         :items="models.unit_measures"
                         :item-value="'id'"
                         v-model="form.unit_measure_id"
-                        :error="form.errors.unit_measure_id"
+                        v-model:error="form.errors.unit_measure_id"
                     >
                         Unit Measure
                     </UAutocomplete>
@@ -589,7 +575,7 @@ invoiceValueWatcher(form);
                         class="col-sm-4"
                         type="number"
                         v-model="form.gst"
-                        :error="form.errors.gst"
+                        v-model:error="form.errors.gst"
                     >
                         GST (%)
                     </UInput>
@@ -599,7 +585,7 @@ invoiceValueWatcher(form);
                         class="col-sm-12"
                         :items="models.packings"
                         v-model="form.packing_id"
-                        :error="form.errors.packing_id"
+                        v-model:error="form.errors.packing_id"
                     />
 
                     <!-- Terms Delivery & Payment -->
@@ -608,7 +594,7 @@ invoiceValueWatcher(form);
                         style="height: 150px"
                         type="textarea"
                         v-model="form.terms_delivery_payment"
-                        :error="form.errors.terms_delivery_payment"
+                        v-model:error="form.errors.terms_delivery_payment"
                     >
                         Terms Delivery & Payment
                     </UInput>
@@ -621,7 +607,7 @@ invoiceValueWatcher(form);
                         label="Bank"
                         v-model="form.bank_id"
                         :items="models.banks"
-                        :error="form.errors.bank_id"
+                        v-model:error="form.errors.bank_id"
                         return-id
                     />
                 </v-loading-card-text>

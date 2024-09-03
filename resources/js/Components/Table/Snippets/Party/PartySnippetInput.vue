@@ -78,7 +78,7 @@ const onRemoveItem = () => {
                 v-model="modelValue.id"
                 readonly
                 without-label
-                :error="errors[`${getErrorKeyFromLabel(label)}.id`]"
+                v-model:error="errors[`${getErrorKeyFromLabel(label)}.id`]"
             />
 
             <OperationSnippetModal>
@@ -119,7 +119,7 @@ const onRemoveItem = () => {
             type="textarea"
             without-label
             v-model="modelValue.raw_data"
-            :error="errors[`${getErrorKeyFromLabel(label)}.raw_data`]"
+            v-model:error="errors[`${getErrorKeyFromLabel(label)}.raw_data`]"
         />
     </div>
 </template>

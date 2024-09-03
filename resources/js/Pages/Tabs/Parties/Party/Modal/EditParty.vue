@@ -161,7 +161,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-2"
                             v-model="form.code"
-                            :error="form.errors.code"
+                            v-model:error="form.errors.code"
                         >
                             Code
                         </UInput>
@@ -170,7 +170,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.name"
-                            :error="form.errors.name"
+                            v-model:error="form.errors.name"
                         >
                             Name
                         </UInput>
@@ -180,7 +180,7 @@ watch(() => form.country, (newValue) => {
                             class="col-sm-6"
                             type="email"
                             v-model="form.email"
-                            :error="form.errors.email"
+                            v-model:error="form.errors.email"
                         >
                             Email
                         </UInput>
@@ -191,7 +191,7 @@ watch(() => form.country, (newValue) => {
                             v-model="form.country"
                             api-route-name="countries.get"
                             :items="models.countries"
-                            :error="form.errors.country"
+                            v-model:error="form.errors.country"
                         >
                             Country
                         </ULazyAutocompleteInput>
@@ -217,7 +217,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.post_code"
-                            :error="form.errors.post_code"
+                            v-model:error="form.errors.post_code"
                         >
                             Post Code
                         </UInput>
@@ -232,7 +232,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.phone"
-                            :error="form.errors.phone"
+                            v-model:error="form.errors.phone"
                         >
                             Phone
                         </UInput>
@@ -241,7 +241,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.fax"
-                            :error="form.errors.fax"
+                            v-model:error="form.errors.fax"
                         >
                             Fax
                         </UInput>
@@ -250,7 +250,7 @@ watch(() => form.country, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.sales_term"
-                            :error="form.errors.sales_term"
+                            v-model:error="form.errors.sales_term"
                         >
                             Sales term
                         </UInput>
@@ -263,7 +263,7 @@ watch(() => form.country, (newValue) => {
                             item-value="id"
                             multiple
                             :hide-selected="false"
-                            :error="form.errors.party_types_id"
+                            v-model:error="form.errors.party_types_id"
                         >
                             Party type
                         </UAutocomplete>
@@ -274,7 +274,7 @@ watch(() => form.country, (newValue) => {
                             type="textarea"
                             style="min-height: 200px"
                             v-model="form.other_information"
-                            :error="form.errors.other_information"
+                            v-model:error="form.errors.other_information"
                         >
                             Other Information
                         </UInput>

@@ -10,28 +10,37 @@ import useCreateButton from "@/Components/composables/buttons/create.js";
 import CreateProformaInvoiceModal from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/CreateProformaInvoiceModal.vue";
 import CreateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
+import CreatePurchaseOrderModal from "@/Pages/Tabs/Orders/PurchaseOrder/Modal/CreatePurchaseOrderModal.vue";
+import CreateShipmentModal from "@/Pages/Tabs/Shipments/Shipment/Modal/CreateShipmentModal.vue";
 
 const { createButton: createProformaInvoiceButton } = useCreateButton('Proforma Invoice', 'proformaInvoice');
 const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
+const { createButton: createPurchaseOrderButton } = useCreateButton('Purchase Order', 'purchaseOrder');
+const { createButton: createShipmentButton } = useCreateButton('Shipment', 'shipment');
 
 const props = defineProps({
     item: {
         type: Object,
     }
 })
-
-// attach sale_order_id for invoices
-props.item.sale_order_id  = props.item.id;
 </script>
 
 <template>
     <OperationModal>
         <OperationItem>
-            <CreateProformaInvoiceModal :item="item" :button="createProformaInvoiceButton"/>
+            <CreateShipmentModal create-from="sale_order" :item="item" :button="createShipmentButton"/>
         </OperationItem>
 
         <OperationItem>
-            <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
+            <CreatePurchaseOrderModal create-from="sale_order" :item="item" :button="createPurchaseOrderButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateProformaInvoiceModal create-from="sale_order" :item="item" :button="createProformaInvoiceButton"/>
+        </OperationItem>
+
+        <OperationItem>
+            <CreateCommercialInvoiceModal create-from="sale_order" :item="item" :button="createCommercialInvoiceButton"/>
         </OperationItem>
 
         <OperationItem v-if="item.note">

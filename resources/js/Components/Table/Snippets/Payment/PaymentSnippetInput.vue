@@ -61,7 +61,7 @@ const updateButton = ref({
             />
         </template>
 
-        <template v-slot:update="{ updateItemsList,itemForUpdate }">
+        <template v-slot:update="{ onUpdateItemsList,itemForUpdate }">
             <EditPayment
                 action="update"
                 header-form="Update payment"
@@ -71,7 +71,7 @@ const updateButton = ref({
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="updateItemsList"
+                @on:response="onUpdateItemsList"
             />
         </template>
 

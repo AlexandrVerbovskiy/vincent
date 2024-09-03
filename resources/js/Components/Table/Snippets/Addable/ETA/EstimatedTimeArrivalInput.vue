@@ -38,7 +38,7 @@ const form = ref({
                 type="number"
                 step="0.01"
                 v-model="form[index].quantity"
-                :error="errors[`ETA.${index}.quantity`]"
+                v-model:error="errors[`ETA.${index}.quantity`]"
             >
                 Quantity
             </UInput>
@@ -47,7 +47,7 @@ const form = ref({
             <UDatePicker
                 v-model="form[index].date"
                 class="col-sm-4"
-                :error="errors[`ETA.${index}.date`]"
+                v-model:error="errors[`ETA.${index}.date`]"
             >
                 Date
             </UDatePicker>

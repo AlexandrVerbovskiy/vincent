@@ -290,7 +290,7 @@ const panels = ref()
                                 <div style="min-height: 90%" class="d-flex align-center w-full">
                                     <UDropFileInput
                                         @on:load="(file) => letterCreditForm.lc = [file]"
-                                        :error="letterCreditForm.errors['lc.0']"
+                                        v-model:error="letterCreditForm.errors['lc.0']"
                                     />
                                 </div>
 
@@ -393,7 +393,7 @@ const panels = ref()
                                                     class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].original"
-                                                    :error="certificatesForm.errors[`items.${index}.original`]"
+                                                    v-model:error="certificatesForm.errors[`items.${index}.original`]"
                                                 >
                                                     Original
                                                 </UInput>
@@ -402,7 +402,7 @@ const panels = ref()
                                                     class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].copy"
-                                                    :error="certificatesForm.errors[`items.${index}.copy`]"
+                                                    v-model:error="certificatesForm.errors[`items.${index}.copy`]"
                                                 >
                                                     Copy
                                                 </UInput>
@@ -411,7 +411,7 @@ const panels = ref()
                                                     class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].duplicate"
-                                                    :error="certificatesForm.errors[`items.${index}.duplicate`]"
+                                                    v-model:error="certificatesForm.errors[`items.${index}.duplicate`]"
                                                 >
                                                     Duplicate
                                                 </UInput>
@@ -420,7 +420,7 @@ const panels = ref()
                                                     class="col-sm-2"
                                                     type="number"
                                                     v-model="certificatesForm.items[index].empty"
-                                                    :error="certificatesForm.errors[`items.${index}.empty`]"
+                                                    v-model:error="certificatesForm.errors[`items.${index}.empty`]"
                                                 >
                                                     Empty
                                                 </UInput>

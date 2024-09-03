@@ -10,19 +10,9 @@ use App\Http\Requests\SaleOrder\DeleteRequest;
 use App\Http\Requests\SaleOrder\StoreRequest;
 use App\Http\Requests\SaleOrder\UpdateRequest;
 use App\Models\Attachment;
-use App\Models\BillOfLadingInstruction;
-use App\Models\Commodity;
-use App\Models\Container;
 use App\Models\EstimatedTimeAccomplishment;
-use App\Models\Incoterm;
-use App\Models\Note;
-use App\Models\Packing;
-use App\Models\Payment;
-use App\Models\PaymentTerm;
-use App\Models\Preffixes\LoadingPrefix;
-use App\Models\Preffixes\ShipmentSchedulePrefix;
+use App\Models\Orders\OrderProduct;
 use App\Models\SaleOrder;
-use App\Models\TypeOfCommodity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -52,13 +42,6 @@ class SaleOrderController extends Controller
         return response()->json($saleOrders);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -87,22 +70,6 @@ class SaleOrderController extends Controller
         });
 
         return redirect()->back()->with('message', __('saleOrder.created'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(SaleOrder $saleOrder)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(SaleOrder $saleOrder)
-    {
-        //
     }
 
     /**
@@ -140,7 +107,7 @@ class SaleOrderController extends Controller
     public function delete(DeleteRequest $request, SaleOrder $saleOrder)
     {
         DB::transaction(function () use ($request, $saleOrder) {
-            $saleOrder->products()->delete();
+            $saleOrder->detachModelProductsProducts(new OrderProduct(),'purchase_order');
             $saleOrder->etas()->detach();
             $saleOrder->paymentTerms()->detach();
             $saleOrder->contractTerms()->detach();

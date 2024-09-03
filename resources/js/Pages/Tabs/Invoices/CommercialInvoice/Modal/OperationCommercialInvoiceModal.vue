@@ -50,17 +50,17 @@ const props = defineProps({
                         :path="'commercial-invoices/export/excel'"
                         :item-id="item.id"
                     >
-                        As it is
+                        Less Deposit Value
                     </ExportExcelButton>
                 </OperationItem>
 
-                <OperationItem title="General">
+                <OperationItem title="Total Value">
                     <ExportExcelButton
                         type="general"
                         :path="'commercial-invoices/export/excel'"
                         :item-id="item.id"
                     >
-                        General
+                        Total Value
                     </ExportExcelButton>
                 </OperationItem>
             </OperationModal>
@@ -77,23 +77,23 @@ const props = defineProps({
                     </OperationButton>
                 </template>
 
-                <OperationItem title="As it is">
+                <OperationItem title="Less Deposit Value">
                     <ExportPdfButton
                         type="deposit"
                         :path="'commercial-invoices/export/pdf'"
                         :item-id="item.id"
                     >
-                        As it is
+                        Less Deposit Value
                     </ExportPdfButton>
                 </OperationItem>
 
-                <OperationItem title="General">
+                <OperationItem title="Total Value">
                     <ExportPdfButton
                         type="general"
                         :path="'commercial-invoices/export/pdf'"
                         :item-id="item.id"
                     >
-                        General
+                        Total Value
                     </ExportPdfButton>
                 </OperationItem>
             </OperationModal>

@@ -24,6 +24,7 @@ class OrderProduct extends BaseModel
         'product_id',
         'type_of_commodity_id',
         'quantity',
+        'available_quantity',
         'unit_price',
     ];
 

@@ -105,7 +105,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.title"
-                :error="form.errors.title"
+                v-model:error="form.errors.title"
             >
                 Bank Title
             </UInput>
@@ -114,7 +114,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.bank_name"
-                :error="form.errors.bank_name"
+                v-model:error="form.errors.bank_name"
             >
                 Bank Name
             </UInput>
@@ -123,7 +123,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.account_number"
-                :error="form.errors.account_number"
+                v-model:error="form.errors.account_number"
             >
                 Account Number
             </UInput>
@@ -132,7 +132,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.swift_code"
-                :error="form.errors.swift_code"
+                v-model:error="form.errors.swift_code"
             >
                 Swift Code
             </UInput>
@@ -141,7 +141,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.address"
-                :error="form.errors.address"
+                v-model:error="form.errors.address"
             >
                 Address
             </UInput>

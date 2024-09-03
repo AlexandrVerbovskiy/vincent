@@ -7,9 +7,10 @@ const { cloneButton } = useCloneButton('Sale Order')
 
 <template>
     <EditSaleOrder
-        :button="cloneButton"
         :action="'create'"
         :auto-close="false"
+        :button="cloneButton"
+        is-clone
     />
 </template>
 

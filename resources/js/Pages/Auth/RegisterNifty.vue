@@ -64,14 +64,14 @@ const submit = () => {
                             class="col-sm-6"
                             label="First Name"
                             v-model="form.first_name"
-                            :error="form.errors.first_name"
+                            v-model:error="form.errors.first_name"
                         />
 
                         <!--  First Name -->
                         <UInput
                             class="col-sm-6"
                             v-model="form.last_name"
-                            :error="form.errors.last_name"
+                            v-model:error="form.errors.last_name"
                             label="Last Name"
                         />
 
@@ -80,7 +80,7 @@ const submit = () => {
                             class="col-sm-12"
                             type="email"
                             v-model="form.email"
-                            :error="form.errors.email"
+                            v-model:error="form.errors.email"
                             label="Email"
                         />
 
@@ -89,7 +89,7 @@ const submit = () => {
                             class="col-sm-12"
                             type="password"
                             v-model="form.password"
-                            :error="form.errors.password"
+                            v-model:error="form.errors.password"
                             label="Password"
                         />
 
@@ -98,7 +98,7 @@ const submit = () => {
                             class="col-sm-12"
                             type="password"
                             v-model="form.password_confirmation"
-                            :error="form.errors.password_confirmation"
+                            v-model:error="form.errors.password_confirmation"
                             label="Confirm Password"
                         />
 
@@ -108,7 +108,7 @@ const submit = () => {
                             item-title="title"
                             item-value="id"
                             v-model="form.role_id"
-                            :error="form.errors.role_id"
+                            v-model:error="form.errors.role_id"
                             label="Choose your role"
                         />
                     </div>

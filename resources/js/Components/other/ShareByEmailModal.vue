@@ -86,7 +86,7 @@ const back = () =>{
                         <div class="mt-3">
                             <UInput
                                 v-model="form.email"
-                                :error="form.errors.email"
+                                v-model:error="form.errors.email"
                                 label="Email"
                             />
                         </div>

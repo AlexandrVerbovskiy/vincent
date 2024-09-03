@@ -167,7 +167,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-2"
                             v-model="form.partner_code"
-                            :error="form.errors.partner_code"
+                            v-model:error="form.errors.partner_code"
                         >
                             Code
                         </UInput>
@@ -176,7 +176,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.name"
-                            :error="form.errors.name"
+                            v-model:error="form.errors.name"
                         >
                             Name
                         </UInput>
@@ -185,7 +185,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-6"
                             v-model="form.email"
-                            :error="form.errors.email"
+                            v-model:error="form.errors.email"
                         >
                             Email
                         </UInput>
@@ -196,7 +196,7 @@ watch(selectedTypesID, (newValue) => {
                             v-model="form.country"
                             api-route-name="countries.get"
                             :items="models.countries"
-                            :error="form.errors.country"
+                            v-model:error="form.errors.country"
                         >
                             Country
                         </ULazyAutocompleteInput>
@@ -222,7 +222,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.post_code"
-                            :error="form.errors.post_code"
+                            v-model:error="form.errors.post_code"
                         >
                             Post Code
                         </UInput>
@@ -237,7 +237,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.phone"
-                            :error="form.errors.phone"
+                            v-model:error="form.errors.phone"
                         >
                             Phone
                         </UInput>
@@ -246,7 +246,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.fax"
-                            :error="form.errors.fax"
+                            v-model:error="form.errors.fax"
                         >
                             Fax
                         </UInput>
@@ -255,7 +255,7 @@ watch(selectedTypesID, (newValue) => {
                         <UInput
                             class="col-sm-4"
                             v-model="form.sales_term"
-                            :error="form.errors.sales_term"
+                            v-model:error="form.errors.sales_term"
                         >
                             Sales term
                         </UInput>
@@ -268,7 +268,7 @@ watch(selectedTypesID, (newValue) => {
                             item-value="id"
                             multiple
                             :hide-selected="false"
-                            :error="form.errors.partner_types_id"
+                            v-model:error="form.errors.partner_types_id"
                         >
                             Party type
                         </UAutocomplete>

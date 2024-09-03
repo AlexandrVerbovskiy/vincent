@@ -1,7 +1,6 @@
 <script setup>
 import {Head, Link} from '@inertiajs/vue3';
 import MainLayout from "@/Layouts/MainLayout.vue";
-import {onMounted, ref} from "vue";
 import { usePage } from '@inertiajs/vue3';
 import StatusMessage from "@/Components/Notification/StatusMessage.vue";
 

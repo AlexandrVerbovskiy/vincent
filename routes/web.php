@@ -11,6 +11,7 @@ use App\Http\Controllers\API\OtherTermController;
 use App\Http\Controllers\API\PackingController;
 use App\Http\Controllers\API\PaymentController;
 use App\Http\Controllers\API\PaymentTermController;
+use App\Http\Controllers\API\PaymentTypeController;
 use App\Http\Controllers\API\PortController;
 use App\Http\Controllers\API\TypeOfCommodityController;
 use App\Http\Controllers\API\VesselController;
@@ -416,6 +417,13 @@ Route::middleware('auth')->group(function () {
             Route::delete('/payments/delete', 'delete')->name('v1.payment.delete');
         });
 
+        //PaymentTypeController
+        Route::controller(PaymentTypeController::class)->group(function () {
+            Route::post('/payment-types', 'store')->name('v1.payment.type.store');
+            Route::put('/payment-types/update/{paymentType}', 'update')->name('v1.payment.type.update');
+            Route::delete('/payment-types/delete', 'delete')->name('v1.payment.type.delete');
+        });
+
         //PaymentController
         Route::controller(BankController::class)->group(function () {
             Route::post('/banks', 'store')->name('v1.bank.store');
@@ -428,7 +436,9 @@ Route::middleware('auth')->group(function () {
 
 
 Route::get('/test', function (\Illuminate\Http\Request $request) {
+    $so = \App\Models\SaleOrder::find(132);
 
+    dd($so->toArray());
 });
 
 // google auth

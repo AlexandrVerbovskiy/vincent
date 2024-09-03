@@ -9,7 +9,9 @@ export default function useWatchers() {
             () => form.invoice_value,
             () => form.insured_percents,
         ], () => {
-            form.insured_value = Math.ceil(Number(Number(form.invoice_value)  + ((form.invoice_value * form.insured_percents) / 100)));
+            form.insured_value = Number(
+                Number(form.invoice_value)  + ((form.invoice_value * form.insured_percents) / 100)
+            ).toFixed(3);
         },{immediate:false});
     };
 
@@ -52,11 +54,12 @@ export default function useWatchers() {
             if (form.products) {
                 let array = Object.values(form.products);
                 array.forEach((elem) => {
-                    total += Number(elem.unit_price * elem.quantity);
+                    let subtotal = Number((elem.unit_price * elem.quantity).toFixed(3));
+                    total += subtotal;
                 })
             }
 
-            form.invoice_value = Math.ceil(total);
+            form.invoice_value = total.toFixed(3);
         }, {deep: true});
     }
 

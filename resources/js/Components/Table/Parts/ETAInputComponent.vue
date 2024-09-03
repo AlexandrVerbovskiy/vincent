@@ -72,7 +72,7 @@ watch(items, (newItem) => {
                     class="ml-8"
                     :type="'number'"
                     v-model="items[index].quantity"
-                    :error="error[`ETA.${index}.quantity`]"
+                    v-model:error="error[`ETA.${index}.quantity`]"
                 >
                     Quantity
                 </UInput>
@@ -80,7 +80,7 @@ watch(items, (newItem) => {
                 <UDatePicker
                     class="ml-8"
                     v-model="items[index].date"
-                    :error="error[`ETA.${index}.date`]"
+                    v-model:error="error[`ETA.${index}.date`]"
                 >
                     Before Date
                 </UDatePicker>

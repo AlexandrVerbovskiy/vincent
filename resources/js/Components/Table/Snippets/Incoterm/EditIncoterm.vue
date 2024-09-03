@@ -94,7 +94,7 @@ const form = useForm({
             <UInput
                 class="col-sm-12"
                 v-model="form.title"
-                :error="errors['title']"
+                v-model:error="errors['title']"
             >
                 Title
             </UInput>
@@ -103,7 +103,7 @@ const form = useForm({
             <UInput
                 class="col-sm-12"
                 v-model="form.code"
-                :error="errors['code']"
+                v-model:error="errors['code']"
             >
                 Code
             </UInput>
@@ -112,7 +112,7 @@ const form = useForm({
             <UInput
                 class="col-sm-12"
                 v-model="form.description"
-                :error="errors['description']"
+                v-model:error="errors['description']"
             >
                 Description
             </UInput>

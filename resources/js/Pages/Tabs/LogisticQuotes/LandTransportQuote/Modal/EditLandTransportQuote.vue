@@ -177,7 +177,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-6"
                         v-model="form.quote_number"
-                        :error="form.errors.quote_number"
+                        v-model:error="form.errors.quote_number"
                     >
                         Quote Number
                     </UInput>
@@ -187,7 +187,7 @@ watchEffect(() => {
                         class="col-sm-6"
                         v-model="form.transport_company"
                         :items="models.transport_companies"
-                        :error="form.errors.transport_company"
+                        v-model:error="form.errors.transport_company"
                     >
                         Transport Company
                     </UCombobox>
@@ -196,7 +196,7 @@ watchEffect(() => {
                     <UDatePicker
                         class="col-sm-6"
                         v-model="form.rate_start_date"
-                        :error="form.errors.rate_start_date"
+                        v-model:error="form.errors.rate_start_date"
                     >
                         Rate Start Date
                     </UDatePicker>
@@ -206,7 +206,7 @@ watchEffect(() => {
                         class="col-sm-6"
                         v-model="form.rate_end_date"
                         :min-date="form.rate_start_date"
-                        :error="form.errors.rate_end_date"
+                        v-model:error="form.errors.rate_end_date"
                     >
                         Rate End Date
                     </UDatePicker>
@@ -217,7 +217,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.site"
-                        :error="form.errors['item.site']"
+                        v-model:error="form.errors['item.site']"
                     >
                         Site
                     </UInput>
@@ -226,7 +226,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.suburb"
-                        :error="form.errors['item.suburb']"
+                        v-model:error="form.errors['item.suburb']"
                     >
                         Suburb
                     </UInput>
@@ -235,7 +235,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.equipment"
-                        :error="form.errors['item.equipment']"
+                        v-model:error="form.errors['item.equipment']"
                     >
                         Equipment
                     </UInput>
@@ -246,7 +246,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.total_rate_before_au_gst"
-                        :error="form.errors['item.total_rate_before_au_gst']"
+                        v-model:error="form.errors['item.total_rate_before_au_gst']"
                         :step="'0.01'"
                         :type="'number'"
                     >
@@ -257,7 +257,7 @@ watchEffect(() => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.total_rate_after_au_gst"
-                        :error="form.errors['item.total_rate_after_au_gst']"
+                        v-model:error="form.errors['item.total_rate_after_au_gst']"
                         :step="'0.01'"
                         :type="'number'"
                     >
@@ -272,7 +272,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.wharf_fee"
-                                :error="form.errors['item.wharf_fee']"
+                                v-model:error="form.errors['item.wharf_fee']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -283,7 +283,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.fuel_surcharge"
-                                :error="form.errors['item.fuel_surcharge']"
+                                v-model:error="form.errors['item.fuel_surcharge']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -294,7 +294,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.energy_surcharge"
-                                :error="form.errors['item.energy_surcharge']"
+                                v-model:error="form.errors['item.energy_surcharge']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -305,7 +305,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.booking_fee"
-                                :error="form.errors['item.booking_fee']"
+                                v-model:error="form.errors['item.booking_fee']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -316,7 +316,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.container_chain_fee"
-                                :error="form.errors['item.container_chain_fee']"
+                                v-model:error="form.errors['item.container_chain_fee']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -327,7 +327,7 @@ watchEffect(() => {
                             <UInput
                                 class="col-sm-4"
                                 v-model="form.other_fee"
-                                :error="form.errors['item.other_fee']"
+                                v-model:error="form.errors['item.other_fee']"
                                 :step="'0.01'"
                                 :type="'number'"
                             >
@@ -341,7 +341,7 @@ watchEffect(() => {
                         class="col-sm-12"
                         :type="'textarea'"
                         v-model="form.note.other_note"
-                        :error="form.errors['item.note']"
+                        v-model:error="form.errors['item.note']"
                     >
                         Note
                     </UInput>

@@ -102,7 +102,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.name"
-                :error="errors['name']"
+                v-model:error="errors['name']"
             >
                 Name
             </UInput>
@@ -111,7 +111,7 @@ const prepareForm = () => {
             <UInput
                 class="col-sm-12"
                 v-model="form.un_code"
-                :error="errors['un_code']"
+                v-model:error="errors['un_code']"
             >
                 UN Code
             </UInput>
@@ -122,7 +122,7 @@ const prepareForm = () => {
                 v-model="form.country"
                 api-route-name="countries.get"
                 :items="models.countries"
-                :error="errors['country']"
+                v-model:error="errors['country']"
             >
                 Country
             </ULazyAutocompleteInput>

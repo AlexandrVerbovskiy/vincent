@@ -43,7 +43,7 @@ const {updateButton} = useUpdateButton('type of commodity', 'update');
         </template>
 
         <!-- Update -->
-        <template v-slot:update="{ updateItemsList,itemForUpdate }">
+        <template v-slot:update="{ onUpdateItemsList,itemForUpdate }">
             <EditTypeOfCommodity
                 action="update"
                 header-form="Update type of commodity"
@@ -53,7 +53,7 @@ const {updateButton} = useUpdateButton('type of commodity', 'update');
 
                 :disabled="!modalValue || (modalValue.length > 1 || modalValue.length <= 0)"
                 :button="updateButton"
-                @on:response="updateItemsList"
+                @on:response="onUpdateItemsList"
             />
         </template>
 

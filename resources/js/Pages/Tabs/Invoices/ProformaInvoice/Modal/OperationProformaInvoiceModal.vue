@@ -19,9 +19,6 @@ const props = defineProps({
         type: Object,
     }
 })
-
-// attach proforma_invoice_id for invoices
-props.item.proforma_invoice_id  = props.item.id;
 </script>
 
 <template>
@@ -31,7 +28,7 @@ props.item.proforma_invoice_id  = props.item.id;
         </OperationItem>
 
         <OperationItem>
-            <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
+            <CreateCommercialInvoiceModal create-from="proforma_invoice" :item="item" :button="createCommercialInvoiceButton"/>
         </OperationItem>
 
         <OperationItem title="Export Excel">
@@ -45,23 +42,13 @@ props.item.proforma_invoice_id  = props.item.id;
                     </OperationButton>
                 </template>
 
-                <OperationItem title="As it is">
+                <OperationItem title="Total Value">
                     <ExportExcelButton
                         type="deposit"
                         :path="'proforma-invoices/export/excel'"
                         :item-id="item.id"
                     >
-                        As it is
-                    </ExportExcelButton>
-                </OperationItem>
-
-                <OperationItem title="General">
-                    <ExportExcelButton
-                        type="general"
-                        :path="'proforma-invoices/export/excel'"
-                        :item-id="item.id"
-                    >
-                        General
+                        Total Value
                     </ExportExcelButton>
                 </OperationItem>
             </OperationModal>
@@ -78,23 +65,13 @@ props.item.proforma_invoice_id  = props.item.id;
                     </OperationButton>
                 </template>
 
-                <OperationItem title="As it is">
-                    <ExportPdfButton
-                        type="deposit"
-                        :path="'proforma-invoices/export/pdf'"
-                        :item-id="item.id"
-                    >
-                        As it is
-                    </ExportPdfButton>
-                </OperationItem>
-
-                <OperationItem title="General">
+                <OperationItem title="Total Value">
                     <ExportPdfButton
                         type="general"
                         :path="'proforma-invoices/export/pdf'"
                         :item-id="item.id"
                     >
-                        General
+                        Total Value
                     </ExportPdfButton>
                 </OperationItem>
             </OperationModal>

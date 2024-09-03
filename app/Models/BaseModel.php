@@ -21,6 +21,7 @@ class BaseModel extends Model
     protected static function removeHasMany(HasMany $collection, array $items): void
     {
         $requestProductIds = array_column($items, 'id');
+
         $collection->whereNotIn('id', $requestProductIds)->delete();
     }
 }

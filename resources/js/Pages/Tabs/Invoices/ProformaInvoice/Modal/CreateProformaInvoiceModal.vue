@@ -1,10 +1,15 @@
 <script setup>
 import {ref, provide} from "vue";
 import EditProformaInvoice from "@/Pages/Tabs/Invoices/ProformaInvoice/Modal/EditProformaInvoice.vue";
+import EditCommercialInvoice from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/EditCommercialInvoice.vue";
 
 const props = defineProps({
     button: {
         type: Object,
+    },
+    createFrom: {
+        type: [String, null],
+        default: null,
     }
 })
 
@@ -22,6 +27,7 @@ provide('routes', {
 
 <template>
     <EditProformaInvoice
+        :create-from="createFrom"
         :button="button ? button : manualButton"
         :action="'create'"
     />

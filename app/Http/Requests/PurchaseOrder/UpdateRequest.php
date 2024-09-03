@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests\PurchaseOrder;
 
+use App\Rules\Orders\ValidOrderProduct;
+use App\Rules\Orders\ValidOrderProductQuantity;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -31,9 +32,18 @@ class UpdateRequest extends FormRequest
 
             'products' => ['array'],
             'products.*.id' => ['numeric','nullable'],
-            'products.*.product_id' => ['required', 'numeric', 'exists:products,id'],
+            'products.*.product_id' => [
+                'required',
+                'numeric',
+                new ValidOrderProduct('sale_order'),
+                'exists:products,id',
+            ],
             'products.*.type_of_commodity_id' => ['required', 'numeric', 'exists:type_of_commodities,id'],
-            'products.*.quantity' => ['required','numeric', 'min:1'],
+            'products.*.quantity' => [
+                'required',
+                'numeric',
+                new ValidOrderProductQuantity('sale_order')
+            ],
             'products.*.unit_price' => ['required','numeric', 'min:1'],
 
             'quantity_tolerance' => ['numeric','nullable'],
@@ -59,12 +69,14 @@ class UpdateRequest extends FormRequest
             'contract_terms' => ['array','nullable'],
             'contract_value' => ['numeric','nullable'],
             'origin_country' => ['required','array'],
-            'latest_date_shipment' => ['string','nullable'],
+            'latest_date_shipment' => ['date','nullable'],
+            'shipment_schedule' => ['date','nullable'],
             'note' => ['array','nullable'],
             'attachments' => ['array','nullable'],
             'additional_conditions' => ['boolean'],
 
-            'heading' => ['required','array'],
+            'document_heading_id' => ['required','numeric','exists:document_titles,id'],
+            'sale_order_id' => ['nullable','numeric','exists:sale_orders,id'],
         ];
     }
 

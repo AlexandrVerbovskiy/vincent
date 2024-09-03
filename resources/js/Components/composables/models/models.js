@@ -8,13 +8,13 @@ export default function useModels() {
 
         let response = await axios.get(path);
 
-        if (response.data){
+        if (response.data) {
             models.value = response.data;
         }
     };
 
     return {
         models,
-        getModels
+        getModels,
     }
 }

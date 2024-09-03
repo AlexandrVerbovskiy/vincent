@@ -56,6 +56,7 @@ class Shipment extends BaseModel
         'hs_code',
         'quote_reference',
         'note',
+        'sale_order_id',
     ];
 
     public static function createFromRequest(Request $request): Shipment
@@ -90,6 +91,7 @@ class Shipment extends BaseModel
             'hs_code' => $request->validated('hs_code'),
             'quote_reference' => $request->validated('quote_reference'),
             'note' => $request->validated('note'),
+            'sale_order_id' => $request->validated('sale_order_id'),
         ]);
     }
 
@@ -125,6 +127,7 @@ class Shipment extends BaseModel
             'hs_code' => $request->validated('hs_code'),
             'quote_reference' => $request->validated('quote_reference'),
             'note' => $request->validated('note'),
+            'sale_order_id' => $request->validated('sale_order_id'),
         ]);
 
     }

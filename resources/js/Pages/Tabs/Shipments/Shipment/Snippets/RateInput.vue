@@ -6,10 +6,16 @@ import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue"
 import UInput from "@/Components/UComponent/Form/UInput.vue";
 import useModelValue from "@/Components/composables/modelValue.js";
 import OperationButton from "@/Components/Table/Buttons/OperationButton.vue";
-import {ref} from "vue";
+import {computed, onMounted, ref} from "vue";
+import UConfirmationDialog from "@/Components/UComponent/Dialogs/UConfirmationDialog.vue";
+
+const emits = defineEmits([
+    'on:replace',
+    'update:modelValue',
+])
 
 const props = defineProps({
-    modelValue: [Number,Object, null],
+    modelValue: [Number, Object, null],
     error: {
         type: [String, undefined],
         default: '',
@@ -22,27 +28,51 @@ const props = defineProps({
 })
 
 const headers = [
-    {text: "-/-", value: "operation",props:{ disabled: true }},
+    {text: "-/-", value: "operation", props: {disabled: true}},
 
-    {text: "Shipping Line Сode", value: "shipping_company.code", sortable: true, sortBy: 'shipping_companies.code', width: 150},
-    {text: "Shipping Line Name", value: "shipping_company.name", sortable: true, sortBy: 'shipping_companies.name', width: 150},
+    {
+        text: "Shipping Line Сode",
+        value: "shipping_company.code",
+        sortable: true,
+        sortBy: 'shipping_companies.code',
+        width: 150
+    },
+    {
+        text: "Shipping Line Name",
+        value: "shipping_company.name",
+        sortable: true,
+        sortBy: 'shipping_companies.name',
+        width: 150
+    },
     {text: "Rate Start Date", value: "rate_start_date", sortable: true, width: 150},
     {text: "Rate End Date", value: "rate_end_date", sortable: true, width: 150},
     {text: "Quote Contract Reference", value: "quote_contract_reference", sortable: true, width: 150},
     {text: "Routing Party", value: "routing_party", sortable: true, width: 150},
-    {text: "Commodity Type", value: "type_commodity.name",sortBy: 'typeCommodity.name', sortable: true, width: 150},
-    {text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75 },
+    {text: "Commodity Type", value: "type_commodity.name", sortBy: 'typeCommodity.name', sortable: true, width: 150},
+    {text: "Overall Freight Rate", value: "overall_freight_rate", sortable: true, width: 75},
     {text: "Currency", value: "currency.code", sortable: true, sortBy: 'currencies.code', width: 150},
 
-    {text: "Load Port", value: "load_port.name",sortable: true, sortBy: 'loadPort.name', width: 150},
-    {text: "Transshipment Port", value: "transshipment_port.name", sortBy: 'transshipmentPort.name', sortable: true, width: 150},
-    {text: "Destination Port", value: "destination_port.name", sortBy: 'destinationPort.name', sortable: true, width: 150},
+    {text: "Load Port", value: "load_port.name", sortable: true, sortBy: 'loadPort.name', width: 150},
+    {
+        text: "Transshipment Port",
+        value: "transshipment_port.name",
+        sortBy: 'transshipmentPort.name',
+        sortable: true,
+        width: 150
+    },
+    {
+        text: "Destination Port",
+        value: "destination_port.name",
+        sortBy: 'destinationPort.name',
+        sortable: true,
+        width: 150
+    },
 
-    {text: "Container", value: "container.name", sortable: true,sortBy: 'containers.name', width: 150},
-    {text: "Origin Country", value: "origin_country.name",sortBy: 'origin_country.name', sortable: true, width: 150},
+    {text: "Container", value: "container.name", sortable: true, sortBy: 'containers.name', width: 150},
+    {text: "Origin Country", value: "origin_country.name", sortBy: 'origin_country.name', sortable: true, width: 150},
     {text: "Destination Country", value: "destination_country", sortable: true, width: 150},
     {text: "Email", value: "shipping_company.email", sortable: true, sortBy: 'shipping_companies.email', width: 150},
-    {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone',width: 150},
+    {text: "Phone", value: "shipping_company.phone", sortable: true, sortBy: 'shipping_companies.phone', width: 150},
 ];
 
 const searchItems = [
@@ -71,17 +101,17 @@ const searchItems = [
     {name: 'Currency', value: 'currency.code'},
 ];
 
-const modelValue = useModelValue(props)
+const modelValue = useModelValue(props);
 
-const selectedID = ref();
+const selectedItem = ref(null);
+
+const dialog = ref(false);
 
 const onSelectItem = (item) => {
-    modelValue.value = item;
-    selectedID.value = item.id;
-}
+    modelValue.value = item.id;
+    selectedItem.value = item;
 
-const onRemoveItem = () => {
-    modelValue.value = null;
+    dialog.value = true;
 }
 </script>
 
@@ -90,7 +120,7 @@ const onRemoveItem = () => {
         <UMultipleInput :label="label">
             <UInput
                 class="w-full multi-input-first"
-                v-model="selectedID"
+                v-model="modelValue"
                 readonly
                 without-label
                 :error="error"
@@ -112,7 +142,7 @@ const onRemoveItem = () => {
                 <!-- Clear Text -->
                 <OperationItem>
                     <OperationButton
-                        @click.prevent="onRemoveItem"
+                        @click.prevent="modelValue.value = null;"
                         icon="mdi mdi-tab-remove"
                     >
                         Clear Text
@@ -120,6 +150,11 @@ const onRemoveItem = () => {
                 </OperationItem>
             </OperationSnippetModal>
         </UMultipleInput>
+
+       <u-confirmation-dialog
+           v-model="dialog"
+           @on:confirm="emits('on:replace', selectedItem)"
+       />
     </div>
 </template>
 

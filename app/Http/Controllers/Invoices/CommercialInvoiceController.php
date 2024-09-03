@@ -15,6 +15,7 @@ use App\Http\Requests\Invoices\CommercialInvoice\UpdateRequest;
 use App\Models\Certificates\BaseCertificate;
 use App\Models\Certificates\CommercialInvoiceCertificate;
 use App\Models\Invoices\CommercialInvoice;
+use App\Models\Invoices\InvoiceProduct;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -58,24 +59,9 @@ class CommercialInvoiceController extends Controller
     {
         $commercialInvoice = CommercialInvoice::createFromRequest($request);
         $commercialInvoice->attachProducts($request);
+        $commercialInvoice->updateModelProductAvailableQuantity(new InvoiceProduct(), 'proforma_invoice');
 
         return redirect()->back()->with('message', __('commercialInvoice.created'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(CommercialInvoice $commercialInvoice)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(CommercialInvoice $commercialInvoice)
-    {
-        //
     }
 
     /**
@@ -85,6 +71,7 @@ class CommercialInvoiceController extends Controller
     {
         $commercialInvoice->updateFromRequest($request);
         $commercialInvoice->attachProducts($request);
+        $commercialInvoice->updateModelProductAvailableQuantity(new InvoiceProduct(), 'proforma_invoice');
 
         return redirect()->back()->with('message', __('commercialInvoice.updated'));
     }
@@ -94,7 +81,7 @@ class CommercialInvoiceController extends Controller
      */
     public function delete(DeleteRequest $request, CommercialInvoice $commercialInvoice)
     {
-        $commercialInvoice->products()->delete();
+        $commercialInvoice->detachModelProductsProducts(new InvoiceProduct(),'proforma_invoice');
         $commercialInvoice->delete();
 
         return redirect()->back()->with('message', __('commercialInvoice.deleted'));

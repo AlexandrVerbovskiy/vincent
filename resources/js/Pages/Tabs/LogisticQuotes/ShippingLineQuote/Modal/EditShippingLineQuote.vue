@@ -309,7 +309,7 @@ const recalculateRates = () => {
                     <UInput
                         class="col-sm-6"
                         v-model="form.shipping_company.code"
-                        :error="form.errors['shipping_company.code']"
+                        v-model:error="form.errors['shipping_company.code']"
                     >
                         Shipping Line Code
                     </UInput>
@@ -319,7 +319,7 @@ const recalculateRates = () => {
                         class="col-sm-6"
                         v-model="form.shipping_company"
                         :items="models.shipping_companies"
-                        :error="form.errors['shipping_company.name']"
+                        v-model:error="form.errors['shipping_company.name']"
                         return-object
                     >
                         Shipping Line Name
@@ -330,7 +330,7 @@ const recalculateRates = () => {
                         class="col-sm-6"
                         v-model="form.shipping_company.email"
                         :type="'email'"
-                        :error="form.errors['shipping_company.email']"
+                        v-model:error="form.errors['shipping_company.email']"
                     >
                         Email
                     </UInput>
@@ -339,7 +339,7 @@ const recalculateRates = () => {
                     <UInput
                         class="col-sm-6"
                         v-model="form.shipping_company.phone"
-                        :error="form.errors['shipping_company.phone']"
+                        v-model:error="form.errors['shipping_company.phone']"
                     >
                         Phone
                     </UInput>
@@ -349,7 +349,7 @@ const recalculateRates = () => {
                         v-model="form.shipping_company.description"
                         :type="'textarea'"
                         style="min-height: 200px"
-                        :error="form.errors['shipping_company.description']"
+                        v-model:error="form.errors['shipping_company.description']"
                     >
                         Description
                     </UInput>
@@ -378,7 +378,7 @@ const recalculateRates = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.quote_contract_reference"
-                        :error="form.errors.quote_contract_reference"
+                        v-model:error="form.errors.quote_contract_reference"
                     >
                         Quote Contract Reference
                     </UInput>
@@ -387,7 +387,7 @@ const recalculateRates = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.routing_party"
-                        :error="form.errors.routing_party"
+                        v-model:error="form.errors.routing_party"
                     >
                         Routing Party
                     </UInput>
@@ -397,7 +397,7 @@ const recalculateRates = () => {
                         class="col-sm-4"
                         :items="models.countries"
                         v-model="form.origin_country_id"
-                        :error="form.errors.origin_country_id"
+                        v-model:error="form.errors.origin_country_id"
                     >
                         Origin Country
                     </UAutocomplete>
@@ -407,7 +407,7 @@ const recalculateRates = () => {
                         class="col-sm-4"
                         v-model="form.load_port"
                         :items="models.ports"
-                        :error="form.errors.load_port"
+                        v-model:error="form.errors.load_port"
                         label="Load Port"
                     />
 
@@ -416,7 +416,7 @@ const recalculateRates = () => {
                         class="col-sm-4"
                         v-model="form.transshipment_port"
                         :items="models.ports"
-                        :error="form.errors.transshipment_port"
+                        v-model:error="form.errors.transshipment_port"
                         label="Transshipment Port"
                     />
 
@@ -425,7 +425,7 @@ const recalculateRates = () => {
                         class="col-sm-4"
                         v-model="form.destination_port"
                         :items="models.ports"
-                        :error="form.errors.destination_port"
+                        v-model:error="form.errors.destination_port"
                         label="Destination Port"
                     />
 
@@ -434,7 +434,7 @@ const recalculateRates = () => {
                         class="col-sm-6"
                         :items="models.countries"
                         v-model="form.destination_country"
-                        :error="form.errors.destination_country"
+                        v-model:error="form.errors.destination_country"
                     >
                         Destination Country
                     </UAutocomplete>
@@ -443,7 +443,7 @@ const recalculateRates = () => {
                     <UInput
                         class="col-sm-6"
                         v-model="form.free_time_port_of_loading"
-                        :error="form.errors.free_time_port_of_loading"
+                        v-model:error="form.errors.free_time_port_of_loading"
                     >
                         Free Time Port of Loading
                     </UInput>
@@ -454,7 +454,7 @@ const recalculateRates = () => {
                         label="Commodity Type"
                         v-model="form.commodity_type_id"
                         :items="models.type_of_commodities"
-                        :error="form.errors.commodity_type_id"
+                        v-model:error="form.errors.commodity_type_id"
                     />
 
                     <!-- Container -->
@@ -462,7 +462,7 @@ const recalculateRates = () => {
                         class="col-sm-6"
                         v-model="form.container_id"
                         :items="models.containers"
-                        :error="form.errors.container_id"
+                        v-model:error="form.errors.container_id"
                     />
 
                     <!-- Currency -->
@@ -471,7 +471,7 @@ const recalculateRates = () => {
                         v-model="form.currency"
                         :items="models.currencies"
                         :item-title="'code'"
-                        :error="form.errors.currency"
+                        v-model:error="form.errors.currency"
                         auto-select-first
                         return-object
                     >
@@ -488,7 +488,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.sea"
-                        :error="form.errors.sea"
+                        v-model:error="form.errors.sea"
                     >
                         SEA
                     </URecalculateInput>
@@ -500,7 +500,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.bunker"
-                        :error="form.errors.bunker"
+                        v-model:error="form.errors.bunker"
                     >
                         Bunker
                     </URecalculateInput>
@@ -512,7 +512,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.othc"
-                        :error="form.errors.othc"
+                        v-model:error="form.errors.othc"
                     >
                         OTHC
                     </URecalculateInput>
@@ -524,7 +524,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.carrier_security_fee"
-                        :error="form.errors.carrier_security_fee"
+                        v-model:error="form.errors.carrier_security_fee"
                     >
                         Carrier Security Fee
                     </URecalculateInput>
@@ -536,7 +536,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.ems_scc"
-                        :error="form.errors.ems_scc"
+                        v-model:error="form.errors.ems_scc"
                     >
                         EMS SCC
                     </URecalculateInput>
@@ -548,7 +548,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.destination_land_freight"
-                        :error="form.errors.destination_land_freight"
+                        v-model:error="form.errors.destination_land_freight"
                     >
                         Destination Land Freight
                     </URecalculateInput>
@@ -560,7 +560,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.document_fee"
-                        :error="form.errors.document_fee"
+                        v-model:error="form.errors.document_fee"
                     >
                         Document Fee
                     </URecalculateInput>
@@ -572,7 +572,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.destination_thc"
-                        :error="form.errors.destination_thc"
+                        v-model:error="form.errors.destination_thc"
                     >
                         Destination THC
                     </URecalculateInput>
@@ -584,7 +584,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.destination_doc_fee"
-                        :error="form.errors.destination_doc_fee"
+                        v-model:error="form.errors.destination_doc_fee"
                     >
                         Destination Doc Fee
                     </URecalculateInput>
@@ -596,7 +596,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.equipment_maintenance_fee"
-                        :error="form.errors.equipment_maintenance_fee"
+                        v-model:error="form.errors.equipment_maintenance_fee"
                     >
                         Equipment Maintenance Fee
                     </URecalculateInput>
@@ -608,7 +608,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.cleaning_charge_destination"
-                        :error="form.errors.cleaning_charge_destination"
+                        v-model:error="form.errors.cleaning_charge_destination"
                     >
                         Cleaning Charge Destination
                     </URecalculateInput>
@@ -620,7 +620,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.customs_doc_fee_destination"
-                        :error="form.errors.customs_doc_fee_destination"
+                        v-model:error="form.errors.customs_doc_fee_destination"
                     >
                         Customs Doc Fee Destination
                     </URecalculateInput>
@@ -632,7 +632,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.local_supplementary_charge_dest"
-                        :error="form.errors.local_supplementary_charge_dest"
+                        v-model:error="form.errors.local_supplementary_charge_dest"
                     >
                         Local Supplementary Charge Dest
                     </URecalculateInput>
@@ -644,7 +644,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.cargo_release_fee"
-                        :error="form.errors.cargo_release_fee"
+                        v-model:error="form.errors.cargo_release_fee"
                     >
                         Cargo Release Fee
                     </URecalculateInput>
@@ -656,7 +656,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.sealing_charge_destination"
-                        :error="form.errors.sealing_charge_destination"
+                        v-model:error="form.errors.sealing_charge_destination"
                     >
                         Sealing Charge Destination
                     </URecalculateInput>
@@ -668,7 +668,7 @@ const recalculateRates = () => {
                         :currencies="models.currencies"
                         :charge-units="models.charge_units"
                         v-model="form.rate.tax_import"
-                        :error="form.errors.tax_import"
+                        v-model:error="form.errors.tax_import"
                     >
                         Tax Import
                     </URecalculateInput>
@@ -677,7 +677,7 @@ const recalculateRates = () => {
                     <UMultipleInput
                         class="col-sm-6"
                         :label="form.currency ? `Overall Freight Rate (${form.currency.code})` : 'Overall Freight Rate'"
-                        :error="form.errors.overall_freight_rate"
+                        v-model:error="form.errors.overall_freight_rate"
                     >
                         <UInput
                             class="multi-input-first"

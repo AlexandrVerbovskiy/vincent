@@ -136,14 +136,14 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.shipping_company"
                             :items="models.shipping_companies"
-                            :error="form.errors['headers.shipping_company']"
+                            v-modelv-model:error="form.errors['headers.shipping_company']"
                         >
                             Shipping Company
                         </UCombobox>
 
                         <UDatePickerRange
                             v-model="form.validity"
-                            :error="form.errors.validity"
+                            v-modelv-model:error="form.errors.validity"
                         >
                             Validity
                         </UDatePickerRange>
@@ -154,7 +154,7 @@ const openForm = () => {
                             :items="models.currencies"
                             :item-title="'code'"
                             :item-value="'code'"
-                            :error="form.errors.default_currency"
+                            v-model:error="form.errors.default_currency"
                         >
                             Default Currency
                         </UAutocomplete>
@@ -235,7 +235,7 @@ const openForm = () => {
                             class="col-sm-12"
                             v-model="form.headers.commodity"
                             :items="currentHeaders"
-                            :error="form.errors['headers.commodity']"
+                            v-model:error="form.errors['headers.commodity']"
                         >
                             Commodity
                         </UAutocomplete>

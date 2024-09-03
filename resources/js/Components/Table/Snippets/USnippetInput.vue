@@ -53,17 +53,9 @@ const props = defineProps({
     }
 })
 
-const value = ref(props.modelValue);
-
-// update modal value
-watch(value, () => {
-    emits('update:modelValue', value.value);
-})
 watch(() => props.modelValue, (newValue) => {
-    value.value = newValue;
     modalValue.value = newValue;
 });
-// ## //
 
 const modalValue = ref(props.modelValue);
 const errorMessage = useErrors(props,modalValue)
@@ -117,8 +109,9 @@ const onUpdate = () => {
     }
 }
 
-watch(modalValue, (newValue) => {
+watch(modalValue, () => {
     onUpdate();
+    emits('update:modelValue', modalValue.value);
 }, {immediate: true, deep: true})
 
 // update items in list
@@ -142,7 +135,7 @@ watch(() => props.items, (newItems) => {
             class="nifty-autocomplete multi-input-first error-border"
             variant="outlined"
 
-            v-model="value"
+            v-model="modalValue"
             :items="items"
             :item-title="itemTitle"
             :item-value="itemValue"
@@ -155,10 +148,9 @@ watch(() => props.items, (newItems) => {
 
         >
             <template v-if="multiple" ref="containerRef" v-slot:selection="{ item, index }">
-                <span v-if="index <= 0">{{ value.length }} item(s) selected</span>
+                <span v-if="index <= 0">{{ modalValue.length }} item(s) selected</span>
             </template>
         </v-autocomplete>
-
 
         <OperationSnippetModal>
             <!-- Add new -->

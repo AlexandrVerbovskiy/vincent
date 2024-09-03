@@ -7,8 +7,10 @@ import OperationItem from "@/Components/Table/Parts/Operation/OperationItem.vue"
 import CreateCommercialInvoiceModal
     from "@/Pages/Tabs/Invoices/CommercialInvoice/Modal/CreateCommercialInvoiceModal.vue";
 import useCreateButton from "@/Components/composables/buttons/create.js";
+import CreateSaleOrderModal from "@/Pages/Tabs/Orders/SaleOrder/Modal/CreateSaleOrderModal.vue";
 
 const { createButton: createCommercialInvoiceButton } = useCreateButton('Commercial Invoice', 'commercialInvoice');
+const { createButton: createSaleOrderButton } = useCreateButton('Sale Order', 'saleOrder');
 
 const props = defineProps({
     item: {
@@ -16,13 +18,14 @@ const props = defineProps({
         default:{},
     }
 })
-
-// attach shipment_id for invoices
-props.item.shipment_id  = props.item.id;
 </script>
 
 <template>
     <OperationModal>
+        <OperationItem>
+            <CreateSaleOrderModal create-from="shipment" :item="item" :button="createSaleOrderButton"/>
+        </OperationItem>
+
         <OperationItem>
             <CreateCommercialInvoiceModal :item="item" :button="createCommercialInvoiceButton"/>
         </OperationItem>

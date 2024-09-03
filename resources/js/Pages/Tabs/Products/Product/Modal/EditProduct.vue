@@ -135,7 +135,7 @@ const prepareForm = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.name"
-                        :error="form.errors.name"
+                        v-model:error="form.errors.name"
                     >
                         Product Name
                     </UInput>
@@ -146,14 +146,14 @@ const prepareForm = () => {
                         label="Type Commodity"
                         v-model="form.type_commodity_id"
                         :items="models.type_of_commodities"
-                        :error="form.errors.type_commodity_id"
+                        v-model:error="form.errors.type_commodity_id"
                     />
 
                     <!-- Product Code -->
                     <UInput
                         class="col-sm-4"
                         v-model="form.product_code"
-                        :error="form.errors.product_code"
+                        v-model:error="form.errors.product_code"
                     >
                         Product Code
                     </UInput>
@@ -162,7 +162,7 @@ const prepareForm = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.vendor_product_code"
-                        :error="form.errors.vendor_product_code"
+                        v-model:error="form.errors.vendor_product_code"
                     >
                         Vendor Product Code
                     </UInput>
@@ -173,7 +173,7 @@ const prepareForm = () => {
                         v-model="form.origin_country_id"
                         :items="models.countries"
                         :item-value="'id'"
-                        :error="form.errors.origin_country_id"
+                        v-model:error="form.errors.origin_country_id"
                     >
                         Origin Country
                     </UAutocomplete>
@@ -184,7 +184,7 @@ const prepareForm = () => {
                         :items="models.suppliers"
                         :item-value="'id'"
                         v-model="form.supplier_id"
-                        :error="form.errors.supplier_id"
+                        v-model:error="form.errors.supplier_id"
                     >
                         Supplier
                     </UAutocomplete>
@@ -193,7 +193,7 @@ const prepareForm = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.hs_code"
-                        :error="form.errors.hs_code"
+                        v-model:error="form.errors.hs_code"
                     >
                         HS Code
                     </UInput>
@@ -204,7 +204,7 @@ const prepareForm = () => {
                         :items="models.unit_measures"
                         :item-value="'id'"
                         v-model="form.unit_measure_id"
-                        :error="form.errors.unit_measure_id"
+                        v-model:error="form.errors.unit_measure_id"
                     >
                         Unit Measure
                     </UAutocomplete>
@@ -215,7 +215,7 @@ const prepareForm = () => {
                         type="number"
                         step="0.1"
                         v-model="form.weight_uom"
-                        :error="form.errors.weight_uom"
+                        v-model:error="form.errors.weight_uom"
                     >
                         Weight (uom)
                     </UInput>
@@ -224,7 +224,7 @@ const prepareForm = () => {
                     <UInput
                         class="col-sm-4"
                         v-model="form.packing_uom"
-                        :error="form.errors.packing_uom"
+                        v-model:error="form.errors.packing_uom"
                     >
                         Packing (uom)
                     </UInput>
@@ -235,7 +235,7 @@ const prepareForm = () => {
                         type="number"
                         step="0.1"
                         v-model="form.price"
-                        :error="form.errors.price"
+                        v-model:error="form.errors.price"
                     >
                         Price
                     </UInput>
@@ -246,7 +246,7 @@ const prepareForm = () => {
                         type="number"
                         step="0.1"
                         v-model="form.unit_net_weight"
-                        :error="form.errors.unit_net_weight"
+                        v-model:error="form.errors.unit_net_weight"
                     >
                         Unit Net Weigh
                     </UInput>
@@ -257,7 +257,7 @@ const prepareForm = () => {
                         type="number"
                         step="0.1"
                         v-model="form.unit_gross_weight"
-                        :error="form.errors.unit_gross_weight"
+                        v-model:error="form.errors.unit_gross_weight"
                     >
                         Unit Gross Weight
                     </UInput>
@@ -269,7 +269,7 @@ const prepareForm = () => {
                         :item-title="'code'"
                         :item-value="'id'"
                         v-model="form.purchasing_currency_id"
-                        :error="form.errors.purchasing_currency_id"
+                        v-model:error="form.errors.purchasing_currency_id"
                     >
                         Purchasing Currency
                     </UAutocomplete>
@@ -281,7 +281,7 @@ const prepareForm = () => {
                         :item-title="'code'"
                         :item-value="'id'"
                         v-model="form.selling_currency_id"
-                        :error="form.errors.selling_currency_id"
+                        v-model:error="form.errors.selling_currency_id"
                     >
                         Selling Currency
                     </UAutocomplete>
@@ -292,7 +292,7 @@ const prepareForm = () => {
                         type="textarea"
                         style="min-height: 200px"
                         v-model="form.vendor_product_description"
-                        :error="form.errors.vendor_product_description"
+                        v-model:error="form.errors.vendor_product_description"
                     >
                         Vendor Product Description
                     </UInput>
@@ -303,7 +303,7 @@ const prepareForm = () => {
                         type="textarea"
                         style="min-height: 200px"
                         v-model="form.product_description"
-                        :error="form.errors.product_description"
+                        v-model:error="form.errors.product_description"
                     >
                         Product Description
                     </UInput>

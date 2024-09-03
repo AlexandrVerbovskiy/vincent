@@ -91,7 +91,7 @@ const open = () => {
                         <UInput
                             class="col-sm-6"
                             v-model="form.first_name"
-                            :error="form.errors.first_name"
+                            v-model:error="form.errors.first_name"
                         >
                             First Name
                         </UInput>
@@ -100,7 +100,7 @@ const open = () => {
                         <UInput
                             class="col-sm-6"
                             v-model="form.last_name"
-                            :error="form.errors.last_name"
+                            v-model:error="form.errors.last_name"
                         >
                             Last Name
                         </UInput>
@@ -110,7 +110,7 @@ const open = () => {
                             class="col-sm-12"
                             type="email"
                             v-model="form.email"
-                            :error="form.errors.email"
+                            v-model:error="form.errors.email"
                         >
                             Email
                         </UInput>
@@ -123,7 +123,7 @@ const open = () => {
                             :item-title="'title'"
                             :item-value="'id'"
                             v-model="form.role_id"
-                            :error="form.errors.role_id"
+                            v-model:error="form.errors.role_id"
                         >
                             Choose role
                         </UAutocomplete>

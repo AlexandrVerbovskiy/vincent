@@ -17,13 +17,14 @@ use App\Models\SaleOrder;
 use App\Models\ShippingCompany;
 use App\Models\UnitMeasure;
 use App\Models\VesselCodeLiner;
+use App\Traits\AttachesProducts;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Http\Request;
 
 class ProformaInvoice extends BaseModel
 {
-    use HasFactory;
+    use HasFactory, AttachesProducts;
 
     protected $table = 'proforma_invoices';
 
@@ -164,6 +165,7 @@ class ProformaInvoice extends BaseModel
                 'bank',
                 'incoterm',
                 'packing',
+                'saleOrder'
             ]);
 
         $query = self::searchByFilterValues($options, $query);
@@ -234,18 +236,6 @@ class ProformaInvoice extends BaseModel
     public function products()
     {
         return $this->hasMany(InvoiceProduct::class, 'proforma_invoice_id', 'id');
-    }
-
-    public function attachProducts(UpdateRequest|StoreRequest $request): void
-    {
-        $requestProducts = $request->validated('products');
-
-        foreach ($requestProducts as $productRequest) {
-            $this->products()->updateOrCreate(['id' => $productRequest['id']], $productRequest);
-        }
-
-        // remove products
-        InvoiceProduct::removeHasMany($this->products(), $requestProducts);
     }
 
     public function payment()
